@@ -391,6 +391,8 @@ for ruta, (titulo, desc, cuerpo, activa) in PAGINAS.items():
 urls = "".join(f"<url><loc>{SITIO}{r if r == '/' else r + '/'}</loc></url>" for r in PAGINAS if r != "/thank-you")
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f: f.write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 open(os.path.join(OUT, ".nojekyll"), "w").close()
+if not VISTA:
+    with open(os.path.join(OUT, "CNAME"), "w") as f: f.write("www.gallardolandscape.com\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f: f.write(f"User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n")
 with open(os.path.join(OUT, "404.html"), "w") as f: f.write(pagina("/404", "Page not found | Gallardo Landscaping LLC", "Page not found",
     '<section class="page-h"><div class="wrap"><h1>Page not found</h1><p>The page you are looking for has moved.</p><p><a class="btn" href="/">Go to the home page</a></p></div></section>'))
