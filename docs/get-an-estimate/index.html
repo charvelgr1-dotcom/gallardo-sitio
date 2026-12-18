@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get an Estimate | Gallardo Landscaping LLC</title>
+<meta name="description" content="Request a free estimate from Gallardo Landscaping LLC for lawn mowing, landscaping, hardscaping, fences or snow removal.">
+<link rel="canonical" href="https://www.gallardolandscape.com/get-an-estimate/">
+<meta property="og:title" content="Get an Estimate | Gallardo Landscaping LLC"><meta property="og:description" content="Request a free estimate from Gallardo Landscaping LLC for lawn mowing, landscaping, hardscaping, fences or snow removal."><meta property="og:type" content="website"><meta property="og:url" content="https://www.gallardolandscape.com/get-an-estimate/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="Gallardo Landscaping LLC home"><img src="https://d13cw1lxlociqy.cloudfront.net/nc2qwuem1z4xezt0q76qwz352zo2" alt="Gallardo Landscaping LLC logo" width="107" height="46"></a>
+  <nav class="m" id="menu"><a href="/lawn-mowing/">Lawn Mowing</a><a href="/landscaping/">Landscaping</a><a href="/property-cleanup/">Property Cleanup</a><a href="/fence-solution/">Fence Solutions</a><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></nav>
+  <a class="tel" href="tel:+14847536742">(484) 753-6742</a>
+  <a class="btn" href="/get-an-estimate/">Get an Estimate</a>
+  <button class="burger" aria-label="Menu" aria-controls="menu" onclick="document.getElementById('menu').classList.toggle('abierto')"><span></span><span></span><span></span></button>
+</div></header>
+<main>
+<section class="page-h"><div class="wrap"><h1>Request an estimate</h1>
+  <p>Tell us about your property and what you need. We'll get back to you with next steps, usually within one business day. Prefer to talk? Call <a href="tel:+14847536742" style="color:#fff">(484) 753-6742</a>.</p></div></section>
+<section class="s" style="padding-top:40px"><div class="wrap" style="max-width:760px"><div class="forma-box">
+  <iframe id="forma" src="https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping" title="Estimate request form" loading="eager"></iframe>
+</div>
+<p style="font-size:14px;color:var(--s);margin-top:14px">If the form doesn't load, <a href="https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping">open it here</a>.</p></div></section>
+<script>
+// La forma avisa su altura y cuándo se mandó; aquí se ajusta el tamaño y se lleva al cliente a la página de gracias.
+window.addEventListener("message",function(ev){
+  if(ev.origin!=="https://gallardo-crewday.netlify.app"||!ev.data||ev.data.crewday!=="solicitud")return;
+  if(ev.data.alto)document.getElementById("forma").style.height=(ev.data.alto+20)+"px";
+  if(ev.data.enviada)location.href="/thank-you/";
+});
+</script>
+</main>
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h3>Gallardo Landscaping LLC</h3><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
+      <p><a class="btn" href="/get-an-estimate/">Get an Estimate</a></p></div>
+    <div><h3>Contact</h3><ul><li><a href="tel:+14847536742">(484) 753-6742</a></li><li><a href="mailto:gallardoserviceL@gmail.com">gallardoserviceL@gmail.com</a></li>
+      <li>254 Waterway Road<br>Oxford, PA 19363</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>
+    <div><h3>Business hours</h3><table class="hrs"><tr><td>Monday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Tuesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Wednesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Thursday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Friday</td><td>6:30 AM – 7:00 PM</td></tr><tr><td>Saturday</td><td>8:00 AM – 1:00 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
+    <div><h3>Links</h3><ul><li><a href="/lawn-mowing/">Lawn Mowing</a></li><li><a href="/landscaping/">Landscaping</a></li><li><a href="/property-cleanup/">Property Cleanup</a></li><li><a href="/fence-solution/">Fence Solutions</a></li><li><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login" rel="noopener">Client Login</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>© 2026 Gallardo Landscaping LLC. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
+</div></footer>
+</body>
+</html>
