@@ -15,11 +15,11 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="Gallardo Landscaping LLC home"><img src="/img/logo.webp" alt="Gallardo Landscaping LLC logo" width="121" height="46"></a>
+  <a class="logo" href="/" aria-label="Gallardo Landscaping LLC home"><img src="/img/logo-242.webp" alt="Gallardo Landscaping LLC logo" width="121" height="46"></a>
   <nav class="m" id="menu"><a href="/lawn-mowing/">Lawn Mowing</a><a href="/landscaping/">Landscaping</a><a href="/property-cleanup/">Property Cleanup</a><a href="/fence-solution/">Fence Solutions</a><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></nav>
   <a class="tel" href="tel:+14847536742">(484) 753-6742</a>
   <a class="btn" href="/get-an-estimate/">Get an Estimate</a>
-  <button class="burger" aria-label="Menu" aria-controls="menu" onclick="document.getElementById('menu').classList.toggle('abierto')"><span></span><span></span><span></span></button>
+  <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('abierto');this.setAttribute('aria-expanded',m.classList.contains('abierto'))"><span></span><span></span><span></span></button>
 </div></header>
 <main>
 <section class="page-h"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated: December 18, 2026</p></div></section>
@@ -41,14 +41,18 @@
 </main>
 <footer><div class="wrap">
   <div class="grid">
-    <div><h3>Gallardo Landscaping LLC</h3><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
+    <div><h2>Gallardo Landscaping LLC</h2><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
       <p><a class="btn" href="/get-an-estimate/">Get an Estimate</a></p></div>
-    <div><h3>Contact</h3><ul><li><a href="tel:+14847536742">(484) 753-6742</a></li><li><a href="mailto:gallardoserviceL@gmail.com">gallardoserviceL@gmail.com</a></li>
+    <div><h2>Contact</h2><ul><li><a href="tel:+14847536742">(484) 753-6742</a></li><li><a href="mailto:gallardoserviceL@gmail.com">gallardoserviceL@gmail.com</a></li>
       <li>254 Waterway Road<br>Oxford, PA 19363</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>
-    <div><h3>Business hours</h3><table class="hrs"><tr><td>Monday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Tuesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Wednesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Thursday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Friday</td><td>6:30 AM – 7:00 PM</td></tr><tr><td>Saturday</td><td>8:00 AM – 1:00 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
-    <div><h3>Links</h3><ul><li><a href="/lawn-mowing/">Lawn Mowing</a></li><li><a href="/landscaping/">Landscaping</a></li><li><a href="/property-cleanup/">Property Cleanup</a></li><li><a href="/fence-solution/">Fence Solutions</a></li><li><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login" rel="noopener">Client Login</a></li></ul></div>
+    <div><h2>Business hours</h2><table class="hrs"><tr><td>Monday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Tuesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Wednesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Thursday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Friday</td><td>6:30 AM – 7:00 PM</td></tr><tr><td>Saturday</td><td>8:00 AM – 1:00 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
+    <div><h2>Links</h2><ul><li><a href="/lawn-mowing/">Lawn Mowing</a></li><li><a href="/landscaping/">Landscaping</a></li><li><a href="/property-cleanup/">Property Cleanup</a></li><li><a href="/fence-solution/">Fence Solutions</a></li><li><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login" rel="noopener">Client Login</a></li></ul></div>
   </div>
   <div class="bottom"><span>© 2026 Gallardo Landscaping LLC. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
 </div></footer>
+<script>
+// Eventos de GA4 sin datos personales: solo se envían si gtag ya está instalado en la página.
+(function(){document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a||typeof window.gtag!=="function")return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)window.gtag("event","click_to_call");else if(h.indexOf("/get-an-estimate")===0)window.gtag("event","estimate_click");});})();
+</script>
 </body>
 </html>

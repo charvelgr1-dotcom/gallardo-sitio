@@ -50,8 +50,8 @@ nav.m{display:flex;gap:22px;margin-left:auto}nav.m a{color:var(--t);text-decorat
 .hero{position:relative;color:#fff;background:radial-gradient(120% 90% at 80% 40%,#2f7a1f 0%,#1d4f12 45%,#123409 100%);padding:70px 0 0;overflow:hidden}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:url(img/pasto.webp) center bottom/auto 160px repeat-x;opacity:.95}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;padding-bottom:90px}
-.hero .masc{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-bottom:80px}.hero .masc{max-width:260px;order:-1}}
+.hero .masc{width:100%;max-width:420px;height:auto;justify-self:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-bottom:80px}.hero .masc{max-width:220px;margin-top:24px}}
 .hero p.sub{font-size:20px;max-width:640px;color:#e6f0e2}
 .hero .acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
@@ -82,10 +82,11 @@ ul.chk li:before{content:"";position:absolute;left:0;top:6px;width:18px;height:1
 .legal{max-width:780px}.legal h2{font-size:24px;margin-top:1.6em}.legal ul{padding-left:22px}.legal li{margin-bottom:6px}
 .forma-box{background:var(--bg);border-radius:20px;padding:10px}.forma-box iframe{width:100%;border:0;min-height:1400px;display:block;border-radius:14px}
 footer{background:#132a0e;color:#cfdccb;padding:64px 0 28px;font-size:15px}footer a{color:#cfdccb;text-decoration:none}footer a:hover{color:#fff}
-footer h3{color:#fff;font-size:16px;margin-bottom:14px}footer .grid{grid-template-columns:1.3fr 1fr 1fr 1fr}
+footer h2{color:#fff;font-size:16px;margin-bottom:14px}footer .grid{grid-template-columns:1.3fr 1fr 1fr 1fr}
 @media (max-width:860px){footer .grid{grid-template-columns:1fr 1fr}}@media (max-width:520px){footer .grid{grid-template-columns:1fr}}
 footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td{padding:2px 14px 2px 0}
 .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:44px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 """
 
 def ic(nombre):
@@ -105,7 +106,9 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
     nav = "".join(f'<a href="{h}/"{" class=on" if h == activa else ""}>{e(t)}</a>' for t, h in MENU)
     horas = "".join(f"<tr><td>{d}</td><td>{h}</td></tr>" for d, h in HORAS)
     canon = SITIO + (ruta if ruta == "/" else ruta + "/")
-    ld = json.dumps({"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
+    # Gracias y 404 no se indexan; las demás páginas llevan canonical absoluta a su URL final.
+    canon_tag = f'<link rel="canonical" href="{canon}">' if ruta not in ("/thank-you", "/404") else '<meta name="robots" content="noindex, nofollow">'
+    ld = json.dumps({"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITIO + "/#business", "logo": SITIO + IMG + "logo.webp",
                      "name": NOMBRE, "telephone": TEL, "email": CORREO, "url": SITIO,
                      "address": {"@type": "PostalAddress", "streetAddress": "254 Waterway Road", "addressLocality": "Oxford", "addressRegion": "PA", "postalCode": "19363", "addressCountry": "US"},
                      "areaServed": ["Chester County, PA", "New Castle County, DE"]}) if ruta == "/" else ""
@@ -116,7 +119,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{canon}">
+{canon_tag}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
 <link rel="icon" href="/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,26 +129,30 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>
+  <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>
   <nav class="m" id="menu">{nav}</nav>
   <a class="tel" href="tel:{TEL}">{TEL_TXT}</a>
   <a class="btn" href="/get-an-estimate/">Get an Estimate</a>
-  <button class="burger" aria-label="Menu" aria-controls="menu" onclick="document.getElementById('menu').classList.toggle('abierto')"><span></span><span></span><span></span></button>
+  <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('abierto');this.setAttribute('aria-expanded',m.classList.contains('abierto'))"><span></span><span></span><span></span></button>
 </div></header>
 <main>
 {cuerpo}
 </main>
 <footer><div class="wrap">
   <div class="grid">
-    <div><h3>{e(NOMBRE)}</h3><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
+    <div><h2>{e(NOMBRE)}</h2><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
       <p><a class="btn" href="/get-an-estimate/">Get an Estimate</a></p></div>
-    <div><h3>Contact</h3><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{CORREO}">{CORREO}</a></li>
+    <div><h2>Contact</h2><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{CORREO}">{CORREO}</a></li>
       <li>254 Waterway Road<br>Oxford, PA 19363</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>
-    <div><h3>Business hours</h3><table class="hrs">{horas}</table></div>
-    <div><h3>Links</h3><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
+    <div><h2>Business hours</h2><table class="hrs">{horas}</table></div>
+    <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
   </div>
   <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
 </div></footer>
+<script>
+// Eventos de GA4 sin datos personales: solo se envían si gtag ya está instalado en la página.
+(function(){{document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a[href]");if(!a||typeof window.gtag!=="function")return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)window.gtag("event","click_to_call");else if(h.indexOf("/get-an-estimate")===0)window.gtag("event","estimate_click");}});}})();
+</script>
 </body>
 </html>
 """
@@ -169,12 +176,20 @@ def cta(titulo, texto, boton="Get an Estimate"):
     return f"""<section class="s"><div class="wrap"><div class="cta"><h2>{e(titulo)}</h2><p>{e(texto)}</p>
   <a class="btn" href="/get-an-estimate/">{e(boton)}</a> <a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div></section>"""
 
+# Tamaño original de cada mascota (px). Sirve para reservar el espacio y evitar corrimiento de diseño.
+MASCOTA_DIM = {"home": (640, 604), "lawn-care": (640, 703), "lawn-mowing": (640, 538), "landscaping": (640, 525),
+               "hardscaping": (640, 543), "fence-solutions": (640, 582), "snow-removal": (640, 703), "property-cleanup": (640, 490)}
+
+def mascota_attrs(m, ancho):
+    w, h = MASCOTA_DIM[m]
+    return f'width="{ancho}" height="{round(ancho * h / w)}"'
+
 def hero(mascota, titulo, sub, chip=True):
     return f"""<section class="hero"><div class="wrap"><div>
   {'<span class="chip"><b>★ 4.9</b> 67 Google reviews</span>' if chip else ''}
   <h1>{e(titulo)}</h1><p class="sub">{e(sub)}</p>
   <div class="acc"><a class="btn" href="/get-an-estimate/">Get an Estimate</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>
-  <img class="masc" src="{IMG}mascota-{mascota}.webp" alt="Gallardo Landscaping mascot" width="420" height="400">
+  <img class="masc" src="{IMG}mascota-{mascota}-480.webp" srcset="{IMG}mascota-{mascota}-480.webp 480w, {IMG}mascota-{mascota}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(mascota, 420)}>
 </div></section>"""
 
 def beneficios(eyebrow, titulo, items, icons):
@@ -191,11 +206,11 @@ servicios = [("Lawn Maintenance", "Weekly and bi-weekly mowing, edging and trimm
              ("Lawn Care", "Aeration and overseeding for a thicker, greener lawn.", "lawn-care", "/lawn-mowing"),
              ("Fencing Solutions", "New installations and repairs: wood, vinyl, chain link and split rail.", "fence-solutions", "/fence-solution"),
              ("Snow Removal", "Residential and commercial snow plowing.", "snow-removal", "/get-an-estimate")]
-serv_html = "".join(f'<a class="card serv" href="{h}/"><img src="{IMG}mascota-{m}.webp" alt="" loading="lazy"><h3>{e(t)}</h3><p>{e(d)}</p></a>' for t, d, m, h in servicios)
-PAGINAS["/"] = ("Gallardo Landscaping LLC: Lawn Care & Landscaping in Chester County, PA and New Castle County, DE",
-    "Gallardo Landscaping LLC offers lawn mowing, landscaping, hardscaping, fences and snow removal in Chester County, PA and New Castle County, DE. Get a free estimate.",
-    hero("home", "Clear Communication. Fast Solutions. Quality Work That Makes Your Home Stand Out.",
-         "Proudly serving New Castle County, DE and Chester County, PA with reliable, high-quality outdoor services.")
+serv_html = "".join(f'<a class="card serv" href="{h}/"><img src="{IMG}mascota-{m}-360.webp" srcset="{IMG}mascota-{m}-360.webp 360w, {IMG}mascota-{m}.webp 640w" sizes="180px" {mascota_attrs(m, 640)} alt="" loading="lazy"><h3>{e(t)}</h3><p>{e(d)}</p></a>' for t, d, m, h in servicios)
+PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gallardo",
+    "Get a local estimate for lawn mowing, landscaping, yard cleanups or fencing in Chester County, PA or New Castle County, DE.",
+    hero("home", "Lawn Care & Landscaping in Chester County, PA and New Castle County, DE",
+         "From weekly mowing to mulch installation and fence repairs, our family-owned team keeps you informed from the first estimate to the final cleanup.")
     + f"""<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Services</span><h2>Services offered</h2>
   <p class="lead">One local, family-owned team for your lawn, landscape, fence and snow.</p></div>
   <div class="grid g3" style="margin-top:34px">{serv_html}</div></div></section>"""
@@ -217,9 +232,9 @@ PAGINAS["/"] = ("Gallardo Landscaping LLC: Lawn Care & Landscaping in Chester Co
     + cta("Quality service starts here", "Tell us about your project and we'll provide a clear, upfront quote."), "")
 
 # ---------- Landscaping ----------
-PAGINAS["/landscaping"] = ("Landscaping Services | Gallardo Landscaping LLC",
-    "Transform your outdoor space with Gallardo Landscaping's expert landscaping services in New Castle County, DE and Chester County, PA. Get a free estimate.",
-    hero("landscaping", "Expert Landscaping Services in Wilmington, Newark & Chester County",
+PAGINAS["/landscaping"] = ("Landscaping in Wilmington, Newark & Chester County · Gallardo",
+    "Refresh your planting beds with mulch, plantings and ground cover. Gallardo serves Wilmington and Newark, DE and Chester County, PA.",
+    hero("landscaping", "Landscaping in Wilmington and Newark, DE and Chester County, PA",
          "Enhance your outdoor space with professional landscaping tailored to your property.")
     + beneficios("Benefits", "Why choose our landscaping services", [
         ("Comprehensive landscape care", "From design to maintenance, we handle all aspects to keep your landscape stunning year-round."),
@@ -238,16 +253,16 @@ PAGINAS["/landscaping"] = ("Landscaping Services | Gallardo Landscaping LLC",
     + resenas(), "/landscaping")
 
 # ---------- Lawn mowing ----------
-PAGINAS["/lawn-mowing"] = ("Lawn Mowing | Gallardo Landscaping LLC",
-    "Expert lawn mowing in Wilmington, Newark, Kennett Square, Oxford and surrounding areas. Keep your yard healthy and manicured with Gallardo Landscaping.",
-    hero("lawn-mowing", "Lawn Mowing Services in New Castle County & Chester County",
+PAGINAS["/lawn-mowing"] = ("Lawn Mowing in Chester County, PA & New Castle County, DE · Gallardo",
+    "Choose weekly, biweekly or one-time mowing with trimming and edging. Request an estimate for your lawn in Chester County, PA or New Castle County, DE.",
+    hero("lawn-mowing", "Lawn Mowing in Chester County, PA and New Castle County, DE",
          "Keeping your lawn healthy and beautifully manicured throughout the year.")
     + beneficios("Benefits", "Why choose our lawn mowing service", [
         ("Precise mowing and trimming", "We deliver clean cuts and detailed trimming to keep your lawn looking sharp and well-maintained."),
         ("Flexible scheduling", "Choose weekly, biweekly, or one-time services to fit your schedule and lawn care needs."),
         ("Dedicated local experts", "Our team is committed to serving the community with reliable and high-quality lawn care."),
         ("Healthy lawn maintenance", "Regular mowing promotes a healthy, lush lawn that enhances your home's curb appeal.")], ["pasto", "cal", "casa", "hoja"])
-    + f"""<section class="s alt"><div class="wrap split"><img src="{IMG}podadora-equipo.webp" alt="Gallardo Landscaping mowing with a zero-turn mower" loading="lazy">
+    + f"""<section class="s alt"><div class="wrap split"><img src="{IMG}podadora-equipo-800.webp" alt="Gallardo Landscaping mowing with a zero-turn mower" width="800" height="800" loading="lazy">
   <div><span class="eyebrow">Mowing plans</span><h2>A beautiful lawn, without the hassle</h2><p class="lead">Gallardo offers weekly, biweekly, and full-season mowing packages with dependable service from a trusted family-owned team.</p>
   <a class="btn v" href="/get-an-estimate/">Get an Estimate</a></div></div></section>"""
     + faqs([("How often should I have my lawn mowed in the summer?", "During peak growing seasons, weekly mowing helps keep your lawn neat and healthy."),
@@ -259,24 +274,24 @@ PAGINAS["/lawn-mowing"] = ("Lawn Mowing | Gallardo Landscaping LLC",
     + cta("Get your lawn on our schedule", "Tell us about your yard and we'll send you a clear, upfront quote."), "/lawn-mowing")
 
 # ---------- Property cleanup ----------
-PAGINAS["/property-cleanup"] = ("Property Cleanup | Gallardo Landscaping LLC",
-    "Professional property cleanup to refresh your lawn and exterior. Seasonal leaf, weed, and debris removal in Chester County, PA and New Castle County, DE.",
-    hero("property-cleanup", "Revitalize Your Property with Expert Cleanup", "Seasonal yard cleaning to restore beauty and health to your outdoor space.")
+PAGINAS["/property-cleanup"] = ("Spring & Fall Yard Cleanup in PA & DE · Gallardo Landscaping",
+    "Plan a spring or fall yard cleanup in Chester County, PA or New Castle County, DE. Tell us what needs attention and request an estimate.",
+    hero("property-cleanup", "Spring & Fall Yard Cleanup in Chester and New Castle Counties", "Seasonal yard cleaning to restore beauty and health to your outdoor space.")
     + f"""<section class="s"><div class="wrap split"><img src="{IMG}limpieza-antes-despues.webp" alt="Front yard cleanup before and after" loading="lazy" style="aspect-ratio:1">
   <div><span class="eyebrow">Yard revival</span><h2>Comprehensive property cleanup solutions</h2>
   <p>A well-maintained property enhances curb appeal and prevents damage. Our cleanup services address overgrown areas, remove leaves, weeds, branches, and manage organic and inorganic debris.</p>
   <ul class="chk"><li>Spring refresh and fall preparation</li><li>Leaf, weed and branch removal</li><li>Brush clearing and overgrown areas</li><li>Debris hauled away</li></ul>
   <a class="btn v" href="/get-an-estimate/">Get an Estimate</a></div></div></section>"""
-    + f"""<section class="s" style="padding-top:0"><div class="wrap"><img src="{IMG}limpieza-antes-despues-2.webp" alt="Overgrown yard cleared, before and after" loading="lazy" style="border-radius:18px;width:100%;max-width:930px;margin:0 auto"></div></section>"""
+    + f"""<section class="s" style="padding-top:0"><div class="wrap"><img src="{IMG}limpieza-antes-despues-2.webp" alt="Overgrown yard cleared, before and after" width="930" height="563" loading="lazy" style="border-radius:18px;width:100%;max-width:930px;margin:0 auto"></div></section>"""
     + resenas()
     + cta("Get your property looking its best", "Contact us today to schedule your property cleanup and enjoy a pristine outdoor space."), "/property-cleanup")
 
 # ---------- Fence ----------
 tipos = [("Wood privacy fences", "Built for durability, privacy, and a clean natural look"), ("Split rail fences", "Perfect for a classic, open, and decorative boundary"),
          ("Vinyl fences", "Low maintenance, long-lasting, and modern appearance"), ("Chain link fences", "Affordable, strong, and great for security")]
-PAGINAS["/fence-solution"] = ("Fence Installation & Repair | Gallardo Landscaping LLC",
-    "Expert fence installation and repair services for privacy, security, and property enhancement in Chester County, PA and New Castle County, DE. Get your free quote today.",
-    hero("fence-solutions", "Fence Solutions You Can Trust", "Professional installation & repair for durable, long-lasting fences.")
+PAGINAS["/fence-solution"] = ("Fence Installation & Repair in PA & DE · Gallardo Landscaping",
+    "Explore wood, vinyl, chain link and split rail fencing. Request an installation or repair estimate in Chester County, PA or New Castle County, DE.",
+    hero("fence-solutions", "Fence Installation & Repair in Chester and New Castle Counties", "Professional installation & repair for durable, long-lasting fences.")
     + beneficios("Fence types", "Wood, vinyl, chain link and split rail", tipos, ["cerca", "cerca", "cerca", "esc"])
     + f"""<section class="s" style="padding-top:0"><div class="wrap gal" style="grid-template-columns:repeat(3,1fr)">{"".join(f'<img src="{IMG}{i}" alt="{e(t)}" loading="lazy" style="aspect-ratio:4/3">' for i, t in [("cerca-madera.webp", "Wood privacy fence"), ("cerca-split-rail.webp", "Split rail fence and gate"), ("cerca-chain-link.webp", "Chain link fence and gate")])}</div></section>"""
     + f"""<section class="s alt"><div class="wrap split"><img src="{IMG}cerca-split-rail.webp" alt="Split rail fence with gate" loading="lazy">
@@ -295,11 +310,11 @@ PAGINAS["/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-invitin
     f"""<section class="page-h"><div class="wrap"><span class="eyebrow" style="color:var(--lime)">Project showcase · November 2026 · Landenberg, PA</span>
   <h1>Weekly mowing keeps Landenberg lawn neat and inviting</h1></div></section>
 <section class="s"><div class="wrap grid g3">
-  <div class="card"><h3>Summary</h3><p>Even established lawns can get unruly without regular care. This Landenberg property needed a steady mowing schedule to stay healthy and look its best throughout the growing season.</p></div>
-  <div class="card"><h3>The work</h3><ul class="chk" style="color:var(--s)"><li>Weekly lawn mowing, focusing on open yard areas</li><li>Consistent grass height for a uniform look</li><li>Skipped fenced and pool areas as requested</li></ul></div>
-  <div class="card"><h3>The outcome</h3><p>The property now has a cleaner appearance and the grass is more manageable. Regular mowing also helps prevent overgrowth and supports a thicker, greener lawn over time.</p></div>
+  <div class="card"><h2 style="font-size:20px;font-weight:600">Summary</h2><p>Even established lawns can get unruly without regular care. This Landenberg property needed a steady mowing schedule to stay healthy and look its best throughout the growing season.</p></div>
+  <div class="card"><h2 style="font-size:20px;font-weight:600">The work</h2><ul class="chk" style="color:var(--s)"><li>Weekly lawn mowing, focusing on open yard areas</li><li>Consistent grass height for a uniform look</li><li>Skipped fenced and pool areas as requested</li></ul></div>
+  <div class="card"><h2 style="font-size:20px;font-weight:600">The outcome</h2><p>The property now has a cleaner appearance and the grass is more manageable. Regular mowing also helps prevent overgrowth and supports a thicker, greener lawn over time.</p></div>
 </div></section>
-<section class="s alt"><div class="wrap split"><img src="{IMG}podadora-equipo.webp" alt="Gallardo Landscaping mowing with a zero-turn mower" loading="lazy"><div><span class="eyebrow">Weekly mowing</span><h2>Steady care, all season</h2><p class="lead">Weekly visits keep the grass at a consistent height and the yard looking its best from spring to fall.</p><a class="btn v" href="/get-an-estimate/">Get an Estimate</a></div></div></section>"""
+<section class="s alt"><div class="wrap split"><img src="{IMG}podadora-equipo-800.webp" alt="Gallardo Landscaping mowing with a zero-turn mower" width="800" height="800" loading="lazy"><div><span class="eyebrow">Weekly mowing</span><h2>Steady care, all season</h2><p class="lead">Weekly visits keep the grass at a consistent height and the yard looking its best from spring to fall.</p><a class="btn v" href="/get-an-estimate/">Get an Estimate</a></div></div></section>"""
     + cta("Could your yard use the same steady care?", "Tell us about your lawn and we'll send a clear, upfront quote."), MENU[4][1])
 
 # ---------- Get an estimate (la forma de CrewDay dentro de la página) ----------
@@ -313,10 +328,11 @@ PAGINAS["/get-an-estimate"] = ("Get an Estimate | Gallardo Landscaping LLC",
 <p style="font-size:14px;color:var(--s);margin-top:14px">If the form doesn't load, <a href="{FORMA}">open it here</a>.</p></div></section>
 <script>
 // La forma avisa su altura y cuándo se mandó; aquí se ajusta el tamaño y se lleva al cliente a la página de gracias.
+var enviada=false;
 window.addEventListener("message",function(ev){{
   if(ev.origin!=="https://gallardo-crewday.netlify.app"||!ev.data||ev.data.crewday!=="solicitud")return;
   if(ev.data.alto)document.getElementById("forma").style.height=(ev.data.alto+20)+"px";
-  if(ev.data.enviada)location.href="/thank-you/";
+  if(ev.data.enviada&&!enviada){{enviada=true;var ir=function(){{location.href="/thank-you/";}};if(typeof window.gtag==="function"){{window.gtag("event","generate_lead",{{event_callback:ir}});setTimeout(ir,1000);}}else ir();}}
 }});
 </script>""", "")
 
