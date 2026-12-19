@@ -186,8 +186,8 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   const imgs = await conJs.$$eval('main img, header img, footer img', (els) => els.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
   const rotas = imgs.filter((i) => !i.ok).map((i) => i.src);
   comprobar('About Us: ninguna imagen rota', rotas.length === 0, rotas.join(', '));
-  comprobar('About Us: sin fotos provisionales (solo logo y mascota)',
-    imgs.every((i) => /\/img\/(logo|mascota-home)/.test(i.src || '')), imgs.map((i) => i.src).join(', '));
+  comprobar('About Us: solo logo, mascota y las dos fotos de la historia',
+    imgs.every((i) => /\/img\/(logo|mascota-home|historia-primeros-trabajos|historia-crecimiento)/.test(i.src || '')), imgs.map((i) => i.src).join(', '));
 
   // d) Menú: el enlace About Us existe y lleva a la página.
   const enlace = await conJs.$eval('#menu a[href="/about-us/"]', (a) => a.textContent.trim()).catch(() => null);

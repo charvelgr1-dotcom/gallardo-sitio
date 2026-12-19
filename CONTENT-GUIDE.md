@@ -190,6 +190,6 @@ Secciones nuevas:
 - Si una estación tiene dos fotos, se muestran en dos columnas en escritorio y una en móvil.
 - Una estación sin fotos funciona sin espacios vacíos ni imágenes de relleno.
 
-Las dos fotos originales de la historia (primeros trabajos, y tráiler cerrado con máquinas) van en las estaciones 01 y 02 cuando lleguen.
+Las dos fotos de la historia ya están publicadas: primeros trabajos en la estación 01 y tráiler cerrado con máquinas en la estación 02. Antes de publicar en producción, confirmar el consentimiento de las personas y del dueño de la propiedad que aparecen en la foto de la estación 01.
 
 El build valida que el archivo exista y que las dimensiones y el texto alternativo estén completos. Un error bloquea el build; no deja una página a medias.

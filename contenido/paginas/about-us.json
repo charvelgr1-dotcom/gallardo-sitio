@@ -30,7 +30,14 @@
             "Our experience in landscaping goes back to 2015. The brothers Salvador and Gildardo Gallardo both worked as commercial truck drivers.",
             "After their shifts, they cut grass with a single push mower. On weekends, they installed mulch using an old pickup truck."
           ],
-          "fotos": []
+          "fotos": [
+            {
+              "archivo": "historia-primeros-trabajos.webp",
+              "alt": "Two workers with a blue wheelbarrow and tools on a lawn bed, with a white pickup and utility trailer parked on the road behind them",
+              "ancho": 960,
+              "alto": 720
+            }
+          ]
         },
         {
           "numero": "02",
@@ -39,7 +46,14 @@
             "Gallardo Landscaping started during the 2020 pandemic. It was hard not to be able to meet clients face to face.",
             "Still, the work gave us something we valued: helping families through difficult times, one yard at a time."
           ],
-          "fotos": []
+          "fotos": [
+            {
+              "archivo": "historia-crecimiento.webp",
+              "alt": "White pickup towing a closed white cargo trailer with its ramp open, beside three commercial mowers parked on the grass",
+              "ancho": 1000,
+              "alto": 750
+            }
+          ]
         },
         {
           "numero": "03",

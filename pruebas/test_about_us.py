@@ -87,11 +87,20 @@ class TestContenidoReal(Base):
         self.assertEqual(citas["items"][2], "Thank you for being part of our story.")
         self.assertEqual(citas["firma"], "The Gallardo Landscaping Family")
 
-    def test_sin_fotos_provisionales_ni_stock(self):
-        """Las dos fotos originales aún no llegaron: ninguna estación debe usar imágenes de relleno."""
+    def test_fotos_publicadas_solo_en_estaciones_01_y_02(self):
+        """Las dos fotos originales de la historia: 01 (primeros trabajos) y 02 (crecimiento). El resto no tiene foto."""
         rec = leer_json(ruta_about(CONTENIDO))
-        for est in rec["secciones"][1]["estaciones"]:
-            self.assertEqual(est.get("fotos", []), [], est["numero"])
+        con_foto = {e["numero"]: [f["archivo"] for f in e.get("fotos", [])] for e in rec["secciones"][1]["estaciones"]}
+        self.assertEqual(con_foto, {"01": ["historia-primeros-trabajos.webp"], "02": ["historia-crecimiento.webp"],
+                                    "03": [], "04": [], "05": []})
+        for nombre in con_foto["01"] + con_foto["02"]:
+            self.assertTrue(os.path.isfile(os.path.join(FOTOS, nombre)), nombre)
+
+    def test_originales_guardados_fuera_de_la_carpeta_publicada(self):
+        originales = os.path.join(os.path.dirname(FOTOS), "fotos-originales")
+        self.assertTrue(os.path.isfile(os.path.join(originales, "historia-primeros-trabajos-original.jpg")))
+        self.assertTrue(os.path.isfile(os.path.join(originales, "historia-crecimiento-original.jpg")))
+        self.assertFalse(os.path.isfile(os.path.join(FOTOS, "historia-primeros-trabajos-original.jpg")))
 
     def test_construye_y_no_tiene_errores(self):
         registro, meta, informe = construir(CONTENIDO)
@@ -133,11 +142,15 @@ class TestSalidaAboutUs(Base):
     def test_script_de_revelado_una_sola_vez(self):
         self.assertEqual(self.html_about().count("classList.add('js')"), 1)
 
-    def test_timeline_sin_fotos_no_deja_huecos(self):
+    def test_timeline_muestra_fotos_solo_donde_existen(self):
         t = self.html_about()
         self.assertEqual(t.count('<li class="tl-item">'), 5)
-        self.assertNotIn("<figure>", t)
-        self.assertNotIn('class="tl-fotos', t)
+        self.assertEqual(t.count("<figure>"), 2)
+        self.assertEqual(t.count('class="tl-fotos'), 2)
+        self.assertIn('src="/img/historia-primeros-trabajos.webp" alt="Two workers', t)
+        self.assertIn('src="/img/historia-crecimiento.webp" alt="White pickup towing', t)
+        self.assertIn('width="960" height="720"', t)
+        self.assertIn('width="1000" height="750"', t)
 
     def test_solo_imagenes_existentes(self):
         t = self.html_about()

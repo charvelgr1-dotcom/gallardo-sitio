@@ -6,7 +6,9 @@ Estado: **completada en la rama, lista para revisión. No publicada en producci�
 
 ## Pendiente antes de publicar
 
-1. **Las dos fotografías originales no llegaron.** Los adjuntos solo contienen textos y `/mnt/attach` está vacío. No se usaron fotos de stock. Las estaciones 01 y 02 quedan sin foto hasta recibirlas. Se agregan en el JSON (ver `CONTENT-GUIDE.md`) y los originales van en `fotos-originales/`.
+1. **Consentimiento para publicar la foto de los trabajadores (estación 01).** La foto muestra a personas reconocibles y, al fondo, una propiedad particular. Antes de publicar en producción, confirmar que los trabajadores y el dueño de la propiedad aceptan que aparezcan. Si alguien no acepta, se retira la foto quitando su entrada de `about-us.json`; la página sigue funcionando sin ella.
+
+Las dos fotos ya están integradas: estación 01 (`historia-primeros-trabajos.webp`, 960 × 720, 151 KB) y estación 02 (`historia-crecimiento.webp`, 1000 × 750, 208 KB). Los originales están en `fotos-originales/` y no se publican.
 
 ## Decisiones del dueño (resueltas)
 
@@ -48,7 +50,7 @@ Estado: **completada en la rama, lista para revisión. No publicada en producci�
 
 ## Resultados de pruebas
 
-- **Pruebas unitarias**: 58 de 58 correctas (33 antes + 25 de About Us).
+- **Pruebas unitarias**: 59 de 59 correctas (33 antes + 26 de About Us).
 - **Pruebas de navegador**: 24 de 24 correctas. Incluyen: contenido visible sin JavaScript (5 de 5 estaciones), revelado al desplazarse, ninguna imagen rota, solo logo y mascota, enlace en el menú y dos enlaces desde la portada.
 - **Desbordamiento horizontal**: cero en 390 px en las 11 URL y en 1024, 1280 y 1440 px en la portada y About Us.
 - **Validación del sitio**: sin problemas. 12 páginas, 10 URL en el sitemap.
@@ -66,7 +68,7 @@ Medido con el mismo método que la Fase 1.1. "Antes" es la versión de `1a0ec72`
 | /project-showcases/… | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 1,43 s | 0,000 |
 | /get-an-estimate/ | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 1,43 s | 0,002 |
 | /privacy-policy/ | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 1,41 s | 0,000 |
-| /about-us/ | no existía | 100 / 100 / 100 / 100 | 1,42 s | 0,000 |
+| /about-us/ | no existía | 100 / 100 / 100 / 100 | 1,39 s | 0,000 |
 
 **Escritorio**
 
@@ -77,7 +79,7 @@ Medido con el mismo método que la Fase 1.1. "Antes" es la versión de `1a0ec72`
 | /project-showcases/… | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 0,39 s |
 | /get-an-estimate/ | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 0,40 s |
 | /privacy-policy/ | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 0,39 s |
-| /about-us/ | no existía | 100 / 100 / 100 / 100 | 0,39 s |
+| /about-us/ | no existía | 100 / 100 / 100 / 100 | 0,50 s |
 
 Hallazgo durante la medición: la primera versión de About Us sacaba 95 en accesibilidad móvil por contraste insuficiente del eyebrow sobre el fondo verde. Se corrigió con el mismo color lima que usa la página de proyecto. Después: 100.
 
@@ -96,7 +98,7 @@ No hay cambios en URL, textos, colores, tipografía ni en las integraciones (for
 
 ## Limitaciones
 
-- Las fotos de la historia no están. Las estaciones 01 y 02 quedan sin fotos hasta recibirlas.
+- Las fotos de la historia pesan 359 KB en total. Con ellas, About Us sigue en 100 en las cuatro categorías. El LCP móvil queda en 1,39 s (antes de las fotos, 1,42 s; la diferencia es ruido de medición). El LCP de escritorio sube de 0,39 s a 0,50 s, y las tres ejecuciones van de 0,39 s a 0,52 s; ambas cifras quedan registradas tal como salieron.
 - En las capturas de página completa, la mascota de la sección de cierre aparece vacía porque tiene carga diferida y la captura no la alcanza. En navegador real carga al desplazarse, y la prueba de navegador confirma que no hay imágenes rotas.
 - Las capturas y el benchmark se hicieron en un servidor local. No se verificó producción.
 - La cuadrícula de valores tiene cinco tarjetas. Se centraron para evitar un hueco, pero el número es fijo según el brief.
