@@ -39,7 +39,7 @@ Estado: **completada en la rama, lista para revisión. No publicada en producci�
 | `sitio/recursos/estilo.css` | Estilos nuevos, solo para las clases nuevas |
 | `pruebas/test_about_us.py` | 25 pruebas nuevas |
 | `pruebas/test_contenido.py` | Cifra de páginas indexables: 9 → 10 |
-| `pruebas/navegador/funcional.mjs` | 7 pruebas nuevas de About Us |
+| `pruebas/navegador/funcional.mjs` | 6 pruebas nuevas de About Us |
 | `fotos-originales/` | Carpeta para los originales (no se publica) |
 
 ## Resultados de pruebas
