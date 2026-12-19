@@ -134,3 +134,12 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .rep-n{color:var(--g2)}
 /* Iconos de servicios en la portada (sin mascota). Misma tarjeta; tamaño equilibrado y sin deformar. */
 .serv img.serv-ic{width:150px;height:150px;object-fit:contain}
+
+/* Fase 3.2: Cookie Preferences */
+.link-btn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.link-btn:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#gl-cookies{max-width:460px;width:calc(100% - 32px);border:0;border-radius:16px;padding:28px;color:var(--t)}
+#gl-cookies::backdrop{background:rgba(0,0,0,.45)}
+#gl-cookies h2{margin:0 0 10px;font-size:22px}#gl-cookies p{color:var(--s);margin:0 0 12px}
+.gl-op{display:flex;gap:10px;align-items:center;font-weight:600;margin:16px 0}.gl-op input{width:20px;height:20px}
+.gl-ok{min-height:1.4em;color:var(--g2)!important;font-weight:600}.gl-bt{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0!important}

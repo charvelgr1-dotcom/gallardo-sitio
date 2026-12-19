@@ -202,10 +202,21 @@ def validar(raiz):
         err("img/compartir.png no existe o no mide 1200x630")
 
     # Ningún ID de medición escrito en el código fuente generado
+    # GA4 (Fase 3.2): solo el ID autorizado en contenido/analitica.json y un único cargador por página.
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contenido", "analitica.json"),
+              encoding="utf-8") as f:
+        id_autorizado = json.load(f)["ga4"]["measurement_id"]
     for clave, (ruta_abs, _) in paginas.items():
         with open(ruta_abs, encoding="utf-8") as f:
-            if re.search(r"G-[A-Z0-9]{6,12}", f.read()):
-                err(f"{clave}: hay un ID de GA4 escrito en el HTML")
+            html = f.read()
+        ids = set(re.findall(r"G-[A-Z0-9]{6,12}", html))
+        if ids - {id_autorizado}:
+            err(f"{clave}: ID de GA4 no autorizado: {', '.join(sorted(ids - {id_autorizado}))}")
+        cargadores = html.count("googletagmanager.com/gtag/js")
+        if cargadores > 1:
+            err(f"{clave}: etiqueta de GA4 duplicada ({cargadores} cargadores)")
+        if ids and cargadores == 0:
+            err(f"{clave}: hay un ID de GA4 sin cargador")
 
     return errores, len(paginas), len(urls)
 

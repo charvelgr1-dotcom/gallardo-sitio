@@ -268,3 +268,10 @@ Cada tarjeta tiene:
 Para cambiar un icono: guarda el original en `fotos-originales/iconos-servicios/`, exporta dos WebP cuadrados de 150 y 300 px a `fotos/` y actualiza `home_icon`. No hace falta tocar Python. El build falla si el archivo no existe o si se usa una mascota como icono.
 
 Iconos disponibles sin usar (Property Cleanup y Get an Estimate) en `iconos_disponibles`, listos para futuras secciones. Las mascotas originales no se tocaron.
+
+## Analítica (`contenido/analitica.json`, Fase 3.2)
+
+- Para cambiar el ID de GA4, edita `ga4.measurement_id`. Para apagar GA4, pon `"activo": false` (o genera con `GA4_MEASUREMENT_ID=off`).
+- No agregues otra etiqueta de Google (ni GTM ni gtag) a mano: el validador falla si hay más de un cargador o un ID distinto.
+- Los eventos de vista se activan solos según el tipo de página: un servicio nuevo envía `service_view` y un proyecto nuevo `project_view`, sin tocar código.
+- Si cambias la analítica (otra herramienta, publicidad, remarketing), actualiza la sección "Website analytics and cookies" de la política de privacidad antes de publicar.

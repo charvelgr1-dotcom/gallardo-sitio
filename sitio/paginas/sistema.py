@@ -23,7 +23,7 @@ window.addEventListener("message",function(ev){{
   if(ev.origin!=="https://gallardo-crewday.netlify.app"||ev.source!==forma.contentWindow)return;
   if(!ev.data||ev.data.crewday!=="solicitud")return;
   if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000)forma.style.height=(ev.data.alto+20)+"px";
-  if(ev.data.enviada===true&&!enviada){{enviada=true;if(typeof window.gtag==="function"){{window.gtag("event","generate_lead",{{event_callback:ir}});setTimeout(ir,1000);}}else ir();}}
+  if(ev.data.enviada===true&&!enviada){{enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){{window.gtag("event","generate_lead",{{form_name:"crewday_estimate",event_callback:ir}});setTimeout(ir,1000);}}else ir();}}
 }});
 </script>""", "")
 
