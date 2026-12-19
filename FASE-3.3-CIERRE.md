@@ -153,6 +153,17 @@ No se ejecutó ninguna; espero tu decisión.
 6. Instagram: no hay perfil verificado.
 7. La Fase 2.4 sigue sin fusionar, a la espera de tu aprobación.
 
+## 9 bis. Falla de GitHub Actions en el PR #6 (corregida)
+
+- **Qué pasó:** la validación del PR #6 (solo documentación) falló en las pruebas de navegador. Antes había fallado igual en `064e964` y `a37730f`, siempre en el mismo punto: después de las pruebas del menú móvil, al abrir una pestaña nueva, Chrome perdía la sesión (`ProtocolError: Session with given id not found`). Ninguna prueba del sitio falló, y el build, las pruebas unitarias y la validación pasaron.
+- **Causa probable:** la memoria compartida (`/dev/shm`) es pequeña en los servidores de GitHub y el script abría y cerraba muchas pestañas seguidas.
+- **Corrección** (solo en `pruebas/navegador/funcional.mjs`, sin tocar el sitio):
+  - Chrome se inicia con `--disable-dev-shm-usage`;
+  - abrir una pestaña se reintenta una vez si Chrome pierde la sesión;
+  - la revisión de desbordamiento usa una sola pestaña para las 11 URL.
+- **Resultado:** 54 de 54 en tres corridas locales y **3 de 3 corridas exitosas** en GitHub Actions (commit `c81b239`).
+- **Producción no se vio afectada:** el sitio publicado corresponde a `19bd4dd` y no cambió.
+
 ## 10. Recomendaciones para la Fase 3.4
 
 Son solo recomendaciones; no se inició la fase.
