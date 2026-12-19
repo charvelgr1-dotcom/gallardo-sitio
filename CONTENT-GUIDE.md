@@ -249,9 +249,9 @@ Para agregar un premio futuro (sin tocar Python):
 
 Para incorporar una insignia oficial: guarda el archivo original sin modificar en `fotos-originales/`, exporta una copia web a `fotos/` sin alterar su diseño, y pon en `imagen_oficial` `{"archivo": "...", "alt": "...", "ancho": N, "alto": N}`. Mientras `imagen_oficial` sea `null`, se muestra una tarjeta tipográfica propia de Gallardo. Nunca se dibuja ni se recrea una insignia oficial.
 
-De dónde sacar las insignias oficiales:
-- Thumbtack Top Pro: en la cuenta de profesional de Thumbtack, página de widgets (la insignia anual se actualiza cada 1 de enero).
-- Nextdoor Neighborhood Fave: kit de medios digital que Nextdoor envía a los ganadores, o el correo oficial del premio.
+De dónde sacar las insignias oficiales (revisado el 2026-12-19):
+- Nextdoor Neighborhood Fave 2025: el kit oficial de ganadores (https://business.nextdoor.com/hubfs/neighborhood-faves/Neighborhood_Faves_2025_-_Digital_Kit.pdf) incluye un recurso "Website Banner" con botón de descarga. Usar ese archivo sin modificar.
+- Thumbtack Top Pro: página de widgets de la cuenta de profesional (thumbtack.com/profile/widgets/, o Profile > Settings > Widgets), que requiere iniciar sesión. En el foro, el administrador de Thumbtack indicó en un momento que los widgets solo ofrecían reseñas y que enviaba la insignia digital por correo a quien la pedía. Si no aparece en widgets, pedirla a soporte de Thumbtack.
 
 No usar recreaciones o diseños propios que incluyan los logotipos o marcas de Thumbtack o Nextdoor: parecen insignias oficiales sin serlo. Los diseños personalizados recibidos el 2026-12-19 no se incorporaron por esta razón.
 

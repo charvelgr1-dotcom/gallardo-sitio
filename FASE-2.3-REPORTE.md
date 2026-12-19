@@ -58,3 +58,9 @@ En `/home/claude/fase23/capturas/` (no incluidas en el repositorio): `inicio__14
 
 - Pruebas unitarias 112/112, navegador 31/31 (la primera corrida se interrumpió por procesos de Chrome que habían quedado abiertos; al repetir pasaron todas).
 - Lighthouse (mediana de 3, base = main publicado): portada móvil 100/100/100/100, LCP 1,48 s → 1,53 s; escritorio 100/100/100/100, LCP 0,50 s → 0,50 s. About Us móvil 100/100/100/100, LCP 1,46 s → 1,39 s; escritorio 100/100/100/100, LCP 0,46 s → 0,43 s. CLS 0 en todos.
+
+## Fuentes oficiales revisadas (2026-12-19)
+
+- **Nextdoor:** el kit oficial de ganadores 2025 incluye un "Website Banner" para la web. No se pudo descargar desde esta sesión (el acceso de red a business.nextdoor.com está bloqueado aquí). Pendiente: que el propietario lo descargue y lo envíe; se integrará sin modificar, enlazado a la página de Nextdoor de Gallardo cuando se tenga su URL.
+- **Thumbtack:** la insignia oficial está en la página de widgets de la cuenta del profesional (requiere iniciar sesión) o se pide a Thumbtack. Mientras tanto se mantienen las tarjetas con nombre y año, sin logotipos.
+- Los tres reconocimientos verificados siguen visibles aunque falte la imagen oficial.
