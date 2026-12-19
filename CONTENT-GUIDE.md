@@ -275,3 +275,11 @@ Iconos disponibles sin usar (Property Cleanup y Get an Estimate) en `iconos_disp
 - No agregues otra etiqueta de Google (ni GTM ni gtag) a mano: el validador falla si hay más de un cargador o un ID distinto.
 - Los eventos de vista se activan solos según el tipo de página: un servicio nuevo envía `service_view` y un proyecto nuevo `project_view`, sin tocar código.
 - Si cambias la analítica (otra herramienta, publicidad, remarketing), actualiza la sección "Website analytics and cookies" de la política de privacidad antes de publicar.
+
+## Identidad y privacidad (`contenido/negocio.json`, Fase 3.3)
+
+- **No agregues una dirección.** El domicilio particular no se publica. Si algún día hubiera una oficina comercial, se discute primero: requiere `privacidad.publicar_direccion: true`, un campo `direccion_publica` verificado y cambios en el código. Mientras tanto el build se detiene si encuentra una dirección.
+- **Área de servicio.** `area_servicio.texto` es la línea del pie y de las páginas legales. `area_servicio.zonas` solo lleva zonas confirmadas por el propietario (hoy: Chester County, PA y New Castle County, DE).
+- **Horarios.** `horarios` alimenta la tabla del pie y el JSON-LD. Usa el formato `7:00 AM – 6:30 PM` o `Closed`.
+- **Perfiles externos.** En `perfiles`, un perfil entra en `sameAs` solo con `verificado: true` (mismo teléfono o dominio) y `en_schema: true`. No marques `en_schema` si la página externa muestra el domicilio.
+- **Galerías.** Para fotos que en el celular se ven pequeñas, agrega `"srcset": [["foto-300.webp", 300], ["foto.webp", 600]]` con la variante creada en `fotos/`.

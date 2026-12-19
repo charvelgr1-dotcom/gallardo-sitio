@@ -15,7 +15,7 @@ Este documento describe cómo está organizado el sitio después de la Fase 1.2:
 ```
 build.py                  Punto de entrada: genera docs/ o vista-previa/
 contenido/                Datos del sitio (JSON)
-  negocio.json            Nombre, teléfono, correo, dirección, horarios, enlaces, menú
+  negocio.json            Nombre, teléfono, correo, área de servicio, privacidad, horarios, enlaces, perfiles, menú
   resenas.json            Calificación, destino de Google y testimonios, con su verificación
   recursos.json           Dimensiones de las mascotas (evitan saltos de diseño)
   servicios/              Una página por servicio
@@ -132,3 +132,11 @@ Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-inte
 - Eventos: `page_view` (automático con `config`), `click_to_call`, `estimate_click`, `service_click`, `review_platform_click` (clics); `service_view`, `project_view`, `about_us_view` (al cargar, según `data-ga-vista` del `<body>`); `generate_lead` (envío confirmado del formulario de CrewDay). Parámetros permitidos: `link_location`, `service_name`, `platform`, `project_slug`, `form_name`. Nunca datos personales.
 - `pruebas/validar.py` exige el ID autorizado y un único cargador por página.
 - Cookie Preferences (pie de página): controlador `window.glAnalitica` en `sitio/plantilla.py` (`activar`, `desactivar`, `limpiar`); preferencia en `localStorage` (`gl-analytics`); al desactivar, `ga-disable`, consentimiento denegado y borrado de cookies `_ga*`, `_gid`, `_gat`.
+
+## Identidad, privacidad y SEO local (Fase 3.3)
+
+- **Negocio de área de servicio.** `contenido/negocio.json` ya no tiene dirección. `area_servicio` (texto y zonas confirmadas) alimenta el pie, las páginas legales y `areaServed`. `privacidad.publicar_direccion` es `false`.
+- **Guardia de privacidad.** `sitio/privacidad.py` revisa toda la salida antes de escribirla (`salida.escribir_sitio` genera en una carpeta temporal y solo la publica si no hay hallazgos). Detecta direcciones postales de EE. UU., estado + código postal, coordenadas, JSON-LD con `address`/`geo`/`hasMap` y la huella SHA-256 del domicilio retirado (solo resúmenes, nunca el texto). La variable de entorno `GALLARDO_DOMICILIO_PRIVADO` permite una comprobación literal fuera del repositorio. `pruebas/validar.py` y `pruebas/test_privacidad.py` repiten la revisión; la prueba también recorre todos los archivos rastreados por git.
+- **Datos estructurados.** `sitio/esquema.py`: una sola entidad `HomeAndConstructionBusiness` con `@id` `https://www.gallardolandscape.com/#business` y `WebSite` (`#website`) en la portada; `Service` con `provider → #business` en cada servicio; `AboutPage` (`isPartOf → #website`); `BreadcrumbList` en las indexables. `openingHoursSpecification` sale de `horarios`; `sameAs`, de `perfiles` con `verificado` y `en_schema`. Sin `address`, `geo`, `aggregateRating`, `Review` ni precios.
+- **Fuentes.** Inter (variable) y Poppins 600/700 se sirven desde `sitio/recursos/fuentes/` (→ `/fuentes/`, licencia OFL incluida), con precarga de Inter y Poppins 700 y fuentes de respaldo con `size-adjust` para evitar saltos. Ya no se usa Google Fonts.
+- **Imágenes.** La mascota del encabezado lleva `fetchpriority="high"` y una variante de 400 px en `srcset`. Las galerías aceptan `srcset` explícito por imagen (`[[archivo, ancho], ...]`). La imagen ancha (`imagen_ancha`) usa `height:auto` para conservar su proporción.
