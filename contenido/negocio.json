@@ -6,19 +6,34 @@
     "visible": "(484) 753-6742"
   },
   "correo": "gallardoserviceL@gmail.com",
-  "direccion": {
-    "calle": "254 Waterway Road",
-    "ciudad": "Oxford",
-    "estado": "PA",
-    "codigo_postal": "19363",
-    "pais": "US"
+  "area_servicio": {
+    "texto": "Serving Chester County, PA & New Castle County, DE",
+    "zonas": [
+      {
+        "nombre": "Chester County",
+        "region": "PA",
+        "estado_nombre": "Pennsylvania"
+      },
+      {
+        "nombre": "New Castle County",
+        "region": "DE",
+        "estado_nombre": "Delaware"
+      }
+    ],
+    "nota": "Negocio de área de servicio (Service Area Business). Solo zonas confirmadas por el propietario; no agregar ciudades ni zonas sin confirmación."
+  },
+  "privacidad": {
+    "publicar_direccion": false,
+    "modelo": "service_area_business",
+    "nota": "Decisión del propietario (Fase 3.3, 2026-12-19): el domicilio particular no se publica. Con publicar_direccion=false el build falla si negocio.json contiene 'direccion' o 'direccion_publica', o si la salida pública contiene una dirección postal, coordenadas o el domicilio retirado. Una dirección comercial futura (no residencial) iría en 'direccion_publica' y requiere publicar_direccion=true y verificación."
   },
   "enlaces": {
     "formulario": "https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping",
     "formulario_origen": "https://gallardo-crewday.netlify.app",
     "cliente": "https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login",
     "facebook": "https://www.facebook.com/Gallardoservice/",
-    "google_maps": "https://maps.google.com/?cid=1721833662391659041"
+    "google_maps": "https://maps.google.com/?cid=1721833662391659041",
+    "thumbtack": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843"
   },
   "menu": [
     {
@@ -77,11 +92,6 @@
     }
   ],
   "verificacion": {
-    "direccion": {
-      "estado": "confirmada",
-      "fuente": "Indicado por el dueño (Fase 1.1)",
-      "fecha": "2026-12-18"
-    },
     "correo": {
       "estado": "confirmado_temporalmente",
       "fuente": "Indicado por el dueño (Fase 1.1)",
@@ -93,8 +103,9 @@
       "fecha": "2026-12-18"
     },
     "horarios": {
-      "estado": "pendiente",
-      "nota": "Confirmar con el dueño antes de publicar."
+      "estado": "confirmada",
+      "fuente": "Autorizados por el propietario (Fase 3.3); coinciden con Google Business Profile revisado el 2026-12-19",
+      "fecha": "2026-12-19"
     },
     "nombre_legal": {
       "valor": "Gallardo Landscaping, LLC",
@@ -102,6 +113,48 @@
       "fuente": "Google Business Profile, capturas del propietario",
       "fecha": "2026-12-18",
       "nota": "Unificado en todo el sitio el 2026-12-18 a petición del dueño."
+    },
+    "privacidad_domicilio": {
+      "estado": "retirado",
+      "fuente": "Decisión del propietario (Fase 3.3)",
+      "fecha": "2026-12-19"
     }
-  }
+  },
+  "perfiles": [
+    {
+      "plataforma": "google_business_profile",
+      "url": "https://maps.google.com/?cid=1721833662391659041",
+      "verificado": true,
+      "en_schema": true,
+      "evidencia": "Ficha 'Gallardo Landscaping, LLC': teléfono (484) 753-6742 y sitio gallardolandscape.com; administrada por el propietario; sin dirección visible (área de servicio). Revisado el 2026-12-19."
+    },
+    {
+      "plataforma": "facebook",
+      "url": "https://www.facebook.com/Gallardoservice/",
+      "verificado": true,
+      "en_schema": true,
+      "evidencia": "Página 'Gallardo Fencing & Landscaping': teléfono (484) 753-6742, enlace a gallardolandscape.com, administrada por el propietario; muestra zonas de servicio, no dirección. Revisado el 2026-12-19."
+    },
+    {
+      "plataforma": "thumbtack",
+      "url": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843",
+      "verificado": true,
+      "en_schema": true,
+      "evidencia": "Perfil 'Gallardo Landscaping llc.' de Salvador Gallardo, New Castle County, DE y Chester County, PA; verificado en la Fase 2.3 (2026-12-18)."
+    },
+    {
+      "plataforma": "nextdoor",
+      "url": null,
+      "verificado": true,
+      "en_schema": false,
+      "evidencia": "Página de negocio 'Gallardo Landscaping' con el mismo teléfono y dominio. NO se enlaza ni se guarda su URL aquí: muestra públicamente el domicilio retirado y un correo personal. Pendiente de que el propietario los oculte en Nextdoor."
+    },
+    {
+      "plataforma": "instagram",
+      "url": null,
+      "verificado": false,
+      "en_schema": false,
+      "evidencia": "No se encontró un perfil verificable (teléfono o dominio). Los perfiles con nombres parecidos son de otras empresas."
+    }
+  ]
 }

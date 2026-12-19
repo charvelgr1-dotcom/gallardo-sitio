@@ -58,15 +58,27 @@ def b_texto_imagen(s, ctx=None):
     return f'<section {_seccion_attrs(s, "s")}><div class="wrap split">{cuerpo}</div></section>'
 
 
+def _srcset_galeria(i, columnas):
+    # Opcional (Fase 3.3): variantes más pequeñas para que el celular no descargue la foto completa.
+    if not i.get("srcset"):
+        return ""
+    cand = ", ".join(f"{IMG}{a} {w}w" for a, w in i["srcset"])
+    return f' srcset="{cand}" sizes="(max-width:860px) calc((100vw - 40px) / {columnas}), {round(1120 / columnas)}px"'
+
+
 def b_galeria(s, ctx=None):
-    imgs = "".join(f'<img src="{IMG}{i["archivo"]}" alt="{e(i["alt"])}" loading="{i.get("loading", "lazy")}"'
+    imgs = "".join(f'<img src="{IMG}{i["archivo"]}"{_srcset_galeria(i, s["columnas"])} alt="{e(i["alt"])}" loading="{i.get("loading", "lazy")}"'
                    + (f' style="{e(i["estilo"])}"' if i.get("estilo") else "") + ">" for i in s["imagenes"])
     return (f'<section {_seccion_attrs(s, "s")}><div class="wrap gal" '
             f'style="grid-template-columns:repeat({s["columnas"]},1fr)">{imgs}</div></section>')
 
 
 def b_imagen_ancha(s, ctx=None):
-    return f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_img(s["imagen"])}</div></section>'
+    # height:auto (Fase 3.3): al angostarse en el celular, la foto conserva su proporción en vez de deformarse.
+    im = dict(s["imagen"])
+    if "ancho" in im and "height:" not in im.get("estilo", ""):
+        im["estilo"] = (im.get("estilo", "").rstrip(";") + ";height:auto").lstrip(";")
+    return f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_img(im)}</div></section>'
 
 
 def b_cabecera(s, ctx=None):

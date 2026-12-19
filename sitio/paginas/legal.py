@@ -6,7 +6,7 @@ from ..seo import *
 
 PAGINAS = {}
 
-CONTACTO = f"<p>{NOMBRE}<br>{DIRECCION['calle']}, {DIRECCION['ciudad']}, {DIRECCION['estado']} {DIRECCION['codigo_postal']}<br>Phone: <a href=\"tel:{TEL}\">{TEL_TXT}</a><br>Email: <a href=\"mailto:{CORREO}\">{CORREO}</a></p>"
+CONTACTO = f"<p>{NOMBRE}<br>{e(AREA_TEXTO)}<br>Phone: <a href=\"tel:{TEL}\">{TEL_TXT}</a><br>Email: <a href=\"mailto:{CORREO}\">{CORREO}</a></p>"
 
 PAGINAS["/privacy-policy"] = ("Privacy Policy | Gallardo Landscaping, LLC", "How Gallardo Landscaping, LLC collects, uses and protects your personal information.",
     f"""<section class="page-h"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated: December 19, 2026</p></div></section>
@@ -35,7 +35,7 @@ PAGINAS["/privacy-policy"] = ("Privacy Policy | Gallardo Landscaping, LLC", "How
 </div></section>""", "")
 
 PAGINAS["/terms-and-conditions"] = ("Terms & Conditions | Gallardo Landscaping, LLC", "Terms & Conditions, including SMS terms, for Gallardo Landscaping, LLC.",
-    f"""<section class="page-h"><div class="wrap"><h1>Terms &amp; Conditions</h1><p>Last updated: December 18, 2026</p></div></section>
+    f"""<section class="page-h"><div class="wrap"><h1>Terms &amp; Conditions</h1><p>Last updated: December 19, 2026</p></div></section>
 <section class="s"><div class="wrap legal">
 <p>These Terms &amp; Conditions apply to the website, quotes, services and text messages of {NOMBRE} ("Gallardo Landscaping," "we," "us"), a landscaping and lawn care company serving Chester County, PA and New Castle County, DE.</p>
 <h2>Quotes and services</h2><p>Quotes are valid for the period stated on each quote. Services are scheduled after you approve a quote and pay any required deposit. Schedules may change due to weather or other conditions; we will let you know when a visit moves.</p>

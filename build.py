@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitio.config import RAIZ  # noqa: E402
 from sitio.paginas import PAGINA_404, construir, CONTENIDO  # noqa: E402
-from sitio.salida import escribir_sitio  # noqa: E402
+from sitio.salida import escribir_sitio, ErrorPrivacidad  # noqa: E402
 from sitio.contenido import cargar_registros, Informe  # noqa: E402
 
 
@@ -47,7 +47,11 @@ def main(argv=None):
             print("ERROR:", e)
         print(f"Build cancelado: {len(informe.errores)} error(es) de contenido.")
         return 1
-    n = escribir_sitio(salida, registro, PAGINA_404, meta, vista=a.modo == "vista")
+    try:
+        n = escribir_sitio(salida, registro, PAGINA_404, meta, vista=a.modo == "vista")
+    except ErrorPrivacidad as err:
+        print("ERROR de privacidad: la salida contiene datos de domicilio. No se escribió nada.", err)
+        return 1
     print("ok", n, "páginas")
     return 0
 

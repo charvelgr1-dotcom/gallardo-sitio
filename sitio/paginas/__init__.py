@@ -24,7 +24,7 @@ def construir(carpeta=CONTENIDO):
     """Devuelve (registro, meta, informe). Si informe.errores no está vacío, no debe generarse el sitio."""
     informe = Informe()
     for dato, info in VERIFICACION.items():
-        if info.get("estado") != "confirmada":
+        if info.get("estado") not in ("confirmada", "retirado"):  # "retirado": dato que se dejó de publicar a propósito
             informe.aviso("negocio.json", f"dato sin verificar: {dato} ({info.get('nota', info.get('estado'))})")
     publicables, _ = construir_indice(carpeta, informe, FOTOS)
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)

@@ -29,7 +29,7 @@ Cómo agregar una página: crear un módulo en `sitio/paginas/` que registre su 
 
 Las URLs, el diseño y las integraciones (formulario de CrewDay, enlace de cliente de Jobber, teléfono y correo) no cambiaron.
 
-Decisión pendiente: la dirección se centraliza como "254 Waterway Road" en `negocio.DIRECCION`. Las páginas legales siguen diciendo "254 Waterway Rd", porque `DIRECCION_LEGAL` conserva el texto original. Así se respeta "no modificar documentos legales". Si quieres que las páginas legales también digan "Road", hace falta una revisión legal.
+Decisión pendiente: la dirección se centraliza como "[domicilio retirado en la Fase 3.3]" en `negocio.DIRECCION`. Las páginas legales siguen diciendo "[domicilio retirado en la Fase 3.3]", porque `DIRECCION_LEGAL` conserva el texto original. Así se respeta "no modificar documentos legales". Si quieres que las páginas legales también digan "Road", hace falta una revisión legal.
 
 ## 3. Correcciones
 

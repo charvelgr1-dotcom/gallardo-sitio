@@ -322,7 +322,7 @@ for (const ancho of [1280, 390]) {
   await r6.p.click('a.tel');
   await esperar(200);
   const todos = JSON.stringify(r6.detalles) + JSON.stringify(r1.detalles) + JSON.stringify(r4.detalles);
-  comprobar('eventos sin datos personales (sin nombre, correo, teléfono ni dirección)', !/@|\+1484|484\) 753|Waterway|"name"|"email"|"phone"/.test(todos), todos.slice(0, 160));
+  comprobar('eventos sin datos personales (sin nombre, correo, teléfono ni dirección)', !/@|\+1484|484\) 753|\b\d{1,6} [A-Z][a-z]+ (?:Road|Rd|Street|St|Avenue|Ave|Lane|Ln|Drive|Dr)\b|"name"|"email"|"phone"/.test(todos), todos.slice(0, 160));
   await r6.p.close();
 
   // Global Privacy Control: no se define gtag ni se carga GA4.

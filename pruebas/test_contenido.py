@@ -210,7 +210,9 @@ class TestNoVerificado(Base):
 
     def test_datos_pendientes_generan_aviso(self):
         registro, meta, informe = construir(self.contenido)
-        self.assertTrue(any("horarios" in a for a in informe.avisos), informe.avisos)
+        # Los horarios se confirmaron en la Fase 3.3; el correo sigue confirmado solo temporalmente.
+        self.assertTrue(any("correo" in a for a in informe.avisos), informe.avisos)
+        self.assertFalse(any("horarios" in a for a in informe.avisos), informe.avisos)
         self.assertTrue(any("resenas.json" in a and "no verificado" in a for a in informe.avisos), informe.avisos)
 
     def test_testimonio_verificado_sin_fecha_es_error(self):
@@ -342,7 +344,7 @@ class TestResenas(Base):
     def test_calificacion_verificada_aparece_en_portada(self):
         _, t = self.salida_inicio()
         self.assertIn("★ 4.9", t)
-        self.assertIn("79 Google reviews", t)
+        self.assertIn("80 Google reviews", t)
         # Fase 2.3: la portada muestra cada plataforma por separado, sin repetir la frase de Google.
         self.assertIn("<b>Google</b> 4.9/5", t)
 
@@ -406,4 +408,4 @@ class TestResenas(Base):
         res = leer_json(os.path.join(CONTENIDO, "resenas.json"))
         verificadas = [t["nombre"] for t in res["testimonios"] if t["estado_verificacion"] == "verificada"]
         self.assertEqual(verificadas, ["UK Guru", "L S", "Cindy M."])
-        self.assertEqual(res["plataformas"]["google"]["calificacion"]["total"], 79)
+        self.assertEqual(res["plataformas"]["google"]["calificacion"]["total"], 80)

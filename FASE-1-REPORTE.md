@@ -102,7 +102,7 @@ Capturas: portada en 390 y 1440 px, en `/home/claude/shots/`.
 2. **Search Console:** no hay acceso. Falta comprobar la propiedad y enviar el sitemap.
 3. **Calificación 4.9 / 67 reseñas:** no se pudo verificar desde aquí. Hay que confirmar con Google antes de publicar.
 4. **Reseña de Kate Becker:** no se pudo confirmar que siga publicada. Se conserva donde ya estaba; no se añadió como ejemplo de avisos por lluvia.
-5. **Dirección:** el pie dice "254 Waterway Road" y las páginas legales dicen "254 Waterway Rd". No se cambió el texto legal. Hay que decidir cuál es la forma oficial.
+5. **Dirección:** el pie dice "[domicilio retirado en la Fase 3.3]" y las páginas legales dicen "[domicilio retirado en la Fase 3.3]". No se cambió el texto legal. Hay que decidir cuál es la forma oficial.
 6. **Correo:** se mantiene el actual. El alias `office@gallardolandscape.com` no se publicó; falta confirmar con la oficina que recibe y envía.
 7. **Dominio:** la redirección de apex a `www` y HTTPS están en hosting/DNS. No se verificaron ni se tocaron.
 8. **Publicación:** no pude consultar la configuración de GitHub Pages (la API está bloqueada por el proxy). Si Pages publica desde `main`, **fusionar esta rama publicaría los cambios**. Verificar antes de fusionar.
