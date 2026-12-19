@@ -1,0 +1,100 @@
+{
+  "_nota": "Tarjetas de 'Services offered' en la portada. home_icon se usa solo en la portada; service_mascot es la mascota del servicio, que se usa en su página individual (campo 'mascota' del hero). Cambiar una imagen aquí no requiere tocar Python. Los originales de los iconos están en fotos-originales/iconos-servicios/ y no se publican.",
+  "tarjetas": [
+    {
+      "id": "lawn-maintenance",
+      "titulo": "Lawn Maintenance",
+      "texto": "Weekly and bi-weekly mowing, edging and trimming.",
+      "enlace": "/lawn-mowing",
+      "home_icon": {
+        "archivo": "icono-lawn-mowing-300.webp",
+        "archivo_1x": "icono-lawn-mowing-150.webp",
+        "ancho": 300,
+        "alto": 300
+      },
+      "service_mascot": "lawn-mowing",
+      "pagina": "lawn-mowing"
+    },
+    {
+      "id": "landscaping",
+      "titulo": "Landscaping",
+      "texto": "Spring and fall clean-ups, mulch, plantings, ground cover and more.",
+      "enlace": "/landscaping",
+      "home_icon": {
+        "archivo": "icono-landscaping-300.webp",
+        "archivo_1x": "icono-landscaping-150.webp",
+        "ancho": 300,
+        "alto": 300
+      },
+      "service_mascot": "landscaping",
+      "pagina": "landscaping"
+    },
+    {
+      "id": "hardscaping",
+      "titulo": "Hardscaping",
+      "texto": "Patios, pathways and retaining walls.",
+      "enlace": "/get-an-estimate",
+      "home_icon": {
+        "archivo": "icono-hardscaping-300.webp",
+        "archivo_1x": "icono-hardscaping-150.webp",
+        "ancho": 300,
+        "alto": 300
+      },
+      "service_mascot": "hardscaping"
+    },
+    {
+      "id": "lawn-care",
+      "titulo": "Lawn Care",
+      "texto": "Aeration and overseeding for a thicker, greener lawn.",
+      "enlace": "/lawn-mowing",
+      "home_icon": {
+        "archivo": "icono-lawn-care-300.webp",
+        "archivo_1x": "icono-lawn-care-150.webp",
+        "ancho": 300,
+        "alto": 300
+      },
+      "service_mascot": "lawn-care"
+    },
+    {
+      "id": "fencing-solutions",
+      "titulo": "Fencing Solutions",
+      "texto": "New installations and repairs: wood, vinyl, chain link and split rail.",
+      "enlace": "/fence-solution",
+      "home_icon": {
+        "archivo": "icono-fence-solutions-300.webp",
+        "archivo_1x": "icono-fence-solutions-150.webp",
+        "ancho": 300,
+        "alto": 300
+      },
+      "service_mascot": "fence-solutions",
+      "pagina": "fence-solution"
+    },
+    {
+      "id": "snow-removal",
+      "titulo": "Snow Removal",
+      "texto": "Residential and commercial snow plowing.",
+      "enlace": "/get-an-estimate",
+      "home_icon": {
+        "archivo": "icono-snow-removal-300.webp",
+        "archivo_1x": "icono-snow-removal-150.webp",
+        "ancho": 300,
+        "alto": 300
+      },
+      "service_mascot": "snow-removal"
+    }
+  ],
+  "iconos_disponibles": {
+    "property-cleanup": {
+      "archivo": "icono-property-cleanup-300.webp",
+      "archivo_1x": "icono-property-cleanup-150.webp",
+      "ancho": 300,
+      "alto": 300
+    },
+    "get-an-estimate": {
+      "archivo": "icono-get-an-estimate-300.webp",
+      "archivo_1x": "icono-get-an-estimate-150.webp",
+      "ancho": 300,
+      "alto": 300
+    }
+  }
+}

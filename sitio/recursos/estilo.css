@@ -132,3 +132,5 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .rev-1{grid-template-columns:1fr;max-width:420px;margin-inline:auto}
 .rev-2{grid-template-columns:1fr;max-width:780px;margin-inline:auto}@media (min-width:720px){.rev-2{grid-template-columns:1fr 1fr}}
 .rep-n{color:var(--g2)}
+/* Iconos de servicios en la portada (sin mascota). Misma tarjeta; tamaño equilibrado y sin deformar. */
+.serv img.serv-ic{width:150px;height:150px;object-fit:contain}

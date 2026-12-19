@@ -256,3 +256,15 @@ De dónde sacar las insignias oficiales (revisado el 2026-12-19):
 No usar recreaciones o diseños propios que incluyan los logotipos o marcas de Thumbtack o Nextdoor: parecen insignias oficiales sin serlo. Los diseños personalizados recibidos el 2026-12-19 no se incorporaron por esta razón.
 
 Al cargar una insignia oficial, la tarjeta muestra la imagen en lugar del icono y conserva el enlace al perfil cuando `url_referencia` existe. Para que se vean del mismo tamaño, exporta las tres con el mismo alto.
+## Iconos de servicios en la portada (`contenido/portada-servicios.json`)
+
+La portada muestra una sola mascota (la del hero). Las tarjetas de "Services offered" usan iconos sin mascota.
+
+Cada tarjeta tiene:
+- `home_icon`: icono de la portada. `archivo` (300 px, pantallas 2x y 3x), `archivo_1x` (150 px), `ancho`, `alto`.
+- `service_mascot`: mascota del servicio, la que se ve en su página individual (campo `mascota` del hero de esa página).
+- `pagina` (opcional): slug de la página del servicio. El build comprueba que esa página siga usando la misma mascota.
+
+Para cambiar un icono: guarda el original en `fotos-originales/iconos-servicios/`, exporta dos WebP cuadrados de 150 y 300 px a `fotos/` y actualiza `home_icon`. No hace falta tocar Python. El build falla si el archivo no existe o si se usa una mascota como icono.
+
+Iconos disponibles sin usar (Property Cleanup y Get an Estimate) en `iconos_disponibles`, listos para futuras secciones. Las mascotas originales no se tocaron.
