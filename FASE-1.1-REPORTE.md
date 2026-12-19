@@ -15,7 +15,7 @@ Base de comparación: commit `42347e9` (Fase 1).
 
 ## 2. Arquitectura
 
-`build.py` pasó de 415 líneas a un punto de entrada de 11. La lógica vive en `sitio/`:
+`build.py` pasó de 415 líneas a un punto de entrada de 20. La lógica vive en `sitio/`:
 
 - `negocio.py`: datos del negocio en un solo lugar (teléfono, correo, dirección, horarios, enlaces, reseñas).
 - `config.py`: ajustes técnicos y lectura de la medición GA4 desde el entorno.
