@@ -1,9 +1,16 @@
+/* Fuentes servidas desde el sitio (Fase 3.3): mismas Inter y Poppins de Google Fonts (OFL), subconjunto latino.
+   Las fuentes de respaldo con size-adjust y overrides imitan sus medidas para que el texto no salte al cargar. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fuentes/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/poppins-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/poppins-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:106.28%;ascent-override:91.15%;descent-override:22.70%;line-gap-override:0%}
+@font-face{font-family:"Poppins Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:112.89%;ascent-override:93.01%;descent-override:31.00%;line-gap-override:8.86%}
 :root{--g:#2f7a1f;--g2:#1f5714;--g3:#e9f3e4;--lime:#9bd32a;--t:#1d2a1f;--s:#56645a;--b:#dfe6df;--bg:#f6f8f5}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
-h1,h2,h3{font-family:"Poppins",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+body{margin:0;font:17px/1.6 "Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
+h1,h2,h3{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(32px,5vw,54px);font-weight:700}h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}h3{font-size:20px;font-weight:600}
-p{margin:0 0 1em}a{color:var(--g)}img{max-width:100%;display:block}
+p{margin:0 0 1em}a{color:var(--g)}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#14300d;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;border:0;font-size:16px;transition:transform .15s,background .15s}
 .btn:hover{background:#b0e04a;transform:translateY(-1px)}.btn.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}.btn.o:hover{background:rgba(255,255,255,.1)}
@@ -64,7 +71,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .tl:before{content:"";position:absolute;left:29px;top:30px;bottom:30px;width:2px;background:var(--b)}
 .tl-item{display:grid;grid-template-columns:60px 1fr;gap:26px;padding-bottom:58px;position:relative;transition:opacity .6s ease,transform .6s ease}
 .tl-item:last-child{padding-bottom:0}
-.tl-num{width:60px;height:60px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins",system-ui,sans-serif;font-weight:700;font-size:18px;position:relative;z-index:1;box-shadow:0 0 0 6px #fff}
+.tl-num{width:60px;height:60px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:700;font-size:18px;position:relative;z-index:1;box-shadow:0 0 0 6px #fff}
 .tl-body h2{font-size:clamp(24px,3vw,32px);margin-top:10px}
 .tl-fotos{display:grid;gap:16px;margin-top:22px}
 .tl-fotos.dos{grid-template-columns:1fr 1fr}
@@ -78,7 +85,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .citas{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:center;max-width:960px}
 .citas-masc{width:180px;height:auto}
 .quote{margin:0 0 26px;padding:0 0 0 22px;border-left:4px solid var(--lime)}
-.quote p{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(19px,2.4vw,24px);line-height:1.4;font-weight:500;margin:0}
+.quote p{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-size:clamp(19px,2.4vw,24px);line-height:1.4;font-weight:500;margin:0}
 .firma{font-weight:700;color:var(--g2);margin:6px 0 0 26px}
 @media (max-width:760px){.citas{grid-template-columns:1fr;gap:24px}.citas-masc{width:130px}}
 .vals{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}.vals .val{flex:0 1 calc(33.333% - 22px);min-width:0}
@@ -91,7 +98,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:36px;text-align:center}
 @media (min-width:720px){.stats{grid-template-columns:repeat(3,1fr)}}
 .stat-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(155,211,42,.16);color:var(--lime)}
-.stat-n{font-family:"Poppins",system-ui,sans-serif;font-size:clamp(44px,7vw,68px);font-weight:700;line-height:1.05;margin:14px 0 6px;font-variant-numeric:tabular-nums;min-width:5ch}
+.stat-n{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-size:clamp(44px,7vw,68px);font-weight:700;line-height:1.05;margin:14px 0 6px;font-variant-numeric:tabular-nums;min-width:5ch}
 .stat-l{font-size:17px;margin:0;color:#e9f3e4}
 .stats.light .stat-ic{background:var(--g3);color:var(--g)}
 .stats.light .stat-n{color:var(--g2)}
@@ -108,11 +115,11 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .rep-grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:760px;margin:36px auto 0}
 @media (min-width:640px){.rep-grid{grid-template-columns:1fr 1fr}}
 .rep{text-align:center;padding:30px 24px}
-.rep-plat{font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:18px;margin:0;color:var(--g2)}
-.rep-n{font-family:"Poppins",system-ui,sans-serif;font-size:52px;font-weight:700;line-height:1.1;margin:8px 0 2px;color:var(--t)}
+.rep-plat{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:600;font-size:18px;margin:0;color:var(--g2)}
+.rep-n{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-size:52px;font-weight:700;line-height:1.1;margin:8px 0 2px;color:var(--t)}
 .rep-de{font-size:24px;color:var(--s);font-weight:600}.rep-st{color:#f5b301;font-size:34px}
 .rep-t{margin:0;font-weight:600}.rep-v{margin:6px 0 0;font-size:14px;color:var(--s)}
-.rep-total{text-align:center;font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:20px;margin:30px 0 0;color:var(--g2)}
+.rep-total{text-align:center;font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:600;font-size:20px;margin:30px 0 0;color:var(--g2)}
 .rep-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0 0}
 .rep-mini{margin-top:24px;text-align:center}
 .rep-datos,.rep-premios{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
@@ -126,7 +133,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .aw-ic{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--g3);color:var(--g)}
 .aw-ic svg{width:28px;height:28px}
 .aw-img{margin:0 auto;max-width:140px;height:auto}
-.aw-anio{font-family:"Poppins",system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:var(--g);margin:14px 0 2px}
+.aw-anio{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:var(--g);margin:14px 0 2px}
 .aw h3{margin:0;font-size:22px}.aw-plat{margin:4px 0 0;color:var(--s)}
 .aw-link{display:inline-block;margin-top:12px;font-weight:600}
 .rev-1{grid-template-columns:1fr;max-width:420px;margin-inline:auto}

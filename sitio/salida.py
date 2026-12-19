@@ -38,6 +38,7 @@ def _escribir(salida, registro, pagina_404, meta, vista=False):
     os.makedirs(salida)
     shutil.copy(os.path.join(RAIZ, "sitio", "recursos", "estilo.css"), os.path.join(salida, "estilo.css"))
     shutil.copytree(os.path.join(RAIZ, "fotos"), os.path.join(salida, "img"))
+    shutil.copytree(os.path.join(RAIZ, "sitio", "recursos", "fuentes"), os.path.join(salida, "fuentes"))
     shutil.copy(os.path.join(salida, "img", "favicon.ico"), os.path.join(salida, "favicon.ico"))
 
     # Rutas de servicio para el evento service_click de GA4.
