@@ -6,7 +6,7 @@ Estado: **completada en la rama, lista para revisión. No publicada en producci�
 
 ## Pendiente antes de publicar
 
-1. **Consentimiento para publicar la foto de los trabajadores (estación 01).** La foto muestra a personas reconocibles y, al fondo, una propiedad particular. Las personas son el dueño y su hermano, que lo confirmaron. Queda pendiente confirmar que el dueño de la propiedad del fondo acepta que aparezca. Si alguien no acepta, se retira la foto quitando su entrada de `about-us.json`; la página sigue funcionando sin ella.
+1. **Consentimiento de la foto de la estación 01 (resuelto).** La foto muestra a personas reconocibles y, al fondo, una propiedad particular. Las personas son el dueño y su hermano, que lo confirmaron. La propiedad del fondo es la casa del dueño, así que también queda aprobada. Consentimiento resuelto. Si alguien no acepta, se retira la foto quitando su entrada de `about-us.json`; la página sigue funcionando sin ella.
 
 Las dos fotos ya están integradas: estación 01 (`historia-primeros-trabajos.webp`, 960 × 720, 151 KB) y estación 02 (`historia-crecimiento.webp`, 1000 × 750, 208 KB). Los originales están en `fotos-originales/` y no se publican.
 
