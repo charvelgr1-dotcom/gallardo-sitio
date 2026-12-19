@@ -7,6 +7,7 @@ Reglas principales (detalle en CONTENT-GUIDE.md):
 - Los errores bloquean el build. Los avisos (por ejemplo, datos pendientes de verificar) no lo bloquean.
 - Los registros con "ficticio": true son datos de prueba. Nunca se generan en docs/ ni en vista-previa/.
 """
+import glob
 import json
 from datetime import date
 import os
@@ -414,4 +415,65 @@ def validar_estadisticas(ruta, informe, hoy=None):
         if ind["tipo"] == "anios_experiencia" and not isinstance(ind.get("anio_inicio"), int):
             informe.error(origen, "anios_experiencia necesita anio_inicio entero")
             ok = False
+    return ok
+
+
+# ---- Tarjetas de servicios de la portada (ajuste de iconos) ----
+def validar_portada_servicios(ruta, informe, carpeta_fotos, carpeta_contenido=None, mascotas=None):
+    """Cada tarjeta necesita un icono existente con dimensiones, una mascota de servicio conocida y,
+    si tiene página propia, que esa página siga usando la misma mascota en su hero."""
+    try:
+        datos = _leer_json(ruta)
+    except (OSError, ValueError) as err:
+        informe.error(ruta, f"no se pudo leer: {err}")
+        return False
+    ok, ids = True, set()
+    paginas = {}
+    if carpeta_contenido:
+        for r in glob.glob(os.path.join(carpeta_contenido, "servicios", "*.json")):
+            try:
+                rec = _leer_json(r)
+            except (OSError, ValueError):
+                continue
+            heroes = [x.get("mascota") for x in rec.get("secciones", []) if x.get("tipo") == "hero"]
+            paginas[rec.get("slug")] = heroes[0] if heroes else None
+    iconos = [(t.get("id", "?"), t.get("home_icon")) for t in datos.get("tarjetas", [])]
+    iconos += [(f"disponible:{k}", v) for k, v in datos.get("iconos_disponibles", {}).items()]
+    for origen, ic in iconos:
+        if not isinstance(ic, dict) or not all(ic.get(c) for c in ("archivo", "archivo_1x", "ancho", "alto")):
+            informe.error(f"portada-servicios:{origen}", "home_icon necesita archivo, archivo_1x, ancho y alto")
+            ok = False
+            continue
+        for campo in ("archivo", "archivo_1x"):
+            if not os.path.isfile(os.path.join(carpeta_fotos, ic[campo])):
+                informe.error(f"portada-servicios:{origen}", f"icono inexistente en fotos/: {ic[campo]}")
+                ok = False
+    for t in datos.get("tarjetas", []):
+        origen = f"portada-servicios:{t.get('id', '?')}"
+        faltan = [c for c in ("id", "titulo", "texto", "enlace", "home_icon", "service_mascot") if not t.get(c)]
+        if faltan:
+            informe.error(origen, f"faltan campos {', '.join(faltan)}")
+            ok = False
+            continue
+        if t["id"] in ids:
+            informe.error(origen, "id duplicado")
+            ok = False
+        ids.add(t["id"])
+        if not t["enlace"].startswith("/"):
+            informe.error(origen, "el enlace debe ser una ruta interna que empiece por /")
+            ok = False
+        if "mascota" in t["home_icon"]["archivo"]:
+            informe.error(origen, "home_icon no puede ser una mascota")
+            ok = False
+        if mascotas is not None and t["service_mascot"] not in mascotas:
+            informe.error(origen, f"service_mascot desconocida '{t['service_mascot']}'")
+            ok = False
+        pag = t.get("pagina")
+        if pag and paginas:
+            if pag not in paginas:
+                informe.error(origen, f"página de servicio inexistente '{pag}'")
+                ok = False
+            elif paginas[pag] != t["service_mascot"]:
+                informe.error(origen, f"la página '{pag}' usa la mascota '{paginas[pag]}' y no '{t['service_mascot']}'")
+                ok = False
     return ok

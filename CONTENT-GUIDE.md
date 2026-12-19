@@ -220,3 +220,16 @@ Reglas que valida el build:
 El indicador de servicios completados en 2026 (1,000+) ya está confirmado por el propietario (2026-12-18) y publicado. Si cambia la cifra, actualiza `valor_publico` y la fecha de verificación. No usar el número de facturas como equivalente.
 
 Para incorporar fotos de flota, maquinaria, cuadrillas o instalaciones, agrega entradas en la sección `capacidad` de `about-us.json` (campo `fotos`). Igual que en la historia: original fuera de `fotos/`, WebP en `fotos/`, y `archivo`, `alt`, `ancho` y `alto` obligatorios. Sin fotos, la galería no se muestra y no queda hueco.
+
+## Iconos de servicios en la portada (`contenido/portada-servicios.json`)
+
+La portada muestra una sola mascota (la del hero). Las tarjetas de "Services offered" usan iconos sin mascota.
+
+Cada tarjeta tiene:
+- `home_icon`: icono de la portada. `archivo` (300 px, pantallas 2x y 3x), `archivo_1x` (150 px), `ancho`, `alto`.
+- `service_mascot`: mascota del servicio, la que se ve en su página individual (campo `mascota` del hero de esa página).
+- `pagina` (opcional): slug de la página del servicio. El build comprueba que esa página siga usando la misma mascota.
+
+Para cambiar un icono: guarda el original en `fotos-originales/iconos-servicios/`, exporta dos WebP cuadrados de 150 y 300 px a `fotos/` y actualiza `home_icon`. No hace falta tocar Python. El build falla si el archivo no existe o si se usa una mascota como icono.
+
+Iconos disponibles sin usar (Property Cleanup y Get an Estimate) en `iconos_disponibles`, listos para futuras secciones. Las mascotas originales no se tocaron.
