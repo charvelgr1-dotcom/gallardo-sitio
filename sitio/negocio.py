@@ -1,4 +1,4 @@
-"""Datos empresariales de Gallardo Landscaping LLC.
+"""Datos empresariales de Gallardo Landscaping, LLC.
 
 Se leen de contenido/negocio.json (y de contenido/resenas.json para la calificación).
 Para cambiar un dato, edita ese archivo y regenera con `python3 build.py`.

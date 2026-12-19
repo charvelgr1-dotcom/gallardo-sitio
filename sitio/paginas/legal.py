@@ -8,7 +8,7 @@ PAGINAS = {}
 
 CONTACTO = f"<p>{NOMBRE}<br>{DIRECCION['calle']}, {DIRECCION['ciudad']}, {DIRECCION['estado']} {DIRECCION['codigo_postal']}<br>Phone: <a href=\"tel:{TEL}\">{TEL_TXT}</a><br>Email: <a href=\"mailto:{CORREO}\">{CORREO}</a></p>"
 
-PAGINAS["/privacy-policy"] = ("Privacy Policy | Gallardo Landscaping LLC", "How Gallardo Landscaping LLC collects, uses and protects your personal information.",
+PAGINAS["/privacy-policy"] = ("Privacy Policy | Gallardo Landscaping, LLC", "How Gallardo Landscaping, LLC collects, uses and protects your personal information.",
     f"""<section class="page-h"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated: December 18, 2026</p></div></section>
 <section class="s"><div class="wrap legal">
 <p>This Privacy Policy explains how {NOMBRE} ("Gallardo Landscaping," "we," "us") collects, uses and protects your personal information when you visit our website, request a quote, use our services or receive text messages from us.</p>
@@ -26,7 +26,7 @@ PAGINAS["/privacy-policy"] = ("Privacy Policy | Gallardo Landscaping LLC", "How 
 <h2>Contact us</h2>{CONTACTO}
 </div></section>""", "")
 
-PAGINAS["/terms-and-conditions"] = ("Terms & Conditions | Gallardo Landscaping LLC", "Terms & Conditions, including SMS terms, for Gallardo Landscaping LLC.",
+PAGINAS["/terms-and-conditions"] = ("Terms & Conditions | Gallardo Landscaping, LLC", "Terms & Conditions, including SMS terms, for Gallardo Landscaping, LLC.",
     f"""<section class="page-h"><div class="wrap"><h1>Terms &amp; Conditions</h1><p>Last updated: December 18, 2026</p></div></section>
 <section class="s"><div class="wrap legal">
 <p>These Terms &amp; Conditions apply to the website, quotes, services and text messages of {NOMBRE} ("Gallardo Landscaping," "we," "us"), a landscaping and lawn care company serving Chester County, PA and New Castle County, DE.</p>

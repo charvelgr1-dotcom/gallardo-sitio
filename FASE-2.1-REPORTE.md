@@ -6,10 +6,13 @@ Estado: **completada en la rama, lista para revisión. No publicada en producci�
 
 ## Pendiente antes de publicar
 
-1. **Las dos fotografías originales no llegaron.** Los adjuntos solo contienen textos y la carpeta `/mnt/attach` está vacía. No usé fotos de stock ni provisionales. La página funciona sin ellas. Cuando lleguen, se agregan en el JSON (ver `CONTENT-GUIDE.md`) y se guardan en `fotos-originales/`.
-2. **Nombre de Miry.** El brief dice "Miry". La memoria del proyecto registra "Mirella". Confirmar el nombre público.
-3. **Elvia.** El brief dice "aproximadamente en 2024". El texto dice "Around 2024", sin fecha exacta.
-4. **Nombre legal.** La página usa "About Gallardo Landscaping, LLC" en el título, como pidió el brief. El resto del sitio sigue con "Gallardo Landscaping LLC". Decidir una forma única.
+1. **Las dos fotografías originales no llegaron.** Los adjuntos solo contienen textos y `/mnt/attach` está vacío. No se usaron fotos de stock. Las estaciones 01 y 02 quedan sin foto hasta recibirlas. Se agregan en el JSON (ver `CONTENT-GUIDE.md`) y los originales van en `fotos-originales/`.
+
+## Decisiones del dueño (resueltas)
+
+- **Nombre de la staff:** "Mirella" (el brief decía "Miry").
+- **Nombre legal:** unificado en todo el sitio como "Gallardo Landscaping, LLC", la forma del perfil de Google Business Profile. Cambian títulos, metadatos, pie, JSON-LD y alt de imágenes. Como efecto SEO, los títulos de las páginas existentes cambian su nombre de marca de "LLC" a ", LLC"; conviene revisarlo en la indexación.
+- **Elvia:** "Around 2024", sin fecha exacta.
 
 ## Qué se construyó
 
@@ -30,6 +33,7 @@ Estado: **completada en la rama, lista para revisión. No publicada en producci�
 | Archivo | Cambio |
 |---|---|
 | `contenido/paginas/about-us.json` | Página nueva, con todo el contenido |
+| `sitio/**`, `contenido/**` | Nombre legal unificado a "Gallardo Landscaping, LLC" |
 | `contenido/negocio.json` | Entrada "About Us" en el menú |
 | `sitio/contenido.py` | Colección `paginas` (tipo `pagina`), validación de estaciones y de dimensiones de fotos |
 | `sitio/bloques.py` | Tipos `linea_tiempo`, `valores` y `citas`; subtítulo opcional en `cabecera` |
