@@ -108,7 +108,7 @@ def hero(mascota, titulo, sub, chip=None):
   {chip_html}
   <h1>{e(titulo)}</h1><p class="sub">{e(sub)}</p>
   <div class="acc"><a class="btn" href="/get-an-estimate/">Get an Estimate</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>
-  <img class="masc" src="{IMG}mascota-{mascota}-480.webp" srcset="{IMG}mascota-{mascota}-480.webp 480w, {IMG}mascota-{mascota}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(mascota, 420)} fetchpriority="high">
+  <img class="masc" src="{IMG}mascota-{mascota}-480.webp" srcset="{IMG}mascota-{mascota}-400.webp 400w, {IMG}mascota-{mascota}-480.webp 480w, {IMG}mascota-{mascota}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(mascota, 420)} fetchpriority="high">
 </div></section>"""
 
 def beneficios(eyebrow, titulo, items, icons):

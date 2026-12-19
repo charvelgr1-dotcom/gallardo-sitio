@@ -53,9 +53,12 @@ class TestSalida(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<img class="masc"', self.home)), 1)
 
     def test_mascota_principal_sin_cambios(self):
-        self.assertIn('<img class="masc" src="/img/mascota-home-480.webp" srcset="/img/mascota-home-480.webp 480w, '
-                      '/img/mascota-home.webp 640w" sizes="(max-width:860px) 220px, 420px" '
-                      'alt="Gallardo Landscaping mascot" width="420" height="396">', self.home)
+        # Misma mascota, mismo texto alternativo y mismas dimensiones. La Fase 3.3 solo añadió una variante
+        # de 400 px de la misma imagen al srcset y fetchpriority="high" (es el recurso LCP).
+        self.assertIn('<img class="masc" src="/img/mascota-home-480.webp" srcset="/img/mascota-home-400.webp 400w, '
+                      '/img/mascota-home-480.webp 480w, /img/mascota-home.webp 640w" sizes="(max-width:860px) 220px, 420px" '
+                      'alt="Gallardo Landscaping mascot" width="420" height="396" fetchpriority="high">', self.home)
+        self.assertEqual(self.home.count('class="masc"'), 1)
 
     def test_cada_tarjeta_usa_su_icono_y_su_enlace(self):
         tarjetas = re.findall(r'<a class="card serv" href="([^"]+)"><img class="serv-ic" src="/img/icono-([a-z-]+)-150\.webp"'
