@@ -4,7 +4,8 @@
 // (origen, ventana origen, valor estricto, una sola emisión y una sola redirección).
 import puppeteer from 'puppeteer-core';
 import path from 'node:path';
-import { servir } from './servidor.mjs';
+import fs from 'node:fs';
+import { servir, rutasDelSitemap } from './servidor.mjs';
 
 const dir = process.argv[2] || path.resolve('../../docs');
 const chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome';
@@ -107,6 +108,49 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   comprobar('con callback de gtag: generate_lead una vez', eventos.filter((e) => e === 'generate_lead').length === 1);
   comprobar('con callback de gtag: una sola redirección', navegaciones.length === 1, String(navegaciones.length));
   await p.close();
+}
+
+// --- 5. Navegación móvil: el menú abre y cierra con el botón ---
+{
+  const p = await navegador.newPage();
+  await p.setViewport({ width: 390, height: 844, isMobile: true });
+  await p.setRequestInterception(true);
+  p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await p.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  const antes = await p.$eval('#menu', (m) => m.classList.contains('abierto'));
+  await p.click('.burger');
+  await esperar(200);
+  const abre = await p.evaluate(() => ({
+    abierto: document.getElementById('menu').classList.contains('abierto'),
+    expandido: document.querySelector('.burger').getAttribute('aria-expanded'),
+    enlacesVisibles: [...document.querySelectorAll('#menu a')].filter((a) => a.getBoundingClientRect().width > 0).length,
+  }));
+  comprobar('menú móvil: cerrado al cargar', antes === false);
+  comprobar('menú móvil: el botón lo abre y anuncia aria-expanded=true',
+    abre.abierto && abre.expandido === 'true', JSON.stringify(abre));
+  comprobar('menú móvil: los enlaces son visibles al abrir', abre.enlacesVisibles >= 5, String(abre.enlacesVisibles));
+  await p.click('.burger');
+  await esperar(200);
+  const cierra = await p.$eval('.burger', (b) => b.getAttribute('aria-expanded'));
+  comprobar('menú móvil: el botón lo cierra', cierra === 'false', cierra);
+  await p.close();
+}
+
+// --- 6. Desbordamiento horizontal en 390 px, en todas las URL del sitemap y gracias ---
+{
+  const rutas = [...rutasDelSitemap(dir), '/thank-you/'];
+  const malas = [];
+  for (const ruta of rutas) {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: 390, height: 844, isMobile: true });
+    await p.setRequestInterception(true);
+    p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+    await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+    const exceso = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (exceso > 0) malas.push(`${ruta} (+${exceso}px)`);
+    await p.close();
+  }
+  comprobar(`sin desbordamiento horizontal en 390 px (${rutas.length} URL)`, malas.length === 0, malas.join(', '));
 }
 
 await navegador.close();

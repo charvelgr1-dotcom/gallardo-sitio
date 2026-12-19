@@ -10,16 +10,23 @@ GA4_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA
             f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
             f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>\n") if GA4_ID else ""
 
-def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
+def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None):
+    meta = meta or {"indexable": ruta not in ("/thank-you", "/404"), "nombre": None}
+    indexable = meta["indexable"]
     nav = "".join(f'<a href="{h}/"{" class=on" if h == activa else ""}>{e(t)}</a>' for t, h in MENU)
     horas = "".join(f"<tr><td>{d}</td><td>{h}</td></tr>" for d, h in HORAS)
     canon = SITIO + (ruta if ruta == "/" else ruta + "/")
     # Gracias y 404 no se indexan; las demás páginas llevan canonical absoluta a su URL final.
-    canon_tag = f'<link rel="canonical" href="{canon}">' if ruta not in ("/thank-you", "/404") else '<meta name="robots" content="noindex, nofollow">'
+    canon_tag = f'<link rel="canonical" href="{canon}">' if indexable else '<meta name="robots" content="noindex, nofollow">'
     ld = json.dumps({"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITIO + "/#business", "logo": SITIO + IMG + "logo.webp",
                      "name": NOMBRE, "telephone": TEL, "email": CORREO, "url": SITIO,
                      "address": {"@type": "PostalAddress", "streetAddress": DIRECCION["calle"], "addressLocality": DIRECCION["ciudad"], "addressRegion": DIRECCION["estado"], "postalCode": DIRECCION["codigo_postal"], "addressCountry": "US"},
                      "areaServed": ["Chester County, PA", "New Castle County, DE"]}) if ruta == "/" else ""
+    migas = ""
+    if indexable and ruta != "/":
+        migas = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITIO + "/"},
+            {"@type": "ListItem", "position": 2, "name": meta.get("nombre") or titulo, "item": canon}]})
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,6 +43,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}
+{f'<script type="application/ld+json">{migas}</script>' if migas else ''}
 {GA4_HEAD}</head>
 <body>
 <header class="top"><div class="wrap">

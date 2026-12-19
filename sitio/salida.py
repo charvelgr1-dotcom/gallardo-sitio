@@ -4,12 +4,11 @@ import re
 import shutil
 
 from .config import RAIZ
-from .negocio import CORREO  # noqa: F401  (los correos se usan dentro de las plantillas)
 from .plantilla import pagina, relativos
 from .seo import robots_txt, sitemap_xml
 
 
-def escribir_sitio(salida, registro, pagina_404, vista=False):
+def escribir_sitio(salida, registro, pagina_404, meta, vista=False):
     if os.path.isdir(salida):
         shutil.rmtree(salida)
     os.makedirs(salida)
@@ -21,11 +20,11 @@ def escribir_sitio(salida, registro, pagina_404, vista=False):
         carpeta = salida if ruta == "/" else os.path.join(salida, ruta.strip("/"))
         os.makedirs(carpeta, exist_ok=True)
         with open(os.path.join(carpeta, "index.html"), "w") as f:
-            f.write(relativos(pagina(ruta, titulo, desc, cuerpo, activa=activa), ruta, vista))
+            f.write(relativos(pagina(ruta, titulo, desc, cuerpo, activa=activa, meta=meta[ruta]), ruta, vista))
 
-    rutas = [r for r in registro if r != "/thank-you"]
+    indexables = [(r, meta[r]["lastmod"]) for r in registro if meta[r]["indexable"]]
     with open(os.path.join(salida, "sitemap.xml"), "w") as f:
-        f.write(sitemap_xml(rutas))
+        f.write(sitemap_xml(indexables))
     open(os.path.join(salida, ".nojekyll"), "w").close()
     if not vista:
         with open(os.path.join(salida, "CNAME"), "w") as f:
@@ -34,5 +33,5 @@ def escribir_sitio(salida, registro, pagina_404, vista=False):
         f.write(robots_txt())
     titulo, desc, cuerpo, activa = pagina_404
     with open(os.path.join(salida, "404.html"), "w") as f:
-        f.write(pagina("/404", titulo, desc, cuerpo, activa=activa))
+        f.write(pagina("/404", titulo, desc, cuerpo, activa=activa, meta={"indexable": False, "nombre": None}))
     return len(registro)

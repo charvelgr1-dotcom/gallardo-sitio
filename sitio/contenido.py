@@ -1,0 +1,267 @@
+"""Carga y valida el contenido de contenido/ antes de generar el sitio.
+
+Reglas principales (detalle en CONTENT-GUIDE.md):
+- Cada registro tiene un estado: draft, pending_review, approved, published o archived.
+  Solo published aparece en el sitio público y en el sitemap (si es indexable).
+- Los registros draft pueden estar incompletos. Los demás deben cumplir los campos obligatorios.
+- Los errores bloquean el build. Los avisos (por ejemplo, datos pendientes de verificar) no lo bloquean.
+- Los registros con "ficticio": true son datos de prueba. Nunca se generan en docs/ ni en vista-previa/.
+"""
+import json
+import os
+import re
+
+from .bloques import CAMPOS_SECCION, BLOQUES
+
+ESTADOS = {"draft", "pending_review", "approved", "published", "archived"}
+ESTADOS_COMPLETOS = {"pending_review", "approved", "published"}  # exigen registro completo
+ESTADO_VERIFICADA = "verificada"
+ESTADOS_VERIFICACION = {"verificada", "no_verificada"}
+
+# Carpeta -> tipo de registro, con su prefijo de ruta pública y su orden en el sitio.
+COLECCIONES = {
+    "servicios": {"tipo": "servicio", "prefijo": "/", "rango": 1},
+    "proyectos": {"tipo": "proyecto", "prefijo": "/project-showcases/", "rango": 2},
+    "ciudades": {"tipo": "ciudad", "prefijo": "/areas/", "rango": 3},
+    "articulos": {"tipo": "articulo", "prefijo": "/articles/", "rango": 4},
+}
+CAMPOS_TIPO = {
+    "servicio": [],
+    "proyecto": [],
+    "ciudad": ["nombre", "condado", "region"],
+    "articulo": ["fecha_publicacion"],
+}
+CAMPOS_BASE = ["id", "tipo", "slug", "estado", "indexable", "fecha_modificacion", "seo", "secciones", "orden"]
+RE_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+RE_FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+RUTAS_FIJAS = {"/": "inicio", "/get-an-estimate": "estimado", "/thank-you": "gracias",
+               "/privacy-policy": "privacidad", "/terms-and-conditions": "terminos"}
+
+
+class Informe:
+    def __init__(self):
+        self.errores = []
+        self.avisos = []
+
+    def error(self, origen, msg):
+        self.errores.append(f"{origen}: {msg}")
+
+    def aviso(self, origen, msg):
+        self.avisos.append(f"{origen}: {msg}")
+
+
+def _leer_json(ruta):
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def cargar_registros(carpeta, informe):
+    """Lee todos los JSON de las colecciones. Devuelve lista de (origen, registro)."""
+    registros = []
+    for nombre, meta in COLECCIONES.items():
+        dirc = os.path.join(carpeta, nombre)
+        if not os.path.isdir(dirc):
+            continue
+        for archivo in sorted(os.listdir(dirc)):
+            if not archivo.endswith(".json"):
+                continue
+            origen = f"{nombre}/{archivo}"
+            try:
+                registros.append((origen, _leer_json(os.path.join(dirc, archivo))))
+            except ValueError as ex:
+                informe.error(origen, f"JSON no válido ({ex})")
+    return registros
+
+
+def ruta_de(rec):
+    if rec.get("ruta"):
+        return rec["ruta"]
+    return COLECCIONES[next(k for k, v in COLECCIONES.items() if v["tipo"] == rec["tipo"])]["prefijo"] + rec.get("slug", "")
+
+
+def _campos_obligatorios(rec):
+    return CAMPOS_BASE + CAMPOS_TIPO.get(rec.get("tipo"), [])
+
+
+def validar_registro(origen, rec, informe, carpeta_fotos):
+    """Valida un registro individual. Devuelve True si puede publicarse."""
+    if not isinstance(rec, dict):
+        informe.error(origen, "el registro no es un objeto JSON")
+        return False
+    for campo in ["id", "tipo", "slug", "estado"]:
+        if not rec.get(campo):
+            informe.error(origen, f"falta el campo obligatorio '{campo}'")
+            return False
+    if rec["estado"] not in ESTADOS:
+        informe.error(origen, f"estado no válido '{rec['estado']}'")
+        return False
+    if not RE_SLUG.match(rec["slug"]):
+        informe.error(origen, f"slug no válido '{rec['slug']}' (usa minúsculas, números y guiones)")
+        return False
+    completo = rec["estado"] != "draft"
+    if completo:
+        faltan = [c for c in _campos_obligatorios(rec) if c not in rec or rec[c] in (None, "", [], {})]
+        if faltan:
+            informe.error(origen, f"registro incompleto, faltan: {', '.join(faltan)}")
+            return False
+    if rec.get("fecha_modificacion") and not RE_FECHA.match(str(rec["fecha_modificacion"])):
+        informe.error(origen, "fecha_modificacion debe tener formato AAAA-MM-DD")
+        return False
+    if completo:
+        if not isinstance(rec["secciones"], list) or not rec["secciones"]:
+            informe.error(origen, "secciones debe ser una lista no vacía")
+            return False
+        for i, s in enumerate(rec["secciones"]):
+            tipo = s.get("tipo") if isinstance(s, dict) else None
+            if tipo not in BLOQUES:
+                informe.error(origen, f"sección {i + 1}: tipo desconocido '{tipo}'")
+                return False
+            faltan = [c for c in CAMPOS_SECCION.get(tipo, []) if c not in s]
+            if faltan:
+                informe.error(origen, f"sección {i + 1} ({tipo}): faltan campos {', '.join(faltan)}")
+                return False
+            for img in ([s["imagen"]] if "imagen" in s else []) + list(s.get("imagenes", [])):
+                if not os.path.isfile(os.path.join(carpeta_fotos, img["archivo"])):
+                    informe.error(origen, f"imagen inexistente en fotos/: {img['archivo']}")
+                    return False
+        if not isinstance(rec["indexable"], bool):
+            informe.error(origen, "indexable debe ser true o false")
+            return False
+    # Datos pendientes de verificar: aviso, no bloquea.
+    for dato, info in (rec.get("verificacion") or {}).items():
+        if info.get("estado") != "confirmada":
+            informe.aviso(origen, f"dato sin verificar: {dato} ({info.get('nota', 'pendiente')})")
+    return True
+
+
+def validar_testimonios(ruta_resenas, informe):
+    """Valida reseñas y calificación. Las no verificadas se conservan pero no se muestran."""
+    try:
+        datos = _leer_json(ruta_resenas)
+    except (OSError, ValueError) as ex:
+        informe.error("resenas.json", f"no se puede leer ({ex})")
+        return
+    cal = datos.get("calificacion", {})
+    if cal.get("estado_verificacion") not in ESTADOS_VERIFICACION:
+        informe.error("resenas.json", "calificacion.estado_verificacion no válido")
+    if cal.get("estado_verificacion") == ESTADO_VERIFICADA and not cal.get("fecha_verificacion"):
+        informe.error("resenas.json", "calificación verificada sin fecha_verificacion")
+    ids = set()
+    for t in datos.get("testimonios", []):
+        tid = t.get("id", "(sin id)")
+        if tid in ids:
+            informe.error("resenas.json", f"id de testimonio duplicado: {tid}")
+        ids.add(tid)
+        faltan = [c for c in ["id", "nombre", "texto", "fuente", "estado_verificacion"] if not t.get(c)]
+        if faltan:
+            informe.error("resenas.json", f"testimonio {tid}: faltan {', '.join(faltan)}")
+        if t.get("estado_verificacion") not in ESTADOS_VERIFICACION:
+            informe.error("resenas.json", f"testimonio {tid}: estado_verificacion no válido")
+        if t.get("estado_verificacion") == ESTADO_VERIFICADA and not t.get("fecha_verificacion"):
+            informe.error("resenas.json", f"testimonio {tid} verificado sin fecha_verificacion")
+        if t.get("estado_verificacion") != ESTADO_VERIFICADA:
+            informe.aviso("resenas.json", f"testimonio {tid} no verificado: oculto hasta verificarse")
+    if cal.get("estado_verificacion") != ESTADO_VERIFICADA:
+        informe.aviso("resenas.json", "calificación no verificada: oculta")
+
+
+def construir_indice(carpeta, informe, carpeta_fotos, rutas_fijas=RUTAS_FIJAS):
+    """Valida todos los registros y devuelve los publicables.
+
+    Devuelve (publicables, todos_por_id). publicables es una lista de registros con estado published,
+    ya normalizados (con 'ruta', 'h1' y 'resumen'), en el orden de colección.
+    """
+    registros = cargar_registros(carpeta, informe)
+    validos = []
+    ids, slugs, rutas = {}, {}, dict(rutas_fijas)
+    for origen, rec in registros:
+        if not validar_registro(origen, rec, informe, carpeta_fotos):
+            continue
+        if rec.get("id") in ids:
+            informe.error(origen, f"id duplicado '{rec['id']}' (también en {ids[rec['id']]})")
+            continue
+        clave_slug = (rec["tipo"], rec["slug"])
+        if clave_slug in slugs:
+            informe.error(origen, f"slug duplicado '{rec['slug']}' para {rec['tipo']} (también en {slugs[clave_slug]})")
+            continue
+        ruta = ruta_de(rec)
+        if ruta in rutas and rec["estado"] != "draft":
+            informe.error(origen, f"URL duplicada {ruta} (también en {rutas[ruta]})")
+            continue
+        ids[rec["id"]] = origen
+        slugs[clave_slug] = origen
+        if rec["estado"] != "draft":
+            rutas[ruta] = origen
+        rec["_origen"] = origen
+        rec["_ruta"] = ruta
+        validos.append(rec)
+
+    publicables = []
+    for rec in validos:
+        if rec["estado"] != "published":
+            continue
+        rec["ruta"] = rec["_ruta"]
+        rec["h1"] = _h1(rec)
+        rec["resumen"] = rec["seo"]["description"]
+        publicables.append(rec)
+    revisar_duplicados(publicables, informe)
+    por_id = {r["id"]: r for r in validos}
+    # Integridad de referencias: relacionados deben existir; si no están publicados, aviso.
+    for rec in validos:
+        for s in rec.get("secciones", []):
+            if s.get("tipo") == "relacionados":
+                for ref in s.get("ids", []):
+                    if ref not in por_id:
+                        informe.error(rec["_origen"], f"referencia inexistente: {ref}")
+                    elif por_id[ref]["estado"] != "published":
+                        informe.aviso(rec["_origen"], f"referencia a contenido no publicado: {ref}")
+    return publicables, por_id
+
+
+def _textos_de(rec):
+    """Textos propios de una página (párrafos, respuestas de FAQ) para detectar repetición."""
+    textos = []
+    for sec in rec.get("secciones", []):
+        if sec.get("tipo") in ("texto_imagen", "texto"):
+            textos += [p["texto"] if isinstance(p, dict) else p for p in sec.get("parrafos", [])]
+        if sec.get("tipo") == "faqs":
+            textos += [i["respuesta"] for i in sec.get("items", [])]
+    return [t.strip() for t in textos if len(t.strip()) >= 80]
+
+
+def revisar_duplicados(publicables, informe, umbral_parrafos=2):
+    """Detecta contenido repetido entre páginas publicadas.
+
+    - Título SEO repetido: error (bloquea).
+    - Descripción repetida: aviso.
+    - Párrafo idéntico (80+ caracteres) en varias páginas: aviso con el número de páginas.
+    - Página con menos de `umbral_parrafos` textos propios: aviso de contenido delgado.
+    """
+    titulos, descripciones = {}, {}
+    parrafos = {}
+    for rec in publicables:
+        origen = rec["_origen"]
+        titulos.setdefault(rec["seo"]["title"], []).append(origen)
+        descripciones.setdefault(rec["seo"]["description"], []).append(origen)
+        propios = _textos_de(rec)
+        for t in set(propios):
+            parrafos.setdefault(t, []).append(origen)
+        if len(set(propios)) < umbral_parrafos:
+            informe.aviso(origen, f"contenido delgado: {len(set(propios))} texto(s) propio(s)")
+    for titulo, origenes in titulos.items():
+        if len(origenes) > 1:
+            informe.error(origenes[0], f"título SEO duplicado en {len(origenes)} páginas: {titulo!r}")
+    for desc, origenes in descripciones.items():
+        if len(origenes) > 1:
+            informe.aviso(origenes[0], f"descripción repetida en {len(origenes)} páginas")
+    repetidos = {t: o for t, o in parrafos.items() if len(o) > 1}
+    if repetidos:
+        informe.aviso("contenido", f"{len(repetidos)} párrafo(s) repetido(s) entre páginas")
+    return len(repetidos)
+
+
+def _h1(rec):
+    for s in rec.get("secciones", []):
+        if s.get("tipo") in ("hero", "cabecera"):
+            return s["titulo"]
+    return rec["seo"]["title"]

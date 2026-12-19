@@ -30,6 +30,9 @@ jobs:
             exit 1
           fi
 
+      - name: Pruebas unitarias de contenido (estados, referencias, duplicados, reseñas, ficticios)
+        run: python3 -m unittest discover -s pruebas -p "test_*.py"
+
       - name: Validación estructural (enlaces, canonical, sitemap, JSON-LD, títulos, H1, imágenes)
         run: python3 pruebas/validar.py docs
 

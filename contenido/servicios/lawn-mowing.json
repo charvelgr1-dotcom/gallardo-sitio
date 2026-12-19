@@ -1,0 +1,104 @@
+{
+  "id": "srv-lawn-mowing",
+  "tipo": "servicio",
+  "slug": "lawn-mowing",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "seo": {
+    "title": "Lawn Mowing in Chester County, PA & New Castle County, DE · Gallardo",
+    "description": "Choose weekly, biweekly or one-time mowing with trimming and edging. Request an estimate for your lawn in Chester County, PA or New Castle County, DE."
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "lawn-mowing",
+      "titulo": "Lawn Mowing in Chester County, PA and New Castle County, DE",
+      "subtitulo": "Keeping your lawn healthy and beautifully manicured throughout the year."
+    },
+    {
+      "tipo": "beneficios",
+      "eyebrow": "Benefits",
+      "titulo": "Why choose our lawn mowing service",
+      "items": [
+        {
+          "titulo": "Precise mowing and trimming",
+          "texto": "We deliver clean cuts and detailed trimming to keep your lawn looking sharp and well-maintained.",
+          "icono": "pasto"
+        },
+        {
+          "titulo": "Flexible scheduling",
+          "texto": "Choose weekly, biweekly, or one-time services to fit your schedule and lawn care needs.",
+          "icono": "cal"
+        },
+        {
+          "titulo": "Dedicated local experts",
+          "texto": "Our team is committed to serving the community with reliable and high-quality lawn care.",
+          "icono": "casa"
+        },
+        {
+          "titulo": "Healthy lawn maintenance",
+          "texto": "Regular mowing promotes a healthy, lush lawn that enhances your home's curb appeal.",
+          "icono": "hoja"
+        }
+      ]
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s alt",
+      "orden": "imagen-izq",
+      "imagen": {
+        "archivo": "podadora-equipo-800.webp",
+        "alt": "Gallardo Landscaping mowing with a zero-turn mower",
+        "ancho": 800,
+        "alto": 800,
+        "loading": "lazy"
+      },
+      "eyebrow": "Mowing plans",
+      "titulo": "A beautiful lawn, without the hassle",
+      "parrafos": [
+        {
+          "clase": "lead",
+          "texto": "Gallardo offers weekly, biweekly, and full-season mowing packages with dependable service from a trusted family-owned team."
+        }
+      ],
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/",
+        "clase": "btn v"
+      }
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently asked questions about our lawn mowing service",
+      "items": [
+        {
+          "pregunta": "How often should I have my lawn mowed in the summer?",
+          "respuesta": "During peak growing seasons, weekly mowing helps keep your lawn neat and healthy."
+        },
+        {
+          "pregunta": "Do you provide edging and trimming along sidewalks and flower beds?",
+          "respuesta": "Yes, our service includes edging and trimming to give your yard a polished look."
+        },
+        {
+          "pregunta": "Can I schedule a one-time mowing service?",
+          "respuesta": "Absolutely. We offer flexible scheduling options including one-time services for special occasions or yard refreshes."
+        },
+        {
+          "pregunta": "Are your lawn mowers safe for my children and pets?",
+          "respuesta": "Yes, we use well-maintained equipment designed with safety in mind for all clients."
+        },
+        {
+          "pregunta": "What areas do you serve for lawn mowing?",
+          "respuesta": "We serve Chester County, PA and New Castle County, DE, including Wilmington, Newark, Bear and Newport in Delaware."
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Get your lawn on our schedule",
+      "texto": "Tell us about your yard and we'll send you a clear, upfront quote."
+    }
+  ],
+  "orden": 2
+}

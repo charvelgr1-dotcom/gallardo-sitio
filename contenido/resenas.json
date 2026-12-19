@@ -1,0 +1,43 @@
+{
+  "calificacion": {
+    "valor": 4.9,
+    "total": 67,
+    "fuente": "Google",
+    "estado_verificacion": "no_verificada",
+    "fecha_verificacion": null,
+    "nota": "Cifra heredada del sitio anterior. Confirmar con Google Business Profile."
+  },
+  "destino_google": {
+    "url": "https://maps.google.com/?cid=1721833662391659041",
+    "confirmado": false
+  },
+  "testimonios": [
+    {
+      "id": "tst-kate-becker",
+      "nombre": "Kate Becker",
+      "estrellas": 5,
+      "fuente": "Google",
+      "texto": "Gallardo stepped up after our previous lawn care service disappeared without explanation. Since finding Gallardo, they've been punctual each week with fantastic service. Also, if there are delays in their schedule due to weather, communication is clear and timely. It's just a bonus that they are were comparable to the previous price we had been paying. We would recommend them to any homeowner in the New Castle County area.",
+      "estado_verificacion": "no_verificada",
+      "fecha_verificacion": null
+    },
+    {
+      "id": "tst-joe-dirt",
+      "nombre": "Joe Dirt",
+      "estrellas": 5,
+      "fuente": "Google",
+      "texto": "Had a rather large job of trimming hedges and trimming bushes. The guys showed up early and did a wonderful job! Cleaned up after themselves and removed all of the brush and branches. Highly recommend!!",
+      "estado_verificacion": "no_verificada",
+      "fecha_verificacion": null
+    },
+    {
+      "id": "tst-kimberly-basilio-ginsberg",
+      "nombre": "Kimberly Basilio Ginsberg",
+      "estrellas": 5,
+      "fuente": "Google",
+      "texto": "I highly recommend Gallardo Landscaping. We needed our mulch done within a week. He and his team did and FANTASTIC job. He went above and beyond. He even mulched areas that needed it because he had extra mulch. In addition, his quote was half of what other companies quoted us. You will not be disappointed!",
+      "estado_verificacion": "no_verificada",
+      "fecha_verificacion": null
+    }
+  ]
+}

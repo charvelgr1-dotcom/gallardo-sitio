@@ -1,4 +1,4 @@
-"""Ajustes técnicos del generador. Los datos del negocio viven en negocio.py."""
+"""Ajustes técnicos del generador. Los datos del negocio viven en contenido/."""
 import os
 import re
 

@@ -1,0 +1,95 @@
+{
+  "nombre": "Gallardo Landscaping LLC",
+  "sitio": "https://www.gallardolandscape.com",
+  "telefono": {
+    "internacional": "+14847536742",
+    "visible": "(484) 753-6742"
+  },
+  "correo": "gallardoserviceL@gmail.com",
+  "direccion": {
+    "calle": "254 Waterway Road",
+    "ciudad": "Oxford",
+    "estado": "PA",
+    "codigo_postal": "19363",
+    "pais": "US"
+  },
+  "enlaces": {
+    "formulario": "https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping",
+    "formulario_origen": "https://gallardo-crewday.netlify.app",
+    "cliente": "https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login",
+    "facebook": "https://www.facebook.com/Gallardoservice/",
+    "google_maps": "https://maps.google.com/?cid=1721833662391659041"
+  },
+  "menu": [
+    {
+      "etiqueta": "Lawn Mowing",
+      "ruta": "/lawn-mowing"
+    },
+    {
+      "etiqueta": "Landscaping",
+      "ruta": "/landscaping"
+    },
+    {
+      "etiqueta": "Property Cleanup",
+      "ruta": "/property-cleanup"
+    },
+    {
+      "etiqueta": "Fence Solutions",
+      "ruta": "/fence-solution"
+    },
+    {
+      "etiqueta": "Our Work",
+      "ruta": "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting"
+    }
+  ],
+  "horarios": [
+    {
+      "dia": "Monday",
+      "horas": "7:00 AM – 6:30 PM"
+    },
+    {
+      "dia": "Tuesday",
+      "horas": "7:00 AM – 6:30 PM"
+    },
+    {
+      "dia": "Wednesday",
+      "horas": "7:00 AM – 6:30 PM"
+    },
+    {
+      "dia": "Thursday",
+      "horas": "7:00 AM – 6:30 PM"
+    },
+    {
+      "dia": "Friday",
+      "horas": "6:30 AM – 7:00 PM"
+    },
+    {
+      "dia": "Saturday",
+      "horas": "8:00 AM – 1:00 PM"
+    },
+    {
+      "dia": "Sunday",
+      "horas": "Closed"
+    }
+  ],
+  "verificacion": {
+    "direccion": {
+      "estado": "confirmada",
+      "fuente": "Indicado por el dueño (Fase 1.1)",
+      "fecha": "2026-12-18"
+    },
+    "correo": {
+      "estado": "confirmado_temporalmente",
+      "fuente": "Indicado por el dueño (Fase 1.1)",
+      "fecha": "2026-12-18"
+    },
+    "telefono": {
+      "estado": "pendiente",
+      "nota": "En uso en el sitio actual; falta fuente de verificación."
+    },
+    "horarios": {
+      "estado": "pendiente",
+      "nota": "Confirmar con el dueño antes de publicar."
+    }
+  }
+}

@@ -1,9 +1,23 @@
 """Componentes HTML reutilizables: cabecera, hero, tarjetas, FAQ, reseñas, llamadas a la acción."""
-import html, json
-from .config import IMG
+import html, json, os
+from .config import IMG, RAIZ
 from .negocio import *
 
 e = html.escape
+
+with open(os.path.join(RAIZ, "contenido", "recursos.json"), encoding="utf-8") as _f:
+    MASCOTA_DIM = {k: tuple(v) for k, v in json.load(_f)["mascotas"].items()}
+
+ESTADO_VERIFICADA = "verificada"
+
+def calificacion_visible():
+    """La calificación solo se muestra si está verificada (regla: no publicar cifras no verificadas)."""
+    return CALIFICACION.get("estado_verificacion") == ESTADO_VERIFICADA
+
+def testimonios_visibles():
+    with open(os.path.join(RAIZ, "contenido", "resenas.json"), encoding="utf-8") as f:
+        todos = json.load(f)["testimonios"]
+    return [(t["nombre"], t["texto"]) for t in todos if t.get("estado_verificacion") == ESTADO_VERIFICADA]
 
 def ic(nombre):
     p = {"cal": "M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z",
@@ -19,11 +33,17 @@ def ic(nombre):
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
 def resenas(titulo="What our clients are saying"):
-    tarjetas = "".join(f'<div class="card rev"><div class="st">★★★★★</div><p>“{e(t)}”</p><div class="who">{e(n)}<small>Google review</small></div></div>' for n, t in RESENAS)
+    """Bloque de reseñas. Vacío mientras no haya reseñas verificadas: nada no verificado llega a la página."""
+    visibles = testimonios_visibles()
+    if not visibles:
+        return ""
+    tarjetas = "".join(f'<div class="card rev"><div class="st">★★★★★</div><p>“{e(t)}”</p><div class="who">{e(n)}<small>Google review</small></div></div>' for n, t in visibles)
+    cal = (f'<p class="lead">Rated {e(str(CALIFICACION["valor"]))} out of 5 from {CALIFICACION["total"]} reviews on Google.</p>' if calificacion_visible() else "")
+    enlace = (f'<p class="center" style="margin-top:26px"><a href="{e(DESTINO_GOOGLE["url"])}" rel="noopener">See all reviews on Google</a></p>' if DESTINO_GOOGLE.get("confirmado") else "")
     return f"""<section class="s alt"><div class="wrap">
-  <div class="center"><span class="eyebrow">Reviews</span><h2>{e(titulo)}</h2><p class="lead">Rated 4.9 out of 5 from 67 reviews on Google.</p></div>
+  <div class="center"><span class="eyebrow">Reviews</span><h2>{e(titulo)}</h2>{cal}</div>
   <div class="grid g3" style="margin-top:34px">{tarjetas}</div>
-  <p class="center" style="margin-top:26px"><a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">See all reviews on Google</a></p>
+  {enlace}
 </div></section>"""
 
 def faqs(lista, titulo="Frequently asked questions", sub=""):
@@ -37,16 +57,17 @@ def cta(titulo, texto, boton="Get an Estimate"):
     return f"""<section class="s"><div class="wrap"><div class="cta"><h2>{e(titulo)}</h2><p>{e(texto)}</p>
   <a class="btn" href="/get-an-estimate/">{e(boton)}</a> <a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div></section>"""
 
-MASCOTA_DIM = {"home": (640, 604), "lawn-care": (640, 703), "lawn-mowing": (640, 538), "landscaping": (640, 525),
-               "hardscaping": (640, 543), "fence-solutions": (640, 582), "snow-removal": (640, 703), "property-cleanup": (640, 490)}
 
 def mascota_attrs(m, ancho):
     w, h = MASCOTA_DIM[m]
     return f'width="{ancho}" height="{round(ancho * h / w)}"'
 
-def hero(mascota, titulo, sub, chip=True):
+def hero(mascota, titulo, sub, chip=None):
+    if chip is None:
+        chip = calificacion_visible()
+    chip_html = f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>' if chip else ""
     return f"""<section class="hero"><div class="wrap"><div>
-  {'<span class="chip"><b>★ 4.9</b> 67 Google reviews</span>' if chip else ''}
+  {chip_html}
   <h1>{e(titulo)}</h1><p class="sub">{e(sub)}</p>
   <div class="acc"><a class="btn" href="/get-an-estimate/">Get an Estimate</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>
   <img class="masc" src="{IMG}mascota-{mascota}-480.webp" srcset="{IMG}mascota-{mascota}-480.webp 480w, {IMG}mascota-{mascota}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(mascota, 420)}>

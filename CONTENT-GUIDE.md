@@ -1,0 +1,156 @@
+# Guía de contenido
+
+Cómo agregar o cambiar servicios, ciudades, proyectos, artículos y reseñas **sin escribir Python**. Solo se editan archivos JSON dentro de `contenido/` y se corre el generador.
+
+## Antes de empezar
+
+1. Copia un archivo existente de la misma carpeta y cámbialo. Es más seguro que escribirlo desde cero.
+2. Usa un editor que valide JSON (VS Code lo hace). Una coma de más rompe el build.
+3. Después de cambiar algo, corre:
+   ```
+   python3 build.py            # genera docs/ (lo que se publica)
+   python3 build.py vista      # genera vista-previa/ (para revisar en local, sin publicar)
+   python3 pruebas/validar.py docs
+   ```
+4. Si el build termina con `ERROR:`, no se escribió nada. Corrige el archivo que indica el mensaje y repite.
+5. Los `AVISO:` no bloquean, pero indican datos pendientes o contenido débil.
+
+## Campos comunes de todo registro
+
+```json
+{
+  "id": "srv-ejemplo",
+  "tipo": "servicio",
+  "slug": "ejemplo",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "orden": 5,
+  "seo": {
+    "title": "Título de la página | Gallardo Landscaping LLC",
+    "description": "Descripción de 150 a 160 caracteres aproximadamente."
+  },
+  "secciones": []
+}
+```
+
+| Campo | Qué es | Reglas |
+|---|---|---|
+| `id` | Identificador estable | Único en todo el contenido. No se reutiliza aunque se borre la página. |
+| `tipo` | Tipo de registro | `servicio`, `proyecto`, `ciudad` o `articulo`. Debe coincidir con la carpeta. |
+| `slug` | Parte final de la URL | Solo minúsculas, números y guiones. Único dentro del tipo. **No cambiar** en una página publicada: rompe enlaces. |
+| `estado` | Publicación | Ver tabla de estados abajo. |
+| `indexable` | ¿Lo puede indexar Google? | `true` o `false`. Solo `true` entra al sitemap. |
+| `fecha_modificacion` | Última modificación real | Formato `AAAA-MM-DD`. Actualízala cuando cambies el contenido. |
+| `orden` | Posición en listados | Número. Menor aparece primero. |
+| `seo.title` | Título de la pestaña y de Google | Debe ser único en el sitio. |
+| `seo.description` | Descripción para Google | Debe ser única en el sitio. |
+| `secciones` | Bloques de la página | Ver catálogo de secciones abajo. |
+
+### Estados
+
+| Estado | Qué pasa |
+|---|---|
+| `draft` | Borrador. No se publica. Solo necesita `id`, `tipo`, `slug` y `estado`. |
+| `pending_review` | Listo para revisar. Debe estar completo, pero no se publica. |
+| `approved` | Aprobado. Debe estar completo, pero no se publica todavía. |
+| `published` | **Se publica.** Debe estar completo. |
+| `archived` | Retirado. No se publica. |
+
+Para publicar: deja el registro en `published`, revisa que `indexable` sea lo que quieres y corre el build.
+
+## Agregar un servicio
+
+1. Copia `contenido/servicios/lawn-mowing.json` a `contenido/servicios/nuevo-servicio.json`.
+2. Cambia `id`, `slug`, `seo`, `fecha_modificacion` y `orden`.
+3. Cambia las secciones. El primer bloque suele ser `hero`, con la mascota del servicio. Las mascotas válidas están en `contenido/recursos.json`, en `mascotas`.
+4. Corre el build y revisa `vista-previa/nuevo-servicio/index.html`.
+
+## Agregar una ciudad o zona de cobertura
+
+Copia un registro de `contenido/ciudades/` (si ya hay uno) o usa la estructura de servicio con estos campos adicionales:
+
+```json
+{
+  "tipo": "ciudad",
+  "nombre": "West Chester",
+  "condado": "Chester County",
+  "region": "PA"
+}
+```
+
+- `region` es `PA` o `DE`.
+- Regla de contenido: cada ciudad necesita texto propio, escrito para esa zona. El build avisa si hay párrafos repetidos entre páginas o si una página tiene menos de dos textos propios. No publiques decenas de ciudades con el mismo texto cambiando solo el nombre: `SEO-RULES.md` lo prohíbe.
+- No agregues zonas donde el negocio no trabaja. Las ciudades se generan en `/areas/<slug>/`.
+
+## Agregar un proyecto (vitrina de trabajo)
+
+Copia `contenido/proyectos/landenberg-weekly-mowing.json`. Antes de publicar:
+
+- Solo usa fotos que tengan autorización de publicación. Las fotos van en `fotos/`; el build rechaza una imagen que no exista.
+- No pongas nombre, dirección exacta, teléfono ni correo del cliente.
+- Escribe texto propio sobre el trabajo. Un proyecto con un solo párrafo genera un aviso de contenido delgado.
+
+## Agregar un artículo
+
+Usa `tipo: "articulo"` y agrega `fecha_publicacion` en formato `AAAA-MM-DD`. Los artículos van a `/articles/<slug>/`.
+
+## Agregar o cambiar reseñas
+
+Todas las reseñas viven en `contenido/resenas.json`.
+
+Una reseña o la calificación **solo aparece en el sitio cuando está verificada**. Para verificarla:
+
+1. Confirma la reseña en Google Business Profile o donde se publicó.
+2. Cambia su `estado_verificacion` a `"verificada"`.
+3. Escribe la fecha de verificación en `fecha_verificacion`, formato `AAAA-MM-DD`.
+
+Sin esos dos pasos, el texto se conserva pero queda oculto. El build muestra un aviso por cada reseña oculta.
+
+El enlace "See all reviews on Google" solo se muestra cuando `destino_google.confirmado` es `true`. Confírmalo solo cuando la URL en `destino_google.url` haya sido verificada.
+
+Nunca inventes reseñas, calificaciones ni estadísticas. El sitio no debe mostrar nada que no se pueda comprobar.
+
+## Catálogo de secciones
+
+Cada sección es un objeto con `"tipo"`. Los campos obligatorios están marcados con *.
+
+| Tipo | Campos | Uso |
+|---|---|---|
+| `hero` | *`mascota`, *`titulo`, *`subtitulo` | Encabezado grande con mascota |
+| `cabecera` | *`eyebrow`, *`titulo`, `eyebrow_color` | Encabezado simple de proyecto o artículo |
+| `beneficios` | *`eyebrow`, *`titulo`, *`items` (cada uno con `titulo`, `texto`, `icono`) | Lista de beneficios con iconos. Copia los iconos de un servicio existente. |
+| `texto_imagen` | *`imagen`, *`eyebrow`, *`titulo`, `parrafos` (lista de `{"texto": ...}`), `lista`, `boton`, `orden` | Texto con imagen a un lado |
+| `galeria` | *`imagenes`, *`columnas` | Cuadrícula de imágenes |
+| `imagen_ancha` | *`imagen` | Imagen a todo el ancho |
+| `tres_tarjetas` | *`tarjetas` (cada una con `titulo` y `parrafo` o `lista`) | Tres tarjetas de resumen |
+| `faqs` | *`titulo`, *`items` (cada uno con `pregunta`, `respuesta`), `subtitulo` | Preguntas frecuentes |
+| `cta` | *`titulo`, *`texto` | Llamado a la acción al final |
+| `resenas` | (ninguno) | Muestra solo reseñas verificadas |
+| `relacionados` | *`titulo`, *`ids` | Tarjetas de otras páginas. Los `ids` deben existir y estar publicados. |
+| `texto` | *`parrafos` | Bloque de texto simple |
+
+Cada imagen usa esta forma:
+
+```json
+{ "archivo": "cerca-madera.webp", "alt": "Cerca de madera instalada en un patio", "loading": "lazy" }
+```
+
+El archivo debe existir en `fotos/`. El texto `alt` describe la imagen para personas que usan lectores de pantalla y para Google.
+
+## Errores frecuentes
+
+| Mensaje | Qué hacer |
+|---|---|
+| `falta el campo obligatorio 'slug'` | Agrega el campo al registro. |
+| `título SEO duplicado` | Cambia `seo.title` para que sea único. |
+| `slug duplicado` | Cambia el `slug` o revisa si el registro está copiado. |
+| `referencia inexistente` en `relacionados` | Corrige el `id` o publica ese registro. |
+| `imagen inexistente en fotos/` | Revisa el nombre exacto del archivo. |
+| `faltan campos` en una sección | Agrega los campos de la tabla de secciones. |
+| `contenido delgado` | Escribe más texto propio para esa página. |
+| `dato sin verificar` | Confirma el dato con el dueño antes de publicar. |
+
+## Integración futura con CrewDay
+
+El formato de intercambio está diseñado en `contenido/esquemas/crewday-intercambio.schema.json`. Hoy **no hay conexión**: los trabajos se agregan a mano con los pasos de arriba. Si en el futuro CrewDay envía trabajos aprobados, el registro debe cumplir ese esquema antes de entrar al sitio. Ningún dato privado de cliente debe pasar a `contenido/`.
