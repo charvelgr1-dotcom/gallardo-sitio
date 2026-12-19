@@ -1,0 +1,84 @@
+{
+  "_nota": "Catálogo interno de servicios y subservicios (Fase 3.4.2). No se publica tal cual: sirve para relacionar proyectos, servicios relacionados y enlaces. Solo incluye servicios y subservicios que el sitio ya anuncia públicamente (tarjetas de la portada y páginas de servicio). 'pagina' es el slug de la página publicada; null = todavía no existe página propia, y entonces no se genera ningún enlace hacia ella. Agregar subservicios nuevos solo con confirmación del propietario (CUESTIONARIO-SERVICIOS).",
+  "servicios": [
+    {
+      "id": "lawn-mowing",
+      "nombre": "Lawn Mowing",
+      "pagina": "lawn-mowing",
+      "fuente": "Página /lawn-mowing/ y tarjeta Lawn Maintenance de la portada",
+      "subservicios": [
+        {"id": "weekly-mowing", "nombre": "Weekly mowing"},
+        {"id": "biweekly-mowing", "nombre": "Biweekly mowing"},
+        {"id": "one-time-mowing", "nombre": "One-time mowing"}
+      ]
+    },
+    {
+      "id": "landscaping",
+      "nombre": "Landscaping",
+      "pagina": "landscaping",
+      "fuente": "Página /landscaping/ y tarjeta Landscaping de la portada",
+      "subservicios": [
+        {"id": "mulch", "nombre": "Mulch"},
+        {"id": "plantings", "nombre": "Plantings"},
+        {"id": "ground-cover", "nombre": "Ground cover"},
+        {"id": "garden-design", "nombre": "Garden design"}
+      ]
+    },
+    {
+      "id": "property-cleanup",
+      "nombre": "Property Cleanup",
+      "pagina": "property-cleanup",
+      "fuente": "Página /property-cleanup/",
+      "subservicios": [
+        {"id": "spring-cleanup", "nombre": "Spring cleanup"},
+        {"id": "fall-cleanup", "nombre": "Fall cleanup"},
+        {"id": "leaf-removal", "nombre": "Leaf removal"},
+        {"id": "brush-clearing", "nombre": "Brush clearing"}
+      ]
+    },
+    {
+      "id": "fence-solution",
+      "nombre": "Fence Installation & Repair",
+      "pagina": "fence-solution",
+      "fuente": "Página /fence-solution/ y tarjeta Fencing Solutions de la portada",
+      "subservicios": [
+        {"id": "wood-fence", "nombre": "Wood fence"},
+        {"id": "vinyl-fence", "nombre": "Vinyl fence"},
+        {"id": "chain-link-fence", "nombre": "Chain link fence"},
+        {"id": "split-rail-fence", "nombre": "Split rail fence"},
+        {"id": "fence-repair", "nombre": "Fence repair"}
+      ]
+    },
+    {
+      "id": "hardscaping",
+      "nombre": "Hardscaping",
+      "pagina": null,
+      "fuente": "Tarjeta Hardscaping de la portada (patios, pathways, retaining walls). Sin página propia todavía.",
+      "subservicios": [
+        {"id": "paver-patios", "nombre": "Paver patios"},
+        {"id": "walkways", "nombre": "Walkways"},
+        {"id": "retaining-walls", "nombre": "Retaining walls"}
+      ]
+    },
+    {
+      "id": "lawn-care",
+      "nombre": "Lawn Care",
+      "pagina": null,
+      "fuente": "Tarjeta Lawn Care de la portada (aeration and overseeding). Sin página propia todavía.",
+      "subservicios": [
+        {"id": "aeration", "nombre": "Aeration"},
+        {"id": "overseeding", "nombre": "Overseeding"}
+      ]
+    },
+    {
+      "id": "snow-removal",
+      "nombre": "Snow Removal",
+      "pagina": null,
+      "fuente": "Tarjeta Snow Removal de la portada (residential and commercial). Sin página propia todavía.",
+      "subservicios": [
+        {"id": "residential-snow-removal", "nombre": "Residential snow removal"},
+        {"id": "commercial-snow-removal", "nombre": "Commercial snow removal"}
+      ]
+    }
+  ]
+}

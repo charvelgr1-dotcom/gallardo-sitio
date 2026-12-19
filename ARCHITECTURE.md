@@ -29,7 +29,8 @@ sitio/                    Generador
   negocio.py              Carga negocio.json y resenas.json
   componentes.py          Piezas reutilizables: cabecera, pie, reseñas, FAQs, CTA
   bloques.py              Un renderizador por tipo de sección (hero, galeria, faqs...)
-  contenido.py            Validación, estados, referencias, duplicados e índice de rutas
+  contenido.py            Validación, estados, referencias, duplicados, índice de rutas y revisión de publicación
+  proyectos.py            Catálogo de servicios, zonas autorizadas y modelo de proyectos (Fase 3.4.2)
   plantilla.py            Envoltura HTML de cada página: SEO, Open Graph, JSON-LD, migas
   seo.py                  sitemap.xml y robots.txt
   salida.py               Escritura de los archivos finales
@@ -140,3 +141,15 @@ Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-inte
 - **Datos estructurados.** `sitio/esquema.py`: una sola entidad `HomeAndConstructionBusiness` con `@id` `https://www.gallardolandscape.com/#business` y `WebSite` (`#website`) en la portada; `Service` con `provider → #business` en cada servicio; `AboutPage` (`isPartOf → #website`); `BreadcrumbList` en las indexables. `openingHoursSpecification` sale de `horarios`; `sameAs`, de `perfiles` con `verificado` y `en_schema`. Sin `address`, `geo`, `aggregateRating`, `Review` ni precios.
 - **Fuentes.** Inter (variable) y Poppins 600/700 se sirven desde `sitio/recursos/fuentes/` (→ `/fuentes/`, licencia OFL incluida), con precarga de Inter y Poppins 700 y fuentes de respaldo con `size-adjust` para evitar saltos. Ya no se usa Google Fonts.
 - **Imágenes.** La mascota del encabezado lleva `fetchpriority="high"` y una variante de 400 px en `srcset`. Las galerías aceptan `srcset` explícito por imagen (`[[archivo, ancho], ...]`). La imagen ancha (`imagen_ancha`) usa `height:auto` para conservar su proporción.
+
+## Infraestructura de servicios y proyectos (Fase 3.4.2)
+
+- **Bloques de servicio** en `sitio/bloques.py`: `incluye`, `opciones`, `proceso`, `antes_despues`, `proyectos_relacionados`, `servicios_relacionados` y `zonas`. Reutilizan las tarjetas, las listas con palomita, las reseñas, las preguntas frecuentes y el CTA existentes. Todos son opcionales y devuelven `""` si no tienen contenido real.
+- **Contexto del sitio:** `datos.entradas` pasa a cada bloque el catálogo, las zonas, los registros publicados y la página actual (`ctx["_sitio"]`, `ctx["_actual"]`).
+- **`contenido/catalogo-servicios.json`:** servicios y subservicios que el sitio ya anuncia. `pagina: null` significa que no hay página propia, y entonces ningún bloque enlaza ese servicio. Al publicar la página y poner su slug, los enlaces aparecen solos.
+- **`contenido/zonas.json`:** condados y comunidades. Solo las `autorizada: true` se muestran o se usan en proyectos. No hay páginas por ciudad.
+- **`sitio/proyectos.py`:** valida el objeto `proyecto` (servicio, subservicio, ciudad autorizada, condado y estado derivados, fecha, permiso de publicación y fotos con `revisada_privacidad`) y rechaza campos privados (dirección, cliente, teléfono, precio, cuadrilla, camión, coordenadas, ids internos).
+- **`revisar_publicacion`** (en `sitio/contenido.py`) bloquea el build si un registro publicado tiene texto de relleno o un enlace interno a una página no publicada.
+- **URLs conservadas:** los proyectos siguen en `/project-showcases/<slug>/`. No se creó `/our-work/` ni ninguna redirección.
+- Sin conexión con CrewDay; el esquema de intercambio se alineó con el modelo (`contenido/esquemas/crewday-intercambio.schema.json`).
+- Pruebas: `pruebas/test_componentes_servicio.py` y la sección "Fase 3.4.2" de `pruebas/navegador/funcional.mjs`.

@@ -85,11 +85,52 @@ Copia un registro de `contenido/ciudades/` (si ya hay uno) o usa la estructura d
 
 ## Agregar un proyecto (vitrina de trabajo)
 
-Copia `contenido/proyectos/landenberg-weekly-mowing.json`. Antes de publicar:
+Los proyectos se publican en `/project-showcases/<slug>/` (la URL histórica del sitio; no se cambia). Copia `contenido/proyectos/landenberg-weekly-mowing.json`. Cada proyecto que no sea borrador lleva un objeto `proyecto` (Fase 3.4.2):
 
-- Solo usa fotos que tengan autorización de publicación. Las fotos van en `fotos/`; el build rechaza una imagen que no exista.
-- No pongas nombre, dirección exacta, teléfono ni correo del cliente.
+```json
+"proyecto": {
+  "servicio": "lawn-mowing",
+  "subservicio": "weekly-mowing",
+  "ciudad": "landenberg-pa",
+  "condado": "chester-county-pa",
+  "estado": "PA",
+  "fecha": "2026-11",
+  "descripcion": "Texto público del trabajo, sin datos del cliente.",
+  "fotos": [{"archivo": "foto.webp", "alt": "Descripción", "ancho": 1200, "alto": 900, "revisada_privacidad": true}],
+  "permiso_publicacion": {"otorgado": true, "fecha": "2026-12-19", "fuente": "Quién lo autorizó y cómo"},
+  "servicios_relacionados": []
+}
+```
+
+- `servicio` y `subservicio` salen de `contenido/catalogo-servicios.json`. Solo contiene lo que el sitio ya anuncia; para agregar algo nuevo hace falta confirmación del propietario.
+- `ciudad` es el id de una comunidad **autorizada** de `contenido/zonas.json`. Condado y estado se derivan de ella; si los escribes, deben coincidir.
+- `fecha`: mes (`AAAA-MM`) o día (`AAAA-MM-DD`).
+- `permiso_publicacion.otorgado` debe ser `true`, con fecha y fuente, o el build no publica el proyecto.
+- Cada foto necesita `revisada_privacidad: true`: sin placas, números de casa, caras ni buzones con nombre.
+- **Prohibido** (el build se detiene): dirección, código postal, coordenadas, cliente, teléfono, correo, precio, cuadrilla, camión, empleados, notas internas e identificadores de Jobber o CrewDay.
+- `servicios_relacionados` solo lleva servicios que **también se hicieron** en ese trabajo. Las páginas de esos servicios mostrarán el proyecto.
 - Escribe texto propio sobre el trabajo. Un proyecto con un solo párrafo genera un aviso de contenido delgado.
+
+Al publicar un proyecto, aparece solo en el bloque `proyectos_relacionados` de la página de su servicio. Su ciudad enlaza al proyecto en el bloque `zonas`.
+
+## Bloques de servicio (Fase 3.4.2)
+
+Todos son opcionales. Si un bloque no tiene contenido real, **no aparece**: no hay secciones vacías ni textos de relleno. El build rechaza textos como *lorem*, *TBD*, *coming soon*, *[City]*, `{{...}}`, "pendiente" o "por confirmar". También rechaza enlaces internos (`href` que empieza por `/`) a páginas que no estén publicadas.
+
+| Tipo | Campos | Qué muestra |
+|---|---|---|
+| `incluye` | *`titulo`, *`items` (textos, o `{titulo, texto}`), `eyebrow`, `subtitulo` | What's Included: lista con palomitas o tarjetas |
+| `opciones` | *`titulo`, *`items` (`{titulo, texto, lista}`) | Service Options: frecuencias, materiales o niveles |
+| `proceso` | *`titulo`, *`pasos` (`{titulo, texto}`) | How It Works: pasos numerados |
+| `antes_despues` | *`titulo`, *`pares` (`{antes, despues, pie}`), `etiquetas` | Before & After. Cada foto con `revisada_privacidad: true` |
+| `proyectos_relacionados` | *`titulo`, `servicio`, `ids`, `limite` (3) | Related Projects: proyectos publicados del servicio de la página |
+| `servicios_relacionados` | *`titulo`, *`servicios` (ids del catálogo) | Related Services: solo servicios con página publicada. Los futuros (hardscaping, lawn-care, snow-removal) aparecen solos cuando se publique su página y se ponga su `pagina` en el catálogo |
+| `resenas` | `servicio`, `titulo` | Customer Reviews: solo reseñas verificadas de ese servicio |
+| `zonas` | `titulo`, `texto`, `comunidades` (ids), `mostrar_comunidades` | Service Areas: condados y comunidades autorizadas. Sin direcciones y sin páginas por ciudad |
+| `faqs` | *`titulo`, *`items` | Frequently Asked Questions |
+| `cta` | *`titulo`, *`texto`, `boton` | Estimate CTA: siempre lleva a `/get-an-estimate/` |
+
+Orden sugerido en una página de servicio: `hero`, `incluye`, `opciones`, `proceso`, `antes_despues`, `proyectos_relacionados`, `resenas`, `zonas`, `faqs`, `servicios_relacionados`, `cta`. Solo agrega un bloque cuando el propietario haya confirmado su contenido (CUESTIONARIO-SERVICIOS).
 
 ## Agregar un artículo
 
@@ -131,7 +172,8 @@ Cada sección es un objeto con `"tipo"`. Los campos obligatorios están marcados
 | `faqs` | *`titulo`, *`items` (cada uno con `pregunta`, `respuesta`), `subtitulo` | Preguntas frecuentes |
 | `cta` | *`titulo`, *`texto` | Llamado a la acción al final |
 | `resenas` | (ninguno) | Muestra solo reseñas verificadas |
-| `relacionados` | *`titulo`, *`ids` | Tarjetas de otras páginas. Los `ids` deben existir y estar publicados. |
+| `relacionados` | *`titulo`, *`ids` | Tarjetas de otras páginas. Los `ids` deben existir; las no publicadas no se muestran y, si no queda ninguna, la sección desaparece. |
+| `incluye`, `opciones`, `proceso`, `antes_despues`, `proyectos_relacionados`, `servicios_relacionados`, `zonas` | Ver "Bloques de servicio" | Fase 3.4.2 |
 | `texto` | *`parrafos` | Bloque de texto simple |
 
 Cada imagen usa esta forma:
@@ -154,10 +196,15 @@ El archivo debe existir en `fotos/`. El texto `alt` describe la imagen para pers
 | `faltan campos` en una sección | Agrega los campos de la tabla de secciones. |
 | `contenido delgado` | Escribe más texto propio para esa página. |
 | `dato sin verificar` | Confirma el dato con el dueño antes de publicar. |
+| `texto de relleno no permitido` | Reemplaza el texto provisional por contenido real confirmado, o quita el bloque. |
+| `enlace interno a una página inexistente` | Enlaza solo páginas publicadas. Para servicios futuros usa `servicios_relacionados`. |
+| `campo privado no permitido en un proyecto` | Quita el campo. Los proyectos nunca guardan datos del cliente ni datos internos. |
+| `no está autorizada para publicarse` | La ciudad necesita `"autorizada": true` en `zonas.json`, con aprobación del propietario. |
+| `sin permiso de publicación` | Agrega `permiso_publicacion` con `otorgado: true`, fecha y fuente. |
 
 ## Integración futura con CrewDay
 
-El formato de intercambio está diseñado en `contenido/esquemas/crewday-intercambio.schema.json`. Hoy **no hay conexión**: los trabajos se agregan a mano con los pasos de arriba. Si en el futuro CrewDay envía trabajos aprobados, el registro debe cumplir ese esquema antes de entrar al sitio. Ningún dato privado de cliente debe pasar a `contenido/`.
+El formato de intercambio está diseñado en `contenido/esquemas/crewday-intercambio.schema.json`. En la Fase 3.4.2 se alineó con el objeto `proyecto`: servicio y subservicio del catálogo, ciudad autorizada, condado, permiso de publicación y revisión de privacidad por foto. Hoy **no hay conexión**: los trabajos se agregan a mano con los pasos de arriba. Si en el futuro CrewDay envía trabajos aprobados, el registro debe cumplir ese esquema antes de entrar al sitio. Ningún dato privado de cliente debe pasar a `contenido/`.
 
 ## Página About Us (`contenido/paginas/about-us.json`)
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://www.gallardolandscape.com/contenido/esquemas/crewday-intercambio.schema.json",
   "title": "Registro de trabajo terminado para el sitio público (intercambio futuro con CrewDay)",
-  "description": "DISEÑO, NO IMPLEMENTADO. Formato propuesto para que CrewDay entregue a este sitio un trabajo terminado y aprobado. No hay API, conexión ni importación automática en esta fase. No incluye datos privados de clientes: sin nombre del cliente, dirección exacta, teléfono ni correo.",
+  "description": "DISEÑO, NO IMPLEMENTADO. Formato propuesto para que CrewDay entregue a este sitio un trabajo terminado y aprobado. No hay API, conexión ni importación automática en esta fase. No incluye datos privados de clientes: sin nombre del cliente, dirección exacta, teléfono ni correo. Fase 3.4.2: alineado con el objeto 'proyecto' de contenido/proyectos (servicio y subservicio del catálogo, ciudad autorizada de zonas.json, condado, permiso de publicación y revisión de privacidad de cada foto).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,7 +13,8 @@
     "fotos_autorizadas",
     "descripcion_trabajo",
     "fecha_ejecucion",
-    "estado_aprobacion"
+    "estado_aprobacion",
+    "permiso_publicacion"
   ],
   "properties": {
     "id_proyecto": {
@@ -22,20 +23,30 @@
       "pattern": "^[A-Za-z0-9_-]{4,64}$"
     },
     "tipo_servicio": {
-      "description": "Servicio de Gallardo al que corresponde el trabajo.",
+      "description": "Id de servicio de contenido/catalogo-servicios.json.",
       "type": "string",
-      "enum": ["landscaping", "lawn-mowing", "property-cleanup", "fence-solution", "snow-removal"]
+      "enum": [
+        "lawn-mowing",
+        "landscaping",
+        "property-cleanup",
+        "fence-solution",
+        "hardscaping",
+        "lawn-care",
+        "snow-removal"
+      ]
     },
     "ciudad": {
-      "description": "Ciudad donde se hizo el trabajo, tal como aparece en contenido/ciudades.",
+      "description": "Id de una comunidad AUTORIZADA de contenido/zonas.json (por ejemplo, landenberg-pa). Nunca dirección ni código postal.",
       "type": "string",
-      "minLength": 2,
-      "maxLength": 80
+      "pattern": "^[a-z0-9-]{2,60}$"
     },
     "estado_region": {
       "description": "Código de estado de dos letras: PA (Pensilvania) o DE (Delaware).",
       "type": "string",
-      "enum": ["PA", "DE"]
+      "enum": [
+        "PA",
+        "DE"
+      ]
     },
     "fotos_autorizadas": {
       "description": "Solo fotos con autorización explícita de publicación. Las demás no pueden entrar al sitio.",
@@ -44,16 +55,50 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["archivo", "autorizada_por", "fecha_autorizacion", "alt"],
+        "required": [
+          "archivo",
+          "autorizada_por",
+          "fecha_autorizacion",
+          "alt",
+          "revisada_privacidad"
+        ],
         "properties": {
-          "archivo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*\\.(webp|jpg|png)$" },
+          "archivo": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*\\.(webp|jpg|png)$"
+          },
           "autorizada_por": {
             "description": "Quién autorizó la publicación (rol, no nombre del cliente).",
             "type": "string",
-            "enum": ["cliente", "dueno", "contrato"]
+            "enum": [
+              "cliente",
+              "dueno",
+              "contrato"
+            ]
           },
-          "fecha_autorizacion": { "type": "string", "format": "date" },
-          "alt": { "type": "string", "minLength": 5, "maxLength": 160 }
+          "fecha_autorizacion": {
+            "type": "string",
+            "format": "date"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 160
+          },
+          "revisada_privacidad": {
+            "description": "true solo después de revisar que no se ven placas, números de casa, caras ni buzones con nombre.",
+            "const": true
+          },
+          "momento": {
+            "description": "Para antes y después.",
+            "type": "string",
+            "enum": [
+              "antes",
+              "despues",
+              "durante",
+              "terminado"
+            ]
+          }
         }
       }
     },
@@ -64,14 +109,67 @@
       "maxLength": 1200
     },
     "fecha_ejecucion": {
-      "description": "Fecha en que se terminó el trabajo.",
+      "description": "Mes o fecha del trabajo (AAAA-MM o AAAA-MM-DD). En el sitio se muestra como mes.",
       "type": "string",
-      "format": "date"
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?$"
     },
     "estado_aprobacion": {
       "description": "Solo 'aprobado' puede convertirse en registro publicable; los demás estados no se publican.",
       "type": "string",
-      "enum": ["pendiente", "en_revision", "aprobado", "rechazado"]
+      "enum": [
+        "pendiente",
+        "en_revision",
+        "aprobado",
+        "rechazado"
+      ]
+    },
+    "subservicio": {
+      "description": "Id de subservicio del catálogo (opcional).",
+      "type": "string",
+      "pattern": "^[a-z0-9-]{2,60}$"
+    },
+    "condado": {
+      "description": "Id de condado de zonas.json; se valida contra la ciudad.",
+      "type": "string",
+      "enum": [
+        "chester-county-pa",
+        "new-castle-county-de"
+      ]
+    },
+    "servicios_relacionados": {
+      "description": "Otros servicios del catálogo que también se hicieron en este trabajo.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4
+    },
+    "permiso_publicacion": {
+      "description": "Permiso para publicar el proyecto (además del de cada foto).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "otorgado",
+        "fecha",
+        "fuente"
+      ],
+      "properties": {
+        "otorgado": {
+          "type": "boolean"
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date"
+        },
+        "fuente": {
+          "type": "string",
+          "enum": [
+            "cliente",
+            "dueno",
+            "contrato"
+          ]
+        }
+      }
     }
   }
 }

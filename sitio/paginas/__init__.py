@@ -9,7 +9,8 @@ from collections import OrderedDict
 
 from ..config import RAIZ
 from ..contenido import (Informe, construir_indice, validar_testimonios, validar_estadisticas,
-                         validar_reconocimientos, validar_portada_servicios)
+                         validar_reconocimientos, validar_portada_servicios, revisar_publicacion)
+from .. import proyectos
 from ..negocio import VERIFICACION
 from . import inicio, sistema, legal
 from .datos import entradas
@@ -26,7 +27,10 @@ def construir(carpeta=CONTENIDO):
     for dato, info in VERIFICACION.items():
         if info.get("estado") not in ("confirmada", "retirado"):  # "retirado": dato que se dejó de publicar a propósito
             informe.aviso("negocio.json", f"dato sin verificar: {dato} ({info.get('nota', info.get('estado'))})")
-    publicables, _ = construir_indice(carpeta, informe, FOTOS)
+    publicables, por_id = construir_indice(carpeta, informe, FOTOS)
+    # Fase 3.4.2: catálogo de servicios, zonas autorizadas y proyectos (privacidad y permiso de publicación).
+    catalogo, zonas = proyectos.validar(list(por_id.values()), carpeta, informe, FOTOS)
+    revisar_publicacion(publicables, informe)
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)
     validar_estadisticas(os.path.join(CONTENIDO, "estadisticas.json"), informe)
     validar_reconocimientos(os.path.join(CONTENIDO, "reconocimientos.json"), informe, FOTOS)
@@ -36,7 +40,7 @@ def construir(carpeta=CONTENIDO):
     for ruta, valor in inicio.PAGINAS.items():
         registro[ruta] = valor
         meta[ruta] = {"indexable": True, "nombre": None, "lastmod": None, "tipo": "estatica"}
-    for ruta, valor, m in entradas(publicables):
+    for ruta, valor, m in entradas(publicables, {"catalogo": catalogo, "zonas": zonas, "publicados": publicables}):
         registro[ruta] = valor
         meta[ruta] = m
     for modulo in (sistema, legal):

@@ -21,13 +21,16 @@ def _primera_imagen(o):
     return None
 
 
-def entradas(publicables):
-    """Devuelve [(ruta, (titulo, descripcion, cuerpo, activa), meta)] en orden de sitio."""
+def entradas(publicables, sitio=None):
+    """Devuelve [(ruta, (titulo, descripcion, cuerpo, activa), meta)] en orden de sitio.
+
+    sitio (Fase 3.4.2): catálogo, zonas y registros publicados, para los bloques de servicio y proyectos."""
     ctx = {r["id"]: r for r in publicables}
+    ctx["_sitio"] = sitio or {"catalogo": {}, "zonas": {"condados": {}, "comunidades": {}}, "publicados": publicables}
     ordenados = sorted(publicables, key=lambda r: (_rango(r["tipo"]), r["orden"]))
     salida = []
     for rec in ordenados:
-        cuerpo = renderizar(rec["secciones"], ctx)
+        cuerpo = renderizar(rec["secciones"], dict(ctx, _actual=rec))
         valor = (rec["seo"]["title"], rec["seo"]["description"], cuerpo, rec["ruta"])
         meta = {"indexable": rec["indexable"], "nombre": rec.get("migas") or rec["h1"],
                 "lastmod": rec["fecha_modificacion"], "tipo": rec["tipo"], "schema": rec.get("schema"),

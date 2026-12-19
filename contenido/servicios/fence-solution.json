@@ -4,7 +4,7 @@
   "slug": "fence-solution",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-18",
+  "fecha_modificacion": "2026-12-19",
   "seo": {
     "title": "Fence Installation & Repair in PA & DE · Gallardo Landscaping",
     "description": "Explore wood, vinyl, chain link and split rail fencing. Request an installation or repair estimate in Chester County, PA or New Castle County, DE."
@@ -144,6 +144,15 @@
     {
       "tipo": "resenas",
       "servicio": "fence-solution"
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "eyebrow": "Related services",
+      "titulo": "Finish the space around your fence",
+      "servicios": [
+        "landscaping",
+        "hardscaping"
+      ]
     },
     {
       "tipo": "cta",

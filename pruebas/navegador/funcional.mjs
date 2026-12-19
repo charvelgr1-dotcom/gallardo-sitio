@@ -438,6 +438,48 @@ for (const ancho of [1280, 390]) {
   await g.close();
 }
 
+// Fase 3.4.2: bloques de servicio y proyectos relacionados (enlaces, evento GA4, teclado y móvil).
+{
+  const r = await nuevaPagina('/lawn-mowing/');
+  const p = r.p;
+  const tarjeta = await p.$eval('a.card.proy', (a) => ({ href: a.getAttribute('href'), visible: a.getBoundingClientRect().height > 0 })).catch(() => null);
+  comprobar('Lawn Mowing: tarjeta del proyecto de Landenberg visible', !!tarjeta && tarjeta.visible && tarjeta.href === '/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/', JSON.stringify(tarjeta));
+  const futuras = await p.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')).filter((h) => /^\/(hardscaping|lawn-care|snow-removal|our-work|areas)\b/.test(h)));
+  comprobar('Lawn Mowing: ningún enlace a páginas futuras', futuras.length === 0, futuras.join(', '));
+  // Teclado: la tarjeta del proyecto recibe foco con Tab.
+  let enfocada = false;
+  for (let i = 0; i < 80 && !enfocada; i++) {
+    await p.keyboard.press('Tab');
+    enfocada = await p.evaluate(() => document.activeElement && document.activeElement.matches('a.card.proy'));
+  }
+  comprobar('Lawn Mowing: la tarjeta del proyecto es accesible con teclado', enfocada);
+  // Servicio relacionado: envía service_click con ubicación "content".
+  const enlace = await p.$('section a.card.serv[href="/property-cleanup/"]');
+  await p.evaluate((a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }), enlace);
+  await enlace.click();
+  await esperar(200);
+  const sc = r.detalles.filter((d) => d.nombre === 'service_click');
+  comprobar('Servicio relacionado envía service_click (property-cleanup, content)', sc.length === 1 && sc[0].params.service_name === 'property-cleanup' && sc[0].params.link_location === 'content', JSON.stringify(sc));
+  // El clic en la tarjeta lleva a la página del proyecto, que carga bien.
+  await Promise.all([p.waitForNavigation({ waitUntil: 'load' }), p.click('a.card.proy')]);
+  const h1 = await p.$eval('h1', (h) => h.textContent);
+  comprobar('La tarjeta abre la página del proyecto', h1.includes('Landenberg'), h1);
+  const vuelta = await p.$$eval('a.card.serv', (as) => as.map((a) => a.getAttribute('href')));
+  comprobar('El proyecto enlaza de vuelta a Lawn Mowing y Property Cleanup', vuelta.includes('/lawn-mowing/') && vuelta.includes('/property-cleanup/'), vuelta.join(', '));
+  await p.close();
+
+  // Móvil: las tarjetas relacionadas quedan en una sola columna y dentro de la pantalla.
+  const m = await navegador.newPage();
+  await m.setViewport({ width: 390, height: 844, isMobile: true });
+  await m.setRequestInterception(true);
+  m.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+  await m.goto(url + '/lawn-mowing/', { waitUntil: 'load', timeout: 60000 });
+  const cols = await m.$$eval('section a.card.serv', (as) => as.map((a) => { const b = a.getBoundingClientRect(); return { x: Math.round(b.left), d: Math.round(b.right) }; }));
+  const unaColumna = cols.length >= 2 && new Set(cols.map((c) => c.x)).size === 1 && cols.every((c) => c.d <= 390);
+  comprobar('Móvil 390 px: tarjetas relacionadas en una columna y dentro de la pantalla', unaColumna, JSON.stringify(cols));
+  await m.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

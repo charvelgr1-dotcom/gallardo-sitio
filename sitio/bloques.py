@@ -147,6 +147,9 @@ def b_faqs(s, ctx=None):
 
 
 def b_cta(s, ctx=None):
+    """Estimate CTA. El texto del botón es configurable; el destino siempre es /get-an-estimate/."""
+    if s.get("boton"):
+        return cta(s["titulo"], s["texto"], s["boton"])
     return cta(s["titulo"], s["texto"])
 
 
@@ -168,13 +171,172 @@ def b_reconocimientos(s, ctx=None):
 
 
 def b_relacionados(s, ctx=None):
-    """Enlaces internos a otros registros publicados (servicios, ciudades, proyectos o artículos)."""
+    """Enlaces internos a otros registros publicados (servicios, ciudades, proyectos o artículos).
+    Si ninguno está publicado, la sección no se genera (Fase 3.4.2: nada de bloques vacíos)."""
     ctx = ctx or {}
     tarjetas = "".join(
-        f'<a class="card serv" href="{ctx[i]["ruta"]}"><h3>{e(ctx[i]["h1"])}</h3><p>{e(ctx[i]["resumen"])}</p></a>'
+        f'<a class="card serv" href="{ctx[i]["ruta"]}/"><h3>{e(ctx[i]["h1"])}</h3><p>{e(ctx[i]["resumen"])}</p></a>'
         for i in s["ids"] if i in ctx)
+    if not tarjetas:
+        return ""
     return (f'<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">{e(s.get("eyebrow", "Related"))}</span>'
             f'<h2>{e(s["titulo"])}</h2></div><div class="grid g3" style="margin-top:34px">{tarjetas}</div></div></section>')
+
+
+# ---- Bloques de páginas de servicio (Fase 3.4.2) ----
+# Todos son opcionales y configurables desde el JSON de cada servicio. Si no tienen contenido real,
+# devuelven "" y la sección no aparece. Los enlaces solo apuntan a páginas publicadas.
+
+def _encabezado(s, eyebrow_defecto):
+    eyebrow = s.get("eyebrow", eyebrow_defecto)
+    eb = f'<span class="eyebrow">{e(eyebrow)}</span>' if eyebrow else ""
+    sub = f'<p class="lead">{e(s["subtitulo"])}</p>' if s.get("subtitulo") else ""
+    return f'<div class="center">{eb}<h2>{e(s["titulo"])}</h2>{sub}</div>'
+
+
+def _columnas(n, maximo=3):
+    return {1: "grid rev-1", 2: "grid g2"}.get(n, "grid g4" if maximo == 4 and n >= 4 else "grid g3")
+
+
+def _sitio(ctx):
+    return (ctx or {}).get("_sitio") or {"catalogo": {}, "zonas": {"condados": {}, "comunidades": {}}, "publicados": []}
+
+
+def b_incluye(s, ctx=None):
+    """What's Included: lista de lo que incluye el servicio (texto) o tarjetas con título y texto."""
+    items = [i for i in s.get("items", []) if i]
+    if not items:
+        return ""
+    if all(isinstance(i, str) for i in items):
+        cuerpo = ('<ul class="chk incluye">' + "".join(f"<li>{t(i)}</li>" for i in items) + "</ul>")
+        enc = _encabezado(s, "What's included")
+        return (f'<section {_seccion_attrs(s, "s")}><div class="wrap" style="max-width:860px">{enc}'
+                f'<div style="margin-top:30px">{cuerpo}</div></div></section>')
+    tarjetas = "".join(f'<div class="card"><h3>{t(i["titulo"])}</h3><p>{t(i["texto"])}</p></div>' for i in items)
+    enc = _encabezado(s, "What's included")
+    return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{enc}'
+            f'<div class="{_columnas(len(items), 4)}" style="margin-top:34px">{tarjetas}</div></div></section>')
+
+
+def b_opciones(s, ctx=None):
+    """Service Options: frecuencias, materiales o niveles de servicio."""
+    items = [i for i in s.get("items", []) if i and i.get("titulo")]
+    if not items:
+        return ""
+    tarjetas = []
+    for i in items:
+        texto = f'<p>{t(i["texto"])}</p>' if i.get("texto") else ""
+        lista = ('<ul class="chk" style="color:var(--s);margin-top:12px">' + "".join(f"<li>{t(x)}</li>" for x in i["lista"]) + "</ul>"
+                 if i.get("lista") else "")
+        tarjetas.append(f'<div class="card"><h3>{t(i["titulo"])}</h3>{texto}{lista}</div>')
+    return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap">{_encabezado(s, "Options")}'
+            f'<div class="{_columnas(len(items))}" style="margin-top:34px">{"".join(tarjetas)}</div></div></section>')
+
+
+def b_proceso(s, ctx=None):
+    """How It Works: pasos numerados del proceso real."""
+    pasos = [p for p in s.get("pasos", []) if p and p.get("titulo")]
+    if not pasos:
+        return ""
+    items = "".join(f'<li class="card"><span class="paso-num" aria-hidden="true">{n}</span><h3>{t(p["titulo"])}</h3>'
+                    + (f'<p>{t(p["texto"])}</p>' if p.get("texto") else "") + "</li>"
+                    for n, p in enumerate(pasos, 1))
+    return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_encabezado(s, "How it works")}'
+            f'<ol class="{_columnas(len(pasos), 4)} pasos">{items}</ol></div></section>')
+
+
+def b_antes_despues(s, ctx=None):
+    """Before & After: pares de fotos reales revisadas por privacidad."""
+    etiquetas = s.get("etiquetas", ["Before", "After"])
+    pares = [p for p in s.get("pares", []) if p.get("antes") and p.get("despues")]
+    if not pares:
+        return ""
+    bloques = []
+    for p in pares:
+        figs = "".join(f'<figure>{_img(dict(p[k], loading="lazy"))}<figcaption>{e(et)}</figcaption></figure>'
+                       for k, et in (("antes", etiquetas[0]), ("despues", etiquetas[1])))
+        pie = f'<p class="ad-pie">{t(p["pie"])}</p>' if p.get("pie") else ""
+        bloques.append(f'<div class="ad-item"><div class="ad-par">{figs}</div>{pie}</div>')
+    return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap" style="max-width:980px">{_encabezado(s, "Before & after")}'
+            f'<div class="ad-lista">{"".join(bloques)}</div></div></section>')
+
+
+def _tarjeta_proyecto(r, sitio):
+    from .proyectos import ficha
+    f = ficha(r, sitio["catalogo"], sitio["zonas"])
+    lugar = ", ".join(x for x in (f["ciudad"], f["estado"]) if x)
+    detalle = " · ".join(x for x in (lugar, f["subservicio"] or f["servicio"]) if x)
+    return (f'<a class="card serv proy" href="{r["ruta"]}/"><span class="eyebrow">Project</span>'
+            f'<h3>{e(r["h1"])}</h3><p>{e(detalle)}</p></a>')
+
+
+def b_proyectos_relacionados(s, ctx=None):
+    """Related Projects: proyectos publicados del servicio de la página (o los ids indicados)."""
+    from .proyectos import proyectos_de_servicio, servicio_de_pagina
+    sitio, actual = _sitio(ctx), (ctx or {}).get("_actual") or {}
+    if s.get("ids"):
+        por_id = {r["id"]: r for r in sitio["publicados"] if r.get("tipo") == "proyecto"}
+        lista = [por_id[i] for i in s["ids"] if i in por_id]
+    else:
+        sid = s.get("servicio") or servicio_de_pagina(actual, sitio["catalogo"]) or (actual.get("proyecto") or {}).get("servicio")
+        lista = proyectos_de_servicio(sid, sitio["publicados"]) if sid else []
+    lista = [r for r in lista if r.get("id") != actual.get("id")][: s.get("limite", 3)]
+    if not lista:
+        return ""
+    tarjetas = "".join(_tarjeta_proyecto(r, sitio) for r in lista)
+    return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_encabezado(s, "Our work")}'
+            f'<div class="{_columnas(len(lista))}" style="margin-top:34px">{tarjetas}</div></div></section>')
+
+
+def b_servicios_relacionados(s, ctx=None):
+    """Related Services: solo servicios con página publicada; los futuros no se enlazan."""
+    from .proyectos import ruta_servicio
+    sitio, actual = _sitio(ctx), (ctx or {}).get("_actual") or {}
+    por_ruta = {r["ruta"]: r for r in sitio["publicados"]}
+    tarjetas = []
+    for sid in s.get("servicios", []):
+        ruta = ruta_servicio(sid, sitio["catalogo"], sitio["publicados"])
+        if not ruta or ruta == actual.get("ruta"):
+            continue
+        r = por_ruta[ruta]
+        tarjetas.append(f'<a class="card serv" href="{ruta}/"><h3>{e(sitio["catalogo"][sid]["nombre"])}</h3><p>{e(r["resumen"])}</p></a>')
+    if not tarjetas:
+        return ""
+    return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_encabezado(s, "Related services")}'
+            f'<div class="{_columnas(len(tarjetas))}" style="margin-top:34px">{"".join(tarjetas)}</div></div></section>')
+
+
+def b_zonas(s, ctx=None):
+    """Service Areas: condados y comunidades autorizadas (sin direcciones). Una comunidad con un proyecto
+    publicado enlaza a ese proyecto; no existen páginas por ciudad."""
+    from .proyectos import proyectos_publicados
+    sitio = _sitio(ctx)
+    zonas = sitio["zonas"]
+    condados = list(zonas["condados"].values())
+    if not condados:
+        return ""
+    area = "Serving " + " & ".join(f'{c["nombre"]}, {c["estado"]}' for c in condados)
+    comunidades = [c for c in zonas["comunidades"].values() if c.get("autorizada") is True]
+    if s.get("comunidades"):
+        por_id = {c["id"]: c for c in comunidades}
+        comunidades = [por_id[i] for i in s["comunidades"] if i in por_id]
+    lista = ""
+    if comunidades and s.get("mostrar_comunidades", True):
+        proyecto_en = {}
+        for r in sorted(proyectos_publicados(sitio["publicados"]), key=lambda r: str(r["proyecto"]["fecha"])):
+            proyecto_en[r["proyecto"]["ciudad"]] = r
+        estado = {c["id"]: c["estado"] for c in condados}
+        items = []
+        for c in comunidades:
+            nombre = f'{c["nombre"]}, {estado.get(c["condado"], "")}'.rstrip(", ")
+            r = proyecto_en.get(c["id"])
+            items.append(f'<li><a href="{r["ruta"]}/" aria-label="{e(nombre)}: {e(r["h1"])}">{e(nombre)}</a></li>' if r
+                         else f"<li>{e(nombre)}</li>")
+        lista = f'<ul class="zonas-lista">{"".join(items)}</ul>'
+    texto = f'<p class="lead">{e(s["texto"])}</p>' if s.get("texto") else ""
+    return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap"><div class="center">'
+            f'<span class="eyebrow">{e(s.get("eyebrow", "Service area"))}</span><h2>{e(s.get("titulo", area))}</h2>'
+            f'{texto}<p class="zonas-area">{e(area)}</p>{lista}</div></div></section>')
 
 
 def b_texto(s, ctx=None):
@@ -225,6 +387,10 @@ BLOQUES = {
     "linea_tiempo": b_linea_tiempo, "valores": b_valores, "citas": b_citas,
     "estadisticas": b_estadisticas, "capacidad": b_capacidad,
     "reputacion": b_reputacion, "reconocimientos": b_reconocimientos,
+    # Fase 3.4.2: bloques de servicio
+    "incluye": b_incluye, "opciones": b_opciones, "proceso": b_proceso, "antes_despues": b_antes_despues,
+    "proyectos_relacionados": b_proyectos_relacionados, "servicios_relacionados": b_servicios_relacionados,
+    "zonas": b_zonas,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -237,6 +403,9 @@ CAMPOS_SECCION = {
     "relacionados": ["titulo", "ids"], "texto": ["parrafos"],
     "estadisticas": [], "capacidad": ["titulo", "parrafos", "fortalezas"],
     "reputacion": ["titulo"], "reconocimientos": ["titulo"],
+    "incluye": ["titulo", "items"], "opciones": ["titulo", "items"], "proceso": ["titulo", "pasos"],
+    "antes_despues": ["titulo", "pares"], "proyectos_relacionados": ["titulo"],
+    "servicios_relacionados": ["titulo", "servicios"], "zonas": [],
 }
 
 
