@@ -9,7 +9,7 @@ Estado: **completada en la rama, lista para revisión. No publicada. No fusionad
 - **Trusted by Our Community.** About Us tiene la versión completa: una tarjeta por plataforma (Google 4.9/5 con 79 reseñas, Thumbtack 4.6/5 con 199 reseñas, ambas verificadas el 18 de diciembre de 2026), el total "250+ Customer Reviews Across Google & Thumbtack" y el botón de Thumbtack. La portada tiene una versión compacta dentro de la sección de reseñas.
 - **Total calculado automáticamente:** 79 + 199 = 278, redondeado hacia abajo a 250+. Las calificaciones no se promedian.
 - **Botones:** solo aparece "Read Our Thumbtack Reviews", porque es el único destino confirmado. "Read Our Google Reviews" queda oculto hasta confirmar la URL del perfil de Google.
-- **Awards & Recognition (actualizado el 2026-12-19):** los tres reconocimientos están verificados según el propietario y visibles: Thumbtack Top Pro 2025 y 2024 (perfil de Thumbtack, con enlace) y Nextdoor Neighborhood Fave 2025 (correo oficial de Nextdoor del 20 de noviembre de 2025). Se muestran con tarjetas tipográficas propias de Gallardo hasta tener las insignias oficiales.
+- **Awards & Recognition (actualizado el 2026-12-19):** los tres reconocimientos están verificados (según el propietario, con ChatGPT) y visibles: Thumbtack Top Pro 2025 y 2024 (perfil de Thumbtack, con enlace) y Nextdoor Neighborhood Fave 2025 (correo oficial de Nextdoor del 20 de noviembre de 2025). Se muestran con tarjetas tipográficas propias de Gallardo hasta tener las insignias oficiales.
 - **Testimonios:** se conservan UK Guru y L S (Google) y se agrega Cindy M. (Thumbtack, 12 de junio de 2026, Lawn Mowing and Trimming) con el texto literal. Amber P. (Landscaping, 15 de julio de 2026) y John Watson (Fencing) quedan pendientes, sin texto y sin mostrarse. Las reseñas antiguas sin verificar siguen ocultas.
 - **Distribución:**
   - Portada: tres reseñas destacadas, calificaciones por plataforma, total, reconocimientos y botón de Thumbtack. Se quitó la frase "Rated 4.9 out of 5 from 79 reviews on Google" de esa sección para no repetir la calificación, que ya aparece en el chip del encabezado y en las estadísticas.
@@ -39,7 +39,7 @@ Medido antes del último ajuste visual (centrado del subtítulo y cuadrícula de
 ## Pendientes e imágenes por verificar
 
 1. **URL del perfil de Google** para mostrar "Read Our Google Reviews" (`destino.confirmado` sigue en `false`).
-2. **Thumbtack Top Pro 2024:** verificado por el propietario el 2026-12-19; ya visible.
+2. **Thumbtack Top Pro 2024:** verificado según el propietario (con ChatGPT) el 2026-12-19; ya visible.
 3. **Insignias oficiales** de los tres reconocimientos: descargar de la página de widgets de Thumbtack y del kit de medios de Nextdoor. Los tres diseños personalizados del zip `gallardo-awards.zip` (2026-12-19) no se incorporaron: reproducen los logotipos de Thumbtack y Nextdoor y la marca ® en forma de insignia, y se confundirían con insignias oficiales. Tampoco se subieron al repositorio, que es público.
 4. **Textos completos** de Amber P. (Landscaping) y John Watson (Fencing).
 5. **Condiciones de uso de Thumbtack y Nextdoor:** confirmar que se permite mostrar las calificaciones, el texto de la reseña de Cindy M. y los nombres de los reconocimientos en el sitio propio. Se mencionan solo como texto, sin logotipos.
