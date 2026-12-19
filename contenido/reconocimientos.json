@@ -1,0 +1,44 @@
+{
+  "_nota": "Reconocimientos públicos (Fase 2.3). Se muestran los que tienen visibilidad 'publica' y estado 'verificada' o 'confirmada_propietario'. imagen_oficial solo admite la insignia oficial que entrega cada plataforma (página de widgets de Thumbtack; kit de medios de Nextdoor), sin modificar. No usar recreaciones con logotipos de terceros. Mientras imagen_oficial sea null se muestra una tarjeta tipográfica propia de Gallardo.",
+  "reconocimientos": [
+    {
+      "id": "rec-thumbtack-top-pro-2025",
+      "plataforma": "Thumbtack",
+      "nombre": "Top Pro",
+      "anio": 2025,
+      "imagen_oficial": null,
+      "fuente": "Informado por el propietario el 2026-12-19: verificado con ChatGPT en el perfil de Thumbtack.",
+      "url_referencia": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843",
+      "fecha_verificacion": "2026-12-19",
+      "estado_verificacion": "verificada",
+      "visibilidad": "publica",
+      "orden": 1
+    },
+    {
+      "id": "rec-nextdoor-neighborhood-fave-2025",
+      "plataforma": "Nextdoor",
+      "nombre": "Neighborhood Fave",
+      "anio": 2025,
+      "imagen_oficial": null,
+      "fuente": "Informado por el propietario el 2026-12-19: verificado con ChatGPT mediante el correo oficial de Nextdoor del 2025-11-20.",
+      "url_referencia": null,
+      "fecha_verificacion": "2026-12-19",
+      "estado_verificacion": "verificada",
+      "visibilidad": "publica",
+      "orden": 2
+    },
+    {
+      "id": "rec-thumbtack-top-pro-2024",
+      "plataforma": "Thumbtack",
+      "nombre": "Top Pro",
+      "anio": 2024,
+      "imagen_oficial": null,
+      "fuente": "Informado por el propietario el 2026-12-19: verificado con ChatGPT en el perfil de Thumbtack.",
+      "url_referencia": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843",
+      "fecha_verificacion": "2026-12-19",
+      "estado_verificacion": "verificada",
+      "visibilidad": "publica",
+      "orden": 3
+    }
+  ]
+}

@@ -4,17 +4,28 @@ from ..negocio import *
 from ..componentes import *
 from ..seo import *
 from ..estadisticas import bloque_portada
+from ..reputacion import html_reputacion_compacta, botones
 
 PAGINAS = {}
 
-servicios = [("Lawn Maintenance", "Weekly and bi-weekly mowing, edging and trimming.", "lawn-mowing", "/lawn-mowing"),
-             ("Landscaping", "Spring and fall clean-ups, mulch, plantings, ground cover and more.", "landscaping", "/landscaping"),
-             ("Hardscaping", "Patios, pathways and retaining walls.", "hardscaping", "/get-an-estimate"),
-             ("Lawn Care", "Aeration and overseeding for a thicker, greener lawn.", "lawn-care", "/lawn-mowing"),
-             ("Fencing Solutions", "New installations and repairs: wood, vinyl, chain link and split rail.", "fence-solutions", "/fence-solution"),
-             ("Snow Removal", "Residential and commercial snow plowing.", "snow-removal", "/get-an-estimate")]
+# Tarjetas de servicios: datos en contenido/portada-servicios.json (icono de portada, sin mascota).
+# La mascota de cada servicio (service_mascot) se usa solo en su página individual.
+import json as _json, os as _os
+from ..config import RAIZ as _RAIZ
 
-serv_html = "".join(f'<a class="card serv" href="{h}/"><img src="{IMG}mascota-{m}-360.webp" srcset="{IMG}mascota-{m}-360.webp 360w, {IMG}mascota-{m}.webp 640w" sizes="180px" {mascota_attrs(m, 640)} alt="" loading="lazy"><h3>{e(t)}</h3><p>{e(d)}</p></a>' for t, d, m, h in servicios)
+with open(_os.path.join(_RAIZ, "contenido", "portada-servicios.json"), encoding="utf-8") as _f:
+    TARJETAS_SERVICIOS = _json.load(_f)["tarjetas"]
+
+
+def _tarjeta(t):
+    ic = t["home_icon"]
+    # alt vacío: el icono es decorativo; el nombre del servicio ya está en el título de la tarjeta.
+    return (f'<a class="card serv" href="{t["enlace"]}/"><img class="serv-ic" src="{IMG}{ic["archivo_1x"]}" '
+            f'srcset="{IMG}{ic["archivo_1x"]} 150w, {IMG}{ic["archivo"]} 300w" sizes="150px" '
+            f'width="150" height="150" alt="" loading="lazy"><h3>{e(t["titulo"])}</h3><p>{e(t["texto"])}</p></a>')
+
+
+serv_html = "".join(_tarjeta(t) for t in TARJETAS_SERVICIOS)
 
 PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gallardo",
     "Get a local estimate for lawn mowing, landscaping, yard cleanups or fencing in Chester County, PA or New Castle County, DE.",
@@ -36,7 +47,10 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
   <h2>Two brothers, a push mower and a pickup truck</h2>
   <p class="lead">Gallardo Landscaping started during the 2020 pandemic. Today, the whole family and every crew member are part of how we have grown.</p>
   <p style="margin-top:26px"><a class="btn o" href="/about-us/" style="color:var(--t);border-color:var(--g)">Read our story</a></p></div></div></section>"""
-    + resenas()
+    + resenas("Trusted by Our Community", eyebrow="Reputation", con_calificacion=False,
+              subtitulo="Recognized for our work. Recommended by our neighbors.",
+              extra=html_reputacion_compacta(),
+              pie=(f'<p class="rep-btns">{"".join(botones())}</p>' if botones() else ""))
     + f"""<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Our work</span><h2>Recent projects</h2></div>
   <div class="gal" style="margin-top:30px">{"".join(f'<img src="{IMG}{i}" alt="{e(a)}" loading="lazy">' for i, a in [("mulch.webp", "Fresh mulch beds along a mowed lawn"), ("limpieza-antes-despues.webp", "Front yard cleanup before and after"), ("cerca-madera.webp", "New wood privacy fence"), ("limpieza-antes-despues-2.webp", "Overgrown yard cleared, before and after")])}</div>
   <p class="center" style="margin-top:22px"><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">See a recent project</a></p></div></section>"""

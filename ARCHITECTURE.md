@@ -114,3 +114,12 @@ Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-inte
 - Contadores: un solo script por página, `IntersectionObserver`, una animación por carga de 1.8 s, y sin animación con `prefers-reduced-motion`.
 - Bloques `estadisticas` (About Us completo; portada compacta desde `sitio/paginas/inicio.py`) y `capacidad` (About Us).
 - `validar_estadisticas` en `sitio/contenido.py` impide publicar un indicador sin verificar y rechaza campos operativos.
+
+## Reputación y reconocimientos (Fase 2.3)
+
+- `contenido/resenas.json` amplía `plataformas` (Google, Thumbtack) y los testimonios con `servicios` y `fecha_resena`.
+- `contenido/reconocimientos.json`: premios con estado y visibilidad.
+- `sitio/reputacion.py`: total combinado con umbral de 50, tarjetas por plataforma (sin promedio), botones solo con destino confirmado, reconocimientos públicos y franja compacta de la portada.
+- `sitio/componentes.py`: `seleccionar_testimonios` (por servicio o por ids) y cuadrícula que se adapta a 1, 2 o 3 reseñas.
+- Bloques `reputacion` y `reconocimientos`; el bloque `resenas` acepta `servicio` e `ids`.
+- `validar_reconocimientos` y la validación ampliada de testimonios (servicios existentes, fechas) en `sitio/contenido.py`.

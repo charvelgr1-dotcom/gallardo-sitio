@@ -237,6 +237,49 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   await reducido.close();
 }
 
+// Fase 2.3: reputación y reconocimientos (teclado, móvil, sin JavaScript).
+{
+  const m = await navegador.newPage();
+  await m.setViewport({ width: 390, height: 844 });
+  await m.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const anchos = await m.evaluate(() => [...document.querySelectorAll('.card.rep, .card.aw, .card.rev')].map((c) => Math.round(c.getBoundingClientRect().right)));
+  comprobar('Reputación en móvil: tarjetas dentro de 390 px', anchos.length >= 6 && anchos.every((r) => r <= 390), anchos.join(','));
+  let llego = false;
+  for (let i = 0; i < 80 && !llego; i++) {
+    await m.keyboard.press('Tab');
+    llego = await m.evaluate(() => (document.activeElement && document.activeElement.textContent || '').includes('Read Our Thumbtack Reviews'));
+  }
+  comprobar('Reputación: el botón de Thumbtack se alcanza con el teclado', llego);
+  await m.close();
+
+  const s = await navegador.newPage();
+  await s.setJavaScriptEnabled(false);
+  await s.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const aw = await s.evaluate(() => [...document.querySelectorAll('.card.aw h3')].map((h) => h.textContent));
+  comprobar('Reconocimientos sin JavaScript: visibles', aw.join('|') === 'Top Pro|Neighborhood Fave|Top Pro', aw.join('|'));
+  await s.close();
+}
+
+// Ajuste de iconos: una sola mascota en la portada; iconos cargados, cuadrados y dentro de la tarjeta.
+for (const ancho of [1280, 390]) {
+  const h = await navegador.newPage();
+  await h.setViewport({ width: ancho, height: 900 });
+  await h.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  await h.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+  await esperar(500);
+  const r = await h.evaluate(() => {
+    const masc = [...document.images].filter((i) => /mascota-/.test(i.currentSrc || i.src));
+    const ics = [...document.querySelectorAll('img.serv-ic')].map((i) => {
+      const b = i.getBoundingClientRect(), c = i.closest('.card').getBoundingClientRect();
+      return { ok: i.complete && i.naturalWidth > 0, cuadrado: Math.abs(b.width - b.height) < 1, dentro: b.left >= c.left && b.right <= c.right };
+    });
+    return { masc: masc.map((i) => (i.currentSrc || i.src).split('/').pop()), ics };
+  });
+  comprobar(`Portada ${ancho} px: una sola mascota visible`, r.masc.length === 1 && /mascota-home/.test(r.masc[0]), r.masc.join(','));
+  comprobar(`Portada ${ancho} px: 6 iconos cargados, sin deformar y dentro de su tarjeta`, r.ics.length === 6 && r.ics.every((x) => x.ok && x.cuadrado && x.dentro));
+  await h.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

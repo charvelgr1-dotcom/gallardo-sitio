@@ -32,24 +32,56 @@ def ic(nombre):
          "nieve": "M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18",
          "pala": "M14 4l6 6-3 3-6-6zM11 7l-7 7 6 6 7-7",
          "equipo": "M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
-         "cuadrilla": "M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 0112 0v1M17 21v-1a4 4 0 00-3-3.9"}[nombre]
+         "cuadrilla": "M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 0112 0v1M17 21v-1a4 4 0 00-3-3.9",
+         "medalla": "M8.5 13.5L7 22l5-3 5 3-1.5-8.5M12 15a6 6 0 100-12 6 6 0 000 12z"}[nombre]
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
-def resenas(titulo="What our clients are saying"):
-    """Bloque de reseñas. Vacío mientras no haya reseñas verificadas: nada no verificado llega a la página."""
+_MESES = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+
+
+def _fecha_resena(iso):
+    a, m, d = (int(x) for x in iso.split("-"))
+    return f"{_MESES[m - 1]} {d}, {a}"
+
+
+def seleccionar_testimonios(ids=None, servicio=None, limite=None):
+    """Testimonios verificados: por lista de ids (en ese orden), por servicio, o todos."""
     visibles = testimonios_visibles()
+    if ids:
+        por_id = {t["id"]: t for t in visibles}
+        visibles = [por_id[i] for i in ids if i in por_id]
+    elif servicio:
+        visibles = [t for t in visibles if servicio in t.get("servicios", [])]
+    return visibles[:limite] if limite else visibles
+
+
+def tarjetas_testimonios(lista):
+    out = []
+    for t in lista:
+        fecha = f'<span class="rev-f">{e(_fecha_resena(t["fecha_resena"]))}</span>' if t.get("fecha_resena") else ""
+        out.append(
+            f'<div class="card rev"><div class="st" aria-label="{int(t.get("estrellas", 5))} out of 5 stars">{"★" * int(t.get("estrellas", 5))}</div><p>“{e(t["texto"])}”</p>'
+            f'<div class="who">{e(t["nombre"])}<small>{e(PLATAFORMAS[t["plataforma"]]["etiqueta"])} review{(" · " + e(t["servicio"])) if t.get("servicio") else ""}</small>{fecha}</div></div>')
+    return "".join(out)
+
+
+def resenas(titulo="What our clients are saying", ids=None, servicio=None, eyebrow="Reviews", con_calificacion=True, extra="", pie="", subtitulo=""):
+    """Bloque de reseñas. Vacío si no hay reseñas verificadas que correspondan: nada no verificado llega a la página."""
+    visibles = seleccionar_testimonios(ids=ids, servicio=servicio)
     if not visibles:
         return ""
-    tarjetas = "".join(
-        f'<div class="card rev"><div class="st">{"★" * int(t.get("estrellas", 5))}</div><p>“{e(t["texto"])}”</p>'
-        f'<div class="who">{e(t["nombre"])}<small>{e(PLATAFORMAS[t["plataforma"]]["etiqueta"])} review{(" · " + e(t["servicio"])) if t.get("servicio") else ""}</small></div></div>'
-        for t in visibles)
-    cal = (f'<p class="lead">Rated {e(str(CALIFICACION["valor"]))} out of 5 from {CALIFICACION["total"]} reviews on Google.</p>' if calificacion_visible() else "")
-    enlace = (f'<p class="center" style="margin-top:26px"><a href="{e(DESTINO_GOOGLE["url"])}" rel="noopener">See all reviews on Google</a></p>' if DESTINO_GOOGLE.get("confirmado") else "")
+    sub = f'<p class="lead">{e(subtitulo)}</p>' if subtitulo else ""
+    # Con una o dos reseñas, la cuadrícula se ajusta para no dejar columnas vacías.
+    cuadricula = {1: "grid rev-1", 2: "grid rev-2"}.get(len(visibles), "grid g3")
+    cal = (f'<p class="lead">Rated {e(str(CALIFICACION["valor"]))} out of 5 from {CALIFICACION["total"]} reviews on Google.</p>'
+           if con_calificacion and calificacion_visible() else "")
+    enlace = (f'<p class="center" style="margin-top:26px"><a href="{e(DESTINO_GOOGLE["url"])}" rel="noopener">See all reviews on Google</a></p>'
+              if con_calificacion and DESTINO_GOOGLE.get("confirmado") else "")
     return f"""<section class="s alt"><div class="wrap">
-  <div class="center"><span class="eyebrow">Reviews</span><h2>{e(titulo)}</h2>{cal}</div>
-  <div class="grid g3" style="margin-top:34px">{tarjetas}</div>
-  {enlace}
+  <div class="center"><span class="eyebrow">{e(eyebrow)}</span><h2>{e(titulo)}</h2>{sub}{cal}</div>{extra}
+  <div class="{cuadricula}" style="margin-top:34px">{tarjetas_testimonios(visibles)}</div>
+  {enlace}{pie}
 </div></section>"""
 
 def faqs(lista, titulo="Frequently asked questions", sub=""):

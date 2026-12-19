@@ -14,6 +14,21 @@
         "url": "https://maps.google.com/?cid=1721833662391659041",
         "confirmado": false
       }
+    },
+    "thumbtack": {
+      "nombre": "Thumbtack",
+      "etiqueta": "Thumbtack",
+      "calificacion": {
+        "valor": 4.6,
+        "total": 199,
+        "fuente": "Thumbtack, capturas del propietario",
+        "estado_verificacion": "verificada",
+        "fecha_verificacion": "2026-12-18"
+      },
+      "destino": {
+        "url": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843",
+        "confirmado": true
+      }
     }
   },
   "testimonios": [
@@ -26,7 +41,10 @@
       "fuente": "Google Business Profile, capturas del propietario",
       "texto": "They did a fantastic job aerating my lawn!!!",
       "estado_verificacion": "verificada",
-      "fecha_verificacion": "2026-12-18"
+      "fecha_verificacion": "2026-12-18",
+      "servicios": [
+        "lawn-mowing"
+      ]
     },
     {
       "id": "tst-l-s-aeration-overseeding",
@@ -36,6 +54,24 @@
       "servicio": "Aeration and Overseeding",
       "fuente": "Google Business Profile, capturas del propietario",
       "texto": "These guys did a very, very thorough job of aerating our 3 acres and overseeding. Great price! We love their work ethic!",
+      "estado_verificacion": "verificada",
+      "fecha_verificacion": "2026-12-18",
+      "servicios": [
+        "lawn-mowing"
+      ]
+    },
+    {
+      "id": "tst-cindy-m-lawn-mowing",
+      "nombre": "Cindy M.",
+      "estrellas": 5,
+      "plataforma": "thumbtack",
+      "servicio": "Lawn Mowing and Trimming",
+      "servicios": [
+        "lawn-mowing"
+      ],
+      "fecha_resena": "2026-06-12",
+      "fuente": "Thumbtack, texto proporcionado por el propietario",
+      "texto": "Staff were efficient, completed the work as requested, and the owner responds quickly to text messages. My lawn looked very pretty when they left. Very easy to navigate from the first contact to the finished product.",
       "estado_verificacion": "verificada",
       "fecha_verificacion": "2026-12-18"
     },
@@ -77,6 +113,21 @@
       "estrellas": 5,
       "plataforma": "google",
       "servicio": "Fencing",
+      "estado": "pendiente_texto",
+      "nota": "Falta el texto completo de la reseña. No se muestra hasta recibirlo y verificarlo.",
+      "servicios": [
+        "fence-solution"
+      ]
+    },
+    {
+      "id": "pend-amber-p-landscaping",
+      "nombre": "Amber P.",
+      "plataforma": "thumbtack",
+      "servicio": "Landscaping",
+      "servicios": [
+        "landscaping"
+      ],
+      "fecha_resena": "2026-07-15",
       "estado": "pendiente_texto",
       "nota": "Falta el texto completo de la reseña. No se muestra hasta recibirlo y verificarlo."
     }
