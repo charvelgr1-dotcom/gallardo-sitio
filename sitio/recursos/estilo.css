@@ -6,7 +6,8 @@
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:106.28%;ascent-override:91.15%;descent-override:22.70%;line-gap-override:0%}
 @font-face{font-family:"Poppins Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:112.89%;ascent-override:93.01%;descent-override:31.00%;line-gap-override:8.86%}
 :root{--g:#2f7a1f;--g2:#1f5714;--g3:#e9f3e4;--lime:#9bd32a;--t:#1d2a1f;--s:#56645a;--b:#dfe6df;--bg:#f6f8f5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+/* Sin scroll-behavior:smooth: en iPhone hacía brincar la página al escribir en la forma incrustada de CrewDay. */
+*{box-sizing:border-box}
 body{margin:0;font:17px/1.6 "Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
 h1,h2,h3{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(32px,5vw,54px);font-weight:700}h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}h3{font-size:20px;font-weight:600}
