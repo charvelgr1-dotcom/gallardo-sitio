@@ -53,19 +53,49 @@
           "archivo": "cerca-madera.webp",
           "alt": "Wood privacy fence",
           "estilo": "aspect-ratio:4/3",
-          "loading": "lazy"
+          "loading": "lazy",
+          "srcset": [
+            [
+              "cerca-madera-300.webp",
+              300
+            ],
+            [
+              "cerca-madera.webp",
+              508
+            ]
+          ]
         },
         {
           "archivo": "cerca-split-rail.webp",
           "alt": "Split rail fence and gate",
           "estilo": "aspect-ratio:4/3",
-          "loading": "lazy"
+          "loading": "lazy",
+          "srcset": [
+            [
+              "cerca-split-rail-300.webp",
+              300
+            ],
+            [
+              "cerca-split-rail.webp",
+              600
+            ]
+          ]
         },
         {
           "archivo": "cerca-chain-link.webp",
           "alt": "Chain link fence and gate",
           "estilo": "aspect-ratio:4/3",
-          "loading": "lazy"
+          "loading": "lazy",
+          "srcset": [
+            [
+              "cerca-chain-link-300.webp",
+              300
+            ],
+            [
+              "cerca-chain-link.webp",
+              600
+            ]
+          ]
         }
       ]
     },

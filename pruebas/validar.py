@@ -48,7 +48,7 @@ class Pagina(HTMLParser):
             rel = a.get("rel", "")
             if rel == "canonical":
                 self.canonical = a.get("href")
-            elif "icon" in rel or "stylesheet" in rel:
+            elif "icon" in rel or "stylesheet" in rel or "preload" in rel:
                 if a.get("href", "").startswith("/"):
                     self.recursos.append(a["href"])
         elif tag == "a" and a.get("href", "").startswith("/"):
@@ -57,6 +57,10 @@ class Pagina(HTMLParser):
             self.imagenes.append((a.get("src", ""), a))
             if a.get("src", "").startswith("/"):
                 self.recursos.append(a["src"])
+            for cand in (a.get("srcset") or "").split(","):  # cada variante del srcset debe existir
+                url = cand.strip().split(" ")[0]
+                if url.startswith("/"):
+                    self.recursos.append(url)
         elif tag == "script" and a.get("type") == "application/ld+json":
             self._en_jsonld = True
             self._buf = ""
