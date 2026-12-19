@@ -10,7 +10,7 @@
 body{margin:0;font:17px/1.6 "Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
 h1,h2,h3{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(32px,5vw,54px);font-weight:700}h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}h3{font-size:20px;font-weight:600}
-p{margin:0 0 1em}a{color:var(--g)}img{max-width:100%;height:auto;display:block}
+p{margin:0 0 1em}a{color:var(--g)}img{max-width:100%;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#14300d;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;border:0;font-size:16px;transition:transform .15s,background .15s}
 .btn:hover{background:#b0e04a;transform:translateY(-1px)}.btn.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}.btn.o:hover{background:rgba(255,255,255,.1)}

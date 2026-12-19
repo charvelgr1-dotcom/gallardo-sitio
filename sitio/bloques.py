@@ -74,7 +74,11 @@ def b_galeria(s, ctx=None):
 
 
 def b_imagen_ancha(s, ctx=None):
-    return f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_img(s["imagen"])}</div></section>'
+    # height:auto (Fase 3.3): al angostarse en el celular, la foto conserva su proporción en vez de deformarse.
+    im = dict(s["imagen"])
+    if "ancho" in im and "height:" not in im.get("estilo", ""):
+        im["estilo"] = (im.get("estilo", "").rstrip(";") + ";height:auto").lstrip(";")
+    return f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_img(im)}</div></section>'
 
 
 def b_cabecera(s, ctx=None):
