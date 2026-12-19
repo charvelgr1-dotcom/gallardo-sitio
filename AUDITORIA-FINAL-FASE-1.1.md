@@ -6,7 +6,7 @@ Convención de este documento: cada afirmación indica si se verificó en **loca
 
 ## 0. Cambios hechos en esta auditoría
 
-- **Dirección legal.** Se eliminó la excepción `DIRECCION_LEGAL`. Las páginas de privacidad y términos usan ahora `254 Waterway Road, Oxford, PA 19363`. Verificado en local: comparado carácter a carácter con la versión anterior, la única diferencia es "Waterway Rd," → "Waterway Road,". No se tocó ninguna otra cláusula.
+- **Dirección legal.** Se eliminó la excepción `DIRECCION_LEGAL`. Las páginas de privacidad y términos usan ahora `[domicilio retirado en la Fase 3.3]`. Verificado en local: comparado carácter a carácter con la versión anterior, la única diferencia fue la abreviatura del tipo de vía (dato retirado en la Fase 3.3). No se tocó ninguna otra cláusula.
 - **Regeneración de capturas.** Las 20 capturas se volvieron a tomar. Solo cambian las dos páginas legales, en la línea de la dirección.
 - **Este documento.**
 
@@ -179,7 +179,7 @@ Lo que falta para cerrar el control de calidad (propuesta, no implementada):
 | Decisión | Estado |
 |---|---|
 | Conservar `gallardoserviceL@gmail.com` | Cumplido. Sigue en `negocio.CORREO`. Se conserva la L mayúscula; Gmail no distingue mayúsculas. |
-| Dirección estándar `254 Waterway Road, Oxford, PA 19363` | Cumplido en todo el sitio, incluidas páginas legales (solo cambió "Rd" → "Road"). Verificado en local. |
+| Dirección estándar `[domicilio retirado en la Fase 3.3]` | Cumplido en todo el sitio, incluidas páginas legales (solo cambió "Rd" → "Road"). Verificado en local. |
 | Páginas legales: solo "Rd" → "Road" | Cumplido. Verificado carácter a carácter. |
 | Colores, logotipo y mascotas | Cumplido. Comparativa en local sin cambios visuales. |
 | No inventar estadísticas, reseñas, certificaciones ni datos | **No cumplido del todo.** Ver sección 7: la calificación, la cantidad de reseñas, nombres de reseñas y horarios provienen del sitio original y no están verificados. No los he inventado, pero tampoco los he verificado. |

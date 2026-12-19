@@ -218,6 +218,33 @@ def validar(raiz):
         if ids and cargadores == 0:
             err(f"{clave}: hay un ID de GA4 sin cargador")
 
+    # Privacidad (Fase 3.3): ninguna dirección postal, coordenada ni huella del domicilio retirado en la salida.
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from sitio.privacidad import revisar_carpeta
+    for archivo, hallazgo in revisar_carpeta(raiz):
+        err(f"{archivo}: privacidad: {hallazgo}")
+
+    # Datos estructurados (Fase 3.3): una sola entidad de empresa con @id permanente; servicios enlazados por provider.
+    definiciones = 0
+    for clave, (ruta_abs, _) in paginas.items():
+        with open(ruta_abs, encoding="utf-8") as f:
+            html = f.read()
+        for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+            try:
+                nodo = json.loads(bloque)
+            except ValueError:
+                continue
+            if nodo.get("@type") == "HomeAndConstructionBusiness":
+                definiciones += 1
+                if nodo.get("@id") != SITIO + "/#business":
+                    err(f"{clave}: la empresa no usa el @id permanente")
+            if nodo.get("@type") == "Service" and nodo.get("provider") != {"@id": SITIO + "/#business"}:
+                err(f"{clave}: Service sin provider -> #business")
+            if "aggregateRating" in bloque:
+                err(f"{clave}: aggregateRating en JSON-LD")
+    if definiciones != 1:
+        err(f"debe haber exactamente una definición de la empresa en JSON-LD (hay {definiciones})")
+
     return errores, len(paginas), len(urls)
 
 

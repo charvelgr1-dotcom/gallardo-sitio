@@ -4,6 +4,7 @@ from .config import IMG, GA4_ID, GA4_RESPETAR_GPC, GA4_SIGNALS, GA4_ANUNCIOS
 from .negocio import *
 from .componentes import *
 from .seo import *
+from . import esquema
 
 # Snippet de GA4 (Fase 3.2). Una sola etiqueta por página, carga asíncrona.
 # - Respeta Global Privacy Control: si el navegador lo envía, GA4 no se carga.
@@ -111,20 +112,8 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     canon = SITIO + (ruta if ruta == "/" else ruta + "/")
     # Gracias y 404 no se indexan; las demás páginas llevan canonical absoluta a su URL final.
     canon_tag = f'<link rel="canonical" href="{canon}">' if indexable else '<meta name="robots" content="noindex, nofollow">'
-    ld = json.dumps({"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITIO + "/#business", "logo": SITIO + IMG + "logo.webp",
-                     "name": NOMBRE, "telephone": TEL, "email": CORREO, "url": SITIO,
-                     "address": {"@type": "PostalAddress", "streetAddress": DIRECCION["calle"], "addressLocality": DIRECCION["ciudad"], "addressRegion": DIRECCION["estado"], "postalCode": DIRECCION["codigo_postal"], "addressCountry": "US"},
-                     "areaServed": ["Chester County, PA", "New Castle County, DE"]}) if ruta == "/" else ""
-    # AboutPage vinculada a la identidad empresarial existente (@id de la portada), sin duplicar la entidad.
-    if meta.get("schema") == "AboutPage":
-        ld = json.dumps({"@context": "https://schema.org", "@type": "AboutPage", "@id": canon + "#aboutpage", "url": canon,
-                         "name": titulo, "description": desc, "dateModified": meta.get("lastmod"),
-                         "about": {"@id": SITIO + "/#business"}, "mainEntity": {"@id": SITIO + "/#business"}})
-    migas = ""
-    if indexable and ruta != "/":
-        migas = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITIO + "/"},
-            {"@type": "ListItem", "position": 2, "name": meta.get("nombre") or titulo, "item": canon}]})
+    # Datos estructurados (Fase 3.3): una entidad #business en la portada; el resto la referencia por @id.
+    ld_html = esquema.html(esquema.bloques(ruta, titulo, desc, canon, meta))
     vista_ga, valor_ga = _vista_ga(ruta, meta)
     cuerpo_attrs = (f' data-ga-vista="{vista_ga}"' + (f' data-ga-valor="{e(valor_ga)}"' if valor_ga else "")) if vista_ga else ""
     con_ga = bool(GA4_ID) and con_analitica
@@ -146,8 +135,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
-{f'<script type="application/ld+json">{ld}</script>' if ld else ''}
-{f'<script type="application/ld+json">{migas}</script>' if migas else ''}
+{ld_html}
 {GA4_HEAD if con_analitica else ''}</head>
 <body{cuerpo_attrs}>
 <header class="top"><div class="wrap">
@@ -165,7 +153,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     <div><h2>{e(NOMBRE)}</h2><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
       <p><a class="btn" href="/get-an-estimate/">Get an Estimate</a></p></div>
     <div><h2>Contact</h2><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{CORREO}">{CORREO}</a></li>
-      <li>{DIRECCION['calle']}<br>{DIRECCION['ciudad']}, {DIRECCION['estado']} {DIRECCION['codigo_postal']}</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>
+      <li class="area">{e(AREA_TEXTO)}</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>
     <div><h2>Business hours</h2><table class="hrs">{horas}</table></div>
     <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
   </div>

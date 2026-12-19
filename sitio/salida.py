@@ -7,11 +7,34 @@ from .config import RAIZ
 from . import plantilla
 from .plantilla import pagina, relativos
 from .seo import robots_txt, sitemap_xml
+from .negocio import PUBLICAR_DIRECCION
+from .privacidad import revisar_carpeta
+
+
+class ErrorPrivacidad(Exception):
+    """La salida contiene una dirección, coordenadas o el domicilio retirado: no se publica nada."""
 
 
 def escribir_sitio(salida, registro, pagina_404, meta, vista=False):
+    # Se genera en una carpeta temporal y se revisa la privacidad antes de reemplazar la salida.
+    tmp = salida.rstrip("/") + ".tmp-build"
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    try:
+        n = _escribir(tmp, registro, pagina_404, meta, vista)
+        hallazgos = revisar_carpeta(tmp, PUBLICAR_DIRECCION)
+        if hallazgos:
+            raise ErrorPrivacidad("; ".join(f"{a}: {h}" for a, h in hallazgos[:20]))
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
     if os.path.isdir(salida):
         shutil.rmtree(salida)
+    os.rename(tmp, salida)
+    return n
+
+
+def _escribir(salida, registro, pagina_404, meta, vista=False):
     os.makedirs(salida)
     shutil.copy(os.path.join(RAIZ, "sitio", "recursos", "estilo.css"), os.path.join(salida, "estilo.css"))
     shutil.copytree(os.path.join(RAIZ, "fotos"), os.path.join(salida, "img"))

@@ -25,7 +25,15 @@ SITIO = _neg["sitio"]
 TEL = _neg["telefono"]["internacional"]
 TEL_TXT = _neg["telefono"]["visible"]
 CORREO = _neg["correo"]
-DIRECCION = _neg["direccion"]
+# Privacidad (Fase 3.3): el domicilio particular no se publica. Con publicar_direccion=false se rechaza
+# cualquier campo de dirección en negocio.json, para que ninguna plantilla pueda volver a mostrarlo.
+PRIVACIDAD = _neg["privacidad"]
+PUBLICAR_DIRECCION = PRIVACIDAD.get("publicar_direccion") is True
+if not PUBLICAR_DIRECCION and ({"direccion", "direccion_publica"} & set(_neg)):
+    raise SystemExit("ERROR de privacidad: negocio.json contiene una dirección y privacidad.publicar_direccion es false.")
+AREA_TEXTO = _neg["area_servicio"]["texto"]
+AREAS = _neg["area_servicio"]["zonas"]
+PERFILES = _neg.get("perfiles", [])
 FORMA = _neg["enlaces"]["formulario"]
 FORMA_ORIGEN = _neg["enlaces"]["formulario_origen"]
 HUB = _neg["enlaces"]["cliente"]
