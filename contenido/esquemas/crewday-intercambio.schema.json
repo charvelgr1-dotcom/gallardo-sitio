@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.gallardolandscape.com/contenido/esquemas/crewday-intercambio.schema.json",
+  "title": "Registro de trabajo terminado para el sitio público (intercambio futuro con CrewDay)",
+  "description": "DISEÑO, NO IMPLEMENTADO. Formato propuesto para que CrewDay entregue a este sitio un trabajo terminado y aprobado. No hay API, conexión ni importación automática en esta fase. No incluye datos privados de clientes: sin nombre del cliente, dirección exacta, teléfono ni correo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id_proyecto",
+    "tipo_servicio",
+    "ciudad",
+    "estado_region",
+    "fotos_autorizadas",
+    "descripcion_trabajo",
+    "fecha_ejecucion",
+    "estado_aprobacion"
+  ],
+  "properties": {
+    "id_proyecto": {
+      "description": "Identificador estable en CrewDay del proyecto. Nunca se reutiliza.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{4,64}$"
+    },
+    "tipo_servicio": {
+      "description": "Servicio de Gallardo al que corresponde el trabajo.",
+      "type": "string",
+      "enum": ["landscaping", "lawn-mowing", "property-cleanup", "fence-solution", "snow-removal"]
+    },
+    "ciudad": {
+      "description": "Ciudad donde se hizo el trabajo, tal como aparece en contenido/ciudades.",
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "estado_region": {
+      "description": "Código de estado de dos letras: PA (Pensilvania) o DE (Delaware).",
+      "type": "string",
+      "enum": ["PA", "DE"]
+    },
+    "fotos_autorizadas": {
+      "description": "Solo fotos con autorización explícita de publicación. Las demás no pueden entrar al sitio.",
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["archivo", "autorizada_por", "fecha_autorizacion", "alt"],
+        "properties": {
+          "archivo": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*\\.(webp|jpg|png)$" },
+          "autorizada_por": {
+            "description": "Quién autorizó la publicación (rol, no nombre del cliente).",
+            "type": "string",
+            "enum": ["cliente", "dueno", "contrato"]
+          },
+          "fecha_autorizacion": { "type": "string", "format": "date" },
+          "alt": { "type": "string", "minLength": 5, "maxLength": 160 }
+        }
+      }
+    },
+    "descripcion_trabajo": {
+      "description": "Texto público del trabajo, escrito por Gallardo. Sin datos personales.",
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 1200
+    },
+    "fecha_ejecucion": {
+      "description": "Fecha en que se terminó el trabajo.",
+      "type": "string",
+      "format": "date"
+    },
+    "estado_aprobacion": {
+      "description": "Solo 'aprobado' puede convertirse en registro publicable; los demás estados no se publican.",
+      "type": "string",
+      "enum": ["pendiente", "en_revision", "aprobado", "rechazado"]
+    }
+  }
+}

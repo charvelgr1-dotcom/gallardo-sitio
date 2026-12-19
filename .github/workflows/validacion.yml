@@ -1,0 +1,51 @@
+# Validación de cada pull request. No publica nada: no hay despliegue, ni Pages, ni push a main.
+name: Validación del sitio
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validacion-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar el sitio desde build.py
+        run: python3 build.py
+
+      - name: docs/ debe coincidir con lo que genera build.py
+        run: |
+          if [ -n "$(git status --porcelain -- docs)" ]; then
+            echo "docs/ no coincide con build.py. Regenera con 'python3 build.py' y confirma los cambios."
+            git status --porcelain -- docs
+            git --no-pager diff -- docs | head -200
+            exit 1
+          fi
+
+      - name: Pruebas unitarias de contenido (estados, referencias, duplicados, reseñas, ficticios)
+        run: python3 -m unittest discover -s pruebas -p "test_*.py"
+
+      - name: Validación estructural (enlaces, canonical, sitemap, JSON-LD, títulos, H1, imágenes)
+        run: python3 pruebas/validar.py docs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias de pruebas de navegador
+        working-directory: pruebas/navegador
+        run: npm ci
+
+      - name: Pruebas funcionales (formulario, eventos GA4 de prueba) con Chrome
+        working-directory: pruebas/navegador
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node funcional.mjs ../../docs

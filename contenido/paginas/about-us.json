@@ -1,0 +1,162 @@
+{
+  "id": "pag-about-us",
+  "tipo": "pagina",
+  "slug": "about-us",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "orden": 1,
+  "migas": "About Us",
+  "schema": "AboutPage",
+  "seo": {
+    "title": "About Gallardo Landscaping, LLC | Family-Owned Landscapers in PA & DE",
+    "description": "Meet the family and team behind Gallardo Landscaping. Serving Chester County, PA and New Castle County, DE with landscaping experience since 2015."
+  },
+  "secciones": [
+    {
+      "tipo": "cabecera",
+      "eyebrow": "About Us",
+      "eyebrow_color": "var(--lime)",
+      "titulo": "Family-Owned. Built on Hard Work. Grown Through Trust.",
+      "subtitulo": "From a single push mower to a dedicated team serving communities across Pennsylvania and Delaware."
+    },
+    {
+      "tipo": "estadisticas",
+      "titulo": "Gallardo by the Numbers",
+      "subtitulo": "Built on Hard Work. Grown Through Trust.",
+      "texto": "From two brothers with a push mower and an old pickup truck to a dedicated team proudly serving communities across Pennsylvania and Delaware."
+    },
+    {
+      "tipo": "linea_tiempo",
+      "estaciones": [
+        {
+          "numero": "01",
+          "titulo": "Where It All Began",
+          "parrafos": [
+            "Our experience in landscaping goes back to 2015. The brothers Salvador and Gildardo Gallardo both worked as commercial truck drivers.",
+            "After their shifts, they cut grass with a single push mower. On weekends, they installed mulch using an old pickup truck."
+          ],
+          "fotos": [
+            {
+              "archivo": "historia-primeros-trabajos.webp",
+              "alt": "Two workers with a blue wheelbarrow and tools on a lawn bed, with a white pickup and utility trailer parked on the road behind them",
+              "ancho": 960,
+              "alto": 720
+            }
+          ]
+        },
+        {
+          "numero": "02",
+          "titulo": "Growing One Lawn at a Time",
+          "parrafos": [
+            "Gallardo Landscaping started during the 2020 pandemic. It was hard not to be able to meet clients face to face.",
+            "Still, the work gave us something we valued: helping families through difficult times, one yard at a time."
+          ],
+          "fotos": [
+            {
+              "archivo": "historia-crecimiento.webp",
+              "alt": "White pickup towing a closed white cargo trailer with its ramp open, beside three commercial mowers parked on the grass",
+              "ancho": 1000,
+              "alto": 750
+            }
+          ]
+        },
+        {
+          "numero": "03",
+          "titulo": "Growing Together",
+          "parrafos": [
+            "Mirella joined almost from the beginning. Around 2024, Elvia joined the team as well.",
+            "We know our growth is the result of the whole family and of every collaborator who has worked with us."
+          ],
+          "fotos": []
+        },
+        {
+          "numero": "04",
+          "titulo": "The Gallardo Family Today",
+          "parrafos": [
+            "Today we serve homes and businesses in Chester County, PA and New Castle County, DE.",
+            "The family is still at the center of how we work: clear communication, reliable scheduling and respect for every property we care for."
+          ],
+          "fotos": []
+        },
+        {
+          "numero": "05",
+          "titulo": "Our Story Continues",
+          "parrafos": [
+            "Every job adds a new chapter. We want to keep earning the trust of the families and businesses who let us care for their property."
+          ],
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "tipo": "capacidad",
+      "titulo": "Equipped to Handle Your Project",
+      "parrafos": [
+        "From routine lawn maintenance to large-scale landscaping projects, our experienced crews are equipped with professional-grade equipment, work trucks, and heavy machinery to deliver efficient, high-quality results.",
+        "Our investment in equipment, organization, and teamwork allows us to serve our customers with the reliability, communication, and attention to detail they deserve."
+      ],
+      "fortalezas": [
+        {
+          "titulo": "Professional Equipment",
+          "icono": "equipo"
+        },
+        {
+          "titulo": "Experienced Crews",
+          "icono": "cuadrilla"
+        },
+        {
+          "titulo": "Reliable Scheduling",
+          "icono": "cal"
+        },
+        {
+          "titulo": "Clear Communication",
+          "icono": "chat"
+        }
+      ],
+      "fotos": []
+    },
+    {
+      "tipo": "valores",
+      "eyebrow": "Our values",
+      "titulo": "What we stand for",
+      "items": [
+        {
+          "titulo": "Clear Communication",
+          "texto": "Straightforward updates and honest expectations, from the first estimate to the final cleanup."
+        },
+        {
+          "titulo": "Reliable Scheduling",
+          "texto": "We are punctual, and we keep the delivery dates we give you."
+        },
+        {
+          "titulo": "Quality Workmanship",
+          "texto": "Careful, clean work that is built to last."
+        },
+        {
+          "titulo": "Teamwork",
+          "texto": "Our results come from the whole team, from the office to every crew."
+        },
+        {
+          "titulo": "Accountability",
+          "texto": "We take responsibility for every job and follow through until the work is done right."
+        }
+      ]
+    },
+    {
+      "tipo": "citas",
+      "mascota": "home",
+      "items": [
+        "We may have more equipment today, but we still remember what it was like to start with one push mower and an old pickup truck.",
+        "From two brothers and a push mower to a team we're proud to call family.",
+        "Thank you for being part of our story."
+      ],
+      "firma": "The Gallardo Landscaping Family"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Ready to be part of our story?",
+      "texto": "Tell us about your property and we'll send you a clear, upfront estimate."
+    }
+  ]
+}

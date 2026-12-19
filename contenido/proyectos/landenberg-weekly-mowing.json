@@ -1,0 +1,72 @@
+{
+  "id": "prj-landenberg-weekly-mowing",
+  "tipo": "proyecto",
+  "slug": "weekly-mowing-keeps-landenberg-lawn-neat-and-inviting",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "seo": {
+    "title": "Weekly mowing keeps Landenberg lawn neat and inviting | Gallardo Landscaping, LLC",
+    "description": "A recent weekly lawn mowing project in Landenberg, PA by Gallardo Landscaping, LLC."
+  },
+  "secciones": [
+    {
+      "tipo": "cabecera",
+      "eyebrow": "Project showcase · November 2026 · Landenberg, PA",
+      "eyebrow_color": "var(--lime)",
+      "titulo": "Weekly mowing keeps Landenberg lawn neat and inviting"
+    },
+    {
+      "tipo": "tres_tarjetas",
+      "tarjetas": [
+        {
+          "titulo": "Summary",
+          "parrafo": "Even established lawns can get unruly without regular care. This Landenberg property needed a steady mowing schedule to stay healthy and look its best throughout the growing season."
+        },
+        {
+          "titulo": "The work",
+          "lista": [
+            "Weekly lawn mowing, focusing on open yard areas",
+            "Consistent grass height for a uniform look",
+            "Skipped fenced and pool areas as requested"
+          ]
+        },
+        {
+          "titulo": "The outcome",
+          "parrafo": "The property now has a cleaner appearance and the grass is more manageable. Regular mowing also helps prevent overgrowth and supports a thicker, greener lawn over time."
+        }
+      ]
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s alt",
+      "orden": "imagen-izq",
+      "imagen": {
+        "archivo": "podadora-equipo-800.webp",
+        "alt": "Gallardo Landscaping mowing with a zero-turn mower",
+        "ancho": 800,
+        "alto": 800,
+        "loading": "lazy"
+      },
+      "eyebrow": "Weekly mowing",
+      "titulo": "Steady care, all season",
+      "parrafos": [
+        {
+          "clase": "lead",
+          "texto": "Weekly visits keep the grass at a consistent height and the yard looking its best from spring to fall."
+        }
+      ],
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/",
+        "clase": "btn v"
+      }
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Could your yard use the same steady care?",
+      "texto": "Tell us about your lawn and we'll send a clear, upfront quote."
+    }
+  ],
+  "orden": 1
+}

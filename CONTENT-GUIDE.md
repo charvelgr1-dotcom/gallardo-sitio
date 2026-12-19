@@ -1,0 +1,222 @@
+# Guía de contenido
+
+Cómo agregar o cambiar servicios, ciudades, proyectos, artículos y reseñas **sin escribir Python**. Solo se editan archivos JSON dentro de `contenido/` y se corre el generador.
+
+## Antes de empezar
+
+1. Copia un archivo existente de la misma carpeta y cámbialo. Es más seguro que escribirlo desde cero.
+2. Usa un editor que valide JSON (VS Code lo hace). Una coma de más rompe el build.
+3. Después de cambiar algo, corre:
+   ```
+   python3 build.py            # genera docs/ (lo que se publica)
+   python3 build.py vista      # genera vista-previa/ (para revisar en local, sin publicar)
+   python3 pruebas/validar.py docs
+   ```
+4. Si el build termina con `ERROR:`, no se escribió nada. Corrige el archivo que indica el mensaje y repite.
+5. Los `AVISO:` no bloquean, pero indican datos pendientes o contenido débil.
+
+## Campos comunes de todo registro
+
+```json
+{
+  "id": "srv-ejemplo",
+  "tipo": "servicio",
+  "slug": "ejemplo",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "orden": 5,
+  "seo": {
+    "title": "Título de la página | Gallardo Landscaping LLC",
+    "description": "Descripción de 150 a 160 caracteres aproximadamente."
+  },
+  "secciones": []
+}
+```
+
+| Campo | Qué es | Reglas |
+|---|---|---|
+| `id` | Identificador estable | Único en todo el contenido. No se reutiliza aunque se borre la página. |
+| `tipo` | Tipo de registro | `servicio`, `proyecto`, `ciudad` o `articulo`. Debe coincidir con la carpeta. |
+| `slug` | Parte final de la URL | Solo minúsculas, números y guiones. Único dentro del tipo. **No cambiar** en una página publicada: rompe enlaces. |
+| `estado` | Publicación | Ver tabla de estados abajo. |
+| `indexable` | ¿Lo puede indexar Google? | `true` o `false`. Solo `true` entra al sitemap. |
+| `fecha_modificacion` | Última modificación real | Formato `AAAA-MM-DD`. Actualízala cuando cambies el contenido. |
+| `orden` | Posición en listados | Número. Menor aparece primero. |
+| `seo.title` | Título de la pestaña y de Google | Debe ser único en el sitio. |
+| `seo.description` | Descripción para Google | Debe ser única en el sitio. |
+| `secciones` | Bloques de la página | Ver catálogo de secciones abajo. |
+
+### Estados
+
+| Estado | Qué pasa |
+|---|---|
+| `draft` | Borrador. No se publica. Solo necesita `id`, `tipo`, `slug` y `estado`. |
+| `pending_review` | Listo para revisar. Debe estar completo, pero no se publica. |
+| `approved` | Aprobado. Debe estar completo, pero no se publica todavía. |
+| `published` | **Se publica.** Debe estar completo. |
+| `archived` | Retirado. No se publica. |
+
+Para publicar: deja el registro en `published`, revisa que `indexable` sea lo que quieres y corre el build.
+
+## Agregar un servicio
+
+1. Copia `contenido/servicios/lawn-mowing.json` a `contenido/servicios/nuevo-servicio.json`.
+2. Cambia `id`, `slug`, `seo`, `fecha_modificacion` y `orden`.
+3. Cambia las secciones. El primer bloque suele ser `hero`, con la mascota del servicio. Las mascotas válidas están en `contenido/recursos.json`, en `mascotas`.
+4. Corre el build y revisa `vista-previa/nuevo-servicio/index.html`.
+
+## Agregar una ciudad o zona de cobertura
+
+Copia un registro de `contenido/ciudades/` (si ya hay uno) o usa la estructura de servicio con estos campos adicionales:
+
+```json
+{
+  "tipo": "ciudad",
+  "nombre": "West Chester",
+  "condado": "Chester County",
+  "region": "PA"
+}
+```
+
+- `region` es `PA` o `DE`.
+- Regla de contenido: cada ciudad necesita texto propio, escrito para esa zona. El build avisa si hay párrafos repetidos entre páginas o si una página tiene menos de dos textos propios. No publiques decenas de ciudades con el mismo texto cambiando solo el nombre: `SEO-RULES.md` lo prohíbe.
+- No agregues zonas donde el negocio no trabaja. Las ciudades se generan en `/areas/<slug>/`.
+
+## Agregar un proyecto (vitrina de trabajo)
+
+Copia `contenido/proyectos/landenberg-weekly-mowing.json`. Antes de publicar:
+
+- Solo usa fotos que tengan autorización de publicación. Las fotos van en `fotos/`; el build rechaza una imagen que no exista.
+- No pongas nombre, dirección exacta, teléfono ni correo del cliente.
+- Escribe texto propio sobre el trabajo. Un proyecto con un solo párrafo genera un aviso de contenido delgado.
+
+## Agregar un artículo
+
+Usa `tipo: "articulo"` y agrega `fecha_publicacion` en formato `AAAA-MM-DD`. Los artículos van a `/articles/<slug>/`.
+
+## Agregar o cambiar reseñas
+
+Todas las reseñas y cifras viven en `contenido/resenas.json`. Hay tres partes:
+
+- `plataformas.google.calificacion`: valor, total, fuente, `estado_verificacion` y `fecha_verificacion`. Es la única fuente de la calificación que aparece en la portada y en las páginas.
+- `testimonios`: cada reseña con `id`, `nombre`, `estrellas`, `plataforma`, `servicio`, `fuente`, `texto`, `estado_verificacion` y `fecha_verificacion`.
+- `pendientes`: reseñas que se conocen pero aún no tienen texto completo. Nunca se muestran. No agregues `texto` a una pendiente.
+
+**Una reseña o una cifra solo aparece cuando está verificada.** Para actualizar la calificación después de revisar Google Business Profile:
+
+1. Cambia `valor` y `total` según la captura o el perfil.
+2. Pon `estado_verificacion` en `"verificada"` y `fecha_verificacion` con la fecha de hoy, formato `AAAA-MM-DD`.
+3. Corre el build. Si pasan más de 60 días desde la última verificación, verás un aviso de calificación antigua. Ese aviso no bloquea.
+
+Para una reseña nueva verificada, copia el texto **literalmente**, sin corregir ortografía ni puntuación, y pon `estado_verificacion` en `"verificada"` con su fecha. Las reseñas antiguas que no se han verificado individualmente siguen ocultas.
+
+El enlace "See all reviews on Google" solo se muestra cuando `plataformas.google.destino.confirmado` es `true`. Confírmalo solo cuando la URL en `destino.url` haya sido verificada.
+
+Nunca inventes reseñas, calificaciones ni estadísticas. El sitio no debe mostrar nada que no se pueda comprobar.
+
+## Catálogo de secciones
+
+Cada sección es un objeto con `"tipo"`. Los campos obligatorios están marcados con *.
+
+| Tipo | Campos | Uso |
+|---|---|---|
+| `hero` | *`mascota`, *`titulo`, *`subtitulo` | Encabezado grande con mascota |
+| `cabecera` | *`eyebrow`, *`titulo`, `eyebrow_color` | Encabezado simple de proyecto o artículo |
+| `beneficios` | *`eyebrow`, *`titulo`, *`items` (cada uno con `titulo`, `texto`, `icono`) | Lista de beneficios con iconos. Copia los iconos de un servicio existente. |
+| `texto_imagen` | *`imagen`, *`eyebrow`, *`titulo`, `parrafos` (lista de `{"texto": ...}`), `lista`, `boton`, `orden` | Texto con imagen a un lado |
+| `galeria` | *`imagenes`, *`columnas` | Cuadrícula de imágenes |
+| `imagen_ancha` | *`imagen` | Imagen a todo el ancho |
+| `tres_tarjetas` | *`tarjetas` (cada una con `titulo` y `parrafo` o `lista`) | Tres tarjetas de resumen |
+| `faqs` | *`titulo`, *`items` (cada uno con `pregunta`, `respuesta`), `subtitulo` | Preguntas frecuentes |
+| `cta` | *`titulo`, *`texto` | Llamado a la acción al final |
+| `resenas` | (ninguno) | Muestra solo reseñas verificadas |
+| `relacionados` | *`titulo`, *`ids` | Tarjetas de otras páginas. Los `ids` deben existir y estar publicados. |
+| `texto` | *`parrafos` | Bloque de texto simple |
+
+Cada imagen usa esta forma:
+
+```json
+{ "archivo": "cerca-madera.webp", "alt": "Cerca de madera instalada en un patio", "loading": "lazy" }
+```
+
+El archivo debe existir en `fotos/`. El texto `alt` describe la imagen para personas que usan lectores de pantalla y para Google.
+
+## Errores frecuentes
+
+| Mensaje | Qué hacer |
+|---|---|
+| `falta el campo obligatorio 'slug'` | Agrega el campo al registro. |
+| `título SEO duplicado` | Cambia `seo.title` para que sea único. |
+| `slug duplicado` | Cambia el `slug` o revisa si el registro está copiado. |
+| `referencia inexistente` en `relacionados` | Corrige el `id` o publica ese registro. |
+| `imagen inexistente en fotos/` | Revisa el nombre exacto del archivo. |
+| `faltan campos` en una sección | Agrega los campos de la tabla de secciones. |
+| `contenido delgado` | Escribe más texto propio para esa página. |
+| `dato sin verificar` | Confirma el dato con el dueño antes de publicar. |
+
+## Integración futura con CrewDay
+
+El formato de intercambio está diseñado en `contenido/esquemas/crewday-intercambio.schema.json`. Hoy **no hay conexión**: los trabajos se agregan a mano con los pasos de arriba. Si en el futuro CrewDay envía trabajos aprobados, el registro debe cumplir ese esquema antes de entrar al sitio. Ningún dato privado de cliente debe pasar a `contenido/`.
+
+## Página About Us (`contenido/paginas/about-us.json`)
+
+La página de historia usa el mismo sistema que el resto. Su tipo es `pagina` y su ruta es `/about-us/`. Campos propios:
+
+- `migas`: nombre en las migas de pan ("About Us").
+- `schema`: `"AboutPage"` genera el JSON-LD `AboutPage`, vinculado a la identidad de la empresa (`#business`).
+
+Secciones nuevas:
+
+| Tipo | Campos | Notas |
+|---|---|---|
+| `cabecera` | `eyebrow`, `titulo`, `subtitulo` (opcional) | `subtitulo` aparece bajo el H1 |
+| `linea_tiempo` | `estaciones` | Una sola por página. Cada estación: `numero`, `titulo`, `parrafos`, `fotos` (lista, puede ir vacía) |
+| `valores` | `titulo`, `items` (cada uno con `titulo` y `texto`), `eyebrow` opcional | Tarjetas centradas |
+| `citas` | `items`, `firma`, `mascota` opcional | Frases de cierre; la mascota es decorativa (`alt` vacío) |
+
+### Cómo agregar una foto a la historia (sin Python)
+
+1. Guarda el original en `fotos-originales/` (no se publica).
+2. Exporta una versión web a `fotos/`, en WebP, con un ancho máximo de 1600 px y peso razonable. Anota su ancho y alto en píxeles.
+3. En `about-us.json`, dentro de la estación que corresponda, agrega a `fotos`:
+
+```json
+{ "archivo": "primeros-trabajos.webp", "alt": "Camioneta blanca con tráiler abierto y carretilla azul", "ancho": 1600, "alto": 1067 }
+```
+
+- `alt` es obligatorio y describe lo que se ve, sin fecha inventada.
+- `ancho` y `alto` son obligatorios (enteros). Reservan el espacio y evitan saltos al cargar.
+- Si una estación tiene dos fotos, se muestran en dos columnas en escritorio y una en móvil.
+- Una estación sin fotos funciona sin espacios vacíos ni imágenes de relleno.
+
+Las dos fotos de la historia ya están publicadas: primeros trabajos en la estación 01 y tráiler cerrado con máquinas en la estación 02. Antes de publicar en producción, confirmar el consentimiento de las personas y del dueño de la propiedad que aparecen en la foto de la estación 01.
+
+El build valida que el archivo exista y que las dimensiones y el texto alternativo estén completos. Un error bloquea el build; no deja una página a medias.
+
+## Estadísticas públicas (`contenido/estadisticas.json`, Fase 2.2)
+
+Sistema central de indicadores. Solo se publica lo autorizado y verificado. Ver también la regla de privacidad en `CLAUDE.md`.
+
+| Campo | Qué es |
+|---|---|
+| `id` | Identificador único y estable. |
+| `tipo` | `umbral` (valor fijo autorizado), `anios_experiencia` (se calcula desde `anio_inicio`) o `calificacion` (se lee de `resenas.json`). |
+| `valor_publico` | Solo para `umbral`. Entero. Es un umbral comercial, nunca el volumen real. |
+| `anio_inicio` | Solo para `anios_experiencia`. Por ejemplo 2015. Los años se redondean hacia abajo a múltiplos de 5. |
+| `etiqueta`, `icono`, `prefijo`, `sufijo`, `decimales` | Presentación. Iconos permitidos: `pasto`, `cal`, `chat`, `hoja`, `equipo`, `cuadrilla`, `esc`, `casa`, `rayo`. |
+| `anio_referencia` | Año al que corresponde el dato. |
+| `fuente` | De dónde sale el dato, para quien lo revise después. |
+| `fecha_verificacion`, `estado_verificacion` | `verificada` con fecha `AAAA-MM-DD`, o `pendiente`. |
+| `visibilidad` | `publica` u `oculta`. |
+| `orden`, `animacion` | Orden de presentación (único) y si el número se anima. |
+
+Reglas que valida el build:
+- Un indicador `publica` debe estar `verificada`. Si no lo está, el build falla.
+- Un indicador `pendiente` no aparece en el sitio, aunque esté en el archivo.
+- Campos operativos (`empleados`, `cuadrillas`, `camiones`, `clientes`, `ingresos`, `costos`, `margen`, `facturas`, etc.) no se aceptan en este archivo.
+- La calificación de Google no se copia aquí: el valor vive solo en `contenido/resenas.json`.
+
+El indicador de servicios completados en 2026 (1,000+) ya está confirmado por el propietario (2026-12-18) y publicado. Si cambia la cifra, actualiza `valor_publico` y la fecha de verificación. No usar el número de facturas como equivalente.
+
+Para incorporar fotos de flota, maquinaria, cuadrillas o instalaciones, agrega entradas en la sección `capacidad` de `about-us.json` (campo `fotos`). Igual que en la historia: original fuera de `fotos/`, WebP en `fotos/`, y `archivo`, `alt`, `ancho` y `alto` obligatorios. Sin fotos, la galería no se muestra y no queda hueco.

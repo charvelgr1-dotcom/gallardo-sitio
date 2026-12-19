@@ -1,0 +1,100 @@
+{
+  "id": "srv-landscaping",
+  "tipo": "servicio",
+  "slug": "landscaping",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "seo": {
+    "title": "Landscaping in Wilmington, Newark & Chester County · Gallardo",
+    "description": "Refresh your planting beds with mulch, plantings and ground cover. Gallardo serves Wilmington and Newark, DE and Chester County, PA."
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "landscaping",
+      "titulo": "Landscaping in Wilmington and Newark, DE and Chester County, PA",
+      "subtitulo": "Enhance your outdoor space with professional landscaping tailored to your property."
+    },
+    {
+      "tipo": "beneficios",
+      "eyebrow": "Benefits",
+      "titulo": "Why choose our landscaping services",
+      "items": [
+        {
+          "titulo": "Comprehensive landscape care",
+          "texto": "From design to maintenance, we handle all aspects to keep your landscape stunning year-round.",
+          "icono": "hoja"
+        },
+        {
+          "titulo": "Customized garden designs",
+          "texto": "We create personalized garden plans that reflect your style and suit your outdoor environment.",
+          "icono": "casa"
+        },
+        {
+          "titulo": "Seasonal maintenance & clean-ups",
+          "texto": "Our team provides regular upkeep and seasonal clean-ups to maintain your landscape's beauty.",
+          "icono": "cal"
+        },
+        {
+          "titulo": "Plant installations & renovations",
+          "texto": "We specialize in planting and renovating landscapes to enhance curb appeal and functionality.",
+          "icono": "pala"
+        }
+      ]
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s alt",
+      "orden": "imagen-izq",
+      "imagen": {
+        "archivo": "mulch.webp",
+        "alt": "Fresh mulch beds along a mowed lawn",
+        "loading": "lazy"
+      },
+      "eyebrow": "Landscaping",
+      "titulo": "Ready to beautify your outdoor space?",
+      "parrafos": [
+        {
+          "clase": "lead",
+          "texto": "Contact Gallardo Landscaping today for a free quote and let us help transform your landscape into a stunning area."
+        }
+      ],
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/",
+        "clase": "btn v"
+      }
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently asked questions about our landscaping services",
+      "items": [
+        {
+          "pregunta": "What types of landscaping services do you offer?",
+          "respuesta": "We offer softscape installation, landscape maintenance, garden design, plant installations, mulching, landscape renovation, and seasonal clean-ups throughout the local area."
+        },
+        {
+          "pregunta": "How can landscaping improve my home's curb appeal?",
+          "respuesta": "Well-designed and maintained landscapes add beauty and value to your property by creating inviting outdoor spaces."
+        },
+        {
+          "pregunta": "Do you provide customized landscaping plans?",
+          "respuesta": "Yes, we work with you to develop tailored landscape designs that match your preferences and the unique features of your property."
+        },
+        {
+          "pregunta": "How often should I schedule landscape maintenance?",
+          "respuesta": "Frequency depends on your landscape's needs; we recommend regular visits during growing seasons for optimal results."
+        },
+        {
+          "pregunta": "Can you help with landscape renovations?",
+          "respuesta": "Absolutely. We can update and transform existing landscapes to improve aesthetics and functionality."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas"
+    }
+  ],
+  "orden": 1
+}

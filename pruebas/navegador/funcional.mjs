@@ -1,0 +1,244 @@
+// Pruebas funcionales en Chrome real, contra docs/ servido en localhost.
+// Uso: node funcional.mjs [carpeta-docs]
+// Cubre: enlaces de contacto, eventos GA4 (con gtag de prueba), y el mensaje de la forma de estimado
+// (origen, ventana origen, valor estricto, una sola emisión y una sola redirección).
+import puppeteer from 'puppeteer-core';
+import path from 'node:path';
+import fs from 'node:fs';
+import { servir, rutasDelSitemap } from './servidor.mjs';
+
+const dir = process.argv[2] || path.resolve('../../docs');
+const chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+const { url, cerrar } = await servir(dir);
+const navegador = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+const resultados = [];
+const comprobar = (nombre, ok, detalle = '') => { resultados.push({ nombre, ok }); console.log(`${ok ? 'OK  ' : 'FALLA'} ${nombre}${detalle ? ' · ' + detalle : ''}`); };
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Página nueva con gtag de prueba: registra los eventos; "conCallback" simula que GA responde de inmediato.
+async function nuevaPagina(ruta, { conCallback = false } = {}) {
+  const p = await navegador.newPage();
+  await p.setViewport({ width: 1280, height: 900 });
+  const eventos = [];
+  await p.exposeFunction('registrarEvento', (nombre) => eventos.push(nombre));
+  await p.evaluateOnNewDocument((cb) => {
+    window.gtag = function (...args) {
+      if (args[0] === 'event') {
+        window.registrarEvento(args[1]);
+        if (cb && args[2] && args[2].event_callback) args[2].event_callback();
+      }
+    };
+  }, conCallback);
+  await p.setRequestInterception(true);
+  p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  const navegaciones = [];
+  p.on('framenavigated', (f) => { if (f === p.mainFrame() && f.url().includes('/thank-you')) navegaciones.push(f.url()); });
+  await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 });
+  return { p, eventos, navegaciones };
+}
+
+// --- 1. Contacto y menú ---
+{
+  const { p } = await nuevaPagina('/');
+  const tel = await p.$eval('a.tel', (a) => a.getAttribute('href'));
+  comprobar('teléfono de cabecera apunta a tel:+14847536742', tel === 'tel:+14847536742', tel);
+  const faq = await p.$$eval('details.faq p', (ps) => ps.map((x) => x.textContent).join(' '));
+  comprobar('FAQ de contacto muestra el teléfono desde la configuración', faq.includes('(484) 753-6742'));
+  const ga = await p.$eval('head', (h) => h.innerHTML.includes('googletagmanager'));
+  comprobar('sin ID de GA4 configurado no se carga gtag externo', ga === false);
+  await p.close();
+}
+
+// --- 2. Eventos GA4 de contacto ---
+{
+  const { p, eventos } = await nuevaPagina('/');
+  await p.click('a.tel');
+  await esperar(200);
+  comprobar('clic en teléfono envía click_to_call una vez', eventos.filter((e) => e === 'click_to_call').length === 1, JSON.stringify(eventos));
+  await p.close();
+}
+
+// --- 3. Mensajes de la forma de estimado ---
+{
+  const { p, eventos, navegaciones } = await nuevaPagina('/get-an-estimate/');
+  const enviar = (origen, desdeIframe, datos) => p.evaluate((origen, desdeIframe, datos) => {
+    const forma = document.getElementById('forma');
+    const fuente = desdeIframe && forma ? forma.contentWindow : window;
+    window.dispatchEvent(new MessageEvent('message', { origin: origen, source: fuente, data: datos }));
+  }, origen, desdeIframe, datos);
+  const OK = 'https://gallardo-crewday.netlify.app';
+
+  await enviar('https://otro-sitio.example', true, { crewday: 'solicitud', enviada: true });
+  await esperar(1500);
+  comprobar('origen incorrecto: no emite generate_lead ni redirige', eventos.length === 0 && navegaciones.length === 0);
+
+  await enviar(OK, false, { crewday: 'solicitud', enviada: true });
+  await esperar(1500);
+  comprobar('ventana que no es el iframe: no emite generate_lead', eventos.length === 0 && navegaciones.length === 0);
+
+  await enviar(OK, true, { crewday: 'solicitud', enviada: 'true' });
+  await esperar(1500);
+  comprobar('enviada no es booleano true: no emite', eventos.length === 0 && navegaciones.length === 0);
+
+  await enviar(OK, true, { crewday: 'solicitud', alto: 700 });
+  await esperar(200);
+  const alto = await p.$eval('#forma', (f) => f.style.height);
+  comprobar('altura válida se aplica al iframe', alto === '720px', alto);
+
+  await enviar(OK, true, { crewday: 'otra-cosa', enviada: true });
+  await esperar(1500);
+  comprobar('mensaje de otro tipo: no emite', eventos.length === 0);
+
+  // Envío válido dos veces seguidas: una sola emisión y una sola redirección.
+  await enviar(OK, true, { crewday: 'solicitud', enviada: true });
+  await enviar(OK, true, { crewday: 'solicitud', enviada: true });
+  await esperar(1800);
+  comprobar('envío válido repetido: generate_lead una sola vez', eventos.filter((e) => e === 'generate_lead').length === 1, JSON.stringify(eventos));
+  comprobar('envío válido repetido: una sola redirección a gracias', navegaciones.length === 1, String(navegaciones.length));
+  await p.close();
+}
+
+// --- 4. Callback de gtag antes del respaldo de 1 s: aun así una sola redirección ---
+{
+  const { p, eventos, navegaciones } = await nuevaPagina('/get-an-estimate/', { conCallback: true });
+  await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', {
+    origin: 'https://gallardo-crewday.netlify.app', source: document.getElementById('forma').contentWindow,
+    data: { crewday: 'solicitud', enviada: true } })));
+  await esperar(1800);
+  comprobar('con callback de gtag: generate_lead una vez', eventos.filter((e) => e === 'generate_lead').length === 1);
+  comprobar('con callback de gtag: una sola redirección', navegaciones.length === 1, String(navegaciones.length));
+  await p.close();
+}
+
+// --- 5. Navegación móvil: el menú abre y cierra con el botón ---
+{
+  const p = await navegador.newPage();
+  await p.setViewport({ width: 390, height: 844, isMobile: true });
+  await p.setRequestInterception(true);
+  p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await p.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  const antes = await p.$eval('#menu', (m) => m.classList.contains('abierto'));
+  await p.click('.burger');
+  await esperar(200);
+  const abre = await p.evaluate(() => ({
+    abierto: document.getElementById('menu').classList.contains('abierto'),
+    expandido: document.querySelector('.burger').getAttribute('aria-expanded'),
+    enlacesVisibles: [...document.querySelectorAll('#menu a')].filter((a) => a.getBoundingClientRect().width > 0).length,
+  }));
+  comprobar('menú móvil: cerrado al cargar', antes === false);
+  comprobar('menú móvil: el botón lo abre y anuncia aria-expanded=true',
+    abre.abierto && abre.expandido === 'true', JSON.stringify(abre));
+  comprobar('menú móvil: los enlaces son visibles al abrir', abre.enlacesVisibles >= 5, String(abre.enlacesVisibles));
+  await p.click('.burger');
+  await esperar(200);
+  const cierra = await p.$eval('.burger', (b) => b.getAttribute('aria-expanded'));
+  comprobar('menú móvil: el botón lo cierra', cierra === 'false', cierra);
+  await p.close();
+}
+
+// --- 6. Desbordamiento horizontal en 390 px, en todas las URL del sitemap y gracias ---
+{
+  const rutas = [...rutasDelSitemap(dir), '/thank-you/'];
+  const malas = [];
+  for (const ruta of rutas) {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: 390, height: 844, isMobile: true });
+    await p.setRequestInterception(true);
+    p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+    await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+    const exceso = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (exceso > 0) malas.push(`${ruta} (+${exceso}px)`);
+    await p.close();
+  }
+  comprobar(`sin desbordamiento horizontal en 390 px (${rutas.length} URL)`, malas.length === 0, malas.join(', '));
+}
+
+// --- 7. About Us (Fase 2.1): contenido visible sin JavaScript, revelado al desplazar, sin imágenes rotas ---
+{
+  // a) Con JavaScript desactivado todo el contenido debe verse (la animación nunca esconde texto).
+  const sinJs = await navegador.newPage();
+  await sinJs.setJavaScriptEnabled(false);
+  await sinJs.setViewport({ width: 390, height: 844, isMobile: true });
+  await sinJs.setRequestInterception(true);
+  sinJs.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await sinJs.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const opacidadSinJs = await sinJs.$$eval('.tl-item', (els) => els.map((el) => getComputedStyle(el).opacity));
+  comprobar('About Us sin JavaScript: las 5 estaciones son visibles',
+    opacidadSinJs.length === 5 && opacidadSinJs.every((o) => o === '1'), opacidadSinJs.join(','));
+  await sinJs.close();
+
+  // b) Con JavaScript: la última estación empieza oculta y se revela al llegar a ella.
+  const conJs = await navegador.newPage();
+  await conJs.setViewport({ width: 390, height: 844, isMobile: true });
+  await conJs.setRequestInterception(true);
+  conJs.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await conJs.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const antesDeScroll = await conJs.$eval('.tl-item:last-child', (el) => el.classList.contains('in'));
+  await conJs.$eval('.tl-item:last-child', (el) => el.scrollIntoView({ block: 'center' }));
+  await esperar(900);
+  const despuesDeScroll = await conJs.$eval('.tl-item:last-child', (el) => el.classList.contains('in'));
+  comprobar('About Us con JavaScript: la estación final se revela al desplazarse',
+    antesDeScroll === false && despuesDeScroll === true, `antes=${antesDeScroll} después=${despuesDeScroll}`);
+
+  // c) Imágenes: ninguna rota ni provisional. Las únicas son logo y mascota.
+  await conJs.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await esperar(600);
+  const imgs = await conJs.$$eval('main img, header img, footer img', (els) => els.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
+  const rotas = imgs.filter((i) => !i.ok).map((i) => i.src);
+  comprobar('About Us: ninguna imagen rota', rotas.length === 0, rotas.join(', '));
+  comprobar('About Us: solo logo, mascota y las dos fotos de la historia',
+    imgs.every((i) => /\/img\/(logo|mascota-home|historia-primeros-trabajos|historia-crecimiento)/.test(i.src || '')), imgs.map((i) => i.src).join(', '));
+
+  // d) Menú: el enlace About Us existe y lleva a la página.
+  const enlace = await conJs.$eval('#menu a[href="/about-us/"]', (a) => a.textContent.trim()).catch(() => null);
+  comprobar('menú incluye About Us', enlace === 'About Us', String(enlace));
+  await conJs.close();
+
+  // e) Portada: enlace interno a About Us.
+  const portada = await navegador.newPage();
+  await portada.setViewport({ width: 1440, height: 900 });
+  await portada.setRequestInterception(true);
+  portada.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await portada.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  const enlaces = await portada.$$eval('a[href="/about-us/"]', (els) => els.length);
+  comprobar('portada enlaza a About Us', enlaces >= 2, String(enlaces));
+  await portada.close();
+}
+
+// Fase 2.2: contadores de estadísticas (valores finales, animación una vez, movimiento reducido).
+{
+  const sinJsE = await navegador.newPage();
+  await sinJsE.setJavaScriptEnabled(false);
+  await sinJsE.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const textoSinJs = await sinJsE.evaluate(() => [...document.querySelectorAll('.stats .cnt')].map((n) => n.textContent.trim()));
+  comprobar('Estadísticas sin JavaScript: muestran los valores finales', textoSinJs.join('|') === '1,000+|10+|4.9 ★', textoSinJs.join(' | '));
+  await sinJsE.close();
+
+  const conJsE = await navegador.newPage();
+  await conJsE.setViewport({ width: 1280, height: 900 });
+  await conJsE.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  await conJsE.evaluate(() => document.querySelector('.stats').scrollIntoView());
+  await esperar(400);
+  const enMedio = await conJsE.evaluate(() => document.querySelector('.cnt').textContent);
+  await esperar(2200);
+  const alFinal = await conJsE.evaluate(() => [...document.querySelectorAll('.cnt')].map((n) => n.textContent.trim()));
+  comprobar('Contadores: suben desde 0 y terminan en el valor final', alFinal.join('|') === '1,000+|10+|4.9 ★' && enMedio !== '10+', `medio=${enMedio} final=${alFinal.join('|')}`);
+  const lectores = await conJsE.evaluate(() => [...document.querySelectorAll('.sr-only')].map((n) => n.textContent.trim()).filter((t) => /1,000\+|10\+|4\.9/.test(t)));
+  comprobar('Contadores: lectores de pantalla reciben el valor final una vez', lectores.join('|') === '1,000+|10+|4.9 ★', lectores.join(' | '));
+  await conJsE.close();
+
+  const reducido = await navegador.newPage();
+  await reducido.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await reducido.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  await reducido.evaluate(() => document.querySelector('.stats').scrollIntoView());
+  await esperar(150);
+  const sinMovimiento = await reducido.evaluate(() => [...document.querySelectorAll('.stats .cnt')].map((n) => n.textContent.trim()));
+  comprobar('Movimiento reducido: la portada muestra el valor final sin animar', sinMovimiento.join('|') === '1,000+|10+|4.9 ★', sinMovimiento.join(' | '));
+  await reducido.close();
+}
+
+await navegador.close();
+await cerrar();
+const fallos = resultados.filter((r) => !r.ok).length;
+console.log(`\n${resultados.length - fallos}/${resultados.length} pruebas correctas.`);
+process.exit(fallos ? 1 : 0);

@@ -1,0 +1,116 @@
+# Arquitectura del sitio
+
+Este documento describe cómo está organizado el sitio después de la Fase 1.2: qué es contenido, qué es programación, cómo se decide qué se publica y qué falta por migrar.
+
+## Principios
+
+- **Páginas de tipo `pagina`.** Además de servicios, proyectos, ciudades y artículos, existe `contenido/paginas/` para páginas únicas como About Us (`/about-us/`). Usan los mismos bloques y reglas de publicación.
+- **Contenido separado de programación.** Los textos, servicios, ciudades, proyectos, artículos, reseñas y recursos gráficos viven en JSON dentro de `contenido/`. El código en `sitio/` solo los convierte en HTML.
+- **Un solo generador.** `build.py` produce todo. No se edita `docs/` a mano.
+- **Sin dependencias nuevas.** Python 3.13 con biblioteca estándar. No hay frameworks ni gestores de contenido externos.
+- **Publicar es una decisión explícita.** Un registro solo aparece en el sitio si su `estado` es `published`.
+
+## Estructura de carpetas
+
+```
+build.py                  Punto de entrada: genera docs/ o vista-previa/
+contenido/                Datos del sitio (JSON)
+  negocio.json            Nombre, teléfono, correo, dirección, horarios, enlaces, menú
+  resenas.json            Calificación, destino de Google y testimonios, con su verificación
+  recursos.json           Dimensiones de las mascotas (evitan saltos de diseño)
+  servicios/              Una página por servicio
+  proyectos/              Una página por proyecto (vitrina de trabajos)
+  ciudades/               Una página por ciudad o zona de cobertura
+  articulos/              Artículos educativos
+  paginas/                Páginas únicas con contenido propio (About Us: /about-us/)
+  esquemas/               Esquemas de intercambio futuro (no se usan al construir)
+sitio/                    Generador
+  config.py               Rutas y configuración (ID de GA4 desde variable de entorno)
+  negocio.py              Carga negocio.json y resenas.json
+  componentes.py          Piezas reutilizables: cabecera, pie, reseñas, FAQs, CTA
+  bloques.py              Un renderizador por tipo de sección (hero, galeria, faqs...)
+  contenido.py            Validación, estados, referencias, duplicados e índice de rutas
+  plantilla.py            Envoltura HTML de cada página: SEO, Open Graph, JSON-LD, migas
+  seo.py                  sitemap.xml y robots.txt
+  salida.py               Escritura de los archivos finales
+  paginas/                Páginas: inicio, estimado, gracias, legales (aún en código)
+    datos.py              Convierte los registros publicables en páginas
+    inicio.py, sistema.py, legal.py
+pruebas/
+  validar.py              Validación del sitio generado (enlaces, canonical, sitemap, JSON-LD...)
+  test_contenido.py       Pruebas unitarias del contenido (25)
+  comparar_salida.py      Compara dos salidas para detectar cambios no deseados
+  escala.py               Prueba de escalabilidad con datos ficticios temporales
+  navegador/funcional.mjs Pruebas en Chrome: formulario, eventos, menú móvil, desbordamiento
+```
+
+## Flujo de generación
+
+1. `sitio/contenido.cargar_registros` lee todos los JSON de las colecciones.
+2. `validar_registro` revisa campos obligatorios, estado, slug, secciones, imágenes y referencias.
+3. `construir_indice` detecta IDs, slugs y URL duplicadas. Asigna la ruta pública a cada registro publicable y valida que las referencias entre páginas (`relacionados`) apunten a registros publicados.
+4. `revisar_duplicados` busca títulos SEO repetidos (error), descripciones repetidas, párrafos idénticos entre páginas y páginas con poco texto propio (avisos).
+5. Si hay errores, `build.py` termina con código 1 y **no escribe nada**. Si solo hay avisos, continúa.
+6. `datos.entradas` renderiza cada registro usando `bloques.py`. `plantilla.pagina` envuelve el resultado con su metadata.
+7. `salida.escribir_sitio` escribe las páginas y el `sitemap.xml`, que incluye solo las páginas indexables.
+
+## Estados de publicación
+
+| Estado | ¿Genera página? | ¿Aparece en el sitemap? | ¿Exige registro completo? |
+|---|---|---|---|
+| `draft` | No | No | No (solo id, tipo, slug y estado) |
+| `pending_review` | No | No | Sí |
+| `approved` | No | No | Sí |
+| `published` | Sí | Solo si `indexable` es `true` | Sí |
+| `archived` | No | No | No |
+
+Un registro `published` con `indexable: false` se genera, pero lleva `noindex`, no tiene canonical y queda fuera del sitemap.
+
+## Reglas de seguridad del contenido
+
+- **Datos ficticios.** Un registro con `"ficticio": true` no puede escribirse en `docs/` ni en `vista-previa/`. `build.py` lo rechaza con un error. Las pruebas de escala usan carpetas temporales fuera del repositorio.
+- **Una sola fuente de cifras de reseñas.** `contenido/resenas.json` guarda la calificación y el total dentro de `plataformas.<plataforma>.calificacion`. Cada testimonio declara su `plataforma`. Para agregar otra plataforma (por ejemplo, Thumbtack) se añade una entrada en `plataformas` y se da de alta la plataforma en el código; no hay que reescribir los datos existentes. Thumbtack aún no está incorporada.
+- **Reseñas no verificadas.** Un testimonio o una calificación solo se muestra si tiene `estado_verificacion: "verificada"` y una `fecha_verificacion`. Lo no verificado se conserva en el JSON, pero no aparece en el sitio. Las reseñas sin texto completo van en `pendientes` y nunca se renderizan.
+- **Aviso de calificación antigua.** Si la calificación verificada tiene más de 60 días desde `fecha_verificacion`, el build emite un `AVISO` interno. No bloquea el build.
+- **Enlace a reseñas de Google.** Solo se muestra si `plataformas.google.destino.confirmado` es `true`.
+- **Sin `aggregateRating` propio.** La calificación se muestra como texto visible. No se incluye en el JSON-LD de la empresa.
+- **Datos del negocio pendientes.** `negocio.json` indica para cada dato (teléfono, horarios, correo, dirección) si está confirmado. Los pendientes generan un aviso en cada build.
+
+## Resultados de escala (medidos)
+
+Medido con `pruebas/escala.py`, en el equipo de pruebas, con datos ficticios en carpeta temporal. Las cifras incluyen el arranque del intérprete.
+
+| Páginas (ficticias + reales) | Tiempo de build | Memoria máxima | Tamaño del sitio | Validación | Defectos inyectados detectados |
+|---|---|---|---|---|---|
+| Solo contenido real (10) | 0,03 s | 16,2 MB | 2,66 MB | Sin problemas | — |
+| 100 | 0,04 s | 16,6 MB | 3,45 MB | Sin problemas | 5 de 5 tipos |
+| 500 | 0,08 s | 20,4 MB | 6,65 MB | Sin problemas | 5 de 5 tipos |
+| 1.000 | 0,14 s | 25,8 MB | 10,65 MB | Sin problemas | 5 de 5 tipos |
+
+Los defectos inyectados son: título SEO duplicado, slug duplicado, referencia a un registro inexistente, registro incompleto y párrafo repetido. En las versiones con defectos el build termina con código 1 y no escribe salida.
+
+En las tres escalas el sitemap no tiene URL duplicadas ni URL que apunten a un archivo inexistente.
+
+## Pendiente de migrar
+
+Estas páginas siguen en código Python (`sitio/paginas/inicio.py`, `sistema.py`, `legal.py`) porque su estructura es única:
+
+- Inicio (`/`)
+- Solicitud de estimado (`/get-an-estimate`) y su formulario CrewDay
+- Gracias (`/thank-you`)
+- Privacidad y términos
+- Página 404
+
+Migrarlas no cambiaría sus URL ni su diseño y se puede hacer por partes.
+
+## Integración futura con CrewDay
+
+Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-intercambio.schema.json`. **No está implementado.** No hay API, conexión ni importación automática. El esquema excluye datos privados de clientes y solo admite trabajos con estado `aprobado`. Cualquier integración requiere una fase propia y aprobación explícita.
+
+## Estadísticas públicas (Fase 2.2)
+
+- `contenido/estadisticas.json`: registro central de indicadores (ver `CONTENT-GUIDE.md`).
+- `sitio/estadisticas.py`: calcula años, da formato estadounidense, filtra por visibilidad y verificación, y genera la lista HTML. El valor final queda en el HTML, así que sin JavaScript se leen las cifras completas.
+- Contadores: un solo script por página, `IntersectionObserver`, una animación por carga de 1.8 s, y sin animación con `prefers-reduced-motion`.
+- Bloques `estadisticas` (About Us completo; portada compacta desde `sitio/paginas/inicio.py`) y `capacidad` (About Us).
+- `validar_estadisticas` en `sitio/contenido.py` impide publicar un indicador sin verificar y rechaza campos operativos.

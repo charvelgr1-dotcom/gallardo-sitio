@@ -1,0 +1,52 @@
+{
+  "_nota": "Sistema central de estadísticas públicas (Fase 2.2). Solo se publican indicadores autorizados. Un indicador aparece en el sitio únicamente si visibilidad es 'publica' y está verificado. La calificación de Google no se duplica: se lee de contenido/resenas.json. Nunca guardar cantidades operativas (empleados, cuadrillas, camiones, clientes, ingresos, costos).",
+  "indicadores": [
+    {
+      "id": "est-servicios-2026",
+      "tipo": "umbral",
+      "etiqueta": "Services Completed in 2026",
+      "icono": "pasto",
+      "valor_publico": 1000,
+      "prefijo": "",
+      "sufijo": "+",
+      "decimales": 0,
+      "anio_referencia": 2026,
+      "fuente": "Umbral comercial confirmado por el propietario el 2026-12-18 (al menos 1,000 servicios completados en 2026). No usar el número de facturas como equivalente.",
+      "fecha_verificacion": "2026-12-18",
+      "estado_verificacion": "verificada",
+      "visibilidad": "publica",
+      "orden": 1,
+      "animacion": true
+    },
+    {
+      "id": "est-anios-experiencia",
+      "tipo": "anios_experiencia",
+      "etiqueta": "Years of Experience",
+      "icono": "cal",
+      "anio_inicio": 2015,
+      "prefijo": "",
+      "sufijo": "+",
+      "decimales": 0,
+      "anio_referencia": 2015,
+      "fuente": "Inicio de la experiencia en landscaping en 2015, indicado por el propietario. Se calcula desde 2015 y se redondea hacia abajo a múltiplos de 5.",
+      "fecha_verificacion": "2026-12-18",
+      "estado_verificacion": "verificada",
+      "visibilidad": "publica",
+      "orden": 2,
+      "animacion": true
+    },
+    {
+      "id": "est-calificacion-google",
+      "tipo": "calificacion",
+      "etiqueta": "Google Rating",
+      "icono": "chat",
+      "prefijo": "",
+      "sufijo": " ★",
+      "decimales": 1,
+      "fuente": "contenido/resenas.json, plataformas.google (fuente central, sin duplicar).",
+      "visibilidad": "publica",
+      "orden": 3,
+      "animacion": true
+    }
+  ]
+}

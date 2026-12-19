@@ -1,0 +1,124 @@
+{
+  "id": "srv-fence-solution",
+  "tipo": "servicio",
+  "slug": "fence-solution",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "seo": {
+    "title": "Fence Installation & Repair in PA & DE · Gallardo Landscaping",
+    "description": "Explore wood, vinyl, chain link and split rail fencing. Request an installation or repair estimate in Chester County, PA or New Castle County, DE."
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "fence-solutions",
+      "titulo": "Fence Installation & Repair in Chester and New Castle Counties",
+      "subtitulo": "Professional installation & repair for durable, long-lasting fences."
+    },
+    {
+      "tipo": "beneficios",
+      "eyebrow": "Fence types",
+      "titulo": "Wood, vinyl, chain link and split rail",
+      "items": [
+        {
+          "titulo": "Wood privacy fences",
+          "texto": "Built for durability, privacy, and a clean natural look",
+          "icono": "cerca"
+        },
+        {
+          "titulo": "Split rail fences",
+          "texto": "Perfect for a classic, open, and decorative boundary",
+          "icono": "cerca"
+        },
+        {
+          "titulo": "Vinyl fences",
+          "texto": "Low maintenance, long-lasting, and modern appearance",
+          "icono": "cerca"
+        },
+        {
+          "titulo": "Chain link fences",
+          "texto": "Affordable, strong, and great for security",
+          "icono": "esc"
+        }
+      ]
+    },
+    {
+      "tipo": "galeria",
+      "clase": "s",
+      "estilo": "padding-top:0",
+      "columnas": 3,
+      "imagenes": [
+        {
+          "archivo": "cerca-madera.webp",
+          "alt": "Wood privacy fence",
+          "estilo": "aspect-ratio:4/3",
+          "loading": "lazy"
+        },
+        {
+          "archivo": "cerca-split-rail.webp",
+          "alt": "Split rail fence and gate",
+          "estilo": "aspect-ratio:4/3",
+          "loading": "lazy"
+        },
+        {
+          "archivo": "cerca-chain-link.webp",
+          "alt": "Chain link fence and gate",
+          "estilo": "aspect-ratio:4/3",
+          "loading": "lazy"
+        }
+      ]
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s alt",
+      "orden": "imagen-izq",
+      "imagen": {
+        "archivo": "cerca-split-rail.webp",
+        "alt": "Split rail fence with gate",
+        "loading": "lazy"
+      },
+      "eyebrow": "Our promise",
+      "titulo": "Reliable fence service you can count on",
+      "parrafos": [
+        {
+          "texto": "With years of hands-on experience, we help homeowners protect and enhance their properties with high-quality fence installation and repair services."
+        },
+        {
+          "texto": "We work closely with you to find the right solution that matches your property, your goals, and your budget — without cutting corners on quality."
+        }
+      ]
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s",
+      "orden": "imagen-der",
+      "imagen": {
+        "archivo": "cerca-madera.webp",
+        "alt": "New wood privacy fence",
+        "loading": "lazy"
+      },
+      "eyebrow": "Installation & repair",
+      "titulo": "Professional fence installation and repair services",
+      "parrafos": [
+        {
+          "texto": "Whether you need a brand-new fence or repairs to an existing one, we've got you covered — from fixing damaged sections to building complete new fences."
+        }
+      ],
+      "boton": {
+        "texto": "Schedule an on-site estimate",
+        "href": "/get-an-estimate/",
+        "clase": "btn v"
+      }
+    },
+    {
+      "tipo": "resenas"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Ready for a new fence?",
+      "texto": "Request an estimate and we'll schedule your on-site visit."
+    }
+  ],
+  "orden": 4
+}

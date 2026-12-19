@@ -1,0 +1,71 @@
+{
+  "id": "srv-property-cleanup",
+  "tipo": "servicio",
+  "slug": "property-cleanup",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-18",
+  "seo": {
+    "title": "Spring & Fall Yard Cleanup in PA & DE · Gallardo Landscaping",
+    "description": "Plan a spring or fall yard cleanup in Chester County, PA or New Castle County, DE. Tell us what needs attention and request an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "property-cleanup",
+      "titulo": "Spring & Fall Yard Cleanup in Chester and New Castle Counties",
+      "subtitulo": "Seasonal yard cleaning to restore beauty and health to your outdoor space."
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s",
+      "orden": "imagen-izq",
+      "imagen": {
+        "archivo": "limpieza-antes-despues.webp",
+        "alt": "Front yard cleanup before and after",
+        "loading": "lazy",
+        "estilo": "aspect-ratio:1"
+      },
+      "eyebrow": "Yard revival",
+      "titulo": "Comprehensive property cleanup solutions",
+      "parrafos": [
+        {
+          "texto": "A well-maintained property enhances curb appeal and prevents damage. Our cleanup services address overgrown areas, remove leaves, weeds, branches, and manage organic and inorganic debris."
+        }
+      ],
+      "lista": [
+        "Spring refresh and fall preparation",
+        "Leaf, weed and branch removal",
+        "Brush clearing and overgrown areas",
+        "Debris hauled away"
+      ],
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/",
+        "clase": "btn v"
+      }
+    },
+    {
+      "tipo": "imagen_ancha",
+      "clase": "s",
+      "estilo": "padding-top:0",
+      "imagen": {
+        "archivo": "limpieza-antes-despues-2.webp",
+        "alt": "Overgrown yard cleared, before and after",
+        "ancho": 930,
+        "alto": 563,
+        "loading": "lazy",
+        "estilo": "border-radius:18px;width:100%;max-width:930px;margin:0 auto"
+      }
+    },
+    {
+      "tipo": "resenas"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Get your property looking its best",
+      "texto": "Contact us today to schedule your property cleanup and enjoy a pristine outdoor space."
+    }
+  ],
+  "orden": 3
+}

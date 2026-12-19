@@ -1,0 +1,36 @@
+{
+  "mascotas": {
+    "home": [
+      640,
+      604
+    ],
+    "lawn-care": [
+      640,
+      703
+    ],
+    "lawn-mowing": [
+      640,
+      538
+    ],
+    "landscaping": [
+      640,
+      525
+    ],
+    "hardscaping": [
+      640,
+      543
+    ],
+    "fence-solutions": [
+      640,
+      582
+    ],
+    "snow-removal": [
+      640,
+      703
+    ],
+    "property-cleanup": [
+      640,
+      490
+    ]
+  }
+}
