@@ -158,3 +158,38 @@ El archivo debe existir en `fotos/`. El texto `alt` describe la imagen para pers
 ## Integración futura con CrewDay
 
 El formato de intercambio está diseñado en `contenido/esquemas/crewday-intercambio.schema.json`. Hoy **no hay conexión**: los trabajos se agregan a mano con los pasos de arriba. Si en el futuro CrewDay envía trabajos aprobados, el registro debe cumplir ese esquema antes de entrar al sitio. Ningún dato privado de cliente debe pasar a `contenido/`.
+
+## Página About Us (`contenido/paginas/about-us.json`)
+
+La página de historia usa el mismo sistema que el resto. Su tipo es `pagina` y su ruta es `/about-us/`. Campos propios:
+
+- `migas`: nombre en las migas de pan ("About Us").
+- `schema`: `"AboutPage"` genera el JSON-LD `AboutPage`, vinculado a la identidad de la empresa (`#business`).
+
+Secciones nuevas:
+
+| Tipo | Campos | Notas |
+|---|---|---|
+| `cabecera` | `eyebrow`, `titulo`, `subtitulo` (opcional) | `subtitulo` aparece bajo el H1 |
+| `linea_tiempo` | `estaciones` | Una sola por página. Cada estación: `numero`, `titulo`, `parrafos`, `fotos` (lista, puede ir vacía) |
+| `valores` | `titulo`, `items` (cada uno con `titulo` y `texto`), `eyebrow` opcional | Tarjetas centradas |
+| `citas` | `items`, `firma`, `mascota` opcional | Frases de cierre; la mascota es decorativa (`alt` vacío) |
+
+### Cómo agregar una foto a la historia (sin Python)
+
+1. Guarda el original en `fotos-originales/` (no se publica).
+2. Exporta una versión web a `fotos/`, en WebP, con un ancho máximo de 1600 px y peso razonable. Anota su ancho y alto en píxeles.
+3. En `about-us.json`, dentro de la estación que corresponda, agrega a `fotos`:
+
+```json
+{ "archivo": "primeros-trabajos.webp", "alt": "Camioneta blanca con tráiler abierto y carretilla azul", "ancho": 1600, "alto": 1067 }
+```
+
+- `alt` es obligatorio y describe lo que se ve, sin fecha inventada.
+- `ancho` y `alto` son obligatorios (enteros). Reservan el espacio y evitan saltos al cargar.
+- Si una estación tiene dos fotos, se muestran en dos columnas en escritorio y una en móvil.
+- Una estación sin fotos funciona sin espacios vacíos ni imágenes de relleno.
+
+Las dos fotos originales de la historia (primeros trabajos, y tráiler cerrado con máquinas) van en las estaciones 01 y 02 cuando lleguen.
+
+El build valida que el archivo exista y que las dimensiones y el texto alternativo estén completos. Un error bloquea el build; no deja una página a medias.

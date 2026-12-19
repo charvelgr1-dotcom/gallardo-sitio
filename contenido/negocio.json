@@ -38,6 +38,10 @@
       "ruta": "/fence-solution"
     },
     {
+      "etiqueta": "About Us",
+      "ruta": "/about-us"
+    },
+    {
       "etiqueta": "Our Work",
       "ruta": "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting"
     }

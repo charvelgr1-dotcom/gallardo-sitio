@@ -153,6 +153,58 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   comprobar(`sin desbordamiento horizontal en 390 px (${rutas.length} URL)`, malas.length === 0, malas.join(', '));
 }
 
+// --- 7. About Us (Fase 2.1): contenido visible sin JavaScript, revelado al desplazar, sin imágenes rotas ---
+{
+  // a) Con JavaScript desactivado todo el contenido debe verse (la animación nunca esconde texto).
+  const sinJs = await navegador.newPage();
+  await sinJs.setJavaScriptEnabled(false);
+  await sinJs.setViewport({ width: 390, height: 844, isMobile: true });
+  await sinJs.setRequestInterception(true);
+  sinJs.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await sinJs.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const opacidadSinJs = await sinJs.$$eval('.tl-item', (els) => els.map((el) => getComputedStyle(el).opacity));
+  comprobar('About Us sin JavaScript: las 5 estaciones son visibles',
+    opacidadSinJs.length === 5 && opacidadSinJs.every((o) => o === '1'), opacidadSinJs.join(','));
+  await sinJs.close();
+
+  // b) Con JavaScript: la última estación empieza oculta y se revela al llegar a ella.
+  const conJs = await navegador.newPage();
+  await conJs.setViewport({ width: 390, height: 844, isMobile: true });
+  await conJs.setRequestInterception(true);
+  conJs.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await conJs.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const antesDeScroll = await conJs.$eval('.tl-item:last-child', (el) => el.classList.contains('in'));
+  await conJs.$eval('.tl-item:last-child', (el) => el.scrollIntoView({ block: 'center' }));
+  await esperar(900);
+  const despuesDeScroll = await conJs.$eval('.tl-item:last-child', (el) => el.classList.contains('in'));
+  comprobar('About Us con JavaScript: la estación final se revela al desplazarse',
+    antesDeScroll === false && despuesDeScroll === true, `antes=${antesDeScroll} después=${despuesDeScroll}`);
+
+  // c) Imágenes: ninguna rota ni provisional. Las únicas son logo y mascota.
+  await conJs.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await esperar(600);
+  const imgs = await conJs.$$eval('main img, header img, footer img', (els) => els.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
+  const rotas = imgs.filter((i) => !i.ok).map((i) => i.src);
+  comprobar('About Us: ninguna imagen rota', rotas.length === 0, rotas.join(', '));
+  comprobar('About Us: sin fotos provisionales (solo logo y mascota)',
+    imgs.every((i) => /\/img\/(logo|mascota-home)/.test(i.src || '')), imgs.map((i) => i.src).join(', '));
+
+  // d) Menú: el enlace About Us existe y lleva a la página.
+  const enlace = await conJs.$eval('#menu a[href="/about-us/"]', (a) => a.textContent.trim()).catch(() => null);
+  comprobar('menú incluye About Us', enlace === 'About Us', String(enlace));
+  await conJs.close();
+
+  // e) Portada: enlace interno a About Us.
+  const portada = await navegador.newPage();
+  await portada.setViewport({ width: 1440, height: 900 });
+  await portada.setRequestInterception(true);
+  portada.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await portada.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  const enlaces = await portada.$$eval('a[href="/about-us/"]', (els) => els.length);
+  comprobar('portada enlaza a About Us', enlaces >= 2, String(enlaces));
+  await portada.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

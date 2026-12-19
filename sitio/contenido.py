@@ -25,12 +25,14 @@ COLECCIONES = {
     "proyectos": {"tipo": "proyecto", "prefijo": "/project-showcases/", "rango": 2},
     "ciudades": {"tipo": "ciudad", "prefijo": "/areas/", "rango": 3},
     "articulos": {"tipo": "articulo", "prefijo": "/articles/", "rango": 4},
+    "paginas": {"tipo": "pagina", "prefijo": "/", "rango": 5},
 }
 CAMPOS_TIPO = {
     "servicio": [],
     "proyecto": [],
     "ciudad": ["nombre", "condado", "region"],
     "articulo": ["fecha_publicacion"],
+    "pagina": [],
 }
 CAMPOS_BASE = ["id", "tipo", "slug", "estado", "indexable", "fecha_modificacion", "seo", "secciones", "orden"]
 RE_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -84,6 +86,35 @@ def _campos_obligatorios(rec):
     return CAMPOS_BASE + CAMPOS_TIPO.get(rec.get("tipo"), [])
 
 
+def _imagenes_de(s):
+    """Todas las imágenes que usa una sección, incluidas las fotos de cada estación de la línea de tiempo."""
+    imgs = ([s["imagen"]] if "imagen" in s else []) + list(s.get("imagenes", []))
+    for est in s.get("estaciones", []):
+        imgs += list(est.get("fotos", []))
+    return imgs
+
+
+def _validar_linea_tiempo(origen, s, numero, informe):
+    """Estructura de cada estación y dimensiones de cada foto (para reservar espacio y evitar saltos)."""
+    if not s["estaciones"]:
+        informe.error(origen, f"sección {numero} (linea_tiempo): sin estaciones")
+        return False
+    for j, est in enumerate(s["estaciones"], 1):
+        for campo in ("numero", "titulo", "parrafos"):
+            if not est.get(campo):
+                informe.error(origen, f"sección {numero}, estación {j}: falta '{campo}'")
+                return False
+        for f in est.get("fotos", []):
+            for campo in ("archivo", "alt", "ancho", "alto"):
+                if f.get(campo) in (None, ""):
+                    informe.error(origen, f"sección {numero}, estación {j}: foto sin '{campo}'")
+                    return False
+            if not (isinstance(f["ancho"], int) and isinstance(f["alto"], int) and f["ancho"] > 0 and f["alto"] > 0):
+                informe.error(origen, f"sección {numero}, estación {j}: ancho y alto deben ser enteros positivos")
+                return False
+    return True
+
+
 def validar_registro(origen, rec, informe, carpeta_fotos):
     """Valida un registro individual. Devuelve True si puede publicarse."""
     if not isinstance(rec, dict):
@@ -121,7 +152,9 @@ def validar_registro(origen, rec, informe, carpeta_fotos):
             if faltan:
                 informe.error(origen, f"sección {i + 1} ({tipo}): faltan campos {', '.join(faltan)}")
                 return False
-            for img in ([s["imagen"]] if "imagen" in s else []) + list(s.get("imagenes", [])):
+            if tipo == "linea_tiempo" and not _validar_linea_tiempo(origen, s, i + 1, informe):
+                return False
+            for img in _imagenes_de(s):
                 if not os.path.isfile(os.path.join(carpeta_fotos, img["archivo"])):
                     informe.error(origen, f"imagen inexistente en fotos/: {img['archivo']}")
                     return False

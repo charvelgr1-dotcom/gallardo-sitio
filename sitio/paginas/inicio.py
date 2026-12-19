@@ -30,6 +30,10 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
   <li><b>Clear communication.</b> Straightforward updates, honest expectations, and smooth coordination from start to finish.</li>
   <li><b>Quality materials &amp; workmanship.</b> Durable materials and clean, professional installations built to last.</li></ul>
   <a class="btn v" href="/get-an-estimate/">Get an Estimate</a></div></div></section>"""
+    + """<section class="s"><div class="wrap" style="max-width:820px"><div class="center"><span class="eyebrow">Our story</span>
+  <h2>Two brothers, a push mower and a pickup truck</h2>
+  <p class="lead">Gallardo Landscaping started during the 2020 pandemic. Today, the whole family and every crew member are part of how we have grown.</p>
+  <p style="margin-top:26px"><a class="btn o" href="/about-us/" style="color:var(--t);border-color:var(--g)">Read our story</a></p></div></div></section>"""
     + resenas()
     + f"""<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Our work</span><h2>Recent projects</h2></div>
   <div class="gal" style="margin-top:30px">{"".join(f'<img src="{IMG}{i}" alt="{e(a)}" loading="lazy">' for i, a in [("mulch.webp", "Fresh mulch beds along a mowed lawn"), ("limpieza-antes-despues.webp", "Front yard cleanup before and after"), ("cerca-madera.webp", "New wood privacy fence"), ("limpieza-antes-despues-2.webp", "Overgrown yard cleared, before and after")])}</div>

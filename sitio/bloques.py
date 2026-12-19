@@ -7,7 +7,7 @@ su función y regístrala en BLOQUES.
 import html
 
 from .config import IMG
-from .componentes import e, hero, beneficios, faqs, cta, resenas
+from .componentes import e, hero, beneficios, faqs, cta, resenas, mascota_attrs
 
 
 def t(texto):
@@ -68,8 +68,51 @@ def b_imagen_ancha(s, ctx=None):
 
 def b_cabecera(s, ctx=None):
     color = f' style="color:{s["eyebrow_color"]}"' if s.get("eyebrow_color") else ""
+    sub = f'\n  <p class="lead">{e(s["subtitulo"])}</p>' if s.get("subtitulo") else ""
     return (f'<section class="page-h"><div class="wrap"><span class="eyebrow"{color}>{e(s["eyebrow"])}</span>\n'
-            f'  <h1>{e(s["titulo"])}</h1></div></section>')
+            f'  <h1>{e(s["titulo"])}</h1>{sub}</div></section>')
+
+
+# Script de revelado: una sola vez por página (solo hay una línea de tiempo por página).
+# Sin JavaScript, o sin IntersectionObserver, todo el contenido queda visible.
+_SCRIPT_REVELADO = ("<script>(function(){if(!('IntersectionObserver' in window))return;"
+                    "document.documentElement.classList.add('js');"
+                    "var io=new IntersectionObserver(function(es){es.forEach(function(en){"
+                    "if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.15});"
+                    "document.querySelectorAll('.tl-item').forEach(function(el){io.observe(el);});})();</script>")
+
+
+def b_linea_tiempo(s, ctx=None):
+    items = []
+    for est in s["estaciones"]:
+        parrafos = "".join(f"<p>{t(p)}</p>" for p in est["parrafos"])
+        fotos = est.get("fotos", [])
+        galeria = ""
+        if fotos:
+            cls = "tl-fotos dos" if len(fotos) > 1 else "tl-fotos"
+            galeria = f'<div class="{cls}">' + "".join(f"<figure>{_img(dict(f, loading='lazy'))}</figure>" for f in fotos) + "</div>"
+        items.append(f'<li class="tl-item"><span class="tl-num">{e(est["numero"])}</span>'
+                     f'<div class="tl-body"><h2>{t(est["titulo"])}</h2>{parrafos}{galeria}</div></li>')
+    return (f'<section {_seccion_attrs(s, "s tl-sec")}><div class="wrap">'
+            f'<ol class="tl">{"".join(items)}</ol></div></section>{_SCRIPT_REVELADO}')
+
+
+def b_valores(s, ctx=None):
+    eyebrow = f'<span class="eyebrow">{e(s["eyebrow"])}</span>' if s.get("eyebrow") else ""
+    cards = "".join(f'<div class="card val"><h3>{t(i["titulo"])}</h3><p>{t(i["texto"])}</p></div>' for i in s["items"])
+    return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">'
+            f'<div class="center">{eyebrow}<h2>{e(s["titulo"])}</h2></div>'
+            f'<div class="vals" style="margin-top:34px">{cards}</div></div></section>')
+
+
+def b_citas(s, ctx=None):
+    quotes = "".join(f"<blockquote class=\"quote\"><p>{t(q)}</p></blockquote>" for q in s["items"])
+    masc = ""
+    if s.get("mascota"):
+        m = s["mascota"]
+        masc = f'<img class="citas-masc" src="{IMG}mascota-{m}-480.webp" {mascota_attrs(m, 180)} alt="" loading="lazy">'
+    return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap citas">{masc}<div>{quotes}'
+            f'<p class="firma">{t(s["firma"])}</p></div></div></section>')
 
 
 def b_tres_tarjetas(s, ctx=None):
@@ -118,6 +161,7 @@ BLOQUES = {
     "imagen_ancha": b_imagen_ancha, "cabecera": b_cabecera, "tres_tarjetas": b_tres_tarjetas,
     "faqs": b_faqs, "cta": b_cta, "resenas": b_resenas,
     "relacionados": b_relacionados, "texto": b_texto,
+    "linea_tiempo": b_linea_tiempo, "valores": b_valores, "citas": b_citas,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -126,6 +170,7 @@ CAMPOS_SECCION = {
     "texto_imagen": ["imagen", "eyebrow", "titulo"], "galeria": ["imagenes", "columnas"],
     "imagen_ancha": ["imagen"], "cabecera": ["eyebrow", "titulo"], "tres_tarjetas": ["tarjetas"],
     "faqs": ["titulo", "items"], "cta": ["titulo", "texto"], "resenas": [],
+    "linea_tiempo": ["estaciones"], "valores": ["titulo", "items"], "citas": ["items", "firma"],
     "relacionados": ["titulo", "ids"], "texto": ["parrafos"],
 }
 

@@ -320,7 +320,7 @@ class TestConstruccionReal(Base):
     def test_contenido_real_no_tiene_errores(self):
         registro, meta, informe = construir(CONTENIDO)
         self.assertEqual(informe.errores, [])
-        self.assertEqual(sum(1 for r in meta.values() if r["indexable"]), 9)
+        self.assertEqual(sum(1 for r in meta.values() if r["indexable"]), 10)  # 9 + About Us (Fase 2.1)
 
     def test_build_real_sin_ficticios(self):
         from sitio.contenido import cargar_registros

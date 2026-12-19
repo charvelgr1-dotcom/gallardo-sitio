@@ -4,6 +4,7 @@ Este documento describe cómo está organizado el sitio después de la Fase 1.2:
 
 ## Principios
 
+- **Páginas de tipo `pagina`.** Además de servicios, proyectos, ciudades y artículos, existe `contenido/paginas/` para páginas únicas como About Us (`/about-us/`). Usan los mismos bloques y reglas de publicación.
 - **Contenido separado de programación.** Los textos, servicios, ciudades, proyectos, artículos, reseñas y recursos gráficos viven en JSON dentro de `contenido/`. El código en `sitio/` solo los convierte en HTML.
 - **Un solo generador.** `build.py` produce todo. No se edita `docs/` a mano.
 - **Sin dependencias nuevas.** Python 3.13 con biblioteca estándar. No hay frameworks ni gestores de contenido externos.
@@ -21,6 +22,7 @@ contenido/                Datos del sitio (JSON)
   proyectos/              Una página por proyecto (vitrina de trabajos)
   ciudades/               Una página por ciudad o zona de cobertura
   articulos/              Artículos educativos
+  paginas/                Páginas únicas con contenido propio (About Us: /about-us/)
   esquemas/               Esquemas de intercambio futuro (no se usan al construir)
 sitio/                    Generador
   config.py               Rutas y configuración (ID de GA4 desde variable de entorno)

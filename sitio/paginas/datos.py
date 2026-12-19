@@ -15,6 +15,7 @@ def entradas(publicables):
     for rec in ordenados:
         cuerpo = renderizar(rec["secciones"], ctx)
         valor = (rec["seo"]["title"], rec["seo"]["description"], cuerpo, rec["ruta"])
-        meta = {"indexable": rec["indexable"], "nombre": rec["h1"], "lastmod": rec["fecha_modificacion"], "tipo": rec["tipo"]}
+        meta = {"indexable": rec["indexable"], "nombre": rec.get("migas") or rec["h1"],
+                "lastmod": rec["fecha_modificacion"], "tipo": rec["tipo"], "schema": rec.get("schema")}
         salida.append((rec["ruta"], valor, meta))
     return salida

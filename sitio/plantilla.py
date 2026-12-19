@@ -22,6 +22,11 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None):
                      "name": NOMBRE, "telephone": TEL, "email": CORREO, "url": SITIO,
                      "address": {"@type": "PostalAddress", "streetAddress": DIRECCION["calle"], "addressLocality": DIRECCION["ciudad"], "addressRegion": DIRECCION["estado"], "postalCode": DIRECCION["codigo_postal"], "addressCountry": "US"},
                      "areaServed": ["Chester County, PA", "New Castle County, DE"]}) if ruta == "/" else ""
+    # AboutPage vinculada a la identidad empresarial existente (@id de la portada), sin duplicar la entidad.
+    if meta.get("schema") == "AboutPage":
+        ld = json.dumps({"@context": "https://schema.org", "@type": "AboutPage", "@id": canon + "#aboutpage", "url": canon,
+                         "name": titulo, "description": desc, "dateModified": meta.get("lastmod"),
+                         "about": {"@id": SITIO + "/#business"}, "mainEntity": {"@id": SITIO + "/#business"}})
     migas = ""
     if indexable and ruta != "/":
         migas = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
