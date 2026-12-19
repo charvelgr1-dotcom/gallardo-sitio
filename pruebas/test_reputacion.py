@@ -30,7 +30,7 @@ def leer(ruta):
 
 class TestTotales(unittest.TestCase):
     def test_suma_y_umbral_conservador(self):
-        self.assertEqual(total_resenas(), 79 + 199)
+        self.assertEqual(total_resenas(), 80 + 199)
         self.assertEqual(umbral_resenas(278), 250)
         self.assertEqual(umbral_resenas(300), 300)
         self.assertEqual(umbral_resenas(49), 0)
@@ -44,7 +44,7 @@ class TestTotales(unittest.TestCase):
     def test_plataforma_sin_verificar_no_suma(self):
         p = copy.deepcopy(PLATAFORMAS)
         p["thumbtack"]["calificacion"]["estado_verificacion"] = "no_verificada"
-        self.assertEqual(total_resenas(p), 79)
+        self.assertEqual(total_resenas(p), 80)
         self.assertEqual(texto_total(p), "")  # con una sola plataforma no se muestra el total combinado
 
 
@@ -77,9 +77,10 @@ class TestCalificacionesIndependientes(unittest.TestCase):
         self.assertIn("Recognized for our work. Recommended by our neighbors.", t)
         self.assertIn("Our reputation is built on the experiences of the families and communities we proudly serve.", t)
         self.assertEqual(t.count('class="card rep"'), 2)
-        self.assertIn("79 reviews", t)
+        self.assertIn("80 reviews", t)
         self.assertIn("199 reviews", t)
-        self.assertEqual(t.count("Verified December 18, 2026"), 2)
+        self.assertEqual(t.count("Verified December 19, 2026"), 1)  # Google (Fase 3.3)
+        self.assertEqual(t.count("Verified December 18, 2026"), 1)  # Thumbtack
         self.assertIn("250+ Customer Reviews Across Google &amp; Thumbtack", t)
 
     def test_tres_reconocimientos_verificados_visibles(self):

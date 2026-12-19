@@ -344,7 +344,7 @@ class TestResenas(Base):
     def test_calificacion_verificada_aparece_en_portada(self):
         _, t = self.salida_inicio()
         self.assertIn("★ 4.9", t)
-        self.assertIn("79 Google reviews", t)
+        self.assertIn("80 Google reviews", t)
         # Fase 2.3: la portada muestra cada plataforma por separado, sin repetir la frase de Google.
         self.assertIn("<b>Google</b> 4.9/5", t)
 
@@ -408,4 +408,4 @@ class TestResenas(Base):
         res = leer_json(os.path.join(CONTENIDO, "resenas.json"))
         verificadas = [t["nombre"] for t in res["testimonios"] if t["estado_verificacion"] == "verificada"]
         self.assertEqual(verificadas, ["UK Guru", "L S", "Cindy M."])
-        self.assertEqual(res["plataformas"]["google"]["calificacion"]["total"], 79)
+        self.assertEqual(res["plataformas"]["google"]["calificacion"]["total"], 80)
