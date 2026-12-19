@@ -193,3 +193,30 @@ Secciones nuevas:
 Las dos fotos de la historia ya están publicadas: primeros trabajos en la estación 01 y tráiler cerrado con máquinas en la estación 02. Antes de publicar en producción, confirmar el consentimiento de las personas y del dueño de la propiedad que aparecen en la foto de la estación 01.
 
 El build valida que el archivo exista y que las dimensiones y el texto alternativo estén completos. Un error bloquea el build; no deja una página a medias.
+
+## Estadísticas públicas (`contenido/estadisticas.json`, Fase 2.2)
+
+Sistema central de indicadores. Solo se publica lo autorizado y verificado. Ver también la regla de privacidad en `CLAUDE.md`.
+
+| Campo | Qué es |
+|---|---|
+| `id` | Identificador único y estable. |
+| `tipo` | `umbral` (valor fijo autorizado), `anios_experiencia` (se calcula desde `anio_inicio`) o `calificacion` (se lee de `resenas.json`). |
+| `valor_publico` | Solo para `umbral`. Entero. Es un umbral comercial, nunca el volumen real. |
+| `anio_inicio` | Solo para `anios_experiencia`. Por ejemplo 2015. Los años se redondean hacia abajo a múltiplos de 5. |
+| `etiqueta`, `icono`, `prefijo`, `sufijo`, `decimales` | Presentación. Iconos permitidos: `pasto`, `cal`, `chat`, `hoja`, `equipo`, `cuadrilla`, `esc`, `casa`, `rayo`. |
+| `anio_referencia` | Año al que corresponde el dato. |
+| `fuente` | De dónde sale el dato, para quien lo revise después. |
+| `fecha_verificacion`, `estado_verificacion` | `verificada` con fecha `AAAA-MM-DD`, o `pendiente`. |
+| `visibilidad` | `publica` u `oculta`. |
+| `orden`, `animacion` | Orden de presentación (único) y si el número se anima. |
+
+Reglas que valida el build:
+- Un indicador `publica` debe estar `verificada`. Si no lo está, el build falla.
+- Un indicador `pendiente` no aparece en el sitio, aunque esté en el archivo.
+- Campos operativos (`empleados`, `cuadrillas`, `camiones`, `clientes`, `ingresos`, `costos`, `margen`, `facturas`, etc.) no se aceptan en este archivo.
+- La calificación de Google no se copia aquí: el valor vive solo en `contenido/resenas.json`.
+
+Para publicar el indicador de servicios completados en 2026 (1,000+): confirmar con el propietario que hay al menos 1,000 servicios completados en 2026, cambiar `estado_verificacion` a `verificada` con la fecha, y `visibilidad` a `publica`. No usar el número de facturas como equivalente.
+
+Para incorporar fotos de flota, maquinaria, cuadrillas o instalaciones, agrega entradas en la sección `capacidad` de `about-us.json` (campo `fotos`). Igual que en la historia: original fuera de `fotos/`, WebP en `fotos/`, y `archivo`, `alt`, `ancho` y `alto` obligatorios. Sin fotos, la galería no se muestra y no queda hueco.

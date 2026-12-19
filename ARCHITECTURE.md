@@ -106,3 +106,11 @@ Migrarlas no cambiaría sus URL ni su diseño y se puede hacer por partes.
 ## Integración futura con CrewDay
 
 Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-intercambio.schema.json`. **No está implementado.** No hay API, conexión ni importación automática. El esquema excluye datos privados de clientes y solo admite trabajos con estado `aprobado`. Cualquier integración requiere una fase propia y aprobación explícita.
+
+## Estadísticas públicas (Fase 2.2)
+
+- `contenido/estadisticas.json`: registro central de indicadores (ver `CONTENT-GUIDE.md`).
+- `sitio/estadisticas.py`: calcula años, da formato estadounidense, filtra por visibilidad y verificación, y genera la lista HTML. El valor final queda en el HTML, así que sin JavaScript se leen las cifras completas.
+- Contadores: un solo script por página, `IntersectionObserver`, una animación por carga de 1.8 s, y sin animación con `prefers-reduced-motion`.
+- Bloques `estadisticas` (About Us completo; portada compacta desde `sitio/paginas/inicio.py`) y `capacidad` (About Us).
+- `validar_estadisticas` en `sitio/contenido.py` impide publicar un indicador sin verificar y rechaza campos operativos.

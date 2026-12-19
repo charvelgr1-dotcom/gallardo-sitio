@@ -30,7 +30,9 @@ def ic(nombre):
          "pasto": "M4 20c1-5 2-8 4-11M10 20c0-6 1-10 3-14M16 20c0-4 1-7 4-10M2 20h20",
          "cerca": "M5 21V6l2-3 2 3v15M15 21V6l2-3 2 3v15M3 10h18M3 16h18",
          "nieve": "M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18",
-         "pala": "M14 4l6 6-3 3-6-6zM11 7l-7 7 6 6 7-7"}[nombre]
+         "pala": "M14 4l6 6-3 3-6-6zM11 7l-7 7 6 6 7-7",
+         "equipo": "M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+         "cuadrilla": "M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 0112 0v1M17 21v-1a4 4 0 00-3-3.9"}[nombre]
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
 def resenas(titulo="What our clients are saying"):

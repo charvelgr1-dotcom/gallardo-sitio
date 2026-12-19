@@ -8,7 +8,7 @@ import os
 from collections import OrderedDict
 
 from ..config import RAIZ
-from ..contenido import Informe, construir_indice, validar_testimonios
+from ..contenido import Informe, construir_indice, validar_testimonios, validar_estadisticas
 from ..negocio import VERIFICACION
 from . import inicio, sistema, legal
 from .datos import entradas
@@ -27,6 +27,7 @@ def construir(carpeta=CONTENIDO):
             informe.aviso("negocio.json", f"dato sin verificar: {dato} ({info.get('nota', info.get('estado'))})")
     publicables, _ = construir_indice(carpeta, informe, FOTOS)
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)
+    validar_estadisticas(os.path.join(CONTENIDO, "estadisticas.json"), informe)
     registro, meta = OrderedDict(), {}
     for ruta, valor in inicio.PAGINAS.items():
         registro[ruta] = valor

@@ -115,6 +115,19 @@ def _validar_linea_tiempo(origen, s, numero, informe):
     return True
 
 
+def _validar_fotos(origen, fotos, numero, informe):
+    """Fotos de una sección de capacidad: alt y dimensiones enteros positivos."""
+    for f in fotos:
+        for campo in ("archivo", "alt", "ancho", "alto"):
+            if campo not in f or f[campo] in (None, ""):
+                informe.error(origen, f"sección {numero} (capacidad): foto sin '{campo}'")
+                return False
+        if not all(isinstance(f[d], int) and f[d] > 0 for d in ("ancho", "alto")):
+            informe.error(origen, f"sección {numero} (capacidad): ancho y alto deben ser enteros positivos")
+            return False
+    return True
+
+
 def validar_registro(origen, rec, informe, carpeta_fotos):
     """Valida un registro individual. Devuelve True si puede publicarse."""
     if not isinstance(rec, dict):
@@ -154,7 +167,9 @@ def validar_registro(origen, rec, informe, carpeta_fotos):
                 return False
             if tipo == "linea_tiempo" and not _validar_linea_tiempo(origen, s, i + 1, informe):
                 return False
-            for img in _imagenes_de(s):
+            if tipo == "capacidad" and not _validar_fotos(origen, s.get("fotos", []), i + 1, informe):
+                return False
+            for img in _imagenes_de(s) + (s.get("fotos", []) if tipo == "capacidad" else []):
                 if not os.path.isfile(os.path.join(carpeta_fotos, img["archivo"])):
                     informe.error(origen, f"imagen inexistente en fotos/: {img['archivo']}")
                     return False
@@ -325,3 +340,78 @@ def _h1(rec):
         if s.get("tipo") in ("hero", "cabecera"):
             return s["titulo"]
     return rec["seo"]["title"]
+
+
+# ---- Estadísticas públicas (Fase 2.2) ----
+TIPOS_INDICADOR = {"umbral", "anios_experiencia", "calificacion"}
+ICONOS_INDICADOR = {"pasto", "cal", "chat", "hoja", "equipo", "cuadrilla", "esc", "casa", "rayo"}
+CAMPOS_BASE_INDICADOR = ["id", "tipo", "etiqueta", "icono", "orden", "visibilidad", "prefijo", "sufijo", "decimales", "animacion"]
+# Privacidad empresarial: estos campos nunca pueden existir en el registro público.
+CAMPOS_PROHIBIDOS_INDICADOR = {"empleados", "cuadrillas", "camiones", "trailers", "mowers", "maquinaria",
+                               "clientes", "clientes_recurrentes", "servicios_reales", "volumen", "ingresos",
+                               "costos", "margen", "utilidad", "facturas", "metas"}
+
+
+def validar_estadisticas(ruta, informe, hoy=None):
+    """Valida contenido/estadisticas.json. Un indicador publicado exige estar verificado."""
+    try:
+        datos = _leer_json(ruta)
+    except (OSError, ValueError) as err:
+        informe.error(ruta, f"no se pudo leer: {err}")
+        return False
+    indicadores = datos.get("indicadores") if isinstance(datos, dict) else None
+    if not isinstance(indicadores, list):
+        informe.error(ruta, "indicadores debe ser una lista")
+        return False
+    ok, ids, ordenes = True, set(), set()
+    for ind in indicadores:
+        origen = f"estadisticas:{ind.get('id', '?')}"
+        faltan = [c for c in CAMPOS_BASE_INDICADOR if c not in ind]
+        if faltan:
+            informe.error(origen, f"faltan campos {', '.join(faltan)}")
+            ok = False
+            continue
+        prohibidos = sorted(set(ind) & CAMPOS_PROHIBIDOS_INDICADOR)
+        if prohibidos:
+            informe.error(origen, f"campo operativo no permitido en el sitio público: {', '.join(prohibidos)}")
+            ok = False
+        if ind["id"] in ids:
+            informe.error(origen, "id duplicado")
+            ok = False
+        ids.add(ind["id"])
+        if ind["orden"] in ordenes:
+            informe.error(origen, f"orden duplicado: {ind['orden']}")
+            ok = False
+        ordenes.add(ind["orden"])
+        if ind["tipo"] not in TIPOS_INDICADOR:
+            informe.error(origen, f"tipo no válido '{ind['tipo']}'")
+            ok = False
+            continue
+        if ind["visibilidad"] not in {"publica", "oculta"}:
+            informe.error(origen, f"visibilidad no válida '{ind['visibilidad']}'")
+            ok = False
+        if ind["icono"] not in ICONOS_INDICADOR:
+            informe.error(origen, f"icono no válido '{ind['icono']}'")
+            ok = False
+        if ind["tipo"] == "calificacion":
+            continue  # su valor viene de resenas.json; su verificación también
+        estado = ind.get("estado_verificacion")
+        if estado not in {"pendiente", "verificada"}:
+            informe.error(origen, "estado_verificacion debe ser 'pendiente' o 'verificada'")
+            ok = False
+            continue
+        if estado == "verificada" and not (ind.get("fecha_verificacion") and RE_FECHA.match(str(ind["fecha_verificacion"]))):
+            informe.error(origen, "un indicador verificado necesita fecha_verificacion AAAA-MM-DD")
+            ok = False
+        if estado == "pendiente":
+            informe.aviso(origen, "pendiente de verificación: no se publica mientras esté oculto")
+        if ind["visibilidad"] == "publica" and estado != "verificada":
+            informe.error(origen, "no puede ser público sin estar verificado")
+            ok = False
+        if ind["tipo"] == "umbral" and not isinstance(ind.get("valor_publico"), int):
+            informe.error(origen, "un indicador de umbral necesita valor_publico entero")
+            ok = False
+        if ind["tipo"] == "anios_experiencia" and not isinstance(ind.get("anio_inicio"), int):
+            informe.error(origen, "anios_experiencia necesita anio_inicio entero")
+            ok = False
+    return ok

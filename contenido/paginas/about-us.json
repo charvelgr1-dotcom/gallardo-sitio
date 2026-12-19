@@ -21,6 +21,12 @@
       "subtitulo": "From a single push mower to a dedicated team serving communities across Pennsylvania and Delaware."
     },
     {
+      "tipo": "estadisticas",
+      "titulo": "Gallardo by the Numbers",
+      "subtitulo": "Built on Hard Work. Grown Through Trust.",
+      "texto": "From two brothers with a push mower and an old pickup truck to a dedicated team proudly serving communities across Pennsylvania and Delaware."
+    },
+    {
       "tipo": "linea_tiempo",
       "estaciones": [
         {
@@ -82,6 +88,33 @@
           "fotos": []
         }
       ]
+    },
+    {
+      "tipo": "capacidad",
+      "titulo": "Equipped to Handle Your Project",
+      "parrafos": [
+        "From routine lawn maintenance to large-scale landscaping projects, our experienced crews are equipped with professional-grade equipment, work trucks, and heavy machinery to deliver efficient, high-quality results.",
+        "Our investment in equipment, organization, and teamwork allows us to serve our customers with the reliability, communication, and attention to detail they deserve."
+      ],
+      "fortalezas": [
+        {
+          "titulo": "Professional Equipment",
+          "icono": "equipo"
+        },
+        {
+          "titulo": "Experienced Crews",
+          "icono": "cuadrilla"
+        },
+        {
+          "titulo": "Reliable Scheduling",
+          "icono": "cal"
+        },
+        {
+          "titulo": "Clear Communication",
+          "icono": "chat"
+        }
+      ],
+      "fotos": []
     },
     {
       "tipo": "valores",

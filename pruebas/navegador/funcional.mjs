@@ -205,6 +205,38 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   await portada.close();
 }
 
+// Fase 2.2: contadores de estadísticas (valores finales, animación una vez, movimiento reducido).
+{
+  const sinJsE = await navegador.newPage();
+  await sinJsE.setJavaScriptEnabled(false);
+  await sinJsE.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const textoSinJs = await sinJsE.evaluate(() => [...document.querySelectorAll('.stats .cnt')].map((n) => n.textContent.trim()));
+  comprobar('Estadísticas sin JavaScript: muestran los valores finales', textoSinJs.join('|') === '10+|4.9 ★', textoSinJs.join(' | '));
+  await sinJsE.close();
+
+  const conJsE = await navegador.newPage();
+  await conJsE.setViewport({ width: 1280, height: 900 });
+  await conJsE.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  await conJsE.evaluate(() => document.querySelector('.stats').scrollIntoView());
+  await esperar(400);
+  const enMedio = await conJsE.evaluate(() => document.querySelector('.cnt').textContent);
+  await esperar(2200);
+  const alFinal = await conJsE.evaluate(() => [...document.querySelectorAll('.cnt')].map((n) => n.textContent.trim()));
+  comprobar('Contadores: suben desde 0 y terminan en el valor final', alFinal.join('|') === '10+|4.9 ★' && enMedio !== '10+', `medio=${enMedio} final=${alFinal.join('|')}`);
+  const lectores = await conJsE.evaluate(() => [...document.querySelectorAll('.sr-only')].map((n) => n.textContent.trim()).filter((t) => /10\+|4\.9/.test(t)));
+  comprobar('Contadores: lectores de pantalla reciben el valor final una vez', lectores.join('|') === '10+|4.9 ★', lectores.join(' | '));
+  await conJsE.close();
+
+  const reducido = await navegador.newPage();
+  await reducido.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await reducido.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  await reducido.evaluate(() => document.querySelector('.stats').scrollIntoView());
+  await esperar(150);
+  const sinMovimiento = await reducido.evaluate(() => [...document.querySelectorAll('.stats .cnt')].map((n) => n.textContent.trim()));
+  comprobar('Movimiento reducido: la portada muestra el valor final sin animar', sinMovimiento.join('|') === '10+|4.9 ★', sinMovimiento.join(' | '));
+  await reducido.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

@@ -3,6 +3,7 @@ from ..config import IMG
 from ..negocio import *
 from ..componentes import *
 from ..seo import *
+from ..estadisticas import bloque_portada
 
 PAGINAS = {}
 
@@ -30,6 +31,7 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
   <li><b>Clear communication.</b> Straightforward updates, honest expectations, and smooth coordination from start to finish.</li>
   <li><b>Quality materials &amp; workmanship.</b> Durable materials and clean, professional installations built to last.</li></ul>
   <a class="btn v" href="/get-an-estimate/">Get an Estimate</a></div></div></section>"""
+    + bloque_portada()
     + """<section class="s"><div class="wrap" style="max-width:820px"><div class="center"><span class="eyebrow">Our story</span>
   <h2>Two brothers, a push mower and a pickup truck</h2>
   <p class="lead">Gallardo Landscaping started during the 2020 pandemic. Today, the whole family and every crew member are part of how we have grown.</p>

@@ -7,6 +7,8 @@ su función y regístrala en BLOQUES.
 import html
 
 from .config import IMG
+from .estadisticas import html_indicadores
+from .componentes import ic
 from .componentes import e, hero, beneficios, faqs, cta, resenas, mascota_attrs
 
 
@@ -156,12 +158,46 @@ def b_texto(s, ctx=None):
     return f'<section class="s"><div class="wrap" style="max-width:860px">{titulo}{parrafos}</div></section>'
 
 
+def b_estadisticas(s, ctx=None):
+    """Indicadores públicos. Si ninguno es publicable, la sección no se genera."""
+    compacta = bool(s.get("compacta"))
+    cuerpo = html_indicadores(compacta=compacta)
+    if not cuerpo:
+        return ""
+    eyebrow = f'<span class="eyebrow">{e(s["eyebrow"])}</span>' if s.get("eyebrow") else ""
+    sub = f'<p class="lead">{e(s["subtitulo"])}</p>' if s.get("subtitulo") else ""
+    texto = f'<p class="lead">{e(s["texto"])}</p>' if s.get("texto") else ""
+    clase = "s alt" if compacta else "s stats-sec"
+    return (f'<section class="{clase}"><div class="wrap"><div class="center">{eyebrow}'
+            f'<h2>{e(s["titulo"])}</h2>{sub}{texto}</div>'
+            f'<div style="margin-top:40px">{cuerpo}</div></div></section>')
+
+
+def b_capacidad(s, ctx=None):
+    """Capacidad profesional: párrafos, cuatro fortalezas y, cuando existan, fotos reales."""
+    eyebrow = f'<span class="eyebrow">{e(s["eyebrow"])}</span>' if s.get("eyebrow") else ""
+    parrafos = "".join(f"<p>{t(p)}</p>" for p in s["parrafos"])
+    tarjetas = "".join(f'<div class="card cap"><span class="cap-ic">{ic(f["icono"])}</span>'
+                       f'<h3>{t(f["titulo"])}</h3></div>' for f in s["fortalezas"])
+    fotos = s.get("fotos", [])
+    galeria = ""
+    if fotos:
+        cls = "tl-fotos dos" if len(fotos) > 1 else "tl-fotos"
+        galeria = (f'<div class="{cls}" style="margin-top:40px">'
+                   + "".join(f"<figure>{_img(dict(f, loading='lazy'))}</figure>" for f in fotos) + "</div>")
+    return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">'
+            f'<div class="center">{eyebrow}<h2>{t(s["titulo"])}</h2></div>'
+            f'<div class="cap-txt">{parrafos}</div>'
+            f'<div class="cap-grid">{tarjetas}</div>{galeria}</div></section>')
+
+
 BLOQUES = {
     "hero": b_hero, "beneficios": b_beneficios, "texto_imagen": b_texto_imagen, "galeria": b_galeria,
     "imagen_ancha": b_imagen_ancha, "cabecera": b_cabecera, "tres_tarjetas": b_tres_tarjetas,
     "faqs": b_faqs, "cta": b_cta, "resenas": b_resenas,
     "relacionados": b_relacionados, "texto": b_texto,
     "linea_tiempo": b_linea_tiempo, "valores": b_valores, "citas": b_citas,
+    "estadisticas": b_estadisticas, "capacidad": b_capacidad,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -172,6 +208,7 @@ CAMPOS_SECCION = {
     "faqs": ["titulo", "items"], "cta": ["titulo", "texto"], "resenas": [],
     "linea_tiempo": ["estaciones"], "valores": ["titulo", "items"], "citas": ["items", "firma"],
     "relacionados": ["titulo", "ids"], "texto": ["parrafos"],
+    "estadisticas": [], "capacidad": ["titulo", "parrafos", "fortalezas"],
 }
 
 

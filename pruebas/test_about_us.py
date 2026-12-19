@@ -46,7 +46,7 @@ class Base(unittest.TestCase):
             return f.read()
 
     def estacion(self, rec, numero):
-        return next(e for e in rec["secciones"][1]["estaciones"] if e["numero"] == numero)
+        return next(e for e in next(x for x in rec["secciones"] if x["tipo"] == "linea_tiempo")["estaciones"] if e["numero"] == numero)
 
 
 class TestContenidoReal(Base):
@@ -68,7 +68,7 @@ class TestContenidoReal(Base):
 
     def test_cinco_estaciones_en_orden(self):
         rec = leer_json(ruta_about(CONTENIDO))
-        titulos = [(e["numero"], e["titulo"]) for e in rec["secciones"][1]["estaciones"]]
+        titulos = [(e["numero"], e["titulo"]) for e in next(x for x in rec["secciones"] if x["tipo"] == "linea_tiempo")["estaciones"]]
         self.assertEqual(titulos, [("01", "Where It All Began"), ("02", "Growing One Lawn at a Time"),
                                    ("03", "Growing Together"), ("04", "The Gallardo Family Today"),
                                    ("05", "Our Story Continues")])
@@ -90,7 +90,7 @@ class TestContenidoReal(Base):
     def test_fotos_publicadas_solo_en_estaciones_01_y_02(self):
         """Las dos fotos originales de la historia: 01 (primeros trabajos) y 02 (crecimiento). El resto no tiene foto."""
         rec = leer_json(ruta_about(CONTENIDO))
-        con_foto = {e["numero"]: [f["archivo"] for f in e.get("fotos", [])] for e in rec["secciones"][1]["estaciones"]}
+        con_foto = {e["numero"]: [f["archivo"] for f in e.get("fotos", [])] for e in next(x for x in rec["secciones"] if x["tipo"] == "linea_tiempo")["estaciones"]}
         self.assertEqual(con_foto, {"01": ["historia-primeros-trabajos.webp"], "02": ["historia-crecimiento.webp"],
                                     "03": [], "04": [], "05": []})
         for nombre in con_foto["01"] + con_foto["02"]:
