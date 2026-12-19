@@ -256,7 +256,7 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   await s.setJavaScriptEnabled(false);
   await s.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
   const aw = await s.evaluate(() => [...document.querySelectorAll('.card.aw h3')].map((h) => h.textContent));
-  comprobar('Reconocimientos sin JavaScript: visibles', aw.join('|') === 'Top Pro|Neighborhood Fave', aw.join('|'));
+  comprobar('Reconocimientos sin JavaScript: visibles', aw.join('|') === 'Top Pro|Neighborhood Fave|Top Pro', aw.join('|'));
   await s.close();
 }
 

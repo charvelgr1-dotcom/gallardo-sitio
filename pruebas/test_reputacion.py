@@ -82,21 +82,20 @@ class TestCalificacionesIndependientes(unittest.TestCase):
         self.assertEqual(t.count("Verified December 18, 2026"), 2)
         self.assertIn("250+ Customer Reviews Across Google &amp; Thumbtack", t)
 
-    def test_reconocimientos_confirmados_visibles_y_pendientes_ocultos(self):
+    def test_tres_reconocimientos_verificados_visibles(self):
         t = self.html("about-us/index.html")
         self.assertIn("Awards &amp; Recognition", t)
-        self.assertEqual(t.count('class="card aw"'), 2)
+        self.assertEqual(t.count('class="card aw"'), 3)
         self.assertIn("Neighborhood Fave", t)
-        self.assertNotIn('<p class="aw-anio">2024</p>', t)
+        self.assertIn('<p class="aw-anio">2024</p>', t)
         portada = self.html("index.html")
-        self.assertIn("Thumbtack Top Pro 2025", portada)
-        self.assertIn("Nextdoor Neighborhood Fave 2025", portada)
-        self.assertNotIn("Top Pro 2024", portada)
+        for premio in ["Thumbtack Top Pro 2025", "Nextdoor Neighborhood Fave 2025", "Thumbtack Top Pro 2024"]:
+            self.assertIn(premio, portada)
 
     def test_sin_insignias_oficiales_mientras_no_existan(self):
         t = self.html("about-us/index.html")
         self.assertNotIn('class="aw-img"', t)
-        self.assertEqual(t.count('class="aw-ic"'), 2)
+        self.assertEqual(t.count('class="aw-ic"'), 3)
 
     def test_testimonios_sin_verificar_y_pendientes_ocultos(self):
         for raiz, _, archivos in os.walk(self.out):
@@ -192,12 +191,12 @@ class TestValidacionReconocimientos(unittest.TestCase):
     def test_real_sin_errores_y_con_avisos(self):
         ok, i = self.validar(leer(RUTA_RECONOCIMIENTOS))
         self.assertTrue(ok, i.errores)
-        self.assertTrue(any("pendiente de verificación" in a for a in i.avisos))
         self.assertTrue(any("insignia oficial pendiente" in a for a in i.avisos))
 
     def test_pendiente_publico_es_error(self):
         d = leer(RUTA_RECONOCIMIENTOS)
-        next(r for r in d["reconocimientos"] if r["anio"] == 2024)["visibilidad"] = "publica"
+        r = next(r for r in d["reconocimientos"] if r["anio"] == 2024)
+        r["estado_verificacion"], r["fecha_verificacion"] = "pendiente", None
         ok, i = self.validar(d)
         self.assertFalse(ok)
         self.assertTrue(any("pendiente de verificación" in e for e in i.errores))
@@ -231,7 +230,7 @@ class TestValidacionReconocimientos(unittest.TestCase):
         ok, i = self.validar(d)
         self.assertTrue(ok, i.errores)
         html = html_reconocimientos("Awards & Recognition", ruta=self.ruta)
-        self.assertEqual(html.count('class="card aw"'), 3)
+        self.assertEqual(html.count('class="card aw"'), 4)
 
 
 class TestValidacionResenas(unittest.TestCase):

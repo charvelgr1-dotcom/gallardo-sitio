@@ -248,3 +248,11 @@ Para agregar un premio futuro (sin tocar Python):
 3. Regenera con `python3 build.py`. El build falla si un premio pendiente está marcado como público.
 
 Para incorporar una insignia oficial: guarda el archivo original sin modificar en `fotos-originales/`, exporta una copia web a `fotos/` sin alterar su diseño, y pon en `imagen_oficial` `{"archivo": "...", "alt": "...", "ancho": N, "alto": N}`. Mientras `imagen_oficial` sea `null`, se muestra una tarjeta tipográfica propia de Gallardo. Nunca se dibuja ni se recrea una insignia oficial.
+
+De dónde sacar las insignias oficiales:
+- Thumbtack Top Pro: en la cuenta de profesional de Thumbtack, página de widgets (la insignia anual se actualiza cada 1 de enero).
+- Nextdoor Neighborhood Fave: kit de medios digital que Nextdoor envía a los ganadores, o el correo oficial del premio.
+
+No usar recreaciones o diseños propios que incluyan los logotipos o marcas de Thumbtack o Nextdoor: parecen insignias oficiales sin serlo. Los diseños personalizados recibidos el 2026-12-19 no se incorporaron por esta razón.
+
+Al cargar una insignia oficial, la tarjeta muestra la imagen en lugar del icono y conserva el enlace al perfil cuando `url_referencia` existe. Para que se vean del mismo tamaño, exporta las tres con el mismo alto.

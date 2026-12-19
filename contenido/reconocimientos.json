@@ -1,5 +1,5 @@
 {
-  "_nota": "Reconocimientos públicos (Fase 2.3). Solo se muestran los que tienen visibilidad 'publica' y estado 'verificada' o 'confirmada_propietario'. No inventar, recrear ni alterar insignias oficiales: imagen_oficial queda en null hasta recibir el archivo original; mientras tanto se muestra una tarjeta tipográfica.",
+  "_nota": "Reconocimientos públicos (Fase 2.3). Se muestran los que tienen visibilidad 'publica' y estado 'verificada' o 'confirmada_propietario'. imagen_oficial solo admite la insignia oficial que entrega cada plataforma (página de widgets de Thumbtack; kit de medios de Nextdoor), sin modificar. No usar recreaciones con logotipos de terceros. Mientras imagen_oficial sea null se muestra una tarjeta tipográfica propia de Gallardo.",
   "reconocimientos": [
     {
       "id": "rec-thumbtack-top-pro-2025",
@@ -7,9 +7,9 @@
       "nombre": "Top Pro",
       "anio": 2025,
       "imagen_oficial": null,
-      "fuente": "Indicado por el propietario en el brief de la Fase 2.3 (estado: verificado)",
+      "fuente": "Verificado por el propietario en el perfil de Thumbtack (informado el 2026-12-19).",
       "url_referencia": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843",
-      "fecha_verificacion": "2026-12-18",
+      "fecha_verificacion": "2026-12-19",
       "estado_verificacion": "verificada",
       "visibilidad": "publica",
       "orden": 1
@@ -20,10 +20,10 @@
       "nombre": "Neighborhood Fave",
       "anio": 2025,
       "imagen_oficial": null,
-      "fuente": "Confirmado por el propietario (2026-12-18). Insignia oficial pendiente.",
+      "fuente": "Verificado por el propietario con el correo oficial de Nextdoor del 2025-11-20 (informado el 2026-12-19).",
       "url_referencia": null,
-      "fecha_verificacion": "2026-12-18",
-      "estado_verificacion": "confirmada_propietario",
+      "fecha_verificacion": "2026-12-19",
+      "estado_verificacion": "verificada",
       "visibilidad": "publica",
       "orden": 2
     },
@@ -33,11 +33,11 @@
       "nombre": "Top Pro",
       "anio": 2024,
       "imagen_oficial": null,
-      "fuente": "Pendiente de verificación.",
-      "url_referencia": null,
-      "fecha_verificacion": null,
-      "estado_verificacion": "pendiente",
-      "visibilidad": "oculta",
+      "fuente": "Verificado por el propietario en el perfil de Thumbtack (informado el 2026-12-19).",
+      "url_referencia": "https://www.thumbtack.com/pa/avondale/lawn-care/gallardo-landscaping-llc/service/393904145626275843",
+      "fecha_verificacion": "2026-12-19",
+      "estado_verificacion": "verificada",
+      "visibilidad": "publica",
       "orden": 3
     }
   ]
