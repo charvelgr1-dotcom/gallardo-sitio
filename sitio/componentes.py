@@ -15,9 +15,10 @@ def calificacion_visible():
     return CALIFICACION.get("estado_verificacion") == ESTADO_VERIFICADA
 
 def testimonios_visibles():
+    """Testimonios verificados, en el orden del archivo. Un testimonio sin verificar nunca se devuelve."""
     with open(os.path.join(RAIZ, "contenido", "resenas.json"), encoding="utf-8") as f:
         todos = json.load(f)["testimonios"]
-    return [(t["nombre"], t["texto"]) for t in todos if t.get("estado_verificacion") == ESTADO_VERIFICADA]
+    return [t for t in todos if t.get("estado_verificacion") == ESTADO_VERIFICADA]
 
 def ic(nombre):
     p = {"cal": "M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z",
@@ -37,7 +38,10 @@ def resenas(titulo="What our clients are saying"):
     visibles = testimonios_visibles()
     if not visibles:
         return ""
-    tarjetas = "".join(f'<div class="card rev"><div class="st">★★★★★</div><p>“{e(t)}”</p><div class="who">{e(n)}<small>Google review</small></div></div>' for n, t in visibles)
+    tarjetas = "".join(
+        f'<div class="card rev"><div class="st">{"★" * int(t.get("estrellas", 5))}</div><p>“{e(t["texto"])}”</p>'
+        f'<div class="who">{e(t["nombre"])}<small>{e(PLATAFORMAS[t["plataforma"]]["etiqueta"])} review{(" · " + e(t["servicio"])) if t.get("servicio") else ""}</small></div></div>'
+        for t in visibles)
     cal = (f'<p class="lead">Rated {e(str(CALIFICACION["valor"]))} out of 5 from {CALIFICACION["total"]} reviews on Google.</p>' if calificacion_visible() else "")
     enlace = (f'<p class="center" style="margin-top:26px"><a href="{e(DESTINO_GOOGLE["url"])}" rel="noopener">See all reviews on Google</a></p>' if DESTINO_GOOGLE.get("confirmado") else "")
     return f"""<section class="s alt"><div class="wrap">

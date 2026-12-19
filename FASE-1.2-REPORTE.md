@@ -30,7 +30,7 @@ Comparación con la línea base de la Fase 1.1: **42 archivos iguales, 11 distin
 
 | Prueba | Resultado |
 |---|---|
-| Pruebas unitarias (`pruebas/test_contenido.py`) | **25 de 25** correctas |
+| Pruebas unitarias (`pruebas/test_contenido.py`) | **33 de 33** correctas (ver actualización) |
 | Validación estructural (`pruebas/validar.py docs`) | Sin problemas (11 páginas revisadas, 9 URL en sitemap) |
 | Pruebas funcionales en Chrome (`pruebas/navegador/funcional.mjs`) | **18 de 18** correctas (13 previas + menú móvil y desbordamiento) |
 | Desbordamiento horizontal a 390 px | Cero desbordamientos en 10 URL (sitemap más gracias) |
@@ -72,7 +72,7 @@ Verificado después de la prueba: `docs/` no contiene ningún registro ficticio,
 
 ## Decisiones pendientes del dueño
 
-1. Verificar o retirar las reseñas y la calificación 4.9 (67 reseñas). Los nombres de los reseñadores aparecen en el JSON.
+1. Verificar los tres testimonios antiguos (Kate Becker, Joe Dirt, Kimberly Basilio Ginsberg) o retirarlos. Siguen ocultos. Ver la actualización de abajo para la calificación verificada.
 2. Confirmar la fuente de horarios y teléfono. Ambos generan aviso.
 3. Confirmar las zonas de cobertura antes de agregar ciudades.
 4. Confirmar el destino de "See all reviews on Google" en `destino_google.url`.
@@ -94,3 +94,40 @@ Verificado después de la prueba: `docs/` no contiene ningún registro ficticio,
 - No se implementó ninguna conexión ni API.
 - No se inició la Fase 2.
 - No se inventaron reseñas, estadísticas ni métricas.
+
+
+## Actualización: calificación y reseñas verificadas (2026-12-18)
+
+Fuente: capturas del perfil administrado de Google Business Profile que entregó el dueño.
+
+| Dato | Antes | Ahora |
+|---|---|---|
+| Calificación | 4.9 sin verificar, oculta | **4.9 / 5, verificada 2026-12-18** |
+| Total de reseñas | 67, sin verificar | **79, verificada 2026-12-18** |
+| Teléfono | Pendiente | Confirmado con la fuente del perfil. Coincide con el que usa el sitio. |
+| Nombre legal | Sin registro | Registrado como "Gallardo Landscaping, LLC" (ver nota) |
+
+**Reseñas verificadas incorporadas**, con el texto copiado literalmente (los saltos de línea del mensaje se unieron en un solo párrafo):
+
+- UK Guru, 5 estrellas, Aeration: "They did a fantastic job aerating my lawn!!!"
+- L S, 5 estrellas, Aeration and Overseeding: "These guys did a very, very thorough job of aerating our 3 acres and overseeding. Great price! We love their work ethic!"
+
+**Pendiente:** John Watson, 5 estrellas, Fencing. Está en la lista `pendientes` sin texto y no se muestra hasta recibir el texto completo.
+
+**Ocultas:** Kate Becker, Joe Dirt y Kimberly Basilio Ginsberg, porque no se han verificado individualmente.
+
+**Reactivado:** la calificación aparece en la portada (chip del encabezado y encabezado de reseñas) y en las páginas que usan esa sección. Verificado en la salida: "★ 4.9", "79 Google reviews" y "Rated 4.9 out of 5 from 79 reviews on Google." aparecen en 6 páginas. Ningún archivo generado contiene "67" ni los nombres ocultos.
+
+**Estructura preparada para más plataformas.** Las cifras viven en `plataformas.<plataforma>`; cada testimonio declara su `plataforma`. Thumbtack no está incorporada: no se agregaron cifras ni entradas.
+
+**Aviso de 60 días.** Si una calificación verificada tiene más de 60 días, el build emite un `AVISO`. No bloquea. Probado con 60 días (sin aviso) y 61 días (aviso).
+
+**Sin `aggregateRating`.** No aparece en ninguna salida. La calificación es texto visible, no dato estructurado propio.
+
+**Horarios:** sin cambios. Siguen pendientes de confirmación.
+
+**Nota sobre el nombre.** El perfil dice "Gallardo Landscaping, LLC" (con coma). El sitio público usa "Gallardo Landscaping LLC" en títulos, pie, JSON-LD y metadatos. No cambié el texto público porque no se pidió. Queda la decisión de unificarlo.
+
+**Pruebas.** 33 pruebas unitarias (antes 25; se agregaron 8 para calificación, reseñas literales, 67 retirado, ausencia de `aggregateRating`, aviso de 60 días, pendientes y plataformas). Validación sin problemas. 18 de 18 en navegador.
+
+**Pendiente de decisión:** unificar el nombre legal y confirmar el destino de "See all reviews on Google".

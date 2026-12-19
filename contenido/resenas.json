@@ -1,17 +1,44 @@
 {
-  "calificacion": {
-    "valor": 4.9,
-    "total": 67,
-    "fuente": "Google",
-    "estado_verificacion": "no_verificada",
-    "fecha_verificacion": null,
-    "nota": "Cifra heredada del sitio anterior. Confirmar con Google Business Profile."
-  },
-  "destino_google": {
-    "url": "https://maps.google.com/?cid=1721833662391659041",
-    "confirmado": false
+  "plataformas": {
+    "google": {
+      "nombre": "Google Business Profile",
+      "etiqueta": "Google",
+      "calificacion": {
+        "valor": 4.9,
+        "total": 79,
+        "fuente": "Google Business Profile, capturas del propietario",
+        "estado_verificacion": "verificada",
+        "fecha_verificacion": "2026-12-18"
+      },
+      "destino": {
+        "url": "https://maps.google.com/?cid=1721833662391659041",
+        "confirmado": false
+      }
+    }
   },
   "testimonios": [
+    {
+      "id": "tst-uk-guru-aeration",
+      "nombre": "UK Guru",
+      "estrellas": 5,
+      "plataforma": "google",
+      "servicio": "Aeration",
+      "fuente": "Google Business Profile, capturas del propietario",
+      "texto": "They did a fantastic job aerating my lawn!!!",
+      "estado_verificacion": "verificada",
+      "fecha_verificacion": "2026-12-18"
+    },
+    {
+      "id": "tst-l-s-aeration-overseeding",
+      "nombre": "L S",
+      "estrellas": 5,
+      "plataforma": "google",
+      "servicio": "Aeration and Overseeding",
+      "fuente": "Google Business Profile, capturas del propietario",
+      "texto": "These guys did a very, very thorough job of aerating our 3 acres and overseeding. Great price! We love their work ethic!",
+      "estado_verificacion": "verificada",
+      "fecha_verificacion": "2026-12-18"
+    },
     {
       "id": "tst-kate-becker",
       "nombre": "Kate Becker",
@@ -19,7 +46,8 @@
       "fuente": "Google",
       "texto": "Gallardo stepped up after our previous lawn care service disappeared without explanation. Since finding Gallardo, they've been punctual each week with fantastic service. Also, if there are delays in their schedule due to weather, communication is clear and timely. It's just a bonus that they are were comparable to the previous price we had been paying. We would recommend them to any homeowner in the New Castle County area.",
       "estado_verificacion": "no_verificada",
-      "fecha_verificacion": null
+      "fecha_verificacion": null,
+      "plataforma": "google"
     },
     {
       "id": "tst-joe-dirt",
@@ -28,7 +56,8 @@
       "fuente": "Google",
       "texto": "Had a rather large job of trimming hedges and trimming bushes. The guys showed up early and did a wonderful job! Cleaned up after themselves and removed all of the brush and branches. Highly recommend!!",
       "estado_verificacion": "no_verificada",
-      "fecha_verificacion": null
+      "fecha_verificacion": null,
+      "plataforma": "google"
     },
     {
       "id": "tst-kimberly-basilio-ginsberg",
@@ -37,7 +66,19 @@
       "fuente": "Google",
       "texto": "I highly recommend Gallardo Landscaping. We needed our mulch done within a week. He and his team did and FANTASTIC job. He went above and beyond. He even mulched areas that needed it because he had extra mulch. In addition, his quote was half of what other companies quoted us. You will not be disappointed!",
       "estado_verificacion": "no_verificada",
-      "fecha_verificacion": null
+      "fecha_verificacion": null,
+      "plataforma": "google"
+    }
+  ],
+  "pendientes": [
+    {
+      "id": "pend-john-watson-fencing",
+      "nombre": "John Watson",
+      "estrellas": 5,
+      "plataforma": "google",
+      "servicio": "Fencing",
+      "estado": "pendiente_texto",
+      "nota": "Falta el texto completo de la reseña. No se muestra hasta recibirlo y verificarlo."
     }
   ]
 }

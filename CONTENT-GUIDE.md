@@ -97,17 +97,21 @@ Usa `tipo: "articulo"` y agrega `fecha_publicacion` en formato `AAAA-MM-DD`. Los
 
 ## Agregar o cambiar reseñas
 
-Todas las reseñas viven en `contenido/resenas.json`.
+Todas las reseñas y cifras viven en `contenido/resenas.json`. Hay tres partes:
 
-Una reseña o la calificación **solo aparece en el sitio cuando está verificada**. Para verificarla:
+- `plataformas.google.calificacion`: valor, total, fuente, `estado_verificacion` y `fecha_verificacion`. Es la única fuente de la calificación que aparece en la portada y en las páginas.
+- `testimonios`: cada reseña con `id`, `nombre`, `estrellas`, `plataforma`, `servicio`, `fuente`, `texto`, `estado_verificacion` y `fecha_verificacion`.
+- `pendientes`: reseñas que se conocen pero aún no tienen texto completo. Nunca se muestran. No agregues `texto` a una pendiente.
 
-1. Confirma la reseña en Google Business Profile o donde se publicó.
-2. Cambia su `estado_verificacion` a `"verificada"`.
-3. Escribe la fecha de verificación en `fecha_verificacion`, formato `AAAA-MM-DD`.
+**Una reseña o una cifra solo aparece cuando está verificada.** Para actualizar la calificación después de revisar Google Business Profile:
 
-Sin esos dos pasos, el texto se conserva pero queda oculto. El build muestra un aviso por cada reseña oculta.
+1. Cambia `valor` y `total` según la captura o el perfil.
+2. Pon `estado_verificacion` en `"verificada"` y `fecha_verificacion` con la fecha de hoy, formato `AAAA-MM-DD`.
+3. Corre el build. Si pasan más de 60 días desde la última verificación, verás un aviso de calificación antigua. Ese aviso no bloquea.
 
-El enlace "See all reviews on Google" solo se muestra cuando `destino_google.confirmado` es `true`. Confírmalo solo cuando la URL en `destino_google.url` haya sido verificada.
+Para una reseña nueva verificada, copia el texto **literalmente**, sin corregir ortografía ni puntuación, y pon `estado_verificacion` en `"verificada"` con su fecha. Las reseñas antiguas que no se han verificado individualmente siguen ocultas.
+
+El enlace "See all reviews on Google" solo se muestra cuando `plataformas.google.destino.confirmado` es `true`. Confírmalo solo cuando la URL en `destino.url` haya sido verificada.
 
 Nunca inventes reseñas, calificaciones ni estadísticas. El sitio no debe mostrar nada que no se pueda comprobar.
 

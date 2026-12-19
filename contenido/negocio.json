@@ -84,12 +84,20 @@
       "fecha": "2026-12-18"
     },
     "telefono": {
-      "estado": "pendiente",
-      "nota": "En uso en el sitio actual; falta fuente de verificación."
+      "estado": "confirmada",
+      "fuente": "Google Business Profile, capturas del propietario",
+      "fecha": "2026-12-18"
     },
     "horarios": {
       "estado": "pendiente",
       "nota": "Confirmar con el dueño antes de publicar."
+    },
+    "nombre_legal": {
+      "valor": "Gallardo Landscaping, LLC",
+      "estado": "confirmada",
+      "fuente": "Google Business Profile, capturas del propietario",
+      "fecha": "2026-12-18",
+      "nota": "Difiere del nombre público 'Gallardo Landscaping LLC' usado en títulos y pie. No se cambió el texto público; decidir."
     }
   }
 }

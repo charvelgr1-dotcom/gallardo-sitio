@@ -8,6 +8,7 @@ Reglas principales (detalle en CONTENT-GUIDE.md):
 - Los registros con "ficticio": true son datos de prueba. Nunca se generan en docs/ ni en vista-previa/.
 """
 import json
+from datetime import date
 import os
 import re
 
@@ -134,35 +135,61 @@ def validar_registro(origen, rec, informe, carpeta_fotos):
     return True
 
 
-def validar_testimonios(ruta_resenas, informe):
-    """Valida reseñas y calificación. Las no verificadas se conservan pero no se muestran."""
+DIAS_AVISO_CALIFICACION = 60
+
+
+def validar_testimonios(ruta_resenas, informe, hoy=None):
+    """Valida reseñas y calificaciones. Las no verificadas se conservan pero no se muestran.
+
+    Una calificación verificada con más de DIAS_AVISO_CALIFICACION días desde su verificación
+    genera un aviso interno. No bloquea el build.
+    """
     try:
         datos = _leer_json(ruta_resenas)
     except (OSError, ValueError) as ex:
         informe.error("resenas.json", f"no se puede leer ({ex})")
         return
-    cal = datos.get("calificacion", {})
-    if cal.get("estado_verificacion") not in ESTADOS_VERIFICACION:
-        informe.error("resenas.json", "calificacion.estado_verificacion no válido")
-    if cal.get("estado_verificacion") == ESTADO_VERIFICADA and not cal.get("fecha_verificacion"):
-        informe.error("resenas.json", "calificación verificada sin fecha_verificacion")
+    hoy = hoy or date.today()
+    plataformas = datos.get("plataformas", {})
+    for nombre_p, p in plataformas.items():
+        cal = p.get("calificacion", {})
+        if cal.get("estado_verificacion") not in ESTADOS_VERIFICACION:
+            informe.error("resenas.json", f"plataforma {nombre_p}: estado_verificacion no válido")
+        if cal.get("estado_verificacion") == ESTADO_VERIFICADA:
+            fecha = cal.get("fecha_verificacion")
+            if not fecha:
+                informe.error("resenas.json", f"calificación de {nombre_p} verificada sin fecha_verificacion")
+            elif not RE_FECHA.match(fecha):
+                informe.error("resenas.json", f"calificación de {nombre_p}: fecha_verificacion con formato inválido")
+            else:
+                dias = (hoy - date.fromisoformat(fecha)).days
+                if dias > DIAS_AVISO_CALIFICACION:
+                    informe.aviso("resenas.json", f"calificación de {nombre_p} sin actualizar desde hace {dias} días "
+                                  f"(verificada {fecha}); revisar Google Business Profile")
+        else:
+            informe.aviso("resenas.json", f"calificación de {nombre_p} no verificada: oculta")
     ids = set()
     for t in datos.get("testimonios", []):
         tid = t.get("id", "(sin id)")
         if tid in ids:
             informe.error("resenas.json", f"id de testimonio duplicado: {tid}")
         ids.add(tid)
-        faltan = [c for c in ["id", "nombre", "texto", "fuente", "estado_verificacion"] if not t.get(c)]
+        faltan = [c for c in ["id", "nombre", "texto", "fuente", "estado_verificacion", "plataforma"] if not t.get(c)]
         if faltan:
             informe.error("resenas.json", f"testimonio {tid}: faltan {', '.join(faltan)}")
+        if t.get("plataforma") and t["plataforma"] not in plataformas:
+            informe.error("resenas.json", f"testimonio {tid}: plataforma desconocida '{t['plataforma']}'")
         if t.get("estado_verificacion") not in ESTADOS_VERIFICACION:
             informe.error("resenas.json", f"testimonio {tid}: estado_verificacion no válido")
         if t.get("estado_verificacion") == ESTADO_VERIFICADA and not t.get("fecha_verificacion"):
             informe.error("resenas.json", f"testimonio {tid} verificado sin fecha_verificacion")
         if t.get("estado_verificacion") != ESTADO_VERIFICADA:
             informe.aviso("resenas.json", f"testimonio {tid} no verificado: oculto hasta verificarse")
-    if cal.get("estado_verificacion") != ESTADO_VERIFICADA:
-        informe.aviso("resenas.json", "calificación no verificada: oculta")
+    for pend in datos.get("pendientes", []):
+        if pend.get("estado") != "pendiente_texto":
+            informe.error("resenas.json", f"pendiente {pend.get('id')}: estado no válido")
+        if "texto" in pend:
+            informe.error("resenas.json", f"pendiente {pend.get('id')}: no debe tener texto hasta verificarse")
 
 
 def construir_indice(carpeta, informe, carpeta_fotos, rutas_fijas=RUTAS_FIJAS):

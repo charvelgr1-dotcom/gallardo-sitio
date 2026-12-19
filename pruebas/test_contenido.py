@@ -195,7 +195,7 @@ class TestReferencias(Base):
 
 
 class TestNoVerificado(Base):
-    def test_resenas_y_calificacion_no_aparecen_en_el_sitio(self):
+    def test_resenas_no_verificadas_no_aparecen_en_el_sitio(self):
         out = os.path.join(self.tmp, "salida")
         generar(self.contenido, out)
         for dirpath, _, files in os.walk(out):
@@ -203,11 +203,10 @@ class TestNoVerificado(Base):
                 if f.endswith((".html", ".xml")):
                     with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
                         t = fh.read()
-                    self.assertNotIn("out of 5 from", t, f)   # calificación
-                    self.assertNotIn("★ 4.9", t, f)           # chip del hero
-                    self.assertNotIn("Google reviews", t, f)
-                    self.assertNotIn("Kate Becker", t, f)     # testimonio no verificado
-                    self.assertNotIn("See all reviews on Google", t, f)
+                    self.assertNotIn("Kate Becker", t, f)
+                    self.assertNotIn("Joe Dirt", t, f)
+                    self.assertNotIn("Kimberly Basilio", t, f)
+                    self.assertNotIn("John Watson", t, f)  # pendiente, sin texto
 
     def test_datos_pendientes_generan_aviso(self):
         registro, meta, informe = construir(self.contenido)
@@ -331,3 +330,79 @@ class TestConstruccionReal(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestResenas(Base):
+    def salida_inicio(self):
+        out = os.path.join(self.tmp, "salida")
+        generar(self.contenido, out)
+        with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
+            return out, fh.read()
+
+    def test_calificacion_verificada_aparece_en_portada(self):
+        _, t = self.salida_inicio()
+        self.assertIn("★ 4.9", t)
+        self.assertIn("79 Google reviews", t)
+        self.assertIn("Rated 4.9 out of 5 from 79 reviews on Google.", t)
+
+    def test_resenas_verificadas_con_texto_literal(self):
+        _, t = self.salida_inicio()
+        self.assertIn("They did a fantastic job aerating my lawn!!!", t)
+        self.assertIn("These guys did a very, very thorough job of aerating our 3 acres and overseeding. Great price! We love their work ethic!", t)
+        self.assertIn("UK Guru", t)
+        self.assertIn("L S", t)
+
+    def test_no_quedan_referencias_a_67_resenas(self):
+        out, _ = self.salida_inicio()
+        for dirpath, _, files in os.walk(out):
+            for f in files:
+                if f.endswith((".html", ".xml")):
+                    with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
+                        t = fh.read()
+                    self.assertIsNone(re.search(r"\b67\b", t), f)
+
+    def test_no_hay_aggregate_rating_propio(self):
+        out, _ = self.salida_inicio()
+        for dirpath, _, files in os.walk(out):
+            for f in files:
+                if f.endswith((".html", ".xml", ".json")):
+                    with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
+                        self.assertNotIn("aggregateRating", fh.read(), f)
+
+    def test_aviso_calificacion_antigua_a_los_60_dias(self):
+        from datetime import date, timedelta
+        from sitio.contenido import validar_testimonios
+        ruta = os.path.join(self.contenido, "resenas.json")
+        base = date(2026, 12, 18)
+        i = Informe()
+        validar_testimonios(ruta, i, hoy=base + timedelta(days=60))
+        self.assertFalse(any("sin actualizar" in a for a in i.avisos), i.avisos)
+        self.assertEqual(i.errores, [])
+        i = Informe()
+        validar_testimonios(ruta, i, hoy=base + timedelta(days=61))
+        self.assertTrue(any("sin actualizar desde hace 61 días" in a for a in i.avisos), i.avisos)
+        self.assertEqual(i.errores, [])  # el aviso no bloquea
+
+    def test_pendiente_con_texto_es_error(self):
+        res = leer_json(os.path.join(self.contenido, "resenas.json"))
+        res["pendientes"][0]["texto"] = "Texto inventado"
+        escribir(self.tmp, "resenas.json", res)
+        from sitio.contenido import validar_testimonios
+        i = Informe()
+        validar_testimonios(os.path.join(self.tmp, "resenas.json"), i)
+        self.assertTrue(any("no debe tener texto" in e for e in i.errores), i.errores)
+
+    def test_plataforma_desconocida_es_error(self):
+        res = leer_json(os.path.join(self.contenido, "resenas.json"))
+        res["testimonios"][0]["plataforma"] = "thumbtack"  # aún no incorporada
+        escribir(self.tmp, "resenas.json", res)
+        from sitio.contenido import validar_testimonios
+        i = Informe()
+        validar_testimonios(os.path.join(self.tmp, "resenas.json"), i)
+        self.assertTrue(any("plataforma desconocida" in e for e in i.errores), i.errores)
+
+    def test_contenido_real_tiene_las_dos_resenas_y_ningun_error(self):
+        res = leer_json(os.path.join(CONTENIDO, "resenas.json"))
+        verificadas = [t["nombre"] for t in res["testimonios"] if t["estado_verificacion"] == "verificada"]
+        self.assertEqual(verificadas, ["UK Guru", "L S"])
+        self.assertEqual(res["plataformas"]["google"]["calificacion"]["total"], 79)

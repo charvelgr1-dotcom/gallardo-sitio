@@ -67,8 +67,11 @@ Un registro `published` con `indexable: false` se genera, pero lleva `noindex`, 
 ## Reglas de seguridad del contenido
 
 - **Datos ficticios.** Un registro con `"ficticio": true` no puede escribirse en `docs/` ni en `vista-previa/`. `build.py` lo rechaza con un error. Las pruebas de escala usan carpetas temporales fuera del repositorio.
-- **Reseñas no verificadas.** Un testimonio o una calificación solo se muestra si tiene `estado_verificacion: "verificada"` y una `fecha_verificacion`. Mientras tanto el dato se conserva en el JSON, pero no aparece en el sitio.
-- **Enlace a reseñas de Google.** Solo se muestra si `destino_google.confirmado` es `true`.
+- **Una sola fuente de cifras de reseñas.** `contenido/resenas.json` guarda la calificación y el total dentro de `plataformas.<plataforma>.calificacion`. Cada testimonio declara su `plataforma`. Para agregar otra plataforma (por ejemplo, Thumbtack) se añade una entrada en `plataformas` y se da de alta la plataforma en el código; no hay que reescribir los datos existentes. Thumbtack aún no está incorporada.
+- **Reseñas no verificadas.** Un testimonio o una calificación solo se muestra si tiene `estado_verificacion: "verificada"` y una `fecha_verificacion`. Lo no verificado se conserva en el JSON, pero no aparece en el sitio. Las reseñas sin texto completo van en `pendientes` y nunca se renderizan.
+- **Aviso de calificación antigua.** Si la calificación verificada tiene más de 60 días desde `fecha_verificacion`, el build emite un `AVISO` interno. No bloquea el build.
+- **Enlace a reseñas de Google.** Solo se muestra si `plataformas.google.destino.confirmado` es `true`.
+- **Sin `aggregateRating` propio.** La calificación se muestra como texto visible. No se incluye en el JSON-LD de la empresa.
 - **Datos del negocio pendientes.** `negocio.json` indica para cada dato (teléfono, horarios, correo, dirección) si está confirmado. Los pendientes generan un aviso en cada build.
 
 ## Resultados de escala (medidos)
