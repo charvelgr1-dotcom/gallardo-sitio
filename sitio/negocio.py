@@ -8,8 +8,6 @@ SITIO = "https://www.gallardolandscape.com"
 TEL, TEL_TXT = "+14847536742", "(484) 753-6742"
 CORREO = "gallardoserviceL@gmail.com"
 DIRECCION = {"calle": "254 Waterway Road", "ciudad": "Oxford", "estado": "PA", "codigo_postal": "19363", "pais": "US"}
-# Forma usada en Privacy Policy y Terms. Esos textos legales no cambian sin revisión legal (decisión pendiente).
-DIRECCION_LEGAL = "254 Waterway Rd"
 FORMA = "https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping"
 FORMA_ORIGEN = "https://gallardo-crewday.netlify.app"
 HUB = "https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login"

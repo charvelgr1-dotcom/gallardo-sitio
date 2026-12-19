@@ -6,7 +6,7 @@ from ..seo import *
 
 PAGINAS = {}
 
-CONTACTO = f"<p>{NOMBRE}<br>{DIRECCION_LEGAL}, {DIRECCION['ciudad']}, {DIRECCION['estado']} {DIRECCION['codigo_postal']}<br>Phone: <a href=\"tel:{TEL}\">{TEL_TXT}</a><br>Email: <a href=\"mailto:{CORREO}\">{CORREO}</a></p>"
+CONTACTO = f"<p>{NOMBRE}<br>{DIRECCION['calle']}, {DIRECCION['ciudad']}, {DIRECCION['estado']} {DIRECCION['codigo_postal']}<br>Phone: <a href=\"tel:{TEL}\">{TEL_TXT}</a><br>Email: <a href=\"mailto:{CORREO}\">{CORREO}</a></p>"
 
 PAGINAS["/privacy-policy"] = ("Privacy Policy | Gallardo Landscaping LLC", "How Gallardo Landscaping LLC collects, uses and protects your personal information.",
     f"""<section class="page-h"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated: December 18, 2026</p></div></section>
