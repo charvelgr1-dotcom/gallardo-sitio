@@ -336,6 +336,29 @@ for (const ancho of [1280, 390]) {
   await g.close();
 }
 
+// Fase 3.2 (revisión): URL limpia hacia GA4 y sitio funcional con Google Analytics bloqueado.
+{
+  const r = await nuevaPagina('/lawn-mowing/?email=cliente%40example.com&phone=4845550000&utm_source=google&utm_medium=cpc#contacto');
+  const cfg = r.detalles.find((d) => d.nombre === 'config:G-6HK2N7MCYS');
+  const loc = cfg && cfg.params.page_location;
+  comprobar('page_location sin parámetros personales ni fragmento (conserva utm)', loc === url + '/lawn-mowing/?utm_source=google&utm_medium=cpc', loc);
+  await r.p.close();
+
+  // Sin gtag de prueba: el fragmento real crea gtag, y gtag.js queda bloqueado (como con un bloqueador de anuncios).
+  const p = await navegador.newPage();
+  await p.setRequestInterception(true);
+  p.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+  const navs = [];
+  p.on('framenavigated', (f) => { if (f === p.mainFrame() && f.url().includes('/thank-you')) navs.push(f.url()); });
+  await p.goto(url + '/get-an-estimate/', { waitUntil: 'load', timeout: 60000 });
+  const iframe = await p.$('#forma');
+  await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', { origin: 'https://gallardo-crewday.netlify.app',
+    source: document.getElementById('forma').contentWindow, data: { crewday: 'solicitud', enviada: true } })));
+  await esperar(2000);
+  comprobar('GA4 bloqueado: el formulario sigue visible y el envío lleva a gracias una vez', !!iframe && navs.length === 1, String(navs.length));
+  await p.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

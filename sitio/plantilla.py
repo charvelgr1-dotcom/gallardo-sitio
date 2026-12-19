@@ -22,7 +22,13 @@ def ga4_head(gid=None):
             "window.gtag=window.gtag||function(){dataLayer.push(arguments);};"
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
             "gtag('js',new Date());"
-            f"gtag('config','{gid}',{{allow_google_signals:{signals},allow_ad_personalization_signals:{anuncios}}});"
+            # Solo se envía la ruta de la página y los parámetros de campaña; nunca otros parámetros ni el fragmento.
+            # De la página de procedencia se envía solo el sitio y la ruta.
+            "var C=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid'];"
+            "function L(u,c){try{var x=new URL(u),q=new URLSearchParams();if(c)C.forEach(function(k){if(x.searchParams.has(k))q.set(k,x.searchParams.get(k));});"
+            "var t=q.toString();return x.origin+x.pathname+(t?'?'+t:'');}catch(e){return undefined;}}"
+            f"gtag('config','{gid}',{{allow_google_signals:{signals},allow_ad_personalization_signals:{anuncios},"
+            "page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});"
             "var s=document.createElement('script');s.async=true;"
             f"s.src='https://www.googletagmanager.com/gtag/js?id={gid}';document.head.appendChild(s);"
             "})();</script>\n")
@@ -34,7 +40,7 @@ GA4_HEAD = ga4_head()
 RUTAS_SERVICIO = []
 
 # Eventos sin datos personales: solo nombres de servicio, plataforma, ubicación del enlace y slug del proyecto.
-_SCRIPT_EVENTOS = """<script>
+_SCRIPT_EVENTOS = r"""<script>
 // Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
 (function(){var S=__SERVICIOS__;
 function g(n,p){if(typeof window.gtag==="function")window.gtag("event",n,p||{});}

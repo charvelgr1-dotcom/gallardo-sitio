@@ -91,6 +91,9 @@ class TestSalida(unittest.TestCase):
         self.assertIn("allow_google_signals:false", head)
         self.assertIn("allow_ad_personalization_signals:false", head)
         self.assertIn("window.gtag=window.gtag||", head)
+        self.assertIn("page_location:L(location.href,true)", head)
+        self.assertIn("page_referrer:document.referrer?L(document.referrer,false):undefined", head)
+        self.assertIn("'utm_source'", head)
 
     def test_vistas_de_pagina_por_tipo(self):
         self.assertIn('<body data-ga-vista="service_view" data-ga-valor="lawn-mowing">', self.paginas["lawn-mowing/index.html"])

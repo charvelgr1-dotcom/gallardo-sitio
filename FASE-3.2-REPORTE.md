@@ -76,3 +76,15 @@ Ningún evento envía nombres, teléfonos, correos, direcciones ni contenido de 
 
 - Nuevos: `contenido/analitica.json`, `pruebas/test_analitica.py`, `FASE-3.2-REPORTE.md`.
 - Modificados: `sitio/config.py`, `sitio/plantilla.py`, `sitio/salida.py`, `sitio/paginas/sistema.py` (`form_name` en `generate_lead`), `sitio/paginas/legal.py` (política de privacidad), `pruebas/validar.py`, `pruebas/navegador/funcional.mjs`, `ARCHITECTURE.md`, `CONTENT-GUIDE.md`, y `docs/` regenerado.
+
+## Revisión del propietario (2026-12-19)
+
+Cambio hecho en la rama durante la revisión: GA4 recibe la dirección de la página **sin parámetros ni fragmento**, salvo los de campaña (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `gbraid`, `wbraid`), y de la página de procedencia solo el sitio y la ruta. Una prueba de navegador abre `/lawn-mowing/?email=…&phone=…&utm_source=google&utm_medium=cpc#contacto` y comprueba que GA4 recibe solo `/lawn-mowing/?utm_source=google&utm_medium=cpc`. Otra prueba confirma que, con gtag.js bloqueado y sin gtag simulado, el formulario sigue visible y el envío lleva a gracias una sola vez.
+
+Pruebas tras la revisión: unitarias 136 de 136; navegador 46 de 46; validación sin problemas.
+
+**Los 27 problemas de la vista previa:** no son fallos del sitio ni de GA4. `pruebas/validar.py` está hecho para `docs/` (rutas absolutas como `/img/…`). La vista previa local usa rutas relativas (`../img/…`) para abrirse sin servidor, y el validador las interpreta mal y da por inexistentes imágenes que sí existen (comprobado: `vista-previa/img/logo-242.webp` existe y `thank-you/index.html` la enlaza como `../img/logo-242.webp`). Ya ocurría antes de esta fase. La vista previa no se publica. Queda como mejora opcional que el validador entienda las rutas relativas.
+
+**Panel de GA4 frente al código:**
+- Controlado desde el código: ID y etiqueta única, carga asíncrona, Consent Mode (anuncios denegados), `allow_google_signals` y `allow_ad_personalization_signals` en falso, GPC, URL y procedencia depuradas, nombres y parámetros de los eventos, vista previa sin GA4.
+- Depende del panel de GA4: Google Signals y vínculos con Google Ads a nivel de propiedad (mantener apagados), eventos clave (`generate_lead`), dimensiones personalizadas, retención de datos, filtro de tráfico interno, Medición mejorada (desplazamiento, clics salientes y demás; conviene revisar que la búsqueda en el sitio y las interacciones con formularios no aporten nada indebido, aunque el sitio no tiene buscador ni formularios propios), vínculo con Search Console, y la configuración de recopilación de datos por región.
