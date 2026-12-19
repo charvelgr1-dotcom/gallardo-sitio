@@ -123,3 +123,10 @@ Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-inte
 - `sitio/componentes.py`: `seleccionar_testimonios` (por servicio o por ids) y cuadrícula que se adapta a 1, 2 o 3 reseñas.
 - Bloques `reputacion` y `reconocimientos`; el bloque `resenas` acepta `servicio` e `ids`.
 - `validar_reconocimientos` y la validación ampliada de testimonios (servicios existentes, fechas) en `sitio/contenido.py`.
+
+## Credenciales y confianza (Fase 2.4)
+
+- `contenido/credenciales.json`: credenciales, indicadores de confianza y sección del certificado de seguro.
+- `sitio/credenciales.py`: visibilidad (verificada, pública y no vencida), dependencias de indicadores y certificado, enlace `mailto` y HTML completo o compacto.
+- Fuente privada opcional de vencimientos (`GALLARDO_CREDENCIALES_PRIVADAS`, fuera del repositorio). `validar_credenciales` avisa a 60, 30 y 7 días sin publicar fechas.
+- Bloque `confianza` (variantes `completa` y `compacta`); la portada usa la compacta desde `sitio/paginas/inicio.py`.

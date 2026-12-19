@@ -134,3 +134,15 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 .rep-n{color:var(--g2)}
 /* Iconos de servicios en la portada (sin mascota). Misma tarjeta; tamaño equilibrado y sin deformar. */
 .serv img.serv-ic{width:150px;height:150px;object-fit:contain}
+
+/* Fase 2.4: confianza y certificado de seguro */
+.tr-grid{list-style:none;margin:34px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.tr-grid .tr{flex:1 1 240px;max-width:270px;text-align:center}
+.tr h3{margin:14px 0 8px;font-size:19px}.tr p{margin:0;color:var(--s)}
+.tr-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--g3);color:var(--g)}
+.tr-mini-sec{padding:40px 0}
+.tr-mini{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 36px}
+.tr-mini li{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--t)}
+.tr-mini .tr-ic{width:42px;height:42px;border-radius:12px}
+.coi{max-width:720px;margin:40px auto 0;padding:28px;border:1px solid var(--b);border-radius:16px;background:var(--bg);text-align:center}
+.coi h3{margin:0 0 8px}.coi p{color:var(--s)}.coi p:last-child{margin:16px 0 0}

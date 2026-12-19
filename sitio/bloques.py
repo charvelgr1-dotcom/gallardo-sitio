@@ -9,6 +9,7 @@ import html
 from .config import IMG
 from .estadisticas import html_indicadores
 from .reputacion import html_reputacion, html_reconocimientos
+from .credenciales import html_confianza
 from .componentes import ic
 from .componentes import e, hero, beneficios, faqs, cta, resenas, mascota_attrs
 
@@ -205,6 +206,13 @@ def b_capacidad(s, ctx=None):
             f'<div class="cap-grid">{tarjetas}</div>{galeria}</div></section>')
 
 
+
+def b_confianza(s, ctx=None):
+    """Indicadores de confianza: 'completa' (About Us) o 'compacta' (portada y servicios)."""
+    return html_confianza(s.get("variante", "completa"), s.get("titulo", "Your Property. Our Responsibility."),
+                          s.get("texto", ""), s.get("eyebrow", "Our commitment"))
+
+
 BLOQUES = {
     "hero": b_hero, "beneficios": b_beneficios, "texto_imagen": b_texto_imagen, "galeria": b_galeria,
     "imagen_ancha": b_imagen_ancha, "cabecera": b_cabecera, "tres_tarjetas": b_tres_tarjetas,
@@ -213,6 +221,7 @@ BLOQUES = {
     "linea_tiempo": b_linea_tiempo, "valores": b_valores, "citas": b_citas,
     "estadisticas": b_estadisticas, "capacidad": b_capacidad,
     "reputacion": b_reputacion, "reconocimientos": b_reconocimientos,
+    "confianza": b_confianza,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -225,6 +234,7 @@ CAMPOS_SECCION = {
     "relacionados": ["titulo", "ids"], "texto": ["parrafos"],
     "estadisticas": [], "capacidad": ["titulo", "parrafos", "fortalezas"],
     "reputacion": ["titulo"], "reconocimientos": ["titulo"],
+    "confianza": [],
 }
 
 

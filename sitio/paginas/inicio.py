@@ -5,6 +5,7 @@ from ..componentes import *
 from ..seo import *
 from ..estadisticas import bloque_portada
 from ..reputacion import html_reputacion_compacta, botones
+from ..credenciales import html_confianza
 
 PAGINAS = {}
 
@@ -51,6 +52,7 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
               subtitulo="Recognized for our work. Recommended by our neighbors.",
               extra=html_reputacion_compacta(),
               pie=(f'<p class="rep-btns">{"".join(botones())}</p>' if botones() else ""))
+    + html_confianza("compacta")
     + f"""<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Our work</span><h2>Recent projects</h2></div>
   <div class="gal" style="margin-top:30px">{"".join(f'<img src="{IMG}{i}" alt="{e(a)}" loading="lazy">' for i, a in [("mulch.webp", "Fresh mulch beds along a mowed lawn"), ("limpieza-antes-despues.webp", "Front yard cleanup before and after"), ("cerca-madera.webp", "New wood privacy fence"), ("limpieza-antes-despues-2.webp", "Overgrown yard cleared, before and after")])}</div>
   <p class="center" style="margin-top:22px"><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">See a recent project</a></p></div></section>"""

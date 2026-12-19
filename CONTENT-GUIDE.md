@@ -268,3 +268,23 @@ Cada tarjeta tiene:
 Para cambiar un icono: guarda el original en `fotos-originales/iconos-servicios/`, exporta dos WebP cuadrados de 150 y 300 px a `fotos/` y actualiza `home_icon`. No hace falta tocar Python. El build falla si el archivo no existe o si se usa una mascota como icono.
 
 Iconos disponibles sin usar (Property Cleanup y Get an Estimate) en `iconos_disponibles`, listos para futuras secciones. Las mascotas originales no se tocaron.
+
+## Credenciales y confianza (`contenido/credenciales.json`, Fase 2.4)
+
+**Credenciales** (`credenciales`). Tipos admitidos: `general_liability`, `workers_compensation`, `business_registration`, `contractor_registration`, `professional_certification`, `industry_membership`.
+
+Campos: `id`, `tipo`, `nombre`, `descripcion` (texto autorizado), `icono`, `estado` (`pending`, `verified`, `expired` o `hidden`), `fecha_verificacion`, `visibilidad` (`publica` u `oculta`), `orden`.
+
+Una credencial aparece solo si está `verified`, con `fecha_verificacion`, es `publica` y no está vencida según la fuente privada.
+
+**Indicadores** (`indicadores`): título, texto, icono y orden. Con `requiere_credencial`, el indicador se oculta mientras esa credencial no sea visible. Así funciona "Insured Business".
+
+**Certificado de seguro** (`certificado`): la sección "Need a Certificate of Insurance?" abre un correo a la dirección del negocio con el asunto ya escrito. Depende de la misma credencial, porque ofrecer un certificado implica tener seguro.
+
+**Para publicar el seguro:** confirma que la póliza de responsabilidad general está vigente y cambia `cred-general-liability` a `"estado": "verified"` con la fecha de verificación. No agregues el número de póliza, la aseguradora, los límites ni las fechas.
+
+**Vencimientos (privado).** Crea fuera del repositorio un archivo como `{"cred-general-liability": {"vence": "AAAA-MM-DD"}}` y apunta a él con la variable `GALLARDO_CREDENCIALES_PRIVADAS` al generar el sitio. El build avisa a 60, 30 y 7 días sin escribir la fecha, y oculta la credencial si ya venció. Si la variable apunta dentro del repositorio, el build falla. `.gitignore` excluye `credenciales-privadas*.json` como protección adicional.
+
+**El build rechaza:** campos privados (póliza, límites, primas, deducibles, documentos, fechas de vencimiento, identificaciones fiscales, datos bancarios), frases sin respaldo ("fully insured", "licensed & bonded", "certified professionals", "guaranteed"), estados desconocidos y referencias a credenciales que no existen.
+
+**Dónde aparece:** About Us, versión completa (`{"tipo": "confianza", "variante": "completa"}`); portada, Fence y Landscaping, versión compacta (`"variante": "compacta"`). Para agregarla a otra página, añade la sección en su JSON.

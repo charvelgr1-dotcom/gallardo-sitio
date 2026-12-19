@@ -116,6 +116,10 @@
       "servicio": "fence-solution"
     },
     {
+      "tipo": "confianza",
+      "variante": "compacta"
+    },
+    {
       "tipo": "cta",
       "titulo": "Ready for a new fence?",
       "texto": "Request an estimate and we'll schedule your on-site visit."

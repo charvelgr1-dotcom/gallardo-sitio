@@ -1,0 +1,55 @@
+{
+  "_nota": "Credenciales y mensajes de confianza (Fase 2.4). Solo se publica una credencial con estado 'verified', visibilidad 'publica' y sin vencimiento detectado. Nunca guardar aquí números de póliza, límites, costos, primas, deducibles, documentos, identificaciones fiscales, datos bancarios ni fechas de vencimiento: las fechas van solo en la fuente privada (variable GALLARDO_CREDENCIALES_PRIVADAS, fuera del repositorio).",
+  "tipos_admitidos": ["general_liability", "workers_compensation", "business_registration", "contractor_registration", "professional_certification", "industry_membership"],
+  "credenciales": [
+    {
+      "id": "cred-general-liability",
+      "tipo": "general_liability",
+      "nombre": "General Liability Insurance",
+      "descripcion": "General liability insurance documentation is available upon request.",
+      "icono": "esc",
+      "estado": "pending",
+      "fecha_verificacion": null,
+      "visibilidad": "publica",
+      "orden": 1
+    }
+  ],
+  "indicadores": [
+    {
+      "id": "ind-insured",
+      "titulo": "Insured Business",
+      "texto": "General liability insurance documentation is available upon request.",
+      "icono": "esc",
+      "requiere_credencial": "cred-general-liability",
+      "orden": 1
+    },
+    {
+      "id": "ind-family",
+      "titulo": "Family-Owned & Operated",
+      "texto": "Built on family values, personal responsibility, and a commitment to our community.",
+      "icono": "casa",
+      "orden": 2
+    },
+    {
+      "id": "ind-estimates",
+      "titulo": "Clear Estimates",
+      "texto": "Know what to expect before your project begins, with clearly defined services and pricing.",
+      "icono": "doc",
+      "orden": 3
+    },
+    {
+      "id": "ind-local",
+      "titulo": "Locally Operated",
+      "texto": "Proudly serving communities throughout Chester County, Pennsylvania, and New Castle County, Delaware.",
+      "icono": "pin",
+      "orden": 4
+    }
+  ],
+  "certificado": {
+    "titulo": "Need a Certificate of Insurance?",
+    "texto": "Commercial clients, property managers, and homeowners associations can contact our office to request insurance documentation for their projects.",
+    "boton": "Request a Certificate of Insurance",
+    "asunto": "Certificate of Insurance Request",
+    "requiere_credencial": "cred-general-liability"
+  }
+}

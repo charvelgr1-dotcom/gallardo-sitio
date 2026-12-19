@@ -117,6 +117,13 @@
       "fotos": []
     },
     {
+      "tipo": "confianza",
+      "variante": "completa",
+      "eyebrow": "Our commitment",
+      "titulo": "Your Property. Our Responsibility.",
+      "texto": "Your peace of mind matters to us. From the initial estimate to the final cleanup, we are committed to treating your property with care, respect, and professionalism."
+    },
+    {
       "tipo": "valores",
       "eyebrow": "Our values",
       "titulo": "What we stand for",

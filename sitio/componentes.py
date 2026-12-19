@@ -33,7 +33,9 @@ def ic(nombre):
          "pala": "M14 4l6 6-3 3-6-6zM11 7l-7 7 6 6 7-7",
          "equipo": "M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
          "cuadrilla": "M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 0112 0v1M17 21v-1a4 4 0 00-3-3.9",
-         "medalla": "M8.5 13.5L7 22l5-3 5 3-1.5-8.5M12 15a6 6 0 100-12 6 6 0 000 12z"}[nombre]
+         "medalla": "M8.5 13.5L7 22l5-3 5 3-1.5-8.5M12 15a6 6 0 100-12 6 6 0 000 12z",
+         "doc": "M7 3h7l5 5v12a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M9 13h6M9 17h6",
+         "pin": "M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"}[nombre]
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
 _MESES = ["January", "February", "March", "April", "May", "June", "July", "August",

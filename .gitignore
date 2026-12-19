@@ -2,3 +2,5 @@ vista-previa/
 __pycache__/
 pruebas/navegador/node_modules/
 pruebas/navegador/.capturas/
+# Fuente privada de vencimientos de credenciales (Fase 2.4): nunca en el repositorio
+credenciales-privadas*.json

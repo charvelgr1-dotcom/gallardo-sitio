@@ -566,3 +566,88 @@ def validar_portada_servicios(ruta, informe, carpeta_fotos, carpeta_contenido=No
                 informe.error(origen, f"la página '{pag}' usa la mascota '{paginas[pag]}' y no '{t['service_mascot']}'")
                 ok = False
     return ok
+
+
+# ---- Credenciales y confianza (Fase 2.4) ----
+ESTADOS_CREDENCIAL = {"pending", "verified", "expired", "hidden"}
+CAMPOS_CREDENCIAL = ["id", "tipo", "nombre", "descripcion", "icono", "estado", "fecha_verificacion", "visibilidad", "orden"]
+# Nunca en el archivo público (privacidad empresarial de la Fase 2.4).
+CAMPOS_PROHIBIDOS_CREDENCIAL = {"numero", "numero_poliza", "poliza", "limite", "limites", "costo", "prima", "deducible",
+                                "documento", "archivo", "vence", "fecha_vencimiento", "vencimiento", "ein", "tax_id",
+                                "banco", "cuenta", "beneficiario", "aseguradora_contacto"}
+FRASES_PROHIBIDAS_CONFIANZA = ("fully insured", "licensed & bonded", "licensed and bonded", "bonded",
+                               "certified professionals", "certified professional", "guaranteed")
+ICONOS_CONFIANZA = {"esc", "casa", "doc", "pin", "medalla", "cal", "chat"}
+DIAS_AVISO_CREDENCIAL = (60, 30, 7)
+
+
+def validar_credenciales(ruta, informe, privada=None, hoy=None):
+    """Valida contenido/credenciales.json. Con fuente privada, avisa a 60, 30 y 7 días del vencimiento
+    sin escribir la fecha en ningún archivo público."""
+    try:
+        datos = _leer_json(ruta)
+    except (OSError, ValueError) as err:
+        informe.error(ruta, f"no se pudo leer: {err}")
+        return False
+    hoy = hoy or date.today()
+    privada = privada or {}
+    ok, ids, ordenes = True, set(), set()
+    tipos = set(datos.get("tipos_admitidos", []))
+    for c in datos.get("credenciales", []):
+        origen = f"credenciales:{c.get('id', '?')}"
+        faltan = [k for k in CAMPOS_CREDENCIAL if k not in c]
+        if faltan:
+            informe.error(origen, f"faltan campos {', '.join(faltan)}"); ok = False; continue
+        prohibidos = sorted(set(c) & CAMPOS_PROHIBIDOS_CREDENCIAL)
+        if prohibidos:
+            informe.error(origen, f"campo privado no permitido en el archivo público: {', '.join(prohibidos)}"); ok = False
+        if c["id"] in ids:
+            informe.error(origen, "id duplicado"); ok = False
+        ids.add(c["id"])
+        if c["orden"] in ordenes:
+            informe.error(origen, f"orden duplicado: {c['orden']}"); ok = False
+        ordenes.add(c["orden"])
+        if c["tipo"] not in tipos:
+            informe.error(origen, f"tipo no admitido '{c['tipo']}'"); ok = False
+        if c["estado"] not in ESTADOS_CREDENCIAL:
+            informe.error(origen, f"estado no válido '{c['estado']}'"); ok = False
+        if c["visibilidad"] not in {"publica", "oculta"}:
+            informe.error(origen, f"visibilidad no válida '{c['visibilidad']}'"); ok = False
+        if c["icono"] not in ICONOS_CONFIANZA:
+            informe.error(origen, f"icono no válido '{c['icono']}'"); ok = False
+        if c["estado"] == "verified" and not (c["fecha_verificacion"] and RE_FECHA.match(str(c["fecha_verificacion"]))):
+            informe.error(origen, "una credencial verificada necesita fecha_verificacion AAAA-MM-DD"); ok = False
+        if c["estado"] == "pending":
+            informe.aviso(origen, "pendiente de verificación: oculta")
+        texto = f"{c['nombre']} {c['descripcion']}".lower()
+        for frase in FRASES_PROHIBIDAS_CONFIANZA:
+            if frase in texto:
+                informe.error(origen, f"afirmación no permitida sin respaldo documental: '{frase}'"); ok = False
+        venc = (privada.get(c["id"]) or {}).get("vence")
+        if venc:
+            dias = (date.fromisoformat(venc) - hoy).days
+            if dias < 0:
+                informe.aviso(origen, "vencida según la fuente privada: oculta hasta renovarse")
+            else:
+                umbral = next((d for d in sorted(DIAS_AVISO_CREDENCIAL) if dias <= d), None)
+                if umbral is not None:
+                    informe.aviso(origen, f"vence en {dias} días (aviso de {umbral} días)")
+    for i in datos.get("indicadores", []):
+        origen = f"credenciales:indicador:{i.get('id', '?')}"
+        if not all(i.get(k) for k in ("id", "titulo", "texto", "icono", "orden")):
+            informe.error(origen, "indicador incompleto (id, titulo, texto, icono, orden)"); ok = False; continue
+        if i["icono"] not in ICONOS_CONFIANZA:
+            informe.error(origen, f"icono no válido '{i['icono']}'"); ok = False
+        if i.get("requiere_credencial") and i["requiere_credencial"] not in ids:
+            informe.error(origen, f"credencial inexistente '{i['requiere_credencial']}'"); ok = False
+        texto = f"{i['titulo']} {i['texto']}".lower()
+        for frase in FRASES_PROHIBIDAS_CONFIANZA:
+            if frase in texto:
+                informe.error(origen, f"afirmación no permitida sin respaldo documental: '{frase}'"); ok = False
+    cert = datos.get("certificado")
+    if cert:
+        if not all(cert.get(k) for k in ("titulo", "texto", "boton", "asunto")):
+            informe.error("credenciales:certificado", "faltan titulo, texto, boton o asunto"); ok = False
+        if cert.get("requiere_credencial") and cert["requiere_credencial"] not in ids:
+            informe.error("credenciales:certificado", f"credencial inexistente '{cert['requiere_credencial']}'"); ok = False
+    return ok

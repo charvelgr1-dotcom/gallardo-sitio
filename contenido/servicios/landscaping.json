@@ -95,6 +95,10 @@
     {
       "tipo": "resenas",
       "servicio": "landscaping"
+    },
+    {
+      "tipo": "confianza",
+      "variante": "compacta"
     }
   ],
   "orden": 1

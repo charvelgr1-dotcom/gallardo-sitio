@@ -280,6 +280,18 @@ for (const ancho of [1280, 390]) {
   await h.close();
 }
 
+// Fase 2.4: confianza en móvil (tarjetas completas y franja compacta dentro de 390 px).
+{
+  const m = await navegador.newPage();
+  await m.setViewport({ width: 390, height: 844 });
+  for (const [ruta, sel, min] of [['/about-us/', '.card.tr', 3], ['/', '.tr-mini li', 3]]) {
+    await m.goto(url + ruta, { waitUntil: 'load', timeout: 60000 });
+    const r = await m.evaluate((s) => [...document.querySelectorAll(s)].map((c) => { const b = c.getBoundingClientRect(); return b.left >= 0 && b.right <= 390; }), sel);
+    comprobar(`Confianza en móvil ${ruta}: ${sel} dentro de 390 px`, r.length >= min && r.every(Boolean), String(r.length));
+  }
+  await m.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

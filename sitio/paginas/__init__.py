@@ -9,7 +9,8 @@ from collections import OrderedDict
 
 from ..config import RAIZ
 from ..contenido import (Informe, construir_indice, validar_testimonios, validar_estadisticas,
-                         validar_reconocimientos, validar_portada_servicios)
+                         validar_reconocimientos, validar_portada_servicios,
+                         validar_credenciales)
 from ..negocio import VERIFICACION
 from . import inicio, sistema, legal
 from .datos import entradas
@@ -30,6 +31,8 @@ def construir(carpeta=CONTENIDO):
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)
     validar_estadisticas(os.path.join(CONTENIDO, "estadisticas.json"), informe)
     validar_reconocimientos(os.path.join(CONTENIDO, "reconocimientos.json"), informe, FOTOS)
+    from ..credenciales import cargar_privada
+    validar_credenciales(os.path.join(CONTENIDO, "credenciales.json"), informe, cargar_privada())
     from ..componentes import MASCOTA_DIM
     validar_portada_servicios(os.path.join(CONTENIDO, "portada-servicios.json"), informe, FOTOS, CONTENIDO, set(MASCOTA_DIM))
     registro, meta = OrderedDict(), {}
