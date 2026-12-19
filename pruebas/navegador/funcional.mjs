@@ -20,11 +20,14 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   const p = await navegador.newPage();
   await p.setViewport({ width: 1280, height: 900 });
   const eventos = [];
-  await p.exposeFunction('registrarEvento', (nombre) => eventos.push(nombre));
+  const detalles = [];
+  await p.exposeFunction('registrarEvento', (nombre, params) => { eventos.push(nombre); detalles.push({ nombre, params: params ? JSON.parse(params) : {} }); });
   await p.evaluateOnNewDocument((cb) => {
     window.gtag = function (...args) {
-      if (args[0] === 'event') {
-        window.registrarEvento(args[1]);
+      if (args[0] === 'event' || args[0] === 'config') {
+        const nombre = args[0] === 'config' ? 'config:' + args[1] : args[1];
+        const params = args[2] ? JSON.stringify(args[2], (k, v) => (typeof v === 'function' ? undefined : v)) : '';
+        window.registrarEvento(nombre, params);
         if (cb && args[2] && args[2].event_callback) args[2].event_callback();
       }
     };
@@ -34,7 +37,7 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   const navegaciones = [];
   p.on('framenavigated', (f) => { if (f === p.mainFrame() && f.url().includes('/thank-you')) navegaciones.push(f.url()); });
   await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 });
-  return { p, eventos, navegaciones };
+  return { p, eventos: { filter: (f) => eventos.filter((e) => !e.startsWith('config:')).filter(f), get length() { return eventos.filter((e) => !e.startsWith('config:')).length; }, todos: eventos }, detalles, navegaciones };
 }
 
 // --- 1. Contacto y menú ---
@@ -44,8 +47,8 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   comprobar('teléfono de cabecera apunta a tel:+14847536742', tel === 'tel:+14847536742', tel);
   const faq = await p.$$eval('details.faq p', (ps) => ps.map((x) => x.textContent).join(' '));
   comprobar('FAQ de contacto muestra el teléfono desde la configuración', faq.includes('(484) 753-6742'));
-  const ga = await p.$eval('head', (h) => h.innerHTML.includes('googletagmanager'));
-  comprobar('sin ID de GA4 configurado no se carga gtag externo', ga === false);
+  const ga = await p.evaluate(() => [...document.scripts].filter((x) => (x.src || '').includes('googletagmanager.com/gtag/js')).map((x) => ({ src: x.src, async: x.async })));
+  comprobar('GA4: una sola etiqueta, asíncrona, con el ID autorizado', ga.length === 1 && ga[0].async && ga[0].src.endsWith('id=G-6HK2N7MCYS'), JSON.stringify(ga));
   await p.close();
 }
 
@@ -278,6 +281,59 @@ for (const ancho of [1280, 390]) {
   comprobar(`Portada ${ancho} px: una sola mascota visible`, r.masc.length === 1 && /mascota-home/.test(r.masc[0]), r.masc.join(','));
   comprobar(`Portada ${ancho} px: 6 iconos cargados, sin deformar y dentro de su tarjeta`, r.ics.length === 6 && r.ics.every((x) => x.ok && x.cuadrado && x.dentro));
   await h.close();
+}
+
+// Fase 3.2: eventos de GA4 (con gtag de prueba) y Global Privacy Control.
+{
+  const r1 = await nuevaPagina('/');
+  comprobar('page_view: gtag config se llama una vez con el ID autorizado', r1.eventos.todos.filter((e) => e === 'config:G-6HK2N7MCYS').length === 1, JSON.stringify(r1.eventos.todos));
+  await r1.p.click('a.card.serv[href="/lawn-mowing/"]');
+  await esperar(300);
+  const sc = r1.detalles.find((d) => d.nombre === 'service_click');
+  comprobar('service_click desde tarjeta de la portada', sc && sc.params.service_name === 'lawn-mowing' && sc.params.link_location === 'content', JSON.stringify(sc));
+  await r1.p.close();
+
+  const r2 = await nuevaPagina('/');
+  await r2.p.click('header a.btn[href="/get-an-estimate/"]');
+  await esperar(300);
+  const ec = r2.detalles.find((d) => d.nombre === 'estimate_click');
+  comprobar('estimate_click con ubicación del enlace', ec && ec.params.link_location === 'header', JSON.stringify(ec));
+  await r2.p.close();
+
+  const r3 = await nuevaPagina('/lawn-mowing/');
+  const sv = r3.detalles.find((d) => d.nombre === 'service_view');
+  comprobar('service_view en página de servicio', sv && sv.params.service_name === 'lawn-mowing', JSON.stringify(sv));
+  await r3.p.close();
+
+  const r4 = await nuevaPagina('/about-us/');
+  comprobar('about_us_view en About Us', r4.eventos.filter((e) => e === 'about_us_view').length === 1);
+  await r4.p.evaluate(() => { const a = [...document.querySelectorAll('a')].find((x) => x.textContent.includes('Read Our Thumbtack Reviews')); a.addEventListener('click', (e) => e.preventDefault()); a.click(); });
+  await esperar(300);
+  const rp = r4.detalles.find((d) => d.nombre === 'review_platform_click');
+  comprobar('review_platform_click en el botón de Thumbtack', rp && rp.params.platform === 'thumbtack', JSON.stringify(rp));
+  await r4.p.close();
+
+  const r5 = await nuevaPagina('/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/');
+  const pv = r5.detalles.find((d) => d.nombre === 'project_view');
+  comprobar('project_view en el proyecto', pv && pv.params.project_slug === 'weekly-mowing-keeps-landenberg-lawn-neat-and-inviting', JSON.stringify(pv));
+  await r5.p.close();
+
+  const r6 = await nuevaPagina('/');
+  await r6.p.click('a.tel');
+  await esperar(200);
+  const todos = JSON.stringify(r6.detalles) + JSON.stringify(r1.detalles) + JSON.stringify(r4.detalles);
+  comprobar('eventos sin datos personales (sin nombre, correo, teléfono ni dirección)', !/@|\+1484|484\) 753|Waterway|"name"|"email"|"phone"/.test(todos), todos.slice(0, 160));
+  await r6.p.close();
+
+  // Global Privacy Control: no se define gtag ni se carga GA4.
+  const g = await navegador.newPage();
+  await g.evaluateOnNewDocument(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true }));
+  await g.setRequestInterception(true);
+  g.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+  await g.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  const estado = await g.evaluate(() => ({ gtag: typeof window.gtag, cargador: [...document.scripts].some((x) => (x.src || '').includes('googletagmanager')) }));
+  comprobar('Global Privacy Control: GA4 no se carga', estado.gtag === 'undefined' && !estado.cargador, JSON.stringify(estado));
+  await g.close();
 }
 
 await navegador.close();

@@ -1,0 +1,12 @@
+{
+  "_nota": "Configuración central de Google Analytics 4 (Fase 3.2). El Measurement ID es público por naturaleza (aparece en el HTML), no es un secreto. La variable de entorno GA4_MEASUREMENT_ID lo sustituye si existe; con el valor 'off' se desactiva. La vista previa local (python3 build.py vista) nunca carga GA4. No se envían datos personales ni contenido de formularios.",
+  "ga4": {
+    "measurement_id": "G-6HK2N7MCYS",
+    "activo": true
+  },
+  "privacidad": {
+    "respetar_gpc": true,
+    "google_signals": false,
+    "personalizacion_anuncios": false
+  }
+}

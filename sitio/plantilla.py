@@ -1,16 +1,68 @@
 """Plantilla base de cada página: <head>, cabecera, pie y datos estructurados."""
 import html, json, re
-from .config import IMG, GA4_ID
+from .config import IMG, GA4_ID, GA4_RESPETAR_GPC, GA4_SIGNALS, GA4_ANUNCIOS
 from .negocio import *
 from .componentes import *
 from .seo import *
 
-# Snippet de GA4 (vacío si no hay ID configurado). Sin consentimiento previo: revisar antes de activar.
-GA4_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
-            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
-            f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>\n") if GA4_ID else ""
+# Snippet de GA4 (Fase 3.2). Una sola etiqueta por página, carga asíncrona.
+# - Respeta Global Privacy Control: si el navegador lo envía, GA4 no se carga.
+# - Consent Mode: almacenamiento de anuncios denegado; solo analítica.
+# - Sin Google Signals ni personalización de anuncios.
+# - window.gtag||: no sustituye un gtag que ya exista (evita duplicados y permite las pruebas).
+def ga4_head(gid=None):
+    gid = GA4_ID if gid is None else gid
+    if not gid:
+        return ""
+    gpc = "if(navigator.globalPrivacyControl===true)return;" if GA4_RESPETAR_GPC else ""
+    signals = "true" if GA4_SIGNALS else "false"
+    anuncios = "true" if GA4_ANUNCIOS else "false"
+    return ("<script>(function(){" + gpc +
+            "window.dataLayer=window.dataLayer||[];"
+            "window.gtag=window.gtag||function(){dataLayer.push(arguments);};"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
+            "gtag('js',new Date());"
+            f"gtag('config','{gid}',{{allow_google_signals:{signals},allow_ad_personalization_signals:{anuncios}}});"
+            "var s=document.createElement('script');s.async=true;"
+            f"s.src='https://www.googletagmanager.com/gtag/js?id={gid}';document.head.appendChild(s);"
+            "})();</script>\n")
 
-def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None):
+
+GA4_HEAD = ga4_head()
+
+# Rutas de páginas de servicio, para el evento service_click. salida.escribir_sitio las fija antes de generar.
+RUTAS_SERVICIO = []
+
+# Eventos sin datos personales: solo nombres de servicio, plataforma, ubicación del enlace y slug del proyecto.
+_SCRIPT_EVENTOS = """<script>
+// Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
+(function(){var S=__SERVICIOS__;
+function g(n,p){if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
+function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
+function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}
+var b=document.body,v=b.getAttribute("data-ga-vista");
+if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
+else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
+else if(v==="about_us_view")g("about_us_view");
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);
+if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
+else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
+else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});
+else{var pf=plataforma(h);if(pf)g("review_platform_click",{platform:pf,link_location:l});}});})();
+</script>"""
+
+
+def _vista_ga(ruta, meta):
+    tipo = (meta or {}).get("tipo")
+    if tipo == "servicio":
+        return ("service_view", ruta.strip("/"))
+    if tipo == "proyecto":
+        return ("project_view", ruta.strip("/").split("/")[-1])
+    if ruta.rstrip("/") == "/about-us":
+        return ("about_us_view", "")
+    return ("", "")
+
+def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=True):
     meta = meta or {"indexable": ruta not in ("/thank-you", "/404"), "nombre": None}
     indexable = meta["indexable"]
     nav = "".join(f'<a href="{h}/"{" class=on" if h == activa else ""}>{e(t)}</a>' for t, h in MENU)
@@ -32,6 +84,9 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None):
         migas = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITIO + "/"},
             {"@type": "ListItem", "position": 2, "name": meta.get("nombre") or titulo, "item": canon}]})
+    vista_ga, valor_ga = _vista_ga(ruta, meta)
+    cuerpo_attrs = (f' data-ga-vista="{vista_ga}"' + (f' data-ga-valor="{e(valor_ga)}"' if valor_ga else "")) if vista_ga else ""
+    eventos = _SCRIPT_EVENTOS.replace("__SERVICIOS__", json.dumps([r + "/" for r in RUTAS_SERVICIO]))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -49,8 +104,8 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None):
 <link rel="stylesheet" href="/estilo.css">
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}
 {f'<script type="application/ld+json">{migas}</script>' if migas else ''}
-{GA4_HEAD}</head>
-<body>
+{GA4_HEAD if con_analitica else ''}</head>
+<body{cuerpo_attrs}>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>
   <nav class="m" id="menu">{nav}</nav>
@@ -72,10 +127,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None):
   </div>
   <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
 </div></footer>
-<script>
-// Eventos de GA4 sin datos personales: solo se envían si gtag ya está instalado en la página.
-(function(){{document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a[href]");if(!a||typeof window.gtag!=="function")return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)window.gtag("event","click_to_call");else if(h.indexOf("/get-an-estimate")===0)window.gtag("event","estimate_click");}});}})();
-</script>
+{eventos}
 </body>
 </html>
 """

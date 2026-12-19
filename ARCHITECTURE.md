@@ -123,3 +123,11 @@ Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-inte
 - `sitio/componentes.py`: `seleccionar_testimonios` (por servicio o por ids) y cuadrícula que se adapta a 1, 2 o 3 reseñas.
 - Bloques `reputacion` y `reconocimientos`; el bloque `resenas` acepta `servicio` e `ids`.
 - `validar_reconocimientos` y la validación ampliada de testimonios (servicios existentes, fechas) en `sitio/contenido.py`.
+
+## Google Analytics 4 (Fase 3.2)
+
+- `contenido/analitica.json`: Measurement ID (`G-6HK2N7MCYS`), activación y privacidad. La variable `GA4_MEASUREMENT_ID` lo sustituye; `off` lo desactiva.
+- `sitio/config.py` lee el archivo; `sitio/plantilla.py` genera una sola etiqueta asíncrona por página, con Consent Mode (anuncios denegados), sin Google Signals ni personalización de anuncios, y sin cargar nada si el navegador envía Global Privacy Control.
+- La vista previa local (`python3 build.py vista`) no carga GA4.
+- Eventos: `page_view` (automático con `config`), `click_to_call`, `estimate_click`, `service_click`, `review_platform_click` (clics); `service_view`, `project_view`, `about_us_view` (al cargar, según `data-ga-vista` del `<body>`); `generate_lead` (envío confirmado del formulario de CrewDay). Parámetros permitidos: `link_location`, `service_name`, `platform`, `project_slug`, `form_name`. Nunca datos personales.
+- `pruebas/validar.py` exige el ID autorizado y un único cargador por página.

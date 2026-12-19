@@ -15,8 +15,9 @@
 <link rel="stylesheet" href="/estilo.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gallardolandscape.com/"}, {"@type": "ListItem", "position": 2, "name": "Fence Installation & Repair in Chester and New Castle Counties", "item": "https://www.gallardolandscape.com/fence-solution/"}]}</script>
+<script>(function(){if(navigator.globalPrivacyControl===true)return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-6HK2N7MCYS',{allow_google_signals:false,allow_ad_personalization_signals:false});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6HK2N7MCYS';document.head.appendChild(s);})();</script>
 </head>
-<body>
+<body data-ga-vista="service_view" data-ga-valor="fence-solution">
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="Gallardo Landscaping, LLC home"><img src="/img/logo-242.webp" alt="Gallardo Landscaping, LLC logo" width="121" height="46"></a>
   <nav class="m" id="menu"><a href="/lawn-mowing/">Lawn Mowing</a><a href="/landscaping/">Landscaping</a><a href="/property-cleanup/">Property Cleanup</a><a href="/fence-solution/" class=on>Fence Solutions</a><a href="/about-us/">About Us</a><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></nav>
@@ -46,8 +47,20 @@
   <div class="bottom"><span>© 2026 Gallardo Landscaping, LLC. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
 </div></footer>
 <script>
-// Eventos de GA4 sin datos personales: solo se envían si gtag ya está instalado en la página.
-(function(){document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a||typeof window.gtag!=="function")return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)window.gtag("event","click_to_call");else if(h.indexOf("/get-an-estimate")===0)window.gtag("event","estimate_click");});})();
+// Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
+(function(){var S=["/fence-solution/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/"];
+function g(n,p){if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
+function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
+function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}
+var b=document.body,v=b.getAttribute("data-ga-vista");
+if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
+else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
+else if(v==="about_us_view")g("about_us_view");
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);
+if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
+else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
+else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});
+else{var pf=plataforma(h);if(pf)g("review_platform_click",{platform:pf,link_location:l});}});})();
 </script>
 </body>
 </html>

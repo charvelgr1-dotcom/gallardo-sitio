@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/estilo.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gallardolandscape.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy Policy | Gallardo Landscaping, LLC", "item": "https://www.gallardolandscape.com/privacy-policy/"}]}</script>
+<script>(function(){if(navigator.globalPrivacyControl===true)return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-6HK2N7MCYS',{allow_google_signals:false,allow_ad_personalization_signals:false});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6HK2N7MCYS';document.head.appendChild(s);})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,7 +26,7 @@
   <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('abierto');this.setAttribute('aria-expanded',m.classList.contains('abierto'))"><span></span><span></span><span></span></button>
 </div></header>
 <main>
-<section class="page-h"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated: December 18, 2026</p></div></section>
+<section class="page-h"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated: December 19, 2026</p></div></section>
 <section class="s"><div class="wrap legal">
 <p>This Privacy Policy explains how Gallardo Landscaping, LLC ("Gallardo Landscaping," "we," "us") collects, uses and protects your personal information when you visit our website, request a quote, use our services or receive text messages from us.</p>
 <h2>Information we collect</h2><ul><li>Contact details you give us: name, phone number, email address and service address.</li>
@@ -36,6 +37,12 @@
 <li>To send occasional offers and seasonal service announcements, only if you agreed to receive them.</li><li>To improve our services and keep accurate business records.</li></ul>
 <h2>Text messages (SMS)</h2><p>If you agree to receive text messages from Gallardo Landscaping, we use your phone number to send the messages described in our <a href="/terms-and-conditions/">Terms &amp; Conditions</a>. You can reply STOP at any time to stop receiving texts, or HELP for help. Message and data rates may apply.</p>
 <p>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</p>
+<h2>Website analytics and cookies</h2><p>We use Google Analytics 4, a web analytics service provided by Google LLC, to understand how visitors use our website so we can improve it. Google Analytics uses cookies and similar technologies to collect information such as the pages you visit, how long you stay, the links and buttons you click (for example, our phone number or the estimate button), the type of device and browser you use, and your approximate location (city or region).</p>
+<ul><li>We do not send your name, phone number, email address, street address or the contents of any form to Google Analytics.</li>
+<li>Google Signals and advertising personalization are turned off for our website, and we do not use Google Analytics data for advertising.</li>
+<li>If your browser sends a Global Privacy Control (GPC) signal, our website does not load Google Analytics.</li>
+<li>You can also block or delete cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</li></ul>
+<p>Our estimate request form is provided by our scheduling software. The information you enter there is used to respond to your request, as described in this policy. Learn how Google uses information from sites that use its services at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</p>
 <h2>How we share information</h2><p>We do not sell your personal information. We share it only with service providers that help us run our business, such as our scheduling software, payment processors and text message and email providers, and only so they can provide those services to us. We may also share information when required by law.</p>
 <h2>How we protect your information</h2><p>We use reasonable safeguards to protect your information. Access is limited to our staff and service providers who need it to serve you.</p>
 <h2>Your choices</h2><p>You can ask us to update or delete your contact information, or stop receiving texts or emails, at any time by contacting us.</p>
@@ -54,8 +61,20 @@
   <div class="bottom"><span>© 2026 Gallardo Landscaping, LLC. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
 </div></footer>
 <script>
-// Eventos de GA4 sin datos personales: solo se envían si gtag ya está instalado en la página.
-(function(){document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a||typeof window.gtag!=="function")return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)window.gtag("event","click_to_call");else if(h.indexOf("/get-an-estimate")===0)window.gtag("event","estimate_click");});})();
+// Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
+(function(){var S=["/fence-solution/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/"];
+function g(n,p){if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
+function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
+function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}
+var b=document.body,v=b.getAttribute("data-ga-vista");
+if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
+else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
+else if(v==="about_us_view")g("about_us_view");
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);
+if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
+else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
+else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});
+else{var pf=plataforma(h);if(pf)g("review_platform_click",{platform:pf,link_location:l});}});})();
 </script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+# Fase 3.2: Activación de Google Analytics 4
+
+Rama: `fase-3-2-ga4`, derivada de `main` (`23f2ecf`, versión publicada). Es independiente de la Fase 2.4 (sin fusionar) y no toca sus archivos de contenido.
+
+Estado: **implementada y probada en la rama. No publicada. No fusionada. CrewDay sin cambios. Fase 3.3 no iniciada.**
+
+## 1. Activación
+
+| Requisito | Cómo quedó |
+|---|---|
+| ID central y permanente | `contenido/analitica.json` → `G-6HK2N7MCYS`. Sobrevive a cualquier build; ya no depende de una variable de entorno. La variable `GA4_MEASUREMENT_ID` sigue disponible para sustituirlo (`off` lo apaga). |
+| Sin etiquetas duplicadas | Un cargador por página (verificado en las 12 páginas). `window.gtag=window.gtag||…` no sustituye un gtag existente. `pruebas/validar.py` falla si hay dos cargadores o un ID distinto. |
+| Carga asíncrona | El script se inserta con `async` desde el `<head>`. TBT sigue en 0 ms. |
+| Privacidad antes de activar | Consent Mode con `ad_storage`, `ad_user_data` y `ad_personalization` denegados (solo analítica); `allow_google_signals:false`; `allow_ad_personalization_signals:false`; si el navegador envía **Global Privacy Control**, GA4 no se carga. |
+| Vista previa local | `python3 build.py vista` no carga GA4, para no mezclar visitas de prueba con datos reales. |
+
+**Consentimiento.** No se agregó un banner de cookies. El sitio no usa publicidad ni remarketing, y GA4 queda limitado a analítica. Si en el futuro se agrega publicidad, remarketing o se atienden mercados con reglas de consentimiento previo, habrá que añadir un banner. No es asesoría legal: conviene que el propietario confirme con su asesor si alguna ley estatal le aplica por su tamaño.
+
+## 2. Eventos
+
+| Evento | Cuándo | Parámetros | Verificado |
+|---|---|---|---|
+| `page_view` | Cada página, automático al llamar `config` | Los estándar de GA4 | `config` se llama una vez por página |
+| `click_to_call` | Clic en cualquier enlace `tel:` | `link_location` (header, content, footer) | Navegador |
+| `estimate_click` | Clic hacia `/get-an-estimate/` | `link_location` | Navegador |
+| `generate_lead` | El formulario de CrewDay confirma el envío (una sola vez) | `form_name: crewday_estimate` | Navegador (incluye origen, ventana, envío repetido y respaldo de 1 s) |
+| `service_view` | Al abrir una página de servicio | `service_name` (slug) | Navegador |
+| `service_click` | Clic hacia una página de servicio | `service_name`, `link_location` | Navegador |
+| `project_view` | Al abrir un proyecto | `project_slug` | Navegador |
+| `review_platform_click` | Clic hacia Thumbtack, Google o Nextdoor | `platform`, `link_location` | Navegador (botón de Thumbtack) |
+| `about_us_view` | Al abrir About Us | — | Navegador |
+
+Ningún evento envía nombres, teléfonos, correos, direcciones ni contenido de formularios (comprobado en pruebas unitarias y de navegador). El formulario vive en un iframe de CrewDay en otro dominio, así que GA4 no puede leer sus campos.
+
+## 3. Privacidad
+
+- Política de privacidad: nueva sección **"Website analytics and cookies"** (GA4, qué se recopila, qué no se envía, Signals y anuncios apagados, GPC, cómo bloquear cookies y el complemento de exclusión de Google). Fecha actualizada al 19 de diciembre de 2026.
+- El texto de SMS (registro de Twilio) no se modificó; una prueba lo comprueba literalmente.
+- **Para revisión del propietario antes de publicar:** la sección nueva de la política, en `/privacy-policy/` de esta rama.
+
+## 4. Google Search Console
+
+- El propietario verificó el dominio por DNS. No hace falta etiqueta en el HTML, así que no se agregó.
+- **Pendiente (requiere acceso del propietario):** en Search Console → Sitemaps, enviar `https://www.gallardolandscape.com/sitemap.xml` y confirmar el estado "Correcto". Opcional: en GA4 → Administrar → Vínculos de Search Console, vincular la propiedad para ver consultas en Analytics.
+
+## 5. Validación
+
+- Unitarias: **136 de 136** (126 anteriores + 10 nuevas en `pruebas/test_analitica.py`): ID central, sustitución y apagado por variable, formato inválido rechazado, una etiqueta por página con el ID autorizado, carga asíncrona, Consent Mode y GPC, vistas por tipo de página, lista de servicios, eventos sin datos personales, política de privacidad (incluido el texto SMS intacto) y vista previa sin GA4.
+- Navegador: **44 de 44** (7 nuevas y 1 actualizada): una sola etiqueta asíncrona con el ID correcto, `config` una vez, `service_click`, `estimate_click` con ubicación, `service_view`, `about_us_view`, `review_platform_click`, `project_view`, eventos sin datos personales y GPC (sin gtag ni cargador).
+- Validación del sitio: sin problemas (regla de GA4 actualizada: antes prohibía cualquier ID porque no existía uno real).
+- Formulario de CrewDay: las pruebas de mensajes (origen, ventana, envío repetido, redirección a gracias, `generate_lead` una sola vez) pasan. **No se pudo cargar el iframe real** desde este entorno (el acceso de red a `gallardo-crewday.netlify.app` está bloqueado aquí); hay que probar un envío real después de publicar.
+
+### Lighthouse (mediana de 3, base = `main` publicado)
+
+| Página | Dispositivo | Base | Nueva | LCP base | LCP nueva | CLS / TBT |
+|---|---|---|---|---|---|---|
+| / | móvil | 100/100/100/100 | 100/100/96/100 | 1,54 s | 1,51 s | 0 / 0 ms |
+| / | escritorio | 100/100/100/100 | 100/100/96/100 | 0,48 s | 0,52 s | 0 / 0 ms |
+| /lawn-mowing/ | móvil | 99/100/100/100 | 99/100/96/100 | 1,71 s | 1,65 s | 0 / 0 ms |
+| /lawn-mowing/ | escritorio | 100/100/100/100 | 100/100/96/100 | 0,44 s | 0,46 s | 0 / 0 ms |
+
+**Limitación importante:** este entorno no puede conectarse a `www.googletagmanager.com`. La bajada de Buenas prácticas a 96 se debe a un único error de consola, `ERR_TUNNEL_CONNECTION_FAILED` al pedir `gtag.js`, causado por ese bloqueo; en producción el archivo carga normalmente. Por la misma razón, estas cifras **no incluyen el peso real de gtag.js** (del orden de 100 KB comprimidos según Google; se carga en asíncrono). Hay que medir con PageSpeed Insights después de publicar. Si el rendimiento móvil bajara de 90, la opción es retrasar la carga de GA4 hasta la primera interacción, con el costo de perder algunas visitas muy cortas.
+
+## 6. Verificaciones que requieren GA4 (después de publicar)
+
+1. **Tiempo real** (Informes → Tiempo real): abrir el sitio y ver la visita y `page_view`.
+2. **DebugView** (Administrar → DebugView): con la extensión Google Analytics Debugger, o abriendo una página con `?gtm_debug=x`, provocar cada evento (llamar, estimado, servicio, Thumbtack, About Us, proyecto) y confirmar sus parámetros.
+3. **Eventos clave**: marcar `generate_lead` como evento clave (conversión). Opcional: `click_to_call`.
+4. **Dimensiones personalizadas** (Administrar → Definiciones personalizadas), alcance de evento: `service_name`, `link_location`, `platform`, `project_slug`, `form_name`. Sin esto los parámetros no aparecen en los informes.
+5. **Envío real del formulario**: completar una solicitud de prueba y confirmar la redirección a gracias y `generate_lead` en DebugView. Avisar al equipo para descartar esa solicitud en CrewDay.
+6. **Retención de datos** (Administrar → Recopilación de datos): revisar el plazo de retención y que Google Signals siga apagado en la propiedad.
+7. **Filtro de tráfico interno** (opcional): excluir la IP de la oficina para que las visitas del equipo no cuenten.
+8. **Search Console**: enviar el sitemap (punto 4).
+
+## Archivos
+
+- Nuevos: `contenido/analitica.json`, `pruebas/test_analitica.py`, `FASE-3.2-REPORTE.md`.
+- Modificados: `sitio/config.py`, `sitio/plantilla.py`, `sitio/salida.py`, `sitio/paginas/sistema.py` (`form_name` en `generate_lead`), `sitio/paginas/legal.py` (política de privacidad), `pruebas/validar.py`, `pruebas/navegador/funcional.mjs`, `ARCHITECTURE.md`, `CONTENT-GUIDE.md`, y `docs/` regenerado.
