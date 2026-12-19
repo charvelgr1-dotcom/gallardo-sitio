@@ -131,3 +131,4 @@ Existe un diseño del formato de intercambio en `contenido/esquemas/crewday-inte
 - La vista previa local (`python3 build.py vista`) no carga GA4.
 - Eventos: `page_view` (automático con `config`), `click_to_call`, `estimate_click`, `service_click`, `review_platform_click` (clics); `service_view`, `project_view`, `about_us_view` (al cargar, según `data-ga-vista` del `<body>`); `generate_lead` (envío confirmado del formulario de CrewDay). Parámetros permitidos: `link_location`, `service_name`, `platform`, `project_slug`, `form_name`. Nunca datos personales.
 - `pruebas/validar.py` exige el ID autorizado y un único cargador por página.
+- Cookie Preferences (pie de página): controlador `window.glAnalitica` en `sitio/plantilla.py` (`activar`, `desactivar`, `limpiar`); preferencia en `localStorage` (`gl-analytics`); al desactivar, `ga-disable`, consentimiento denegado y borrado de cookies `_ga*`, `_gid`, `_gat`.

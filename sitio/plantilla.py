@@ -14,24 +14,59 @@ def ga4_head(gid=None):
     gid = GA4_ID if gid is None else gid
     if not gid:
         return ""
-    gpc = "if(navigator.globalPrivacyControl===true)return;" if GA4_RESPETAR_GPC else ""
-    signals = "true" if GA4_SIGNALS else "false"
-    anuncios = "true" if GA4_ANUNCIOS else "false"
-    return ("<script>(function(){" + gpc +
-            "window.dataLayer=window.dataLayer||[];"
-            "window.gtag=window.gtag||function(){dataLayer.push(arguments);};"
-            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
-            "gtag('js',new Date());"
-            # Solo se envía la ruta de la página y los parámetros de campaña; nunca otros parámetros ni el fragmento.
-            # De la página de procedencia se envía solo el sitio y la ruta.
-            "var C=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid'];"
-            "function L(u,c){try{var x=new URL(u),q=new URLSearchParams();if(c)C.forEach(function(k){if(x.searchParams.has(k))q.set(k,x.searchParams.get(k));});"
-            "var t=q.toString();return x.origin+x.pathname+(t?'?'+t:'');}catch(e){return undefined;}}"
-            f"gtag('config','{gid}',{{allow_google_signals:{signals},allow_ad_personalization_signals:{anuncios},"
-            "page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});"
-            "var s=document.createElement('script');s.async=true;"
-            f"s.src='https://www.googletagmanager.com/gtag/js?id={gid}';document.head.appendChild(s);"
-            "})();</script>\n")
+    js = _GA4_CONTROL.replace("__ID__", gid).replace("__GPC__", "true" if GA4_RESPETAR_GPC else "false")
+    js = js.replace("__SIGNALS__", "true" if GA4_SIGNALS else "false").replace("__ANUNCIOS__", "true" if GA4_ANUNCIOS else "false")
+    return "<script>" + js + "</script>\n"
+
+
+# Controlador de GA4 (Fase 3.2). Decide al cargar si se mide y ofrece activar/desactivar desde Cookie Preferences.
+# - Global Privacy Control: no se carga nunca (si respetar_gpc es verdadero).
+# - Preferencia del visitante en localStorage ("gl-analytics" = "granted" | "denied"); sin preferencia, se mide.
+# - Al desactivar: preferencia "denied", señal oficial window['ga-disable-ID'], consentimiento denegado y borrado de
+#   las cookies _ga, _ga_*, _gid y _gat accesibles desde el sitio.
+# - URL hacia GA4: ruta sin parámetros salvo una lista explícita; valores con correo o teléfono se descartan;
+#   rutas con correo o números largos se sustituyen por /redacted/. Procedencia: solo sitio y ruta.
+_GA4_CONTROL = r"""window.glAnalitica=(function(){var ID='__ID__',K='gl-analytics',A={id:ID,gpc:__GPC__&&navigator.globalPrivacyControl===true,activa:false,cargada:false};
+var P=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'],T=['gclid','gbraid','wbraid'];
+function dec(v){try{return decodeURIComponent(v);}catch(e){return v;}}
+function personal(v){v=dec(v);return /@/.test(v)||/\d[\d\s().+-]{5,}\d/.test(v);}
+function ruta(p){return personal(p)?'/redacted/':p;}
+function L(u,c){try{var x=new URL(u),q=new URLSearchParams();if(c){P.forEach(function(k){var v=x.searchParams.get(k);if(v&&v.length<=100&&!personal(v))q.set(k,v);});
+T.forEach(function(k){var v=x.searchParams.get(k);if(v&&/^[A-Za-z0-9_-]{10,200}$/.test(v))q.set(k,v);});}
+var t=q.toString();return x.origin+ruta(x.pathname)+(t?'?'+t:'');}catch(e){return undefined;}}
+function guardar(v){try{localStorage.setItem(K,v);}catch(e){}}
+function borrar(){var h=location.hostname,pa=h.split('.'),d=['',h,'.'+h];if(pa.length>2)d.push('.'+pa.slice(-2).join('.'));
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga|_gid|_gat)/.test(n))d.forEach(function(x){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(x?'; domain='+x:'');});});}
+A.limpiar=L;
+A.cargar=function(){if(A.gpc)return;window['ga-disable-'+ID]=false;A.activa=true;
+if(A.cargada){if(window.gtag)window.gtag('consent','update',{analytics_storage:'granted'});return;}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('js',new Date());
+gtag('config',ID,{allow_google_signals:__SIGNALS__,allow_ad_personalization_signals:__ANUNCIOS__,page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);A.cargada=true;};
+A.activar=function(){if(A.gpc)return false;guardar('granted');A.cargar();return true;};
+A.desactivar=function(){guardar('denied');A.activa=false;window['ga-disable-'+ID]=true;if(A.cargada&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});borrar();return true;};
+var pref=null;try{pref=localStorage.getItem(K);}catch(e){}
+if(A.gpc||pref==='denied'){window['ga-disable-'+ID]=true;if(pref==='denied')borrar();}else A.cargar();
+return A;})();"""
+
+
+# Cookie Preferences: botón discreto en el pie y cuadro de diálogo nativo (accesible con teclado).
+# El botón está oculto hasta que el script confirma que hay controlador de GA4.
+_PREFERENCIAS_HTML = """<dialog id="gl-cookies" aria-labelledby="gl-cookies-t"><form method="dialog">
+<h2 id="gl-cookies-t">Cookie Preferences</h2>
+<p>We use Google Analytics cookies to understand how visitors use our website. We do not use cookies for advertising.</p>
+<p class="gl-gpc" hidden>Your browser is sending a Global Privacy Control signal, so analytics stay off on this website.</p>
+<label class="gl-op"><input type="checkbox" id="gl-cookies-a"> Allow analytics cookies</label>
+<p class="gl-ok" role="status" aria-live="polite"></p>
+<p class="gl-bt"><button type="button" class="btn" id="gl-cookies-g">Save preferences</button> <button value="cerrar" class="btn o">Close</button></p>
+</form></dialog>
+<script>(function(){var A=window.glAnalitica,b=document.getElementById('gl-cookies-b'),d=document.getElementById('gl-cookies');if(!A||!b||!d||!d.showModal)return;
+var c=document.getElementById('gl-cookies-a'),ok=d.querySelector('.gl-ok');b.hidden=false;
+b.addEventListener('click',function(){c.checked=A.activa;c.disabled=A.gpc;d.querySelector('.gl-gpc').hidden=!A.gpc;ok.textContent='';d.showModal();});
+document.getElementById('gl-cookies-g').addEventListener('click',function(){if(A.gpc){ok.textContent='Analytics stay off because of your Global Privacy Control signal.';return;}
+if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. Analytics are on.':'Saved. Analytics are off and analytics cookies were removed.';});})();</script>"""
 
 
 GA4_HEAD = ga4_head()
@@ -43,7 +78,7 @@ RUTAS_SERVICIO = []
 _SCRIPT_EVENTOS = r"""<script>
 // Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
 (function(){var S=__SERVICIOS__;
-function g(n,p){if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
+function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
 function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
 function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}
 var b=document.body,v=b.getAttribute("data-ga-vista");
@@ -92,6 +127,9 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
             {"@type": "ListItem", "position": 2, "name": meta.get("nombre") or titulo, "item": canon}]})
     vista_ga, valor_ga = _vista_ga(ruta, meta)
     cuerpo_attrs = (f' data-ga-vista="{vista_ga}"' + (f' data-ga-valor="{e(valor_ga)}"' if valor_ga else "")) if vista_ga else ""
+    con_ga = bool(GA4_ID) and con_analitica
+    boton_cookies = ' · <button type="button" class="link-btn" id="gl-cookies-b" hidden>Cookie Preferences</button>' if con_ga else ""
+    dialogo_cookies = _PREFERENCIAS_HTML if con_ga else ""
     eventos = _SCRIPT_EVENTOS.replace("__SERVICIOS__", json.dumps([r + "/" for r in RUTAS_SERVICIO]))
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -131,9 +169,9 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     <div><h2>Business hours</h2><table class="hrs">{horas}</table></div>
     <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
   </div>
-  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
+  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>
 </div></footer>
-{eventos}
+{dialogo_cookies}{eventos}
 </body>
 </html>
 """

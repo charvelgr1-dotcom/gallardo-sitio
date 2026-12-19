@@ -15,7 +15,30 @@
 <link rel="stylesheet" href="/estilo.css">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gallardolandscape.com/"}, {"@type": "ListItem", "position": 2, "name": "Spring & Fall Yard Cleanup in Chester and New Castle Counties", "item": "https://www.gallardolandscape.com/property-cleanup/"}]}</script>
-<script>(function(){if(navigator.globalPrivacyControl===true)return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());var C=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid'];function L(u,c){try{var x=new URL(u),q=new URLSearchParams();if(c)C.forEach(function(k){if(x.searchParams.has(k))q.set(k,x.searchParams.get(k));});var t=q.toString();return x.origin+x.pathname+(t?'?'+t:'');}catch(e){return undefined;}}gtag('config','G-6HK2N7MCYS',{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6HK2N7MCYS';document.head.appendChild(s);})();</script>
+<script>window.glAnalitica=(function(){var ID='G-6HK2N7MCYS',K='gl-analytics',A={id:ID,gpc:true&&navigator.globalPrivacyControl===true,activa:false,cargada:false};
+var P=['utm_source','utm_medium','utm_campaign','utm_term','utm_content'],T=['gclid','gbraid','wbraid'];
+function dec(v){try{return decodeURIComponent(v);}catch(e){return v;}}
+function personal(v){v=dec(v);return /@/.test(v)||/\d[\d\s().+-]{5,}\d/.test(v);}
+function ruta(p){return personal(p)?'/redacted/':p;}
+function L(u,c){try{var x=new URL(u),q=new URLSearchParams();if(c){P.forEach(function(k){var v=x.searchParams.get(k);if(v&&v.length<=100&&!personal(v))q.set(k,v);});
+T.forEach(function(k){var v=x.searchParams.get(k);if(v&&/^[A-Za-z0-9_-]{10,200}$/.test(v))q.set(k,v);});}
+var t=q.toString();return x.origin+ruta(x.pathname)+(t?'?'+t:'');}catch(e){return undefined;}}
+function guardar(v){try{localStorage.setItem(K,v);}catch(e){}}
+function borrar(){var h=location.hostname,pa=h.split('.'),d=['',h,'.'+h];if(pa.length>2)d.push('.'+pa.slice(-2).join('.'));
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^(_ga|_gid|_gat)/.test(n))d.forEach(function(x){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(x?'; domain='+x:'');});});}
+A.limpiar=L;
+A.cargar=function(){if(A.gpc)return;window['ga-disable-'+ID]=false;A.activa=true;
+if(A.cargada){if(window.gtag)window.gtag('consent','update',{analytics_storage:'granted'});return;}
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('js',new Date());
+gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);A.cargada=true;};
+A.activar=function(){if(A.gpc)return false;guardar('granted');A.cargar();return true;};
+A.desactivar=function(){guardar('denied');A.activa=false;window['ga-disable-'+ID]=true;if(A.cargada&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});borrar();return true;};
+var pref=null;try{pref=localStorage.getItem(K);}catch(e){}
+if(A.gpc||pref==='denied'){window['ga-disable-'+ID]=true;if(pref==='denied')borrar();}else A.cargar();
+return A;})();</script>
 </head>
 <body data-ga-vista="service_view" data-ga-valor="property-cleanup">
 <header class="top"><div class="wrap">
@@ -43,12 +66,24 @@
     <div><h2>Business hours</h2><table class="hrs"><tr><td>Monday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Tuesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Wednesday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Thursday</td><td>7:00 AM – 6:30 PM</td></tr><tr><td>Friday</td><td>6:30 AM – 7:00 PM</td></tr><tr><td>Saturday</td><td>8:00 AM – 1:00 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div>
     <div><h2>Links</h2><ul><li><a href="/lawn-mowing/">Lawn Mowing</a></li><li><a href="/landscaping/">Landscaping</a></li><li><a href="/property-cleanup/">Property Cleanup</a></li><li><a href="/fence-solution/">Fence Solutions</a></li><li><a href="/about-us/">About Us</a></li><li><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></li><li><a href="https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login" rel="noopener">Client Login</a></li></ul></div>
   </div>
-  <div class="bottom"><span>© 2026 Gallardo Landscaping, LLC. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></span></div>
+  <div class="bottom"><span>© 2026 Gallardo Landscaping, LLC. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a> · <button type="button" class="link-btn" id="gl-cookies-b" hidden>Cookie Preferences</button></span></div>
 </div></footer>
-<script>
+<dialog id="gl-cookies" aria-labelledby="gl-cookies-t"><form method="dialog">
+<h2 id="gl-cookies-t">Cookie Preferences</h2>
+<p>We use Google Analytics cookies to understand how visitors use our website. We do not use cookies for advertising.</p>
+<p class="gl-gpc" hidden>Your browser is sending a Global Privacy Control signal, so analytics stay off on this website.</p>
+<label class="gl-op"><input type="checkbox" id="gl-cookies-a"> Allow analytics cookies</label>
+<p class="gl-ok" role="status" aria-live="polite"></p>
+<p class="gl-bt"><button type="button" class="btn" id="gl-cookies-g">Save preferences</button> <button value="cerrar" class="btn o">Close</button></p>
+</form></dialog>
+<script>(function(){var A=window.glAnalitica,b=document.getElementById('gl-cookies-b'),d=document.getElementById('gl-cookies');if(!A||!b||!d||!d.showModal)return;
+var c=document.getElementById('gl-cookies-a'),ok=d.querySelector('.gl-ok');b.hidden=false;
+b.addEventListener('click',function(){c.checked=A.activa;c.disabled=A.gpc;d.querySelector('.gl-gpc').hidden=!A.gpc;ok.textContent='';d.showModal();});
+document.getElementById('gl-cookies-g').addEventListener('click',function(){if(A.gpc){ok.textContent='Analytics stay off because of your Global Privacy Control signal.';return;}
+if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. Analytics are on.':'Saved. Analytics are off and analytics cookies were removed.';});})();</script><script>
 // Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
 (function(){var S=["/fence-solution/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/"];
-function g(n,p){if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
+function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
 function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
 function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}
 var b=document.body,v=b.getAttribute("data-ga-vista");

@@ -359,6 +359,77 @@ for (const ancho of [1280, 390]) {
   await p.close();
 }
 
+// Fase 3.2 (ajustes finales): Cookie Preferences y filtrado de la URL.
+{
+  const r = await nuevaPagina('/');
+  const p = r.p;
+  // Filtrado con lista explícita: valores con correo o teléfono, parámetros desconocidos y rutas con datos se descartan.
+  const casos = await p.evaluate(() => {
+    const L = window.glAnalitica.limpiar, o = location.origin;
+    return [
+      L(o + '/lawn-mowing/?utm_source=google&utm_campaign=spring-2026&ref=x', true),
+      L(o + '/lawn-mowing/?utm_source=jane%40example.com&utm_medium=cpc', true),
+      L(o + '/lawn-mowing/?utm_term=call%20484-555-0000&utm_content=banner', true),
+      L(o + '/lawn-mowing/?gclid=Cj0KCQiA_valid-Token_123&gbraid=bad%20value!', true),
+      L(o + '/jane@example.com/', true),
+      L(o + '/landscaping/?email=a%40b.com&name=Jane', true),
+      L('https://www.google.com/search?q=jane+doe+4845550000', false),
+    ];
+  });
+  const o = url;
+  const esperado = [o + '/lawn-mowing/?utm_source=google&utm_campaign=spring-2026', o + '/lawn-mowing/?utm_medium=cpc',
+    o + '/lawn-mowing/?utm_content=banner', o + '/lawn-mowing/?gclid=Cj0KCQiA_valid-Token_123', o + '/redacted/',
+    o + '/landscaping/', 'https://www.google.com/search'];
+  comprobar('URL hacia GA4: solo parámetros permitidos y sin datos personales', JSON.stringify(casos) === JSON.stringify(esperado), JSON.stringify(casos));
+
+  // Botón discreto, accesible con teclado, abre el diálogo con la analítica activada por defecto.
+  const boton = await p.$('#gl-cookies-b');
+  const visible = await p.evaluate(() => !document.getElementById('gl-cookies-b').hidden);
+  comprobar('Cookie Preferences: botón visible en el pie', !!boton && visible);
+  await p.focus('#gl-cookies-b');
+  await p.keyboard.press('Enter');
+  const abierto = await p.evaluate(() => ({ open: document.getElementById('gl-cookies').open, marcado: document.getElementById('gl-cookies-a').checked }));
+  comprobar('Cookie Preferences: se abre con el teclado y muestra la analítica activada', abierto.open && abierto.marcado, JSON.stringify(abierto));
+
+  // Desactivar: guarda la preferencia, activa la señal de exclusión, borra cookies _ga y deja de enviar eventos.
+  await p.evaluate(() => { document.cookie = '_ga=GA1.1.123.456; path=/'; document.cookie = '_ga_6HK2N7MCYS=GS1.1.1; path=/'; document.cookie = 'otra=1; path=/'; });
+  await p.click('#gl-cookies-a');
+  await p.click('#gl-cookies-g');
+  const tras = await p.evaluate(() => ({ pref: localStorage.getItem('gl-analytics'), off: window['ga-disable-G-6HK2N7MCYS'], cookies: document.cookie, msg: document.querySelector('#gl-cookies .gl-ok').textContent }));
+  comprobar('Desactivar: preferencia guardada, exclusión activa y cookies de Analytics borradas', tras.pref === 'denied' && tras.off === true && !/_ga/.test(tras.cookies) && /otra=1/.test(tras.cookies), JSON.stringify(tras));
+  await p.keyboard.press('Escape');
+  const antes = r.eventos.length;
+  await p.evaluate(() => { const a = document.querySelector('a.card.serv'); a.addEventListener('click', (e) => e.preventDefault()); a.click(); });
+  await esperar(200);
+  comprobar('Desactivar: no se envían más eventos', r.eventos.length === antes, String(r.eventos.length - antes));
+
+  // Visita siguiente: la preferencia se respeta (sin cargador ni config).
+  await p.reload({ waitUntil: 'load' });
+  const recarga = await p.evaluate(() => ({ cargador: [...document.scripts].some((x) => (x.src || '').includes('googletagmanager')), activa: window.glAnalitica.activa }));
+  const configs = r.eventos.todos.filter((e) => e.startsWith('config:')).length;
+  comprobar('Visita siguiente: GA4 no se carga con la preferencia desactivada', !recarga.cargador && recarga.activa === false && configs === 1, JSON.stringify(recarga) + ' configs=' + configs);
+
+  // Reactivar: guarda la preferencia y carga GA4 en la misma visita.
+  await p.click('#gl-cookies-b');
+  await p.click('#gl-cookies-a');
+  await p.click('#gl-cookies-g');
+  await esperar(200);
+  const re = await p.evaluate(() => ({ pref: localStorage.getItem('gl-analytics'), cargador: [...document.scripts].filter((x) => (x.src || '').includes('googletagmanager')).length, off: window['ga-disable-G-6HK2N7MCYS'] }));
+  comprobar('Reactivar: preferencia guardada y GA4 cargado una sola vez', re.pref === 'granted' && re.cargador === 1 && re.off === false && r.eventos.todos.filter((e) => e.startsWith('config:')).length === 2, JSON.stringify(re));
+  await p.close();
+
+  // Con Global Privacy Control: la casilla queda desactivada y se explica por qué.
+  const g = await navegador.newPage();
+  await g.evaluateOnNewDocument(() => Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true }));
+  await g.setRequestInterception(true);
+  g.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+  await g.goto(url + '/', { waitUntil: 'load', timeout: 60000 });
+  await g.click('#gl-cookies-b');
+  const gp = await g.evaluate(() => ({ disabled: document.getElementById('gl-cookies-a').disabled, aviso: !document.querySelector('#gl-cookies .gl-gpc').hidden, gtag: typeof window.gtag }));
+  comprobar('Global Privacy Control: Cookie Preferences no permite activar la analítica', gp.disabled && gp.aviso && gp.gtag === 'undefined', JSON.stringify(gp));
+  await g.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

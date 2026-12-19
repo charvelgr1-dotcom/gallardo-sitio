@@ -130,6 +130,46 @@ class TestSalida(unittest.TestCase):
         self.assertIn("We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.", t)
 
 
+class TestPreferencias(unittest.TestCase):
+    """Cookie Preferences y coherencia entre la política y el código."""
+    setUpClass = classmethod(TestSalida.setUpClass.__func__)
+    tearDownClass = classmethod(TestSalida.tearDownClass.__func__)
+
+    def test_boton_y_dialogo_en_todas_las_paginas(self):
+        for n, t in self.paginas.items():
+            self.assertEqual(t.count('id="gl-cookies-b"'), 1, n)
+            self.assertIn('<button type="button" class="link-btn" id="gl-cookies-b" hidden>Cookie Preferences</button>', t, n)
+            self.assertEqual(t.count('<dialog id="gl-cookies"'), 1, n)
+
+    def test_controlador_desactiva_borra_y_recuerda(self):
+        head = self.paginas["index.html"].split("</head>")[0]
+        for fragmento in ["K='gl-analytics'", "localStorage.getItem(K)", "guardar('denied')", "guardar('granted')",
+                          "window['ga-disable-'+ID]=true", "analytics_storage:'denied'", "/^(_ga|_gid|_gat)/",
+                          "expires=Thu, 01 Jan 1970 00:00:00 GMT", "pref==='denied'"]:
+            self.assertIn(fragmento, head, fragmento)
+
+    def test_lista_explicita_de_parametros_y_filtros(self):
+        head = self.paginas["index.html"].split("</head>")[0]
+        self.assertIn("P=['utm_source','utm_medium','utm_campaign','utm_term','utm_content']", head)
+        self.assertIn("T=['gclid','gbraid','wbraid']", head)
+        self.assertIn("/^[A-Za-z0-9_-]{10,200}$/", head)
+        self.assertIn("'/redacted/'", head)
+
+    def test_eventos_y_lead_respetan_la_preferencia(self):
+        self.assertIn("if(A&&!A.activa)return;", self.paginas["index.html"])
+        self.assertIn('(!window.glAnalitica||window.glAnalitica.activa)', self.paginas["get-an-estimate/index.html"])
+
+    def test_politica_coincide_con_la_implementacion(self):
+        t = self.paginas["privacy-policy/index.html"]
+        for frase in ['"Cookie Preferences" link at the bottom of every page',
+                      "cookies whose names begin with _ga, _gid or _gat",
+                      "saved in your browser&#x27;s local storage" if "&#x27;" in t else "saved in your browser's local storage",
+                      "Google Analytics is on by default",
+                      "analytics stay off and cannot be turned on from Cookie Preferences",
+                      "We only keep standard campaign tags, such as utm_source"]:
+            self.assertIn(frase, t, frase)
+
+
 class TestVistaPrevia(unittest.TestCase):
     def test_vista_previa_no_carga_ga4(self):
         tmp = tempfile.mkdtemp()
@@ -140,7 +180,9 @@ class TestVistaPrevia(unittest.TestCase):
                 for n in archivos:
                     if n.endswith(".html"):
                         with open(os.path.join(raiz, n), encoding="utf-8") as f:
-                            self.assertNotIn("googletagmanager", f.read(), n)
+                            t = f.read()
+                            self.assertNotIn("googletagmanager", t, n)
+                            self.assertNotIn("gl-cookies", t, n)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

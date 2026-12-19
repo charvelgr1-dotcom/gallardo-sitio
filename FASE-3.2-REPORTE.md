@@ -88,3 +88,41 @@ Pruebas tras la revisión: unitarias 136 de 136; navegador 46 de 46; validación
 **Panel de GA4 frente al código:**
 - Controlado desde el código: ID y etiqueta única, carga asíncrona, Consent Mode (anuncios denegados), `allow_google_signals` y `allow_ad_personalization_signals` en falso, GPC, URL y procedencia depuradas, nombres y parámetros de los eventos, vista previa sin GA4.
 - Depende del panel de GA4: Google Signals y vínculos con Google Ads a nivel de propiedad (mantener apagados), eventos clave (`generate_lead`), dimensiones personalizadas, retención de datos, filtro de tráfico interno, Medición mejorada (desplazamiento, clics salientes y demás; conviene revisar que la búsqueda en el sitio y las interacciones con formularios no aporten nada indebido, aunque el sitio no tiene buscador ni formularios propios), vínculo con Search Console, y la configuración de recopilación de datos por región.
+
+## Ajustes finales antes de publicar (2026-12-19, aprobación condicional)
+
+### 1. Cookie Preferences
+- Botón discreto "Cookie Preferences" en el pie de todas las páginas, junto a los enlaces legales. Abre un cuadro de diálogo nativo (`<dialog>`), accesible con teclado y con cierre con Escape.
+- **Desactivar:** guarda `gl-analytics = denied` en el almacenamiento local, activa la señal oficial de exclusión de Google (`window['ga-disable-G-6HK2N7MCYS'] = true`), actualiza el consentimiento a `analytics_storage: denied`, borra las cookies `_ga`, `_ga_*`, `_gid` y `_gat` accesibles desde el sitio (dominio actual, `.www…` y `.gallardolandscape.com`) y deja de enviar eventos (incluido `generate_lead`).
+- **Visitas siguientes:** con `denied`, GA4 no se carga y se vuelven a borrar las cookies de Analytics, por si quedara alguna.
+- **Reactivar:** guarda `granted` y carga GA4 en la misma visita, una sola vez.
+- **Global Privacy Control:** tiene prioridad; la casilla queda desactivada con una explicación y GA4 no se carga.
+- Sin JavaScript no hay medición, y el botón queda oculto porque no tendría efecto.
+- Limitación inherente: el almacenamiento local es por navegador y dispositivo; si el visitante borra sus datos o usa otro navegador, la preferencia vuelve al valor por defecto (activada). La política de privacidad lo explica.
+
+### 2. Protección de datos en la URL
+- Lista explícita de parámetros permitidos: `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` (hasta 100 caracteres, sin correo ni secuencias de 7 o más dígitos) y `gclid`, `gbraid`, `wbraid` (solo letras, números, `_` y `-`, de 10 a 200 caracteres). Todo lo demás se descarta, igual que el fragmento `#…`.
+- Rutas que contengan un correo o una secuencia larga de números se envían como `/redacted/`.
+- Procedencia: solo el sitio y la ruta, con la misma protección de rutas.
+- Casos probados en navegador: utm válidos que se conservan; utm con correo o teléfono, parámetros desconocidos (`email`, `name`, `ref`), `gbraid` mal formado, ruta con correo y búsqueda de Google con nombre y teléfono, que se descartan.
+
+### 3. Medición mejorada: qué revisar en GA4
+En Administrar → Flujos de datos → (flujo web) → Medición mejorada:
+- **Vistas de página → "La página cambia en función de los eventos del historial del navegador":** puede quedar activada (el sitio no usa navegación de una sola página), pero si se desactiva no se pierde nada.
+- **Desplazamientos:** opcional (evento `scroll` al 90 %); no envía datos personales.
+- **Clics salientes:** envía la URL de destino (Thumbtack, Jobber, Facebook, Google Maps). Ninguna lleva datos de clientes; puede quedar activada. Se solapa en parte con `review_platform_click`.
+- **Búsqueda en el sitio:** **desactivar**. El sitio no tiene buscador, y GA4 podría tomar como "búsqueda" un parámetro `q`, `s` o `search` que alguien agregue a un enlace. Nuestro filtrado ya lo descarta de `page_location`, pero desactivarla evita ese evento.
+- **Interacciones con formularios:** **desactivar**. El único formulario está en un iframe de CrewDay y GA4 no lo ve; activada no aporta nada.
+- **Interacción con vídeos y descargas de archivos:** opcional; el sitio no tiene vídeos ni descargas.
+- Además, en Administrar → Recopilación de datos: Google Signals **desactivado** y recopilación de datos para la personalización de anuncios **desactivada** en todas las regiones; retención de datos de 2 o 14 meses según preferencia.
+
+### 4. Política de privacidad
+- Explica el filtrado de la dirección de la página, el funcionamiento de Cookie Preferences (activada por defecto, qué ocurre al desactivar, qué cookies se borran, dónde se guarda la preferencia y cuándo hay que volver a elegir) y la prioridad de GPC. Una prueba unitaria verifica que cada afirmación coincide con el código. El texto SMS sigue intacto.
+
+### 5. Pruebas
+- Unitarias: **141 de 141** (5 nuevas de preferencias y coherencia de la política).
+- Navegador: **54 de 54** (8 nuevas: filtrado de URL, botón, apertura con teclado, desactivar con borrado de cookies, sin eventos después, preferencia respetada al recargar, reactivar, GPC).
+- Validación del sitio: sin problemas. Lighthouse (mediana de 3): portada y política de privacidad en 100/100/96/100 en móvil y escritorio; el 96 se debe solo al bloqueo de gtag.js en este entorno (ver arriba). CLS 0, TBT 0 ms.
+
+### 6. Fase 2.4
+Sigue en su rama (`fase-2-4-confianza`), sin fusionar; ninguno de sus commits está en esta rama.
