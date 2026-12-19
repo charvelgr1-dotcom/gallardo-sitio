@@ -42,7 +42,7 @@ PAGINAS["/lawn-mowing"] = ("Lawn Mowing in Chester County, PA & New Castle Count
             ("Do you provide edging and trimming along sidewalks and flower beds?", "Yes, our service includes edging and trimming to give your yard a polished look."),
             ("Can I schedule a one-time mowing service?", "Absolutely. We offer flexible scheduling options including one-time services for special occasions or yard refreshes."),
             ("Are your lawn mowers safe for my children and pets?", "Yes, we use well-maintained equipment designed with safety in mind for all clients."),
-            ("What areas do you serve for lawn mowing?", "We proudly serve Wilmington, Newark, Bear, Newport, New Castle County, and surrounding communities — including Kennett Square, Avondale, Oxford, and Chester County, PA.")],
+            ("What areas do you serve for lawn mowing?", "We serve Chester County, PA and New Castle County, DE, including Wilmington, Newark, Bear and Newport in Delaware.")],
            "Frequently asked questions about our lawn mowing service")
     + cta("Get your lawn on our schedule", "Tell us about your yard and we'll send you a clear, upfront quote."), "/lawn-mowing")
 

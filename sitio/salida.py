@@ -15,7 +15,7 @@ def escribir_sitio(salida, registro, pagina_404, vista=False):
     os.makedirs(salida)
     shutil.copy(os.path.join(RAIZ, "sitio", "recursos", "estilo.css"), os.path.join(salida, "estilo.css"))
     shutil.copytree(os.path.join(RAIZ, "fotos"), os.path.join(salida, "img"))
-    shutil.copy(os.path.join(salida, "img", "favicon-48.png"), os.path.join(salida, "favicon.ico"))
+    shutil.copy(os.path.join(salida, "img", "favicon.ico"), os.path.join(salida, "favicon.ico"))
 
     for ruta, (titulo, desc, cuerpo, activa) in registro.items():
         carpeta = salida if ruta == "/" else os.path.join(salida, ruta.strip("/"))

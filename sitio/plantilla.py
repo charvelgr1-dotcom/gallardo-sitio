@@ -1,9 +1,14 @@
 """Plantilla base de cada página: <head>, cabecera, pie y datos estructurados."""
 import html, json, re
-from .config import IMG
+from .config import IMG, GA4_ID
 from .negocio import *
 from .componentes import *
 from .seo import *
+
+# Snippet de GA4 (vacío si no hay ID configurado). Sin consentimiento previo: revisar antes de activar.
+GA4_HEAD = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+            f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>\n") if GA4_ID else ""
 
 def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
     nav = "".join(f'<a href="{h}/"{" class=on" if h == activa else ""}>{e(t)}</a>' for t, h in MENU)
@@ -24,12 +29,14 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa=""):
 <meta name="description" content="{e(desc)}">
 {canon_tag}
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
-<link rel="icon" href="/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="/img/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="/img/favicon.png">
+<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/estilo.css">
 {f'<script type="application/ld+json">{ld}</script>' if ld else ''}
-</head>
+{GA4_HEAD}</head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>

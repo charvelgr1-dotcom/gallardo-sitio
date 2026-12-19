@@ -16,11 +16,14 @@ PAGINAS["/get-an-estimate"] = ("Get an Estimate | Gallardo Landscaping LLC",
 <p style="font-size:14px;color:var(--s);margin-top:14px">If the form doesn't load, <a href="{FORMA}">open it here</a>.</p></div></section>
 <script>
 // La forma avisa su altura y cuándo se mandó; aquí se ajusta el tamaño y se lleva al cliente a la página de gracias.
-var enviada=false;
+// Solo se acepta un mensaje del origen y de la ventana del iframe. generate_lead se envía una vez.
+var enviada=false,yaFue=false,forma=document.getElementById("forma");
+var ir=function(){{if(yaFue)return;yaFue=true;location.href="/thank-you/";}};
 window.addEventListener("message",function(ev){{
-  if(ev.origin!=="https://gallardo-crewday.netlify.app"||!ev.data||ev.data.crewday!=="solicitud")return;
-  if(ev.data.alto)document.getElementById("forma").style.height=(ev.data.alto+20)+"px";
-  if(ev.data.enviada&&!enviada){{enviada=true;var ir=function(){{location.href="/thank-you/";}};if(typeof window.gtag==="function"){{window.gtag("event","generate_lead",{{event_callback:ir}});setTimeout(ir,1000);}}else ir();}}
+  if(ev.origin!=="https://gallardo-crewday.netlify.app"||ev.source!==forma.contentWindow)return;
+  if(!ev.data||ev.data.crewday!=="solicitud")return;
+  if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000)forma.style.height=(ev.data.alto+20)+"px";
+  if(ev.data.enviada===true&&!enviada){{enviada=true;if(typeof window.gtag==="function"){{window.gtag("event","generate_lead",{{event_callback:ir}});setTimeout(ir,1000);}}else ir();}}
 }});
 </script>""", "")
 
