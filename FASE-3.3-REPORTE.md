@@ -264,7 +264,7 @@ Se tomaron capturas de página completa antes y después de 8 páginas (Home, Ab
 | Comparación visual antes y después | Ver sección 7 |
 | GA4, Cookie Preferences, eventos y formulario de estimados | Byte por byte iguales a `main` |
 | URLs y sitemap | Iguales (10 URLs) |
-| GitHub Actions en el PR #5 | Ver el último resultado en el PR |
+| GitHub Actions en el PR #5 | **Éxito** en `b4f0478` (2 de 2 intentos). Dos corridas intermedias (`064e964` y `a37730f`, que generan el mismo sitio) se cortaron por una caída de Chrome en el servidor de GitHub (`ProtocolError: Session with given id not found`), sin ninguna prueba fallida; las siguientes corridas pasaron completas |
 
 ---
 
