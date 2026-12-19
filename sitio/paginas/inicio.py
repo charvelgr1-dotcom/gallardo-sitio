@@ -4,6 +4,7 @@ from ..negocio import *
 from ..componentes import *
 from ..seo import *
 from ..estadisticas import bloque_portada
+from ..reputacion import html_reputacion_compacta, botones
 
 PAGINAS = {}
 
@@ -36,7 +37,10 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
   <h2>Two brothers, a push mower and a pickup truck</h2>
   <p class="lead">Gallardo Landscaping started during the 2020 pandemic. Today, the whole family and every crew member are part of how we have grown.</p>
   <p style="margin-top:26px"><a class="btn o" href="/about-us/" style="color:var(--t);border-color:var(--g)">Read our story</a></p></div></div></section>"""
-    + resenas()
+    + resenas("Trusted by Our Community", eyebrow="Reputation", con_calificacion=False,
+              subtitulo="Recognized for our work. Recommended by our neighbors.",
+              extra=html_reputacion_compacta(),
+              pie=(f'<p class="rep-btns">{"".join(botones())}</p>' if botones() else ""))
     + f"""<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Our work</span><h2>Recent projects</h2></div>
   <div class="gal" style="margin-top:30px">{"".join(f'<img src="{IMG}{i}" alt="{e(a)}" loading="lazy">' for i, a in [("mulch.webp", "Fresh mulch beds along a mowed lawn"), ("limpieza-antes-despues.webp", "Front yard cleanup before and after"), ("cerca-madera.webp", "New wood privacy fence"), ("limpieza-antes-despues-2.webp", "Overgrown yard cleared, before and after")])}</div>
   <p class="center" style="margin-top:22px"><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">See a recent project</a></p></div></section>"""

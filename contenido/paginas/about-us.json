@@ -144,6 +144,27 @@
       ]
     },
     {
+      "tipo": "reputacion",
+      "eyebrow": "Reputation",
+      "titulo": "Trusted by Our Community",
+      "subtitulo": "Recognized for our work. Recommended by our neighbors.",
+      "texto": "Our reputation is built on the experiences of the families and communities we proudly serve."
+    },
+    {
+      "tipo": "reconocimientos",
+      "eyebrow": "Recognition",
+      "titulo": "Awards & Recognition"
+    },
+    {
+      "tipo": "resenas",
+      "eyebrow": "Testimonials",
+      "titulo": "In our customers' words",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding"
+      ]
+    },
+    {
       "tipo": "citas",
       "mascota": "home",
       "items": [

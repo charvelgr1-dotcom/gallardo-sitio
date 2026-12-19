@@ -59,7 +59,8 @@
       }
     },
     {
-      "tipo": "resenas"
+      "tipo": "resenas",
+      "servicio": "property-cleanup"
     },
     {
       "tipo": "cta",

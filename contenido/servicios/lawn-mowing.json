@@ -95,6 +95,11 @@
       ]
     },
     {
+      "tipo": "resenas",
+      "servicio": "lawn-mowing",
+      "titulo": "What our lawn care customers say"
+    },
+    {
       "tipo": "cta",
       "titulo": "Get your lawn on our schedule",
       "texto": "Tell us about your yard and we'll send you a clear, upfront quote."

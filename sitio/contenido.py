@@ -7,6 +7,7 @@ Reglas principales (detalle en CONTENT-GUIDE.md):
 - Los errores bloquean el build. Los avisos (por ejemplo, datos pendientes de verificar) no lo bloquean.
 - Los registros con "ficticio": true son datos de prueba. Nunca se generan en docs/ ni en vista-previa/.
 """
+import glob
 import json
 from datetime import date
 import os
@@ -186,6 +187,31 @@ def validar_registro(origen, rec, informe, carpeta_fotos):
 DIAS_AVISO_CALIFICACION = 60
 
 
+def _slugs_servicios(carpeta_contenido):
+    slugs = set()
+    for ruta in glob.glob(os.path.join(carpeta_contenido, "servicios", "*.json")):
+        try:
+            slugs.add(_leer_json(ruta).get("slug"))
+        except (OSError, ValueError):
+            pass
+    return slugs
+
+
+def _validar_relacion_resena(t, tid, servicios_validos, informe):
+    """Servicios relacionados existentes y fecha de reseña con formato AAAA-MM-DD."""
+    rel = t.get("servicios", [])
+    if not servicios_validos:
+        return  # sin carpeta de servicios (pruebas aisladas): no hay contra qué comprobar
+    if not isinstance(rel, list):
+        informe.error("resenas.json", f"{tid}: servicios debe ser una lista")
+        return
+    for slug in rel:
+        if slug not in servicios_validos:
+            informe.error("resenas.json", f"{tid}: servicio relacionado desconocido '{slug}'")
+    if t.get("fecha_resena") and not RE_FECHA.match(str(t["fecha_resena"])):
+        informe.error("resenas.json", f"{tid}: fecha_resena con formato inválido")
+
+
 def validar_testimonios(ruta_resenas, informe, hoy=None):
     """Valida reseñas y calificaciones. Las no verificadas se conservan pero no se muestran.
 
@@ -216,6 +242,7 @@ def validar_testimonios(ruta_resenas, informe, hoy=None):
                                   f"(verificada {fecha}); revisar Google Business Profile")
         else:
             informe.aviso("resenas.json", f"calificación de {nombre_p} no verificada: oculta")
+    servicios_validos = _slugs_servicios(os.path.dirname(ruta_resenas))
     ids = set()
     for t in datos.get("testimonios", []):
         tid = t.get("id", "(sin id)")
@@ -233,11 +260,15 @@ def validar_testimonios(ruta_resenas, informe, hoy=None):
             informe.error("resenas.json", f"testimonio {tid} verificado sin fecha_verificacion")
         if t.get("estado_verificacion") != ESTADO_VERIFICADA:
             informe.aviso("resenas.json", f"testimonio {tid} no verificado: oculto hasta verificarse")
+        _validar_relacion_resena(t, tid, servicios_validos, informe)
     for pend in datos.get("pendientes", []):
         if pend.get("estado") != "pendiente_texto":
             informe.error("resenas.json", f"pendiente {pend.get('id')}: estado no válido")
         if "texto" in pend:
             informe.error("resenas.json", f"pendiente {pend.get('id')}: no debe tener texto hasta verificarse")
+        if pend.get("plataforma") and pend["plataforma"] not in plataformas:
+            informe.error("resenas.json", f"pendiente {pend.get('id')}: plataforma desconocida '{pend['plataforma']}'")
+        _validar_relacion_resena(pend, pend.get("id"), servicios_validos, informe)
 
 
 def construir_indice(carpeta, informe, carpeta_fotos, rutas_fijas=RUTAS_FIJAS):
@@ -414,4 +445,63 @@ def validar_estadisticas(ruta, informe, hoy=None):
         if ind["tipo"] == "anios_experiencia" and not isinstance(ind.get("anio_inicio"), int):
             informe.error(origen, "anios_experiencia necesita anio_inicio entero")
             ok = False
+    return ok
+
+
+# ---- Reconocimientos (Fase 2.3) ----
+ESTADOS_RECONOCIMIENTO = {"verificada", "confirmada_propietario", "pendiente"}
+CAMPOS_RECONOCIMIENTO = ["id", "plataforma", "nombre", "anio", "imagen_oficial", "fuente", "url_referencia",
+                         "fecha_verificacion", "estado_verificacion", "visibilidad", "orden"]
+
+
+def validar_reconocimientos(ruta, informe, carpeta_fotos=None):
+    """Un reconocimiento público debe estar verificado o confirmado por el propietario, con fecha.
+    Una imagen oficial debe existir y tener alt y dimensiones."""
+    try:
+        datos = _leer_json(ruta)
+    except (OSError, ValueError) as err:
+        informe.error(ruta, f"no se pudo leer: {err}")
+        return False
+    lista = datos.get("reconocimientos") if isinstance(datos, dict) else None
+    if not isinstance(lista, list):
+        informe.error(ruta, "reconocimientos debe ser una lista")
+        return False
+    ok, ids, ordenes = True, set(), set()
+    for r in lista:
+        origen = f"reconocimientos:{r.get('id', '?')}"
+        faltan = [c for c in CAMPOS_RECONOCIMIENTO if c not in r]
+        if faltan:
+            informe.error(origen, f"faltan campos {', '.join(faltan)}")
+            ok = False
+            continue
+        if r["id"] in ids:
+            informe.error(origen, "id duplicado"); ok = False
+        ids.add(r["id"])
+        if r["orden"] in ordenes:
+            informe.error(origen, f"orden duplicado: {r['orden']}"); ok = False
+        ordenes.add(r["orden"])
+        if r["estado_verificacion"] not in ESTADOS_RECONOCIMIENTO:
+            informe.error(origen, f"estado_verificacion no válido '{r['estado_verificacion']}'"); ok = False
+        if r["visibilidad"] not in {"publica", "oculta"}:
+            informe.error(origen, f"visibilidad no válida '{r['visibilidad']}'"); ok = False
+        if not isinstance(r["anio"], int):
+            informe.error(origen, "anio debe ser entero"); ok = False
+        if r["visibilidad"] == "publica":
+            if r["estado_verificacion"] == "pendiente":
+                informe.error(origen, "no puede ser público mientras esté pendiente de verificación"); ok = False
+            elif not (r["fecha_verificacion"] and RE_FECHA.match(str(r["fecha_verificacion"]))):
+                informe.error(origen, "un reconocimiento público necesita fecha_verificacion AAAA-MM-DD"); ok = False
+        if r["estado_verificacion"] == "pendiente":
+            informe.aviso(origen, "pendiente de verificación: oculto")
+        if r["url_referencia"] and not str(r["url_referencia"]).startswith("https://"):
+            informe.error(origen, "url_referencia debe empezar por https://"); ok = False
+        im = r["imagen_oficial"]
+        if im is None:
+            if r["visibilidad"] == "publica":
+                informe.aviso(origen, "insignia oficial pendiente: se muestra tarjeta tipográfica")
+        else:
+            if not all(im.get(c) for c in ("archivo", "alt", "ancho", "alto")):
+                informe.error(origen, "imagen_oficial necesita archivo, alt, ancho y alto"); ok = False
+            elif carpeta_fotos and not os.path.isfile(os.path.join(carpeta_fotos, im["archivo"])):
+                informe.error(origen, f"imagen oficial inexistente en fotos/: {im['archivo']}"); ok = False
     return ok

@@ -343,7 +343,8 @@ class TestResenas(Base):
         _, t = self.salida_inicio()
         self.assertIn("★ 4.9", t)
         self.assertIn("79 Google reviews", t)
-        self.assertIn("Rated 4.9 out of 5 from 79 reviews on Google.", t)
+        # Fase 2.3: la portada muestra cada plataforma por separado, sin repetir la frase de Google.
+        self.assertIn("<b>Google</b> 4.9/5", t)
 
     def test_resenas_verificadas_con_texto_literal(self):
         _, t = self.salida_inicio()
@@ -394,7 +395,7 @@ class TestResenas(Base):
 
     def test_plataforma_desconocida_es_error(self):
         res = leer_json(os.path.join(self.contenido, "resenas.json"))
-        res["testimonios"][0]["plataforma"] = "thumbtack"  # aún no incorporada
+        res["testimonios"][0]["plataforma"] = "yelp"  # plataforma no registrada
         escribir(self.tmp, "resenas.json", res)
         from sitio.contenido import validar_testimonios
         i = Informe()
@@ -404,5 +405,5 @@ class TestResenas(Base):
     def test_contenido_real_tiene_las_dos_resenas_y_ningun_error(self):
         res = leer_json(os.path.join(CONTENIDO, "resenas.json"))
         verificadas = [t["nombre"] for t in res["testimonios"] if t["estado_verificacion"] == "verificada"]
-        self.assertEqual(verificadas, ["UK Guru", "L S"])
+        self.assertEqual(verificadas, ["UK Guru", "L S", "Cindy M."])
         self.assertEqual(res["plataformas"]["google"]["calificacion"]["total"], 79)

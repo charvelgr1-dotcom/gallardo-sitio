@@ -8,6 +8,7 @@ import html
 
 from .config import IMG
 from .estadisticas import html_indicadores
+from .reputacion import html_reputacion, html_reconocimientos
 from .componentes import ic
 from .componentes import e, hero, beneficios, faqs, cta, resenas, mascota_attrs
 
@@ -138,7 +139,20 @@ def b_cta(s, ctx=None):
 
 
 def b_resenas(s, ctx=None):
+    """Reseñas verificadas. Con 'servicio' muestra solo las de ese servicio; con 'ids', las elegidas.
+    Si no hay ninguna que corresponda, la sección no se genera."""
+    if s.get("servicio") or s.get("ids"):
+        return resenas(s.get("titulo", "What our clients are saying"), ids=s.get("ids"),
+                       servicio=s.get("servicio"), eyebrow=s.get("eyebrow", "Reviews"), con_calificacion=False)
     return resenas()
+
+
+def b_reputacion(s, ctx=None):
+    return html_reputacion(s["titulo"], s.get("subtitulo", ""), s.get("texto", ""), s.get("eyebrow", "Reputation"))
+
+
+def b_reconocimientos(s, ctx=None):
+    return html_reconocimientos(s["titulo"], s.get("eyebrow", "Recognition"), s.get("subtitulo", ""))
 
 
 def b_relacionados(s, ctx=None):
@@ -198,6 +212,7 @@ BLOQUES = {
     "relacionados": b_relacionados, "texto": b_texto,
     "linea_tiempo": b_linea_tiempo, "valores": b_valores, "citas": b_citas,
     "estadisticas": b_estadisticas, "capacidad": b_capacidad,
+    "reputacion": b_reputacion, "reconocimientos": b_reconocimientos,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -209,6 +224,7 @@ CAMPOS_SECCION = {
     "linea_tiempo": ["estaciones"], "valores": ["titulo", "items"], "citas": ["items", "firma"],
     "relacionados": ["titulo", "ids"], "texto": ["parrafos"],
     "estadisticas": [], "capacidad": ["titulo", "parrafos", "fortalezas"],
+    "reputacion": ["titulo"], "reconocimientos": ["titulo"],
 }
 
 

@@ -220,3 +220,31 @@ Reglas que valida el build:
 El indicador de servicios completados en 2026 (1,000+) ya está confirmado por el propietario (2026-12-18) y publicado. Si cambia la cifra, actualiza `valor_publico` y la fecha de verificación. No usar el número de facturas como equivalente.
 
 Para incorporar fotos de flota, maquinaria, cuadrillas o instalaciones, agrega entradas en la sección `capacidad` de `about-us.json` (campo `fotos`). Igual que en la historia: original fuera de `fotos/`, WebP en `fotos/`, y `archivo`, `alt`, `ancho` y `alto` obligatorios. Sin fotos, la galería no se muestra y no queda hueco.
+
+## Reputación, reseñas y reconocimientos (Fase 2.3)
+
+### Plataformas (`contenido/resenas.json`, `plataformas`)
+
+Cada plataforma (hoy `google` y `thumbtack`) tiene `calificacion` (`valor`, `total`, `fuente`, `estado_verificacion`, `fecha_verificacion`) y `destino` (`url`, `confirmado`).
+- Las calificaciones se muestran por separado. Nunca se promedian.
+- El total combinado ("250+ Customer Reviews Across Google & Thumbtack") se calcula solo: suma de las plataformas verificadas, redondeada hacia abajo a múltiplos de 50. Con una sola plataforma verificada no se muestra.
+- El botón "Read Our … Reviews" aparece solo si `destino.confirmado` es `true`. Hoy solo Thumbtack está confirmado; para mostrar el de Google, confirma la URL del perfil y pon `confirmado: true`.
+- El aviso interno de 60 días aplica a cada plataforma.
+- Para agregar otra plataforma (por ejemplo Nextdoor), añade una entrada nueva en `plataformas` con los mismos campos.
+
+### Testimonios
+
+Campos nuevos: `servicios` (lista de slugs de servicio, por ejemplo `["lawn-mowing"]`) y `fecha_resena` (`AAAA-MM-DD`). El texto se copia literal; nunca se completa ni se corrige. Una reseña sin texto completo va en `pendientes` (sin `texto`).
+- En una página de servicio, la sección `{"tipo": "resenas", "servicio": "<slug>"}` muestra solo los testimonios verificados de ese servicio. Si no hay ninguno, la sección no aparece.
+- Con `"ids": [...]` se eligen testimonios concretos (así está About Us).
+
+### Reconocimientos (`contenido/reconocimientos.json`)
+
+Campos: `id`, `plataforma`, `nombre`, `anio`, `imagen_oficial`, `fuente`, `url_referencia`, `fecha_verificacion`, `estado_verificacion` (`verificada`, `confirmada_propietario` o `pendiente`), `visibilidad` (`publica` u `oculta`), `orden`.
+
+Para agregar un premio futuro (sin tocar Python):
+1. Añade un registro al final de la lista con un `id` y un `orden` nuevos.
+2. Si está confirmado, `estado_verificacion` `verificada` (o `confirmada_propietario`), con `fecha_verificacion`, y `visibilidad` `publica`. Si no, `pendiente` y `oculta`.
+3. Regenera con `python3 build.py`. El build falla si un premio pendiente está marcado como público.
+
+Para incorporar una insignia oficial: guarda el archivo original sin modificar en `fotos-originales/`, exporta una copia web a `fotos/` sin alterar su diseño, y pon en `imagen_oficial` `{"archivo": "...", "alt": "...", "ancho": N, "alto": N}`. Mientras `imagen_oficial` sea `null`, se muestra una tarjeta tipográfica propia de Gallardo. Nunca se dibuja ni se recrea una insignia oficial.

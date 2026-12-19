@@ -93,7 +93,8 @@
       ]
     },
     {
-      "tipo": "resenas"
+      "tipo": "resenas",
+      "servicio": "landscaping"
     }
   ],
   "orden": 1

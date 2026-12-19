@@ -237,6 +237,29 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   await reducido.close();
 }
 
+// Fase 2.3: reputación y reconocimientos (teclado, móvil, sin JavaScript).
+{
+  const m = await navegador.newPage();
+  await m.setViewport({ width: 390, height: 844 });
+  await m.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const anchos = await m.evaluate(() => [...document.querySelectorAll('.card.rep, .card.aw, .card.rev')].map((c) => Math.round(c.getBoundingClientRect().right)));
+  comprobar('Reputación en móvil: tarjetas dentro de 390 px', anchos.length >= 6 && anchos.every((r) => r <= 390), anchos.join(','));
+  let llego = false;
+  for (let i = 0; i < 80 && !llego; i++) {
+    await m.keyboard.press('Tab');
+    llego = await m.evaluate(() => (document.activeElement && document.activeElement.textContent || '').includes('Read Our Thumbtack Reviews'));
+  }
+  comprobar('Reputación: el botón de Thumbtack se alcanza con el teclado', llego);
+  await m.close();
+
+  const s = await navegador.newPage();
+  await s.setJavaScriptEnabled(false);
+  await s.goto(url + '/about-us/', { waitUntil: 'load', timeout: 60000 });
+  const aw = await s.evaluate(() => [...document.querySelectorAll('.card.aw h3')].map((h) => h.textContent));
+  comprobar('Reconocimientos sin JavaScript: visibles', aw.join('|') === 'Top Pro|Neighborhood Fave', aw.join('|'));
+  await s.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;
