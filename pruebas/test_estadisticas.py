@@ -47,13 +47,22 @@ class TestCalculos(unittest.TestCase):
 
 
 class TestVisibilidad(unittest.TestCase):
-    def test_pendiente_y_oculto_no_se_publica(self):
+    def test_indicadores_verificados_se_publican_en_orden(self):
         ids = [i["id"] for i in indicadores_publicos(date(2026, 12, 18))]
-        self.assertNotIn("est-servicios-2026", ids)
+        self.assertEqual(ids, ["est-servicios-2026", "est-anios-experiencia", "est-calificacion-google"])
+
+    def test_pendiente_y_oculto_no_se_publica(self):
+        datos = datos_base()
+        ind = next(i for i in datos["indicadores"] if i["id"] == "est-servicios-2026")
+        ind["estado_verificacion"] = "pendiente"
+        ind["fecha_verificacion"] = None
+        ind["visibilidad"] = "oculta"
+        ids = [i["id"] for i in indicadores_publicos(date(2026, 12, 18), datos)]
         self.assertEqual(ids, ["est-anios-experiencia", "est-calificacion-google"])
 
     def test_valores_publicos_correctos(self):
         por_id = {i["id"]: i for i in indicadores_publicos(date(2026, 12, 18))}
+        self.assertEqual(por_id["est-servicios-2026"]["valor"], 1000)
         self.assertEqual(por_id["est-anios-experiencia"]["valor"], 10)
         self.assertEqual(por_id["est-calificacion-google"]["valor"], 4.9)
         self.assertEqual(por_id["est-calificacion-google"]["sufijo"], " ★")
@@ -69,16 +78,9 @@ class TestVisibilidad(unittest.TestCase):
         self.assertEqual(html_indicadores(datos=datos), "")
         self.assertEqual(bloque_portada(), "" if not html_indicadores() else bloque_portada())
 
-    def test_umbral_se_publica_solo_cuando_esta_verificado(self):
-        datos = datos_base()
-        ind = next(i for i in datos["indicadores"] if i["id"] == "est-servicios-2026")
-        ind["visibilidad"] = "publica"
-        ind["estado_verificacion"] = "verificada"
-        ind["fecha_verificacion"] = "2026-12-20"
-        ids = [i["id"] for i in indicadores_publicos(date(2026, 12, 20), datos)]
-        self.assertIn("est-servicios-2026", ids)
-        html = html_indicadores(hoy=date(2026, 12, 20), datos=datos)
-        self.assertIn("1,000+", html)
+    def test_umbral_publicado_muestra_1_000_mas(self):
+        html = html_indicadores(hoy=date(2026, 12, 20))
+        self.assertIn(">1,000+</span>", html)
 
 
 class TestFuenteCentral(unittest.TestCase):
@@ -99,6 +101,7 @@ class TestFuenteCentral(unittest.TestCase):
 class TestHtml(unittest.TestCase):
     def test_valores_finales_en_html_estatico(self):
         html = html_indicadores()
+        self.assertIn(">1,000+</span>", html)
         self.assertIn(">10+</span>", html)
         self.assertIn(">4.9 ★</span>", html)
         self.assertIn('data-to="10"', html)
@@ -144,6 +147,8 @@ class TestValidacion(unittest.TestCase):
     def test_publica_sin_verificar_es_error(self):
         datos = datos_base()
         ind = next(i for i in datos["indicadores"] if i["id"] == "est-servicios-2026")
+        ind["estado_verificacion"] = "pendiente"
+        ind["fecha_verificacion"] = None
         ind["visibilidad"] = "publica"
         ok, informe = self.validar(datos)
         self.assertFalse(ok)
@@ -183,7 +188,12 @@ class TestValidacion(unittest.TestCase):
         self.assertTrue(any("visibilidad no válida" in e for e in informe.errores))
 
     def test_pendiente_genera_aviso_no_error(self):
-        ok, informe = self.validar(datos_base())
+        datos = datos_base()
+        ind = next(i for i in datos["indicadores"] if i["id"] == "est-servicios-2026")
+        ind["estado_verificacion"] = "pendiente"
+        ind["fecha_verificacion"] = None
+        ind["visibilidad"] = "oculta"
+        ok, informe = self.validar(datos)
         self.assertTrue(ok)
         self.assertTrue(any("pendiente de verificación" in a for a in informe.avisos))
 
@@ -207,6 +217,7 @@ class TestSalidaPublica(unittest.TestCase):
         t = self.leer("about-us/index.html")
         self.assertIn("Gallardo by the Numbers", t)
         self.assertLess(t.index("Gallardo by the Numbers"), t.index('<ol class="tl">'))
+        self.assertIn(">1,000+</span>", t)
         self.assertIn(">10+</span>", t)
         self.assertIn(">4.9 ★</span>", t)
 
@@ -223,11 +234,11 @@ class TestSalidaPublica(unittest.TestCase):
         self.assertIn('class="stats light"', t)
         self.assertIn("Gallardo by the Numbers", t)
 
-    def test_no_se_publican_cifras_ocultas(self):
+    def test_indicadores_publicados_aparecen_en_ambas_paginas(self):
         for ruta in ["index.html", "about-us/index.html"]:
             t = self.leer(ruta)
-            self.assertNotIn("1,000", t, ruta)
-            self.assertNotIn("Services Completed", t, ruta)
+            self.assertIn("Services Completed in 2026", t, ruta)
+            self.assertIn(">1,000+</span>", t, ruta)
 
     def test_sin_aggregate_rating_propio(self):
         for ruta in ["index.html", "about-us/index.html"]:

@@ -217,6 +217,6 @@ Reglas que valida el build:
 - Campos operativos (`empleados`, `cuadrillas`, `camiones`, `clientes`, `ingresos`, `costos`, `margen`, `facturas`, etc.) no se aceptan en este archivo.
 - La calificación de Google no se copia aquí: el valor vive solo en `contenido/resenas.json`.
 
-Para publicar el indicador de servicios completados en 2026 (1,000+): confirmar con el propietario que hay al menos 1,000 servicios completados en 2026, cambiar `estado_verificacion` a `verificada` con la fecha, y `visibilidad` a `publica`. No usar el número de facturas como equivalente.
+El indicador de servicios completados en 2026 (1,000+) ya está confirmado por el propietario (2026-12-18) y publicado. Si cambia la cifra, actualiza `valor_publico` y la fecha de verificación. No usar el número de facturas como equivalente.
 
 Para incorporar fotos de flota, maquinaria, cuadrillas o instalaciones, agrega entradas en la sección `capacidad` de `about-us.json` (campo `fotos`). Igual que en la historia: original fuera de `fotos/`, WebP en `fotos/`, y `archivo`, `alt`, `ancho` y `alto` obligatorios. Sin fotos, la galería no se muestra y no queda hueco.
