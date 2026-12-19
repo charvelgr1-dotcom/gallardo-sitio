@@ -184,9 +184,17 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
     antesDeScroll === false && despuesDeScroll === true, `antes=${antesDeScroll} después=${despuesDeScroll}`);
 
   // c) Imágenes: ninguna rota ni provisional. Las únicas son logo y mascota.
-  await conJs.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await esperar(600);
-  const imgs = await conJs.$$eval('main img, header img, footer img', (els) => els.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
+  // Cada imagen se lleva a la pantalla y se espera su carga (las de carga diferida solo se piden al acercarse;
+  // sin desplazamiento suave, un salto directo al final ya no pasa por ellas).
+  const imgs = await conJs.$$eval('main img, header img, footer img', async (els) => {
+    const res = [];
+    for (const i of els) {
+      i.scrollIntoView({ block: 'center' });
+      if (!i.complete) await new Promise((ok) => { i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); setTimeout(ok, 3000); });
+      res.push({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 });
+    }
+    return res;
+  });
   const rotas = imgs.filter((i) => !i.ok).map((i) => i.src);
   comprobar('About Us: ninguna imagen rota', rotas.length === 0, rotas.join(', '));
   comprobar('About Us: solo logo, mascota y las dos fotos de la historia',
