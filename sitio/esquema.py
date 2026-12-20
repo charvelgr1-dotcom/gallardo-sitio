@@ -81,12 +81,14 @@ def _nombre_servicio(ruta):
     return next((t for t, h in MENU if h == ruta), None)
 
 
-def servicio(ruta, canon, desc, imagen=None, respaldo=None):
+def servicio(ruta, canon, desc, imagen=None, respaldo=None, extra=None):
     # Nombre visible del menú; si el servicio no está en el menú, el nombre de su página.
-    nombre = _nombre_servicio(ruta) or respaldo
+    # extra (Fase 3.4.3-A, opcional desde el JSON "servicio_schema"): name, serviceType y description propios.
+    extra = extra or {}
+    nombre = extra.get("name") or _nombre_servicio(ruta) or respaldo
     nodo = {"@context": "https://schema.org", "@type": "Service", "@id": canon + "#service", "name": nombre,
-            "serviceType": nombre, "description": desc, "url": canon, "provider": {"@id": ID_NEGOCIO},
-            "areaServed": zonas()}
+            "serviceType": extra.get("serviceType") or nombre, "description": extra.get("description") or desc,
+            "url": canon, "provider": {"@id": ID_NEGOCIO}, "areaServed": zonas()}
     if imagen:
         nodo["image"] = SITIO + IMG + imagen
     return nodo
@@ -110,7 +112,7 @@ def bloques(ruta, titulo, desc, canon, meta):
     if ruta == "/":
         nodos += [sitio_web(), negocio()]
     if meta.get("tipo") == "servicio":
-        nodos.append(servicio(ruta, canon, desc, meta.get("imagen"), meta.get("nombre") or titulo))
+        nodos.append(servicio(ruta, canon, desc, meta.get("imagen"), meta.get("nombre") or titulo, meta.get("servicio_schema")))
     if meta.get("schema") == "AboutPage":
         nodos.append(pagina_acerca(canon, titulo, desc, meta.get("lastmod")))
     if meta.get("indexable") and ruta != "/":

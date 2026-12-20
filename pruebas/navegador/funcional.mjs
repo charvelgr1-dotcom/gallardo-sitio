@@ -474,10 +474,74 @@ for (const ancho of [1280, 390]) {
   await m.setRequestInterception(true);
   m.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
   await m.goto(url + '/lawn-mowing/', { waitUntil: 'load', timeout: 60000 });
-  const cols = await m.$$eval('section a.card.serv', (as) => as.map((a) => { const b = a.getBoundingClientRect(); return { x: Math.round(b.left), d: Math.round(b.right) }; }));
+  const cols = await m.$$eval('section a.card.serv:not(.proy)', (as) => as.map((a) => { const b = a.getBoundingClientRect(); return { x: Math.round(b.left), d: Math.round(b.right) }; }));
   const unaColumna = cols.length >= 2 && new Set(cols.map((c) => c.x)).size === 1 && cols.every((c) => c.d <= 390);
   comprobar('Móvil 390 px: tarjetas relacionadas en una columna y dentro de la pantalla', unaColumna, JSON.stringify(cols));
   await m.close();
+}
+
+// Fase 3.4.3-A: Lawn Mowing (anchos de pantalla, acordeones, sin JavaScript, eventos GA4).
+{
+  // Sin desplazamiento horizontal y hero en orden correcto en todos los anchos pedidos.
+  const malos = [];
+  for (const w of [360, 390, 430, 768, 1024, 1440, 1920]) {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: w, height: 900, isMobile: w < 768 });
+    await p.setRequestInterception(true);
+    p.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+    await p.goto(url + '/lawn-mowing/', { waitUntil: 'load', timeout: 60000 });
+    const r = await p.evaluate(() => {
+      const h1 = document.querySelector('.hero h1').getBoundingClientRect(), btn = document.querySelector('.hero .acc').getBoundingClientRect(), m = document.querySelector('.hero .masc').getBoundingClientRect();
+      return { exceso: document.documentElement.scrollWidth - document.documentElement.clientWidth, h1: h1.top, btn: btn.top, mascX: m.left, mascY: m.top, h1X: h1.left };
+    });
+    const orden = w <= 860 ? (r.h1 < r.btn && r.btn < r.mascY) : (r.mascX > r.h1X + 200);
+    if (r.exceso > 0 || !orden) malos.push(`${w}px ${JSON.stringify(r)}`);
+    await p.close();
+  }
+  comprobar('Lawn Mowing: sin desbordamiento y hero ordenado en 360–1920 px', malos.length === 0, malos.join(' | '));
+
+  // Acordeones: se abren y cierran con teclado (Enter y Espacio).
+  const r = await nuevaPagina('/lawn-mowing/');
+  const p = r.p;
+  const faq = await p.$('details.faq summary');
+  await faq.focus();
+  await p.keyboard.press('Enter');
+  const abierto = await p.$eval('details.faq', (d) => d.open);
+  await p.keyboard.press('Space');
+  const cerrado = await p.$eval('details.faq', (d) => !d.open);
+  comprobar('Lawn Mowing: acordeón de FAQ funciona con Enter y Espacio', abierto && cerrado);
+
+  // Eventos GA4: service_view, estimate_click (hero), click_to_call y service_click.
+  const sv = r.detalles.filter((d) => d.nombre === 'service_view');
+  comprobar('Lawn Mowing: service_view una vez con service_name=lawn-mowing', sv.length === 1 && sv[0].params.service_name === 'lawn-mowing', JSON.stringify(sv));
+  const evitar = (sel) => p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
+  await evitar('.hero a[href="/get-an-estimate/"]'); await p.click('.hero a[href="/get-an-estimate/"]');
+  await evitar('.hero a[href^="tel:"]'); await p.click('.hero a[href^="tel:"]');
+  await evitar('section a.card.serv[href="/landscaping/"]'); await p.click('section a.card.serv[href="/landscaping/"]');
+  await esperar(200);
+  const ev = (n) => r.detalles.filter((d) => d.nombre === n);
+  comprobar('Lawn Mowing: estimate_click desde el hero (content), una vez', ev('estimate_click').length === 1 && ev('estimate_click')[0].params.link_location === 'content', JSON.stringify(ev('estimate_click')));
+  comprobar('Lawn Mowing: click_to_call desde el hero, una vez', ev('click_to_call').length === 1 && ev('click_to_call')[0].params.link_location === 'content');
+  comprobar('Lawn Mowing: service_click a Landscaping con service_name', ev('service_click').length === 1 && ev('service_click')[0].params.service_name === 'landscaping', JSON.stringify(ev('service_click')));
+  const datos = JSON.stringify(r.detalles);
+  comprobar('Lawn Mowing: ningún evento lleva datos personales', !/@|\d{3}[\s.-]?\d{3}[\s.-]?\d{4}/.test(datos));
+  await p.close();
+
+  // El proyecto abre con project_view y su slug.
+  const pr = await nuevaPagina('/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/');
+  const pv = pr.detalles.filter((d) => d.nombre === 'project_view');
+  comprobar('Proyecto: project_view con project_slug', pv.length === 1 && pv[0].params.project_slug === 'weekly-mowing-keeps-landenberg-lawn-neat-and-inviting', JSON.stringify(pv));
+  await pr.p.close();
+
+  // Sin JavaScript: todo el contenido y las respuestas de las FAQ siguen en la página.
+  const nj = await navegador.newPage();
+  await nj.setJavaScriptEnabled(false);
+  await nj.setRequestInterception(true);
+  nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+  await nj.goto(url + '/lawn-mowing/', { waitUntil: 'load', timeout: 60000 });
+  const sinJs = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length, temporada: document.body.textContent.includes('April 1 through November 15') }));
+  comprobar('Lawn Mowing sin JavaScript: 12 secciones, 11 respuestas y temporada visibles en el HTML', sinJs.h2 === 12 && sinJs.faqs === 11 && sinJs.temporada, JSON.stringify(sinJs));
+  await nj.close();
 }
 
 await navegador.close();

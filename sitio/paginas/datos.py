@@ -34,6 +34,7 @@ def entradas(publicables, sitio=None):
         valor = (rec["seo"]["title"], rec["seo"]["description"], cuerpo, rec["ruta"])
         meta = {"indexable": rec["indexable"], "nombre": rec.get("migas") or rec["h1"],
                 "lastmod": rec["fecha_modificacion"], "tipo": rec["tipo"], "schema": rec.get("schema"),
+                "servicio_schema": rec.get("servicio_schema"),
                 "imagen": _primera_imagen(rec["secciones"])}
         salida.append((rec["ruta"], valor, meta))
     return salida

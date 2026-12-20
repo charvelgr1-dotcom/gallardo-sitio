@@ -168,3 +168,27 @@ ul.incluye{columns:2;column-gap:40px}ul.incluye li{break-inside:avoid}
 .zonas-lista li{background:#fff;border:1px solid var(--b);border-radius:999px;padding:6px 16px;font-size:15px}
 .zonas-lista a{font-weight:600}
 @media (max-width:640px){.ad-par{grid-template-columns:1fr}ul.incluye{columns:1}}
+/* Fase 3.4.3-A: opciones de bloques (solo aparecen en las páginas que las usan) */
+.hero p.hero-txt{font-size:17px;max-width:600px;color:#d7e6d1;margin:12px 0 0}
+.hero-ind{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:#e6f0e2}
+.hero-ind li{position:relative;padding-left:24px}
+.hero-ind li:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9f26b' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.card.destacada{border:2px solid var(--g);box-shadow:0 10px 28px rgba(47,122,31,.10)}
+.insignia{display:inline-block;background:var(--g3);color:var(--g);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.card.mp p+p{margin-top:10px}
+p.cierre{margin:28px auto 0;font-weight:600;max-width:720px}
+.sec-cta{margin:30px 0 0}
+.card.aviso{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;max-width:860px;margin:0 auto;padding:30px}
+.card.aviso .ic{margin:4px 0 0}.card.aviso h2{margin-top:0}
+.subsec h3{font-size:19px;margin:22px 0 6px}.subsec p{color:var(--s);margin:0}
+.guias{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 48px;max-width:980px;margin:34px auto 0}
+.guia h3{font-size:19px;margin:0 0 6px}.guia p{color:var(--s);margin:0}.guia p+p{margin-top:8px}
+.proy-uno{max-width:860px;margin-inline:auto}
+.proy-uno .card.proy{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:0;padding:0;overflow:hidden;align-items:center}
+.proy-uno .proy-cuerpo{padding:26px 30px}
+.card.proy .proy-img{width:100%;height:100%;max-height:none;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;margin:0;display:block}
+.proy-ver{display:inline-block;margin-top:12px;font-weight:700;color:var(--g)}
+.card.proy:hover .proy-ver,.card.proy:focus-visible .proy-ver{text-decoration:underline}
+.zonas-condados{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:980px;margin:34px auto 0}
+.zona{background:#fff;border:1px solid var(--b);border-radius:16px;padding:24px}.zona h3{margin:0 0 8px;font-size:19px}.zona p{color:var(--s);margin:0}
+@media (max-width:720px){.guias,.zonas-condados{grid-template-columns:1fr;gap:20px}.proy-uno .card.proy{grid-template-columns:1fr}.card.aviso{grid-template-columns:1fr;gap:12px;padding:24px}}
