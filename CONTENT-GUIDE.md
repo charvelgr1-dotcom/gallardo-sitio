@@ -147,7 +147,19 @@ Todas son opcionales; si una página no las usa, su HTML no cambia.
 | `servicios_relacionados` | elementos `{id, titulo, texto}` | Texto propio de la tarjeta en esa página |
 | `zonas` | `condados` (`id`, `titulo`, `texto` con `{comunidades}`, `comunidades`) | Un H3 por condado; los nombres salen de `zonas.json` |
 
-Nivel de registro de un servicio:
+### Opciones agregadas en la Fase 3.4.3-B (Property Cleanup)
+
+| Bloque | Opción | Uso |
+|---|---|---|
+| cualquiera | `id` | Ancla de la sección (por ejemplo `spring-cleanup`). El build verifica que cada enlace `#ancla` de la página exista. |
+| cualquiera | `tono`: `primavera` u `otono` | Detalles discretos de temporada (borde superior, iconos, eyebrow). La marca sigue siendo verde. |
+| `accesos` (nuevo) | `items` (`texto`, `href` "#id", `icono`, `tono`), `etiqueta` | Accesos rápidos debajo del hero, sin desplazamiento suave |
+| `incluye`, `proceso` | `boton` con `ga` (por ejemplo `spring_cleanup`) | El botón envía ese valor como `link_location` en `estimate_click`. Solo cambia el script de la página que lo usa. |
+| `proceso` | `etiqueta` por paso; `cierre` | Texto sobre el título (por ejemplo "Visit 1") y frase final |
+| `opciones` | `icono` por elemento | Icono en cada opción |
+| `zonas` → `condados` | `y_final: true` | Lista con "and" antes de la última comunidad |
+
+
 - `servicio_schema` (`name`, `serviceType`, `description`): datos propios del JSON-LD `Service`.
 - `migas`: nombre corto en las migas de pan.
 - `politicas`: políticas confirmadas, que las pruebas comparan con el texto visible.

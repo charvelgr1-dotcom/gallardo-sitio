@@ -120,6 +120,11 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     boton_cookies = ' · <button type="button" class="link-btn" id="gl-cookies-b" hidden>Cookie Preferences</button>' if con_ga else ""
     dialogo_cookies = _PREFERENCIAS_HTML if con_ga else ""
     eventos = _SCRIPT_EVENTOS.replace("__SERVICIOS__", json.dumps([r + "/" for r in RUTAS_SERVICIO]))
+    # Fase 3.4.3-B: un botón puede declarar su ubicación (data-ga-ubicacion, por ejemplo spring_cleanup) y se envía
+    # como link_location. Solo cambia el script de las páginas que lo usan; las demás quedan idénticas.
+    if 'data-ga-ubicacion="' in cuerpo:
+        eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
+            '"footer":"content";}', '"footer":"content");}', 1)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

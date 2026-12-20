@@ -192,3 +192,20 @@ p.cierre{margin:28px auto 0;font-weight:600;max-width:720px}
 .zonas-condados{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:980px;margin:34px auto 0}
 .zona{background:#fff;border:1px solid var(--b);border-radius:16px;padding:24px}.zona h3{margin:0 0 8px;font-size:19px}.zona p{color:var(--s);margin:0}
 @media (max-width:720px){.guias,.zonas-condados{grid-template-columns:1fr;gap:20px}.proy-uno .card.proy{grid-template-columns:1fr}.card.aviso{grid-template-columns:1fr;gap:12px;padding:24px}}
+/* Fase 3.4.3-B: accesos rápidos y tonos de temporada (detalles discretos; la marca sigue siendo verde) */
+section[id]{scroll-margin-top:84px}
+.accesos{background:#fff;border-bottom:1px solid var(--b)}
+.accesos ul{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.acceso{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 20px 8px 10px;border:1px solid var(--b);border-radius:999px;font-weight:700;color:var(--t);text-decoration:none;background:#fff}
+.acceso .ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--g3);color:var(--g)}
+.acceso .ic svg{width:18px;height:18px}
+.acceso:hover,.acceso:focus-visible{border-color:var(--g)}
+.acceso.tono-primavera{border-color:#cfe6b4}
+.acceso.tono-otono{border-color:#efd2ad}.acceso.tono-otono .ic{background:#fbeedd;color:#9a4d05}
+.acceso.tono-otono:hover,.acceso.tono-otono:focus-visible{border-color:#c77a26}
+.tono-primavera .card{border-top:3px solid var(--lime)}
+.tono-otono .eyebrow{color:#9a4d05}
+.tono-otono .card{border-top:3px solid #e0a35a}
+.tono-otono .card .ic{background:#fbeedd;color:#9a4d05}
+.tono-otono .paso-num{background:#b0600f}
+.pasos .eyebrow{display:block;margin-bottom:4px}

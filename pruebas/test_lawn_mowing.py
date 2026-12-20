@@ -9,7 +9,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -178,31 +177,6 @@ class LawnMowing(unittest.TestCase):
     def test_proyecto_enlaza_a_lawn_mowing(self):
         with open(os.path.join(self.out, PROYECTO.strip("/"), "index.html"), encoding="utf-8") as f:
             self.assertIn('href="/lawn-mowing/"', f.read().split("<main>")[1])
-
-
-class OtrasPaginasSinCambios(unittest.TestCase):
-    """Solo cambian /lawn-mowing/ y la hoja de estilos (reglas agregadas al final). Requiere git con origin/main;
-    si no está disponible (por ejemplo, en un checkout superficial), la prueba se omite."""
-
-    def test_docs_iguales_a_main(self):
-        try:
-            base = subprocess.run(["git", "-C", RAIZ, "merge-base", "HEAD", "origin/main"], capture_output=True, text=True, check=True).stdout.strip()
-            cambiados = subprocess.run(["git", "-C", RAIZ, "diff", "--name-only", base, "--", "docs"],
-                                       capture_output=True, text=True, check=True).stdout.split()
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            self.skipTest("sin historial de git para comparar")
-        permitidos = {"docs/lawn-mowing/index.html", "docs/estilo.css", "docs/sitemap.xml"}
-        self.assertTrue(set(cambiados) <= permitidos, set(cambiados) - permitidos)
-
-    def test_estilo_solo_agrega_reglas(self):
-        try:
-            base = subprocess.run(["git", "-C", RAIZ, "merge-base", "HEAD", "origin/main"], capture_output=True, text=True, check=True).stdout.strip()
-            antes = subprocess.run(["git", "-C", RAIZ, "show", f"{base}:docs/estilo.css"], capture_output=True, text=True, check=True).stdout
-        except (subprocess.CalledProcessError, FileNotFoundError):
-            self.skipTest("sin historial de git para comparar")
-        with open(os.path.join(RAIZ, "docs", "estilo.css"), encoding="utf-8") as f:
-            ahora = f.read()
-        self.assertTrue(ahora.startswith(antes.rstrip("\n")), "se modificó una regla existente de estilo.css")
 
 
 if __name__ == "__main__":

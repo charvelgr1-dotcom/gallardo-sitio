@@ -37,7 +37,12 @@ def ic(nombre):
          # Fase 3.4.3-A: mismo trazo que los demás
          "tijera": "M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12",
          "viento": "M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7",
-         "nube": "M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4 4 0 01-1 9H7zM8 21l1-2M12 21l1-2M16 21l1-2"}[nombre]
+         "nube": "M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4 4 0 01-1 9H7zM8 21l1-2M12 21l1-2M16 21l1-2",
+         # Fase 3.4.3-B
+         "ajustes": "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",
+         "documento": "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
+         "brote": "M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2-6-7-6 0 4 2 6 7 6z",
+         "otono": "M12 22v-7M12 15c-5 0-8-4-8-9 3 1 5 0 6-3 1 2 2 3 2 3s1-1 2-3c1 3 3 4 6 3 0 5-3 9-8 9zM12 15l-3-4M12 15l3-4"}[nombre]
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
 _MESES = ["January", "February", "March", "April", "May", "June", "July", "August",
