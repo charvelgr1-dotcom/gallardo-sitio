@@ -130,6 +130,31 @@ Todos son opcionales. Si un bloque no tiene contenido real, **no aparece**: no h
 | `faqs` | *`titulo`, *`items` | Frequently Asked Questions |
 | `cta` | *`titulo`, *`texto`, `boton` | Estimate CTA: siempre lleva a `/get-an-estimate/` |
 
+### Opciones agregadas en la Fase 3.4.3-A (modelo: Lawn Mowing)
+
+Todas son opcionales; si una página no las usa, su HTML no cambia.
+
+| Bloque | Opción | Uso |
+|---|---|---|
+| `hero` | `texto` (párrafos), `indicadores` (lista corta) | Descripción e indicadores de confianza debajo de los botones |
+| cualquiera de servicio | `intro` (texto o lista), `cierre` | Párrafo bajo el título y frase final de la sección |
+| `incluye` | `icono` por elemento; `presentacion: "lista"` | Tarjetas con icono, o guías en dos columnas sin tarjetas |
+| `opciones` | `insignia`, `destacado: true` por elemento | Resaltar con sobriedad la opción recomendada |
+| `proceso` | `boton` (`texto`, `href`) | Botón al final de los pasos (solo páginas publicadas) |
+| `texto` | `icono`, `eyebrow` | Aviso destacado (por ejemplo, comunicación y lluvia) |
+| `texto_imagen` | `subsecciones` (`titulo`, `texto`) | Subtítulos H3 junto a una foto real |
+| `proyectos_relacionados` | `con_imagen`, `boton` | Foto real del proyecto; con un solo proyecto se muestra horizontal |
+| `servicios_relacionados` | elementos `{id, titulo, texto}` | Texto propio de la tarjeta en esa página |
+| `zonas` | `condados` (`id`, `titulo`, `texto` con `{comunidades}`, `comunidades`) | Un H3 por condado; los nombres salen de `zonas.json` |
+
+Nivel de registro de un servicio:
+- `servicio_schema` (`name`, `serviceType`, `description`): datos propios del JSON-LD `Service`.
+- `migas`: nombre corto en las migas de pan.
+- `politicas`: políticas confirmadas, que las pruebas comparan con el texto visible.
+- `pendientes_editoriales`: preguntas que **no** se publican hasta que el propietario las confirme.
+
+En el catálogo, `tarjeta` es el texto que usan otras páginas al enlazar ese servicio, así cambiar la descripción SEO de un servicio no altera las demás páginas. En `zonas.json`, `pagina` (hoy `null`) enlazará la comunidad cuando exista su página geográfica.
+
 Orden sugerido en una página de servicio: `hero`, `incluye`, `opciones`, `proceso`, `antes_despues`, `proyectos_relacionados`, `resenas`, `zonas`, `faqs`, `servicios_relacionados`, `cta`. Solo agrega un bloque cuando el propietario haya confirmado su contenido (CUESTIONARIO-SERVICIOS).
 
 ## Agregar un artículo
