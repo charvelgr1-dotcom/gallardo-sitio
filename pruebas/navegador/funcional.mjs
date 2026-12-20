@@ -544,6 +544,70 @@ for (const ancho of [1280, 390]) {
   await nj.close();
 }
 
+// Fase 3.4.3-B: Property Cleanup (accesos rápidos, anclas, botones de temporada, anchos y sin JavaScript).
+{
+  const malos = [];
+  for (const w of [360, 390, 430, 768, 1024, 1440, 1920]) {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: w, height: 900, isMobile: w < 768 });
+    await p.setRequestInterception(true);
+    p.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+    await p.goto(url + '/property-cleanup/', { waitUntil: 'load', timeout: 60000 });
+    const r = await p.evaluate(() => ({ exceso: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      accesos: [...document.querySelectorAll('.accesos a')].every((a) => a.getBoundingClientRect().height >= 44) }));
+    if (r.exceso > 0 || !r.accesos) malos.push(`${w}px ${JSON.stringify(r)}`);
+    await p.close();
+  }
+  comprobar('Property Cleanup: sin desbordamiento y accesos de 44 px o más en 360–1920 px', malos.length === 0, malos.join(' | '));
+
+  const r = await nuevaPagina('/property-cleanup/');
+  const p = r.p;
+  // Accesos rápidos: con teclado llevan directo a la sección (sin desplazamiento suave) y la sección queda bajo la cabecera.
+  for (const [ancla, titulo] of [['#spring-cleanup', 'Spring Yard Cleanup Services'], ['#fall-cleanup', 'Fall Yard Cleanup & Leaf Removal']]) {
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.focus(`.accesos a[href="${ancla}"]`);
+    await p.keyboard.press('Enter');
+    await esperar(150);
+    const pos = await p.evaluate((a) => { const s = document.querySelector(a); const cab = document.querySelector('header.top').getBoundingClientRect().bottom;
+      return { hash: location.hash, top: Math.round(s.getBoundingClientRect().top), cab: Math.round(cab), h2: s.querySelector('h2').textContent,
+        suave: getComputedStyle(document.documentElement).scrollBehavior }; }, ancla);
+    comprobar(`Acceso rápido ${ancla}: llega a la sección, visible bajo la cabecera, sin desplazamiento suave`,
+      pos.hash === ancla && pos.h2 === titulo && pos.top >= pos.cab - 2 && pos.top < 140 && pos.suave !== 'smooth', JSON.stringify(pos));
+  }
+  // Botones de estimado: primavera y otoño se distinguen con link_location; el del hero sigue siendo "content".
+  await p.evaluate(() => window.scrollTo(0, 0));
+  for (const sel of ['.hero a[href="/get-an-estimate/"]', '#spring-cleanup a[href="/get-an-estimate/"]', '#fall-cleanup a[href="/get-an-estimate/"]']) {
+    await p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
+    await p.$eval(sel, (a) => a.click());
+  }
+  await esperar(200);
+  const ec = r.detalles.filter((d) => d.nombre === 'estimate_click').map((d) => d.params.link_location);
+  comprobar('Property Cleanup: estimate_click con link_location content, spring_cleanup y fall_cleanup (sin duplicados)',
+    JSON.stringify(ec) === JSON.stringify(['content', 'spring_cleanup', 'fall_cleanup']), JSON.stringify(ec));
+  const sv = r.detalles.filter((d) => d.nombre === 'service_view');
+  comprobar('Property Cleanup: service_view una vez con service_name=property-cleanup', sv.length === 1 && sv[0].params.service_name === 'property-cleanup');
+  await p.close();
+
+  // En otra página, la ubicación de los botones sigue siendo la de siempre.
+  const o = await nuevaPagina('/landscaping/');
+  await o.p.$eval('a.btn[href="/get-an-estimate/"]', (a) => { a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); });
+  await esperar(150);
+  const oe = o.detalles.filter((d) => d.nombre === 'estimate_click').map((d) => d.params.link_location);
+  comprobar('Landscaping: estimate_click conserva link_location estándar', oe.length === 1 && ['content', 'header'].includes(oe[0]), JSON.stringify(oe));
+  await o.p.close();
+
+  // Sin JavaScript: secciones, anclas y respuestas presentes.
+  const nj = await navegador.newPage();
+  await nj.setJavaScriptEnabled(false);
+  await nj.setRequestInterception(true);
+  nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+  await nj.goto(url + '/property-cleanup/#fall-cleanup', { waitUntil: 'load', timeout: 60000 });
+  const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
+    top: Math.round(document.getElementById('fall-cleanup').getBoundingClientRect().top) }));
+  comprobar('Property Cleanup sin JavaScript: 13 secciones, 12 respuestas y el ancla #fall-cleanup funciona', sj.h2 === 13 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
+  await nj.close();
+}
+
 await navegador.close();
 await cerrar();
 const fallos = resultados.filter((r) => !r.ok).length;

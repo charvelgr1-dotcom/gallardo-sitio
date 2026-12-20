@@ -392,7 +392,7 @@ def revisar_duplicados(publicables, informe, umbral_parrafos=2):
 RE_RELLENO = re.compile(r"lorem|ipsum|\bplaceholder\b|\btbd\b|\btodo\b|\bxxx+\b|coming soon|your text here|"
                         r"\[[^\]]*\]|\{\{|\}\}|pendiente|por confirmar", re.I)
 _CLAVES_SIN_TEXTO = {"tipo", "archivo", "loading", "clase", "estilo", "orden", "mascota", "eyebrow_color", "icono",
-                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id"}
+                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id", "tono", "ga", "presentacion"}
 
 
 def _textos_publicos(obj, clave=""):
@@ -436,9 +436,12 @@ def revisar_publicacion(publicables, informe, rutas_extra=()):
             if m:
                 informe.error(rec["_origen"], f"texto de relleno no permitido en el sitio público: {m.group(0)!r}")
                 break
+        anclas = {s.get("id") for s in rec.get("secciones", []) if s.get("id")}
         for href in _hrefs(rec.get("secciones")):
             if href.startswith("/") and not href.startswith("//") and ruta_normalizada(href) not in rutas:
                 informe.error(rec["_origen"], f"enlace interno a una página inexistente: {href}")
+            if href.startswith("#") and href[1:] not in anclas:
+                informe.error(rec["_origen"], f"ancla sin sección con ese id en la página: {href}")
 
 
 def _h1(rec):

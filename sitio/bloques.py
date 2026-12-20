@@ -32,8 +32,12 @@ def _img(im):
 
 def _seccion_attrs(s, clase_defecto):
     clase = s.get("clase", clase_defecto)
+    # Fase 3.4.3-B (opcional): "tono" de temporada (primavera/otono) y "id" para anclas internas.
+    if s.get("tono"):
+        clase += f' tono-{s["tono"]}'
     estilo = f' style="{e(s["estilo"])}"' if s.get("estilo") else ""
-    return f'class="{clase}"{estilo}'
+    ident = f' id="{e(s["id"])}"' if s.get("id") else ""
+    return f'class="{clase}"{ident}{estilo}'
 
 
 def b_hero(s, ctx=None):
@@ -219,11 +223,13 @@ def _boton(s):
     b = s.get("boton")
     if not b:
         return ""
-    return f'<p class="center sec-cta"><a class="btn" href="{e(b.get("href", "/get-an-estimate/"))}">{e(b["texto"])}</a></p>'
+    ga = f' data-ga-ubicacion="{e(b["ga"])}"' if b.get("ga") else ""
+    return f'<p class="center sec-cta"><a class="btn" href="{e(b.get("href", "/get-an-estimate/"))}"{ga}>{e(b["texto"])}</a></p>'
 
 
 def _columnas(n, maximo=3):
-    return {1: "grid rev-1", 2: "grid g2"}.get(n, "grid g4" if maximo == 4 and n >= 4 else "grid g3")
+    # 4 columnas solo cuando las filas quedan completas (4 u 8); con 5, 6 o 7 se usan 3 para no dejar huecos.
+    return {1: "grid rev-1", 2: "grid g2"}.get(n, "grid g4" if maximo == 4 and n in (4, 8) else "grid g3")
 
 
 def _sitio(ctx):
@@ -249,14 +255,14 @@ def b_incluye(s, ctx=None):
     if all(isinstance(i, str) for i in items):
         cuerpo = ('<ul class="chk incluye">' + "".join(f"<li>{t(i)}</li>" for i in items) + "</ul>")
         return (f'<section {_seccion_attrs(s, "s")}><div class="wrap" style="max-width:860px">{enc}'
-                f'<div style="margin-top:30px">{cuerpo}</div>{_cierre(s)}</div></section>')
+                f'<div style="margin-top:30px">{cuerpo}</div>{_cierre(s)}{_boton(s)}</div></section>')
     if s.get("presentacion") == "lista":
         cuerpo = "".join(_item_tarjeta(i, "guia") for i in items)
         return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{enc}'
-                f'<div class="guias">{cuerpo}</div>{_cierre(s)}</div></section>')
+                f'<div class="guias">{cuerpo}</div>{_cierre(s)}{_boton(s)}</div></section>')
     tarjetas = "".join(_item_tarjeta(i) for i in items)
     return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{enc}'
-            f'<div class="{_columnas(len(items), 4)}" style="margin-top:34px">{tarjetas}</div>{_cierre(s)}</div></section>')
+            f'<div class="{_columnas(len(items), 4)}" style="margin-top:34px">{tarjetas}</div>{_cierre(s)}{_boton(s)}</div></section>')
 
 
 def b_opciones(s, ctx=None):
@@ -273,7 +279,8 @@ def b_opciones(s, ctx=None):
         lista = ('<ul class="chk" style="color:var(--s);margin-top:12px">' + "".join(f"<li>{t(x)}</li>" for x in i["lista"]) + "</ul>"
                  if i.get("lista") else "")
         clase = ("card destacada" if i.get("destacado") else "card") + (" mp" if len(ps) > 1 else "")
-        tarjetas.append(f'<div class="{clase}">{insignia}<h3>{t(i["titulo"])}</h3>{texto}{lista}</div>')
+        icono = f'<div class="ic" aria-hidden="true">{ic(i["icono"])}</div>' if i.get("icono") else ""
+        tarjetas.append(f'<div class="{clase}">{icono}{insignia}<h3>{t(i["titulo"])}</h3>{texto}{lista}</div>')
     return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap">{_encabezado(s, "Options")}'
             f'<div class="{_columnas(len(items))}" style="margin-top:34px">{"".join(tarjetas)}</div>{_cierre(s)}</div></section>')
 
@@ -283,11 +290,14 @@ def b_proceso(s, ctx=None):
     pasos = [p for p in s.get("pasos", []) if p and p.get("titulo")]
     if not pasos:
         return ""
-    items = "".join(f'<li class="card"><span class="paso-num" aria-hidden="true">{n}</span><h3>{t(p["titulo"])}</h3>'
+    # "etiqueta" (Fase 3.4.3-B, opcional): texto corto sobre el título, por ejemplo "Visit 1".
+    items = "".join(f'<li class="card"><span class="paso-num" aria-hidden="true">{n}</span>'
+                    + (f'<span class="eyebrow">{e(p["etiqueta"])}</span>' if p.get("etiqueta") else "")
+                    + f'<h3>{t(p["titulo"])}</h3>'
                     + "".join(f"<p>{t(x)}</p>" for x in _parrafos(p.get("texto"))) + "</li>"
                     for n, p in enumerate(pasos, 1))
     return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_encabezado(s, "How it works")}'
-            f'<ol class="{_columnas(len(pasos), 4)} pasos">{items}</ol>{_boton(s)}</div></section>')
+            f'<ol class="{_columnas(len(pasos), 4)} pasos">{items}</ol>{_cierre(s)}{_boton(s)}</div></section>')
 
 
 def b_antes_despues(s, ctx=None):
@@ -405,7 +415,10 @@ def b_zonas(s, ctx=None):
                 continue
             nombres = [_nombre_comunidad(autorizadas[i]) for i in cfg.get("comunidades", [])
                        if i in autorizadas and autorizadas[i]["condado"] == cfg["id"]]
-            texto = e(cfg["texto"]).replace("{comunidades}", ", ".join(nombres))
+            union = ", ".join(nombres)
+            if cfg.get("y_final") and len(nombres) > 1:  # Fase 3.4.3-B: "A, B, and C"
+                union = ", ".join(nombres[:-1]) + ", and " + nombres[-1]
+            texto = e(cfg["texto"]).replace("{comunidades}", union)
             bloques.append(f'<div class="zona"><h3>{e(cfg.get("titulo") or cond["nombre"] + ", " + cond["estado_nombre"])}</h3>'
                            f'<p>{texto}</p></div>')
         if not bloques:
@@ -432,6 +445,20 @@ def b_zonas(s, ctx=None):
     return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap"><div class="center">'
             f'<span class="eyebrow">{e(s.get("eyebrow", "Service area"))}</span><h2>{e(s.get("titulo", area))}</h2>'
             f'{texto}<p class="zonas-area">{e(area)}</p>{lista}</div></div></section>')
+
+
+def b_accesos(s, ctx=None):
+    """Accesos rápidos a secciones de la misma página (anclas #id). Sin desplazamiento suave global:
+    el navegador salta directo. revisar_publicacion comprueba que cada ancla exista en la página."""
+    items = [i for i in s.get("items", []) if i.get("texto") and str(i.get("href", "")).startswith("#")]
+    if not items:
+        return ""
+    enlaces = "".join(
+        f'<li><a class="acceso{" tono-" + e(i["tono"]) if i.get("tono") else ""}" href="{e(i["href"])}">'
+        + (f'<span class="ic" aria-hidden="true">{ic(i["icono"])}</span>' if i.get("icono") else "")
+        + f'<span>{e(i["texto"])}</span></a></li>' for i in items)
+    etiqueta = e(s.get("etiqueta", "Jump to a section"))
+    return (f'<nav class="accesos" aria-label="{etiqueta}"><div class="wrap"><ul>{enlaces}</ul></div></nav>')
 
 
 def b_texto(s, ctx=None):
@@ -490,7 +517,7 @@ BLOQUES = {
     # Fase 3.4.2: bloques de servicio
     "incluye": b_incluye, "opciones": b_opciones, "proceso": b_proceso, "antes_despues": b_antes_despues,
     "proyectos_relacionados": b_proyectos_relacionados, "servicios_relacionados": b_servicios_relacionados,
-    "zonas": b_zonas,
+    "zonas": b_zonas, "accesos": b_accesos,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -505,7 +532,7 @@ CAMPOS_SECCION = {
     "reputacion": ["titulo"], "reconocimientos": ["titulo"],
     "incluye": ["titulo", "items"], "opciones": ["titulo", "items"], "proceso": ["titulo", "pasos"],
     "antes_despues": ["titulo", "pares"], "proyectos_relacionados": ["titulo"],
-    "servicios_relacionados": ["titulo", "servicios"], "zonas": [],
+    "servicios_relacionados": ["titulo", "servicios"], "zonas": [], "accesos": ["items"],
 }
 
 

@@ -5,16 +5,44 @@
   "estado": "published",
   "indexable": true,
   "fecha_modificacion": "2026-12-19",
+  "migas": "Property Cleanup",
   "seo": {
-    "title": "Spring & Fall Yard Cleanup in PA & DE · Gallardo Landscaping",
-    "description": "Plan a spring or fall yard cleanup in Chester County, PA or New Castle County, DE. Tell us what needs attention and request an estimate."
+    "title": "Spring & Fall Yard Cleanup in PA & DE | Gallardo",
+    "description": "Spring and fall yard cleanup, leaf removal, garden bed cleanup and mulching in Chester County, PA and New Castle County, DE. Request an estimate."
+  },
+  "servicio_schema": {
+    "name": "Spring & Fall Yard Cleanup",
+    "serviceType": "Seasonal Yard Cleanup and Leaf Removal",
+    "description": "Customizable spring and fall yard cleanup for residential and commercial properties in Chester County, PA and New Castle County, DE: winter debris removal, garden bed cleanup, seasonal pruning, bed edging, mulch installation, leaf cleanup and flexible leaf disposal options."
+  },
+  "politicas": {
+    "_nota": "Políticas confirmadas por el propietario (Fase 3.4.3-B). Las pruebas comparan estos valores con el texto visible.",
+    "primavera_inicio": "March",
+    "otono": "late November through December",
+    "visitas_recomendadas_otono": 3,
+    "ultimo_corte": "Highly recommended; estimated and charged separately",
+    "disposicion": ["hauling", "designated wooded areas on the customer's property", "curbside for municipal collection"],
+    "presencia_cliente": "Not required"
   },
   "secciones": [
     {
       "tipo": "hero",
       "mascota": "property-cleanup",
-      "titulo": "Spring & Fall Yard Cleanup in Chester and New Castle Counties",
-      "subtitulo": "Seasonal yard cleaning to restore beauty and health to your outdoor space."
+      "titulo": "Spring & Fall Yard Cleanup Services in Chester County, PA & New Castle County, DE",
+      "subtitulo": "A Fresh Start for Every Season.",
+      "texto": [
+        "From clearing winter debris to removing fallen leaves and preparing your landscape for colder weather, Gallardo Landscaping helps keep your property clean, welcoming, and ready for the season ahead.",
+        "Our residential and commercial property cleanup services are tailored to your needs, priorities, and budget."
+      ],
+      "indicadores": ["Family-Owned Business", "Flexible Cleanup Options", "Residential & Commercial"]
+    },
+    {
+      "tipo": "accesos",
+      "etiqueta": "Cleanup services on this page",
+      "items": [
+        {"texto": "Spring Cleanup", "href": "#spring-cleanup", "icono": "brote", "tono": "primavera"},
+        {"texto": "Fall Cleanup", "href": "#fall-cleanup", "icono": "otono", "tono": "otono"}
+      ]
     },
     {
       "tipo": "texto_imagen",
@@ -23,59 +51,216 @@
       "imagen": {
         "archivo": "limpieza-antes-despues.webp",
         "alt": "Front yard cleanup before and after",
-        "loading": "lazy",
-        "estilo": "aspect-ratio:1"
+        "ancho": 600,
+        "alto": 600,
+        "loading": "lazy"
       },
-      "eyebrow": "Yard revival",
-      "titulo": "Comprehensive property cleanup solutions",
+      "eyebrow": "Personalized service",
+      "titulo": "Your Property. Your Priorities. Your Cleanup Plan.",
       "parrafos": [
-        {
-          "texto": "A well-maintained property enhances curb appeal and prevents damage. Our cleanup services address overgrown areas, remove leaves, weeds, branches, and manage organic and inorganic debris."
-        }
+        {"clase": "lead", "texto": "Every property is different, and every customer has different priorities."},
+        {"texto": "Some homeowners need a complete seasonal cleanup, while others simply need help removing leaves, cleaning garden beds, or refreshing their mulch. We work with you to determine what your property needs and prepare an estimate based on the services you select."},
+        {"texto": "Choose the services that make sense for your property and your budget."}
       ],
-      "lista": [
-        "Spring refresh and fall preparation",
-        "Leaf, weed and branch removal",
-        "Brush clearing and overgrown areas",
-        "Debris hauled away"
-      ],
-      "boton": {
-        "texto": "Get an Estimate",
-        "href": "/get-an-estimate/",
-        "clase": "btn v"
-      }
+      "subsecciones": [
+        {"titulo": "Flexible Service Options", "texto": "Choose individual cleanup services or combine them into a more complete property cleanup."},
+        {"titulo": "Clear Estimates", "texto": "Review the proposed work and associated costs before deciding which services you would like to schedule."},
+        {"titulo": "Seasonal Property Care", "texto": "Get help preparing your outdoor spaces for the growing season or the arrival of winter."}
+      ]
     },
     {
-      "tipo": "imagen_ancha",
+      "tipo": "incluye",
+      "id": "spring-cleanup",
+      "clase": "s alt",
+      "tono": "primavera",
+      "eyebrow": "Spring cleanup",
+      "titulo": "Spring Yard Cleanup Services",
+      "subtitulo": "Get Your Property Ready for Spring.",
+      "intro": [
+        "Winter can leave behind fallen branches, dead vegetation, scattered leaves, and debris throughout your property. Beginning in March, our spring cleanup services help refresh your outdoor spaces and prepare your landscape for the growing season.",
+        "Depending on your property's needs, your spring cleanup can include the following services."
+      ],
+      "items": [
+        {"icono": "viento", "titulo": "Winter Debris Removal", "texto": "We collect fallen sticks, branches, leaves, and other seasonal yard debris left behind by winter weather."},
+        {"icono": "brote", "titulo": "Garden Bed Cleanup", "texto": "We remove dead vegetation and accumulated debris from landscape beds to give your plants a cleaner environment for spring."},
+        {"icono": "tijera", "titulo": "Seasonal Pruning", "texto": "We trim selected shrubs and plants when appropriate for their species and growing season."},
+        {"icono": "pala", "titulo": "Landscape Bed Edging", "texto": "We redefine garden bed edges to create cleaner, more distinct borders between your lawn and landscape beds."},
+        {"icono": "hoja", "titulo": "Mulch Installation", "texto": ["Complete your spring cleanup with fresh mulch to give your landscape beds a clean, finished appearance.", "Mulch installation can be included in your spring cleanup estimate, with pricing based on the material you select."]},
+        {"icono": "casa", "titulo": "Full Property Cleanup", "texto": "For customers who need more extensive seasonal maintenance, we can combine services throughout the property into one customized cleanup plan."}
+      ],
+      "boton": {"texto": "Request a Spring Cleanup Estimate", "href": "/get-an-estimate/", "ga": "spring_cleanup"}
+    },
+    {
+      "tipo": "incluye",
+      "id": "fall-cleanup",
       "clase": "s",
-      "estilo": "padding-top:0",
+      "tono": "otono",
+      "eyebrow": "Fall cleanup",
+      "titulo": "Fall Yard Cleanup & Leaf Removal",
+      "subtitulo": "Prepare Your Property for Winter.",
+      "intro": "Falling leaves, declining vegetation, and seasonal debris can quickly accumulate across your lawn and landscape beds. Our fall cleanup services help prepare your property for winter, with our regular fall cleanup schedule running from late November through December.",
+      "items": [
+        {"icono": "otono", "titulo": "Complete Leaf Cleanup", "texto": "We remove fallen leaves from lawns, garden beds, patios, walkways, driveways, and beneath accessible shrubs throughout your property."},
+        {"icono": "hoja", "titulo": "Dead Vegetation Removal", "texto": "We remove dead seasonal vegetation and clean landscape beds as part of your selected cleanup services."},
+        {"icono": "nieve", "titulo": "Winter Plant Preparation", "texto": "We prepare selected plants for colder weather with appropriate seasonal maintenance."},
+        {"icono": "tijera", "titulo": "Seasonal Pruning", "texto": "When appropriate, we provide seasonal pruning for selected plants, shrubs, and trees as part of your approved cleanup plan."},
+        {"icono": "pasto", "titulo": "Final Lawn Mowing", "texto": ["We highly recommend scheduling a final lawn mowing service as part of your end-of-season property maintenance.", "Final mowing is estimated and charged separately from your fall cleanup."]}
+      ],
+      "boton": {"texto": "Request a Fall Cleanup Estimate", "href": "/get-an-estimate/", "ga": "fall_cleanup"}
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "tono": "otono",
+      "eyebrow": "Leaf season",
+      "titulo": "How Many Fall Cleanup Visits Do You Need?",
+      "intro": [
+        "Leaves rarely fall all at once. Depending on the number and type of trees surrounding your property, leaves may continue to accumulate throughout the season.",
+        "For many properties, we recommend three cleanup visits to help manage leaf accumulation and keep outdoor areas looking maintained."
+      ],
+      "pasos": [
+        {"etiqueta": "Visit 1", "titulo": "Initial Leaf Cleanup", "texto": "Remove the first major accumulation of leaves and seasonal debris."},
+        {"etiqueta": "Visit 2", "titulo": "Follow-Up Cleanup", "texto": "Clear additional leaves as the season progresses."},
+        {"etiqueta": "Visit 3", "titulo": "Final Seasonal Cleanup", "texto": "Address remaining leaves and seasonal debris as you prepare your property for winter."}
+      ],
+      "cierre": "Your cleanup schedule can be adjusted based on your property's needs, leaf accumulation, and personal preferences. Three visits are a recommendation, not a mandatory service package."
+    },
+    {
+      "tipo": "opciones",
+      "clase": "s",
+      "eyebrow": "Leaf disposal",
+      "titulo": "Choose What Happens to Your Leaves",
+      "intro": [
+        "Different properties require different cleanup solutions.",
+        "We offer flexible leaf disposal options so you can select the approach that works best for your property and budget."
+      ],
+      "items": [
+        {"icono": "pala", "titulo": "Leaf Hauling & Removal", "texto": "We collect and haul away leaves and approved yard debris from your property."},
+        {"icono": "brote", "titulo": "Designated Wooded Areas", "texto": "Where appropriate and permitted, leaves can be blown into designated wooded areas on your own property."},
+        {"icono": "casa", "titulo": "Curbside Leaf Collection Preparation", "texto": "If your municipality offers leaf collection, we can prepare your leaves for pickup according to applicable local guidelines."}
+      ],
+      "cierre": "Available disposal options and associated costs are included in your personalized estimate based on the services you select."
+    },
+    {
+      "tipo": "texto_imagen",
+      "clase": "s alt",
+      "orden": "imagen-der",
       "imagen": {
         "archivo": "limpieza-antes-despues-2.webp",
         "alt": "Overgrown yard cleared, before and after",
         "ancho": 930,
         "alto": 563,
-        "loading": "lazy",
-        "estilo": "border-radius:18px;width:100%;max-width:930px;margin:0 auto"
-      }
+        "loading": "lazy"
+      },
+      "eyebrow": "Special cleanups",
+      "titulo": "More Than Seasonal Yard Cleanup",
+      "parrafos": [
+        {"clase": "lead", "texto": "Sometimes a property needs more than routine maintenance. We also provide customized cleanup services for properties that need additional attention."}
+      ],
+      "subsecciones": [
+        {"titulo": "Overgrown & Neglected Properties", "texto": "We help restore outdoor spaces that have become overgrown or have gone without regular maintenance."},
+        {"titulo": "Property Cleanup Before Selling", "texto": "Improve your property's outdoor appearance before listing it for sale or welcoming potential buyers."},
+        {"titulo": "Rental Property Cleanup", "texto": "Prepare outdoor areas for new tenants or address accumulated yard maintenance needs between rentals."},
+        {"titulo": "Commercial Property Cleanup", "texto": "Keep your business exterior clean and welcoming with seasonal property cleanup services tailored to your commercial property's needs."}
+      ]
     },
     {
-      "tipo": "resenas",
-      "servicio": "property-cleanup"
+      "tipo": "proceso",
+      "eyebrow": "How it works",
+      "titulo": "A Simple Cleanup Process",
+      "pasos": [
+        {"titulo": "Tell Us What You Need", "texto": "Request an estimate and let us know which areas of your property need attention."},
+        {"titulo": "Receive Your Personalized Estimate", "texto": "We evaluate the scope of work, estimated labor, materials, and disposal requirements."},
+        {"titulo": "Choose Your Services", "texto": "Review your estimate and select the services that best fit your needs and budget."},
+        {"titulo": "Enjoy Your Refreshed Property", "texto": ["Our team completes the approved work while keeping you informed throughout the process.", "You do not need to be home during your scheduled cleanup."]}
+      ]
+    },
+    {
+      "tipo": "incluye",
+      "clase": "s alt",
+      "eyebrow": "Why Gallardo",
+      "titulo": "Why Choose Gallardo Landscaping?",
+      "items": [
+        {"icono": "ajustes", "titulo": "Flexible Cleanup Services", "texto": "We understand that every property has different needs. Our cleanup services can be customized around your priorities."},
+        {"icono": "chat", "titulo": "Clear Communication", "texto": "From your initial estimate to the completion of your cleanup, we believe in keeping you informed."},
+        {"icono": "cuadrilla", "titulo": "Family-Owned & Locally Operated", "texto": "Our family and team take pride in caring for the outdoor spaces of the communities we serve."},
+        {"icono": "casa", "titulo": "Residential & Commercial Experience", "texto": "We provide seasonal cleanup solutions for both homeowners and commercial property owners."}
+      ]
+    },
+    {
+      "tipo": "incluye",
+      "clase": "s",
+      "eyebrow": "Pricing",
+      "titulo": "How Much Does Yard Cleanup Cost?",
+      "intro": [
+        "The cost of a yard cleanup depends on the work your property requires and the services you choose.",
+        "Factors that may affect your estimate include:"
+      ],
+      "items": [
+        "Estimated labor hours",
+        "Property size and condition",
+        "Amount of leaves and seasonal debris",
+        "Garden bed maintenance requirements",
+        "Pruning requirements",
+        "Mulch selection and materials",
+        "Hauling and disposal options"
+      ],
+      "cierre": "We provide a personalized estimate so you can review the proposed work and decide which services you would like to include."
+    },
+    {
+      "tipo": "zonas",
+      "eyebrow": "Service areas",
+      "titulo": "Spring & Fall Cleanup Service Areas",
+      "intro": "Gallardo Landscaping provides residential and commercial seasonal yard cleanup services in Chester County, Pennsylvania, and New Castle County, Delaware.",
+      "condados": [
+        {
+          "id": "chester-county-pa",
+          "titulo": "Chester County, Pennsylvania",
+          "texto": "We serve communities including {comunidades}.",
+          "comunidades": ["oxford-pa", "west-grove-pa", "avondale-pa", "kennett-square-pa", "landenberg-pa"],
+          "y_final": true
+        },
+        {
+          "id": "new-castle-county-de",
+          "titulo": "New Castle County, Delaware",
+          "texto": "We provide cleanup services throughout New Castle County, including {comunidades}, and nearby communities.",
+          "comunidades": ["newark-de", "bear-de", "wilmington-de", "hockessin-de", "middletown-de", "claymont-de"]
+        }
+      ],
+      "cierre": "Contact our team to discuss your property and service availability."
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently Asked Questions About Yard Cleanup",
+      "items": [
+        {"pregunta": "When should I schedule a spring cleanup?", "respuesta": "Our spring cleanup services begin in March. Scheduling ahead of the growing season can help you prepare your lawn and landscape beds for spring."},
+        {"pregunta": "What is included in a spring yard cleanup?", "respuesta": "A spring cleanup can include winter debris removal, garden bed cleanup, seasonal pruning, bed edging, and mulch installation. Your estimate is customized based on the services you select."},
+        {"pregunta": "Is mulch included in spring cleanup?", "respuesta": "Mulch installation can be included in your spring cleanup estimate. The total price depends in part on the type of mulch you choose."},
+        {"pregunta": "When do you provide fall cleanup services?", "respuesta": "Our regular fall cleanup services are scheduled from late November through December."},
+        {"pregunta": "How many leaf cleanup visits should I schedule?", "respuesta": "We generally recommend three visits for properties with ongoing leaf accumulation. The number of visits can be adjusted based on your property's needs."},
+        {"pregunta": "Do you haul away leaves and yard debris?", "respuesta": "Yes. We offer leaf hauling and approved yard debris removal as part of your selected services. Other options may include designated wooded areas or preparation for municipal collection."},
+        {"pregunta": "Can you leave leaves at the curb for pickup?", "respuesta": "Yes, where municipal collection is available and local guidelines permit it."},
+        {"pregunta": "Is the final lawn mowing included in a fall cleanup?", "respuesta": "Final lawn mowing is highly recommended but is estimated and charged separately."},
+        {"pregunta": "Do I need to be home during the cleanup?", "respuesta": "No. You do not need to be home while our team completes your approved cleanup services."},
+        {"pregunta": "Can I choose which cleanup services I want?", "respuesta": "Yes. We offer flexible cleanup options so you can select the services that fit your property and budget."},
+        {"pregunta": "Do you clean up overgrown properties?", "respuesta": "Yes. We provide customized outdoor cleanup services for overgrown and neglected properties."},
+        {"pregunta": "Do you offer commercial property cleanups?", "respuesta": "Yes. We provide seasonal cleanup services for residential and commercial properties."}
+      ]
     },
     {
       "tipo": "servicios_relacionados",
+      "clase": "s alt",
       "eyebrow": "Related services",
-      "titulo": "After your cleanup",
+      "titulo": "Keep Your Property Looking Its Best",
       "servicios": [
-        "lawn-mowing",
-        "landscaping",
-        "lawn-care"
+        {"id": "lawn-mowing", "titulo": "Lawn Mowing Services", "texto": "Maintain a clean, consistent lawn throughout the growing season with weekly, biweekly, or one-time mowing."},
+        {"id": "landscaping", "titulo": "Landscaping Services", "texto": "Refresh your landscape with professional mulch installation, planting, and garden bed maintenance."}
       ]
     },
     {
       "tipo": "cta",
-      "titulo": "Get your property looking its best",
-      "texto": "Contact us today to schedule your property cleanup and enjoy a pristine outdoor space."
+      "titulo": "Ready to Refresh Your Property?",
+      "texto": "Whether you're preparing for spring, cleaning up fallen leaves, or giving your outdoor spaces a fresh start, our family and team are here to help. Tell us what you need, and we'll prepare a cleanup estimate tailored to your property."
     }
   ],
   "orden": 3
