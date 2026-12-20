@@ -4,7 +4,7 @@
   "slug": "landscaping",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-18",
+  "fecha_modificacion": "2026-12-19",
   "seo": {
     "title": "Landscaping in Wilmington, Newark & Chester County · Gallardo",
     "description": "Refresh your planting beds with mulch, plantings and ground cover. Gallardo serves Wilmington and Newark, DE and Chester County, PA."
@@ -95,6 +95,16 @@
     {
       "tipo": "resenas",
       "servicio": "landscaping"
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "eyebrow": "Related services",
+      "titulo": "Complete your outdoor space",
+      "servicios": [
+        "hardscaping",
+        "property-cleanup",
+        "lawn-mowing"
+      ]
     }
   ],
   "orden": 1

@@ -92,7 +92,26 @@ def _imagenes_de(s):
     imgs = ([s["imagen"]] if "imagen" in s else []) + list(s.get("imagenes", []))
     for est in s.get("estaciones", []):
         imgs += list(est.get("fotos", []))
+    for par in s.get("pares", []):  # antes y después (Fase 3.4.2)
+        imgs += [par[k] for k in ("antes", "despues") if isinstance(par.get(k), dict)]
     return imgs
+
+
+def _validar_antes_despues(origen, s, numero, informe):
+    """Cada par necesita dos fotos reales con alt, dimensiones y revisión de privacidad."""
+    for j, par in enumerate(s.get("pares", []), 1):
+        for k in ("antes", "despues"):
+            f = par.get(k)
+            if not isinstance(f, dict) or not all(f.get(c) not in (None, "") for c in ("archivo", "alt", "ancho", "alto")):
+                informe.error(origen, f"sección {numero} (antes_despues), par {j}: '{k}' necesita archivo, alt, ancho y alto")
+                return False
+            if not all(isinstance(f[d], int) and f[d] > 0 for d in ("ancho", "alto")):
+                informe.error(origen, f"sección {numero} (antes_despues), par {j}: ancho y alto deben ser enteros positivos")
+                return False
+            if f.get("revisada_privacidad") is not True:
+                informe.error(origen, f"sección {numero} (antes_despues), par {j}: falta 'revisada_privacidad': true en '{k}'")
+                return False
+    return True
 
 
 def _validar_linea_tiempo(origen, s, numero, informe):
@@ -169,6 +188,8 @@ def validar_registro(origen, rec, informe, carpeta_fotos):
             if tipo == "linea_tiempo" and not _validar_linea_tiempo(origen, s, i + 1, informe):
                 return False
             if tipo == "capacidad" and not _validar_fotos(origen, s.get("fotos", []), i + 1, informe):
+                return False
+            if tipo == "antes_despues" and not _validar_antes_despues(origen, s, i + 1, informe):
                 return False
             for img in _imagenes_de(s) + (s.get("fotos", []) if tipo == "capacidad" else []):
                 if not os.path.isfile(os.path.join(carpeta_fotos, img["archivo"])):
@@ -364,6 +385,60 @@ def revisar_duplicados(publicables, informe, umbral_parrafos=2):
     if repetidos:
         informe.aviso("contenido", f"{len(repetidos)} párrafo(s) repetido(s) entre páginas")
     return len(repetidos)
+
+
+# ---- Revisión de lo que se publica (Fase 3.4.2) ----
+# Textos de relleno que nunca deben llegar al sitio público.
+RE_RELLENO = re.compile(r"lorem|ipsum|\bplaceholder\b|\btbd\b|\btodo\b|\bxxx+\b|coming soon|your text here|"
+                        r"\[[^\]]*\]|\{\{|\}\}|pendiente|por confirmar", re.I)
+_CLAVES_SIN_TEXTO = {"tipo", "archivo", "loading", "clase", "estilo", "orden", "mascota", "eyebrow_color", "icono",
+                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id"}
+
+
+def _textos_publicos(obj, clave=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k not in _CLAVES_SIN_TEXTO:
+                yield from _textos_publicos(v, k)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _textos_publicos(v, clave)
+    elif isinstance(obj, str):
+        yield obj
+
+
+def _hrefs(obj):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "href" and isinstance(v, str):
+                yield v
+            else:
+                yield from _hrefs(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _hrefs(v)
+
+
+def ruta_normalizada(href):
+    return href.split("#")[0].split("?")[0].rstrip("/") or "/"
+
+
+def revisar_publicacion(publicables, informe, rutas_extra=()):
+    """Errores que bloquean la publicación:
+    - texto de relleno (lorem, TBD, [Ciudad], {{...}}, "pendiente") en secciones, SEO o proyecto;
+    - enlace interno (href que empieza por /) a una página que no está publicada."""
+    rutas = {r["ruta"] for r in publicables} | set(RUTAS_FIJAS) | set(rutas_extra)
+    for rec in publicables:
+        partes = {"secciones": rec.get("secciones"), "seo": rec.get("seo"),
+                  "proyecto": {k: v for k, v in (rec.get("proyecto") or {}).items() if k == "descripcion"}}
+        for txt in _textos_publicos(partes):
+            m = RE_RELLENO.search(txt)
+            if m:
+                informe.error(rec["_origen"], f"texto de relleno no permitido en el sitio público: {m.group(0)!r}")
+                break
+        for href in _hrefs(rec.get("secciones")):
+            if href.startswith("/") and not href.startswith("//") and ruta_normalizada(href) not in rutas:
+                informe.error(rec["_origen"], f"enlace interno a una página inexistente: {href}")
 
 
 def _h1(rec):

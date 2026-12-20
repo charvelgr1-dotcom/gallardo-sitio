@@ -151,3 +151,20 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin-bottom:8px}.hrs td
 #gl-cookies h2{margin:0 0 10px;font-size:22px}#gl-cookies p{color:var(--s);margin:0 0 12px}
 .gl-op{display:flex;gap:10px;align-items:center;font-weight:600;margin:16px 0}.gl-op input{width:20px;height:20px}
 .gl-ok{min-height:1.4em;color:var(--g2)!important;font-weight:600}.gl-bt{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0!important}
+/* Bloques de servicio (Fase 3.4.2): mismos colores, bordes y radios del sitio */
+ol.pasos{list-style:none;padding:0;margin:34px 0 0}
+.pasos .card{position:relative}
+.paso-num{width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:700;font-size:16px;margin-bottom:14px}
+ul.incluye{columns:2;column-gap:40px}ul.incluye li{break-inside:avoid}
+.ad-lista{display:grid;gap:34px;margin-top:34px}
+.ad-par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ad-par figure{margin:0}
+.ad-par img{width:100%;height:auto;border-radius:16px;border:1px solid var(--b)}
+.ad-par figcaption{font-size:14px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.ad-pie{color:var(--s);margin:12px 0 0}
+.card.proy{text-align:left}.card.proy .eyebrow{margin-bottom:6px}
+.zonas-area{font-weight:600;margin:6px 0 18px}
+.zonas-lista{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.zonas-lista li{background:#fff;border:1px solid var(--b);border-radius:999px;padding:6px 16px;font-size:15px}
+.zonas-lista a{font-weight:600}
+@media (max-width:640px){.ad-par{grid-template-columns:1fr}ul.incluye{columns:1}}

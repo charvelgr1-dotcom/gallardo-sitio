@@ -4,7 +4,7 @@
   "slug": "lawn-mowing",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-18",
+  "fecha_modificacion": "2026-12-19",
   "seo": {
     "title": "Lawn Mowing in Chester County, PA & New Castle County, DE · Gallardo",
     "description": "Choose weekly, biweekly or one-time mowing with trimming and edging. Request an estimate for your lawn in Chester County, PA or New Castle County, DE."
@@ -98,6 +98,21 @@
       "tipo": "resenas",
       "servicio": "lawn-mowing",
       "titulo": "What our lawn care customers say"
+    },
+    {
+      "tipo": "proyectos_relacionados",
+      "eyebrow": "Our work",
+      "titulo": "Recent lawn mowing projects"
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "eyebrow": "Related services",
+      "titulo": "Pair your mowing with",
+      "servicios": [
+        "property-cleanup",
+        "landscaping",
+        "lawn-care"
+      ]
     },
     {
       "tipo": "cta",

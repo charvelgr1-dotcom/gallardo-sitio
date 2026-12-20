@@ -4,7 +4,7 @@
   "slug": "property-cleanup",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-18",
+  "fecha_modificacion": "2026-12-19",
   "seo": {
     "title": "Spring & Fall Yard Cleanup in PA & DE · Gallardo Landscaping",
     "description": "Plan a spring or fall yard cleanup in Chester County, PA or New Castle County, DE. Tell us what needs attention and request an estimate."
@@ -61,6 +61,16 @@
     {
       "tipo": "resenas",
       "servicio": "property-cleanup"
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "eyebrow": "Related services",
+      "titulo": "After your cleanup",
+      "servicios": [
+        "lawn-mowing",
+        "landscaping",
+        "lawn-care"
+      ]
     },
     {
       "tipo": "cta",

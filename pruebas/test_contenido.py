@@ -269,8 +269,9 @@ class TestPlantillas(Base):
         self.assertTrue(os.path.isfile(ruta))
         with open(ruta, encoding="utf-8") as fh:
             t = fh.read()
-        self.assertIn('href="/landscaping"', t)
-        self.assertIn('href="/lawn-mowing"', t)
+        # Fase 3.4.2: los enlaces internos usan la URL canónica con barra final (sin redirección).
+        self.assertIn('href="/landscaping/"', t)
+        self.assertIn('href="/lawn-mowing/"', t)
         self.assertIn("Lawn care in Oxford, PA", t)
 
     def test_plantilla_de_articulo(self):

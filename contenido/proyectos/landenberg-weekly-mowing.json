@@ -4,7 +4,7 @@
   "slug": "weekly-mowing-keeps-landenberg-lawn-neat-and-inviting",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-18",
+  "fecha_modificacion": "2026-12-19",
   "seo": {
     "title": "Weekly mowing keeps Landenberg lawn neat and inviting | Gallardo Landscaping, LLC",
     "description": "A recent weekly lawn mowing project in Landenberg, PA by Gallardo Landscaping, LLC."
@@ -63,10 +63,39 @@
       }
     },
     {
+      "tipo": "servicios_relacionados",
+      "eyebrow": "Our services",
+      "titulo": "Services for a lawn like this",
+      "servicios": [
+        "lawn-mowing",
+        "property-cleanup"
+      ]
+    },
+    {
+      "tipo": "proyectos_relacionados",
+      "eyebrow": "Our work",
+      "titulo": "More lawn mowing projects"
+    },
+    {
       "tipo": "cta",
       "titulo": "Could your yard use the same steady care?",
       "texto": "Tell us about your lawn and we'll send a clear, upfront quote."
     }
   ],
-  "orden": 1
+  "orden": 1,
+  "proyecto": {
+    "servicio": "lawn-mowing",
+    "subservicio": "weekly-mowing",
+    "ciudad": "landenberg-pa",
+    "condado": "chester-county-pa",
+    "estado": "PA",
+    "fecha": "2026-11",
+    "descripcion": "Even established lawns can get unruly without regular care. This Landenberg property needed a steady mowing schedule to stay healthy and look its best throughout the growing season.",
+    "fotos": [],
+    "permiso_publicacion": {
+      "otorgado": true,
+      "fecha": "2026-12-19",
+      "fuente": "Proyecto que el propietario publicó en su sitio anterior (Jobber, Project Showcase) y que aprobó migrar en la Fase 3.3. La foto usada es de equipo propio, no de la propiedad."
+    }
+  }
 }
