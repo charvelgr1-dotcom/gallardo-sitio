@@ -31,6 +31,11 @@ def construir(carpeta=CONTENIDO):
     # Fase 3.4.2: catálogo de servicios, zonas autorizadas y proyectos (privacidad y permiso de publicación).
     catalogo, zonas = proyectos.validar(list(por_id.values()), carpeta, informe, FOTOS)
     revisar_publicacion(publicables, informe)
+    # Fase 3.4.3-A: una comunidad solo puede enlazar a su página si esa página está publicada.
+    rutas_publicadas = {r["ruta"] for r in publicables}
+    for cid, c in zonas["comunidades"].items():
+        if c.get("pagina") and "/" + c["pagina"].strip("/") not in rutas_publicadas:
+            informe.error("zonas.json", f"comunidad {cid}: la página '{c['pagina']}' no está publicada")
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)
     validar_estadisticas(os.path.join(CONTENIDO, "estadisticas.json"), informe)
     validar_reconocimientos(os.path.join(CONTENIDO, "reconocimientos.json"), informe, FOTOS)

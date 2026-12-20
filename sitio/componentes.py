@@ -33,7 +33,11 @@ def ic(nombre):
          "pala": "M14 4l6 6-3 3-6-6zM11 7l-7 7 6 6 7-7",
          "equipo": "M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
          "cuadrilla": "M16 11a4 4 0 10-8 0M4 21v-1a6 6 0 0112 0v1M17 21v-1a4 4 0 00-3-3.9",
-         "medalla": "M8.5 13.5L7 22l5-3 5 3-1.5-8.5M12 15a6 6 0 100-12 6 6 0 000 12z"}[nombre]
+         "medalla": "M8.5 13.5L7 22l5-3 5 3-1.5-8.5M12 15a6 6 0 100-12 6 6 0 000 12z",
+         # Fase 3.4.3-A: mismo trazo que los demás
+         "tijera": "M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12",
+         "viento": "M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7",
+         "nube": "M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4 4 0 01-1 9H7zM8 21l1-2M12 21l1-2M16 21l1-2"}[nombre]
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
 _MESES = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -100,14 +104,18 @@ def mascota_attrs(m, ancho):
     w, h = MASCOTA_DIM[m]
     return f'width="{ancho}" height="{round(ancho * h / w)}"'
 
-def hero(mascota, titulo, sub, chip=None):
+def hero(mascota, titulo, sub, chip=None, texto=None, indicadores=None):
+    """Hero con mascota. texto (párrafos) e indicadores (lista corta) son opcionales (Fase 3.4.3-A);
+    sin ellos el HTML es idéntico al de antes."""
     if chip is None:
         chip = calificacion_visible()
     chip_html = f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>' if chip else ""
+    extra = "".join(f'<p class="hero-txt">{e(p)}</p>' for p in (texto or []))
+    ind = ('<ul class="hero-ind">' + "".join(f"<li>{e(i)}</li>" for i in indicadores) + "</ul>") if indicadores else ""
     return f"""<section class="hero"><div class="wrap"><div>
   {chip_html}
-  <h1>{e(titulo)}</h1><p class="sub">{e(sub)}</p>
-  <div class="acc"><a class="btn" href="/get-an-estimate/">Get an Estimate</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>
+  <h1>{e(titulo)}</h1><p class="sub">{e(sub)}</p>{extra}
+  <div class="acc"><a class="btn" href="/get-an-estimate/">Get an Estimate</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div>{ind}</div>
   <img class="masc" src="{IMG}mascota-{mascota}-480.webp" srcset="{IMG}mascota-{mascota}-400.webp 400w, {IMG}mascota-{mascota}-480.webp 480w, {IMG}mascota-{mascota}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(mascota, 420)} fetchpriority="high">
 </div></section>"""
 

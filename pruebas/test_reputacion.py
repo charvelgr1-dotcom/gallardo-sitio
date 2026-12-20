@@ -153,7 +153,11 @@ class TestCalificacionesIndependientes(unittest.TestCase):
 
     def test_servicios_muestran_solo_testimonios_relacionados(self):
         mow = self.html("lawn-mowing/index.html")
-        self.assertEqual(mow.count('class="card rev"'), 3)
+        # Fase 3.4.3-A: Lawn Mowing muestra solo la reseña de mowing (Cindy M., Thumbtack); las de aeración no.
+        self.assertEqual(mow.count('class="card rev"'), 1)
+        self.assertIn("Staff were efficient", mow)
+        self.assertIn("Thumbtack review", mow)
+        self.assertNotIn("fantastic job aerating", mow)
         for ruta in ["landscaping/index.html", "fence-solution/index.html", "property-cleanup/index.html"]:
             t = self.html(ruta)
             self.assertEqual(t.count('class="card rev"'), 0, ruta)  # sin reseñas apropiadas: sin sección
