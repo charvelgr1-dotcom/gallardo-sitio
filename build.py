@@ -4,6 +4,7 @@ Uso:
   python3 build.py                          genera docs/ (publicación)
   python3 build.py vista                    genera vista-previa/ (uso local)
   python3 build.py --contenido DIR --salida DIR   pruebas: otro contenido y otra salida
+  python3 build.py vista --divisiones [--barra-superior]   prototipo privado de divisiones (nunca en docs/)
 
 Si hay errores de contenido, no se escribe nada y el proceso termina con código 1.
 Los datos ficticios ("ficticio": true) solo pueden generarse fuera de docs/ y vista-previa/.
@@ -29,10 +30,18 @@ def main(argv=None):
     p.add_argument("modo", nargs="?", choices=["vista"], help="vista: genera vista-previa/")
     p.add_argument("--contenido", default=CONTENIDO)
     p.add_argument("--salida")
+    p.add_argument("--divisiones", action="store_true", help="prototipo: activa las divisiones marcadas como prototipo")
+    p.add_argument("--barra-superior", action="store_true", help="prototipo: muestra la barra 'Back to Gallardo Landscaping'")
     a = p.parse_args(argv)
     salida = a.salida or os.path.join(RAIZ, "vista-previa" if a.modo == "vista" else "docs")
     publico = [os.path.join(RAIZ, "docs"), os.path.join(RAIZ, "vista-previa")]
     destino_publico = any(os.path.abspath(salida).startswith(os.path.abspath(d)) for d in publico)
+
+    if a.divisiones and os.path.abspath(salida).startswith(os.path.abspath(os.path.join(RAIZ, "docs"))):
+        print("ERROR: el prototipo de divisiones no puede generarse en docs/.")
+        return 1
+    from sitio import divisiones
+    divisiones.configurar(forzar_prototipo=a.divisiones, barra_superior=True if a.barra_superior else None)
 
     fict = _ficticios(a.contenido)
     if fict and destino_publico:

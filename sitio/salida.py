@@ -40,6 +40,13 @@ def _escribir(salida, registro, pagina_404, meta, vista=False):
     shutil.copytree(os.path.join(RAIZ, "fotos"), os.path.join(salida, "img"))
     shutil.copytree(os.path.join(RAIZ, "sitio", "recursos", "fuentes"), os.path.join(salida, "fuentes"))
     shutil.copy(os.path.join(salida, "img", "favicon.ico"), os.path.join(salida, "favicon.ico"))
+    # Fase 3.4.5: logos y tarjetas sociales de divisiones, solo si alguna división está activa.
+    from . import divisiones
+    if divisiones.hay_activas():
+        os.makedirs(os.path.join(salida, "img", "div"))
+        for a in sorted(os.listdir(divisiones.RECURSOS)):
+            if a.endswith((".webp", ".jpg")):
+                shutil.copy(os.path.join(divisiones.RECURSOS, a), os.path.join(salida, "img", "div", a))
 
     # Rutas de servicio para el evento service_click de GA4.
     plantilla.RUTAS_SERVICIO = sorted(r for r in registro if (meta.get(r) or {}).get("tipo") == "servicio")

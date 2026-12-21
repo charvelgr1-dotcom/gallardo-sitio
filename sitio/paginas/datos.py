@@ -1,5 +1,6 @@
 """Convierte los registros publicados en entradas del registro de páginas."""
-from ..bloques import renderizar
+from ..bloques import renderizar, BLOQUES
+from .. import divisiones
 from ..contenido import COLECCIONES
 
 
@@ -30,7 +31,8 @@ def entradas(publicables, sitio=None):
     ordenados = sorted(publicables, key=lambda r: (_rango(r["tipo"]), r["orden"]))
     salida = []
     for rec in ordenados:
-        cuerpo = renderizar(rec["secciones"], dict(ctx, _actual=rec))
+        # Fase 3.4.5: en una página de división activa se añaden anclas del menú y, si hay fotos suficientes, la galería.
+        cuerpo = divisiones.cuerpo(rec, dict(ctx, _actual=rec), BLOQUES, renderizar)
         valor = (rec["seo"]["title"], rec["seo"]["description"], cuerpo, rec["ruta"])
         meta = {"indexable": rec["indexable"], "nombre": rec.get("migas") or rec["h1"],
                 "lastmod": rec["fecha_modificacion"], "tipo": rec["tipo"], "schema": rec.get("schema"),

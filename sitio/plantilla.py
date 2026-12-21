@@ -5,6 +5,7 @@ from .negocio import *
 from .componentes import *
 from .seo import *
 from . import esquema
+from . import divisiones
 
 # Snippet de GA4 (Fase 3.2). Una sola etiqueta por página, carga asíncrona.
 # - Respeta Global Privacy Control: si el navegador lo envía, GA4 no se carga.
@@ -104,6 +105,33 @@ def _vista_ga(ruta, meta):
         return ("about_us_view", "")
     return ("", "")
 
+def _con_divisiones(ruta, cuerpo, ga_head, eventos):
+    """Fase 3.4.5: medición por división (solo cuando hay alguna división activa)."""
+    grupo = divisiones.grupo(ruta)
+    ga_head = ga_head.replace("gtag('config',ID,{", f"gtag('config',ID,{{content_group:'{grupo}',", 1)
+    # Todos los eventos llevan division_name; los enlaces del selector envían division_switch (y no service_click).
+    eventos = eventos.replace('function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;',
+        'var DV=document.body.getAttribute("data-ga-division")||"' + divisiones.PRINCIPAL + '";'
+        'function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;p=p||{};p.division_name=DV;', 1)
+    eventos = eventos.replace('var b=document.body,v=b.getAttribute("data-ga-vista");',
+        'var b=document.body,v=b.getAttribute("data-ga-vista");'
+        'if(b.getAttribute("data-ga-division")){var A0=window.glAnalitica;if(A0&&A0.activa){try{sessionStorage.setItem("gl-div",DV);}catch(x){}}}', 1)
+    eventos = eventos.replace('var h=a.getAttribute("href")||"",l=donde(a);',
+        'var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");'
+        'if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest(".dv-barra")?"top_bar":"footer"});return;}', 1)
+    if 'data-ga-ubicacion="' in cuerpo or divisiones.de_ruta(ruta):
+        if 'a.getAttribute("data-ga-ubicacion")' not in eventos:
+            eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
+                '"footer":"content";}', '"footer":"content");}', 1)
+    if ruta == "/":
+        cuerpo = cuerpo.replace('<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Services</span>',
+                                '<section class="s" id="services"><div class="wrap"><div class="center"><span class="eyebrow">Services</span>', 1)
+    # Atribución hasta el formulario compartido: generate_lead lleva la última división visitada en la sesión.
+    cuerpo = cuerpo.replace('{form_name:"crewday_estimate",',
+        '{form_name:"crewday_estimate",division_name:(function(){try{return sessionStorage.getItem("gl-div")||"'
+        + divisiones.PRINCIPAL + '";}catch(x){return "' + divisiones.PRINCIPAL + '";}})(),', 1)
+    return cuerpo, ga_head, eventos
+
 def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=True):
     meta = meta or {"indexable": ruta not in ("/thank-you", "/404"), "nombre": None}
     indexable = meta["indexable"]
@@ -125,35 +153,18 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     if 'data-ga-ubicacion="' in cuerpo:
         eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
             '"footer":"content";}', '"footer":"content");}', 1)
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(titulo)}</title>
-<meta name="description" content="{e(desc)}">
-{canon_tag}
-<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="/img/favicon.png">
-<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir.png">
-<link rel="preload" href="/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css">
-{ld_html}
-{GA4_HEAD if con_analitica else ''}</head>
-<body{cuerpo_attrs}>
-<header class="top"><div class="wrap">
+    # Partes comunes (Fase 3.4.5): sin división activa quedan exactamente como antes.
+    og_html = f"""<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">"""
+    img_html = f"""<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir.png">"""
+    cabecera_html = f"""<header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>
   <nav class="m" id="menu">{nav}</nav>
   <a class="tel" href="tel:{TEL}">{TEL_TXT}</a>
   <a class="btn" href="/get-an-estimate/">Get an Estimate</a>
   <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('abierto');this.setAttribute('aria-expanded',m.classList.contains('abierto'))"><span></span><span></span><span></span></button>
-</div></header>
-<main>
-{cuerpo}
-</main>
-<footer><div class="wrap">
+</div></header>"""
+    pie_html = f"""<footer><div class="wrap">
   <div class="grid">
     <div><h2>{e(NOMBRE)}</h2><p>Lawn care, landscaping, hardscaping, fences and snow removal for homes and businesses in Chester County, PA and New Castle County, DE.</p>
       <p><a class="btn" href="/get-an-estimate/">Get an Estimate</a></p></div>
@@ -163,8 +174,50 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
   </div>
   <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>
-</div></footer>
-{dialogo_cookies}{eventos}
+</div></footer>"""
+    estilo_div = script_div = ""
+    ga_head = GA4_HEAD if con_analitica else ''
+    if divisiones.hay_activas():
+        cuerpo, ga_head, eventos = _con_divisiones(ruta, cuerpo, ga_head, eventos)
+        dv = divisiones.de_ruta(ruta)
+        if dv:
+            so = divisiones.social(dv, SITIO)
+            og_html = (f'<meta property="og:title" content="{e(so["titulo"])}"><meta property="og:description" content="{e(so["descripcion"])}">'
+                       f'<meta property="og:type" content="website"><meta property="og:url" content="{canon}">')
+            img_html = (f'<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{so["imagen"]}">'
+                        f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(so["alt"])}">\n'
+                        f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(so["titulo"])}"><meta name="twitter:description" content="{e(so["descripcion"])}"><meta name="twitter:image" content="{so["imagen"]}">')
+            cabecera_html = divisiones.cabecera(dv, cuerpo, TEL, TEL_TXT)
+            contacto = f"""<div><h2>Contact</h2><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{CORREO}">{CORREO}</a></li>
+      <li class="area">{e(AREA_TEXTO)}</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>""".replace('</ul></div>', f'<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>')
+            cierre = f"""  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>""".replace(f'All rights reserved.', f'All rights reserved. {e(dv["nombre"])} is a division of {e(NOMBRE)}.')
+            pie_html = divisiones.pie(dv, contacto, horas, cierre)
+            estilo_div = divisiones.estilos(dv) + "\n"
+            script_div = "\n" + divisiones.SCRIPT_MENU
+            cuerpo_attrs = f' class="dv dv-{dv["id"]}" data-ga-division="{dv["id"]}"' + cuerpo_attrs
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(desc)}">
+{canon_tag}
+{og_html}
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/img/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="/img/favicon.png">
+{img_html}
+<link rel="preload" href="/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
+{ld_html}
+{estilo_div}{ga_head}</head>
+<body{cuerpo_attrs}>
+{cabecera_html}
+<main>
+{cuerpo}
+</main>
+{pie_html}
+{dialogo_cookies}{eventos}{script_div}
 </body>
 </html>
 """
@@ -172,12 +225,18 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
 def relativos(txt, ruta, vista):
     if not vista: return txt
     sube = "../" * (0 if ruta == "/" else ruta.strip("/").count("/") + 1)
-    def r(m):
-        at, p = m.group(1), m.group(2)
-        if p.startswith("//"): return m.group(0)
+    def rel(p):
+        # Fase 3.4.5: conserva el fragmento (#ancla) al convertir la ruta.
+        p, _, frag = p.partition("#")
         p = p.lstrip("/")
         if p == "" or p.endswith("/"): p += "index.html"
         elif "." not in p.split("/")[-1]: p += "/index.html"
-        return f'{at}="{sube}{p}"'
+        return sube + p + ("#" + frag if frag else "")
+    def r(m):
+        at, p = m.group(1), m.group(2)
+        if p.startswith("//"): return m.group(0)
+        return f'{at}="{rel(p)}"'
     txt = re.sub(r'(href|src)="(/[^"]*)"', r, txt)
+    # srcset: cada candidato con ruta absoluta del sitio también se vuelve relativo (vista previa sin servidor).
+    txt = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(?<![\w/])/(?!/)([^\s,]+)', lambda x: rel("/" + x.group(1)), m.group(1)) + '"', txt)
     return txt.replace('location.href="/thank-you/"', f'location.href="{sube}thank-you/index.html"')

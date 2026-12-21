@@ -1,0 +1,41 @@
+{
+  "_nota": "Fase 3.4.5. División comercial (prototipo privado). Aeration, overseeding y lawn care no tienen página ni contenido aprobado: no se enlazan hasta que existan.",
+  "id": "lawn-care",
+  "orden": 2,
+  "activa": false,
+  "prototipo": true,
+  "nombre": "Gallardo Lawn Care",
+  "leyenda": "A division of Gallardo Landscaping, LLC",
+  "resumen": "Lawn Mowing & Lawn Maintenance.",
+  "pagina": "/lawn-mowing",
+  "registro_nombre_comercial": {"pa": null, "de": null},
+  "dominio_comercial": {"nombre": "gallardolawncare.com", "alias": ["gallardolawncare.online"], "registrador": "Bluehost", "redireccion_activa": false},
+  "codigo_crewday": "MWG",
+  "logo": {"archivo": "gallardo-lawn-care", "fondo": "verde", "alt": "Gallardo Lawn Care logo"},
+  "tema": "lawn",
+  "navegacion": [
+    {"texto": "Mowing Plans", "ancla": "mowing-plans"},
+    {"texto": "What's Included", "ancla": "whats-included"},
+    {"texto": "Our Work", "ancla": "our-work"},
+    {"texto": "Service Areas", "ancla": "service-areas"},
+    {"texto": "FAQs", "ancla": "faqs"}
+  ],
+  "anclas": [
+    {"id": "whats-included", "tipo": "incluye", "n": 1},
+    {"id": "mowing-plans", "tipo": "opciones"},
+    {"id": "our-work", "tipo": "proyectos_relacionados"},
+    {"id": "service-areas", "tipo": "zonas"},
+    {"id": "faqs", "tipo": "faqs"}
+  ],
+  "galeria": {"minimo": 6, "titulo": "Recent Lawn Care Work", "fotos": [
+    {"archivo": "podadora-equipo-800.webp", "alt": "Gallardo crew member mowing a residential lawn", "autorizada": true}
+  ]},
+  "social": {
+    "titulo": "Gallardo Lawn Care | Professional Lawn Mowing & Maintenance",
+    "descripcion": "Weekly and bi-weekly lawn mowing, edging and trimming for homes and businesses in Chester County, PA and New Castle County, DE.",
+    "imagen": "og-lawn-care.jpg",
+    "alt": "Gallardo Lawn Care: professional lawn mowing in Chester County, PA and New Castle County, DE"
+  },
+  "pie": "Weekly and bi-weekly lawn mowing, edging and trimming for homes and businesses in Chester County, PA and New Castle County, DE.",
+  "barra_superior": false
+}

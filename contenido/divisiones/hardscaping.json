@@ -1,0 +1,33 @@
+{
+  "_nota": "Fase 3.4.5. Solo concepto: no existe /hardscaping/ ni contenido o fotos autorizadas. Nunca se enlaza ni se activa hasta que la página esté publicada. Dominio adquirido: gallardohardscapes.com (la identidad comercial es Gallardo Hardscaping).",
+  "id": "hardscaping",
+  "orden": 4,
+  "activa": false,
+  "prototipo": false,
+  "nombre": "Gallardo Hardscaping",
+  "leyenda": "A division of Gallardo Landscaping, LLC",
+  "resumen": "Patios, Walkways & Outdoor Spaces.",
+  "pagina": "/hardscaping",
+  "registro_nombre_comercial": {"pa": null, "de": null},
+  "dominio_comercial": {"nombre": "gallardohardscapes.com", "registrador": "Spaceship", "redireccion_activa": false},
+  "codigo_crewday": "HSG",
+  "logo": {"archivo": "gallardo-hardscaping", "fondo": "claro", "alt": "Gallardo Hardscaping logo"},
+  "tema": "hardscaping",
+  "navegacion": [
+    {"texto": "Patios", "ancla": "patios"},
+    {"texto": "Walkways", "ancla": "walkways"},
+    {"texto": "Pavers", "ancla": "pavers"},
+    {"texto": "Our Work", "ancla": "our-work"},
+    {"texto": "FAQs", "ancla": "faqs"}
+  ],
+  "anclas": [],
+  "galeria": {"minimo": 6, "titulo": "Recent Hardscaping Work", "fotos": []},
+  "social": {
+    "titulo": "Gallardo Hardscaping | Patios & Walkways",
+    "descripcion": "Patios, walkways and outdoor living spaces in Chester County, PA and New Castle County, DE.",
+    "imagen": "og-hardscaping-concepto.jpg",
+    "alt": "Gallardo Hardscaping concept card"
+  },
+  "pie": "Patios, walkways and outdoor living spaces in Chester County, PA and New Castle County, DE.",
+  "barra_superior": false
+}

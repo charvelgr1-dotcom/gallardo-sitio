@@ -1,0 +1,49 @@
+{
+  "_nota": "Fase 3.4.5. División comercial (prototipo privado). Con activa=false no cambia nada del sitio publicado. El nombre comercial solo se publica cuando registro_nombre_comercial esté confirmado (PA y DE) y el propietario apruebe.",
+  "id": "fencing",
+  "orden": 3,
+  "activa": false,
+  "prototipo": true,
+  "nombre": "Gallardo Fencing",
+  "leyenda": "A division of Gallardo Landscaping, LLC",
+  "resumen": "Fence Installation, Repairs & Gates.",
+  "pagina": "/fence-solution",
+  "registro_nombre_comercial": {"pa": null, "de": null},
+  "dominio_comercial": {"nombre": "gallardofencing.com", "registrador": "Spaceship", "redireccion_activa": false},
+  "codigo_crewday": "FNG",
+  "logo": {"archivo": "gallardo-fencing", "fondo": "claro", "alt": "Gallardo Fencing logo"},
+  "tema": "fencing",
+  "navegacion": [
+    {"texto": "Fence Types", "hijos": [
+      {"texto": "Wood Privacy & Shadowbox", "ancla": "wood-privacy-fences"},
+      {"texto": "Split Rail", "ancla": "split-rail-fences"},
+      {"texto": "Vinyl", "ancla": "vinyl-fences"},
+      {"texto": "Chain Link", "ancla": "chain-link-fences"},
+      {"texto": "Aluminum & Agricultural", "ancla": "aluminum-pool-agricultural"},
+      {"texto": "Compare Fence Types", "ancla": "compare-fences"}
+    ]},
+    {"texto": "Fence Repairs", "ancla": "fence-repair"},
+    {"texto": "Custom Gates", "ancla": "gates"},
+    {"texto": "Mailboxes", "ancla": "mailbox-installation"},
+    {"texto": "Our Work", "ancla": "our-work"},
+    {"texto": "FAQs", "ancla": "faqs"}
+  ],
+  "anclas": [
+    {"id": "compare-fences", "tipo": "comparativa"},
+    {"id": "our-work", "tipo": "proyectos_relacionados"},
+    {"id": "faqs", "tipo": "faqs"}
+  ],
+  "galeria": {"minimo": 6, "titulo": "Recent Fencing Work", "fotos": [
+    {"archivo": "cerca-madera.webp", "alt": "New wood privacy fence installed by Gallardo", "autorizada": true},
+    {"archivo": "cerca-split-rail.webp", "alt": "Split rail fence with a matching gate", "autorizada": true},
+    {"archivo": "cerca-chain-link.webp", "alt": "Galvanized chain link fence installation", "autorizada": true}
+  ]},
+  "social": {
+    "titulo": "Gallardo Fencing | Fence Installation & Repair",
+    "descripcion": "Wood privacy, vinyl, split rail and chain link fences, custom gates and fence repairs in Chester County, PA and New Castle County, DE.",
+    "imagen": "og-fencing.jpg",
+    "alt": "Gallardo Fencing: split rail fence and gate installation in Chester County, PA and New Castle County, DE"
+  },
+  "pie": "Fence installation, custom gates, fence repairs and mailbox installation for homes in Chester County, PA and New Castle County, DE.",
+  "barra_superior": false
+}
