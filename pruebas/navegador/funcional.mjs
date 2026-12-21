@@ -141,23 +141,22 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
 }
 
 // --- 6. Desbordamiento horizontal en 390 px, en todas las URL del sitemap y gracias ---
+// Una sola pestaña para todas las rutas: con Chrome 159 y puppeteer-core 23 (CI, dic. 2026), abrir una pestaña nueva
+// justo después de cerrar una que tenía el iframe externo de CrewDay fallaba con "Session with given id not found".
+// La última ruta (gracias) no tiene iframe, así que la pestaña se cierra sin marcos externos.
 {
   const rutas = [...rutasDelSitemap(dir), '/thank-you/'];
   const malas = [];
+  const p = await navegador.newPage();
+  await p.setViewport({ width: 390, height: 844, isMobile: true });
+  await p.setRequestInterception(true);
+  p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
   for (const ruta of rutas) {
-    const p = await navegador.newPage();
-    await p.setViewport({ width: 390, height: 844, isMobile: true });
-    await p.setRequestInterception(true);
-    // Chrome 159 (CI, dic. 2026) se cae al abortar la carga del iframe externo de CrewDay en /get-an-estimate/:
-    // a los documentos externos se les responde vacío en lugar de abortarlos. El resto se sigue bloqueando.
-    p.on('request', (r) => (r.url().startsWith(url) ? r.continue()
-      : r.resourceType() === 'document' ? r.respond({ status: 204, body: '' }) : r.abort()));
-    p.on('error', (e) => console.log(`  página caída en ${ruta}: ${e.message}`));
-    await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch((e) => console.log(`  goto ${ruta}: ${e.message}`));
+    await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
     const exceso = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (exceso > 0) malas.push(`${ruta} (+${exceso}px)`);
-    await p.close();
   }
+  await p.close();
   comprobar(`sin desbordamiento horizontal en 390 px (${rutas.length} URL)`, malas.length === 0, malas.join(', '));
 }
 
