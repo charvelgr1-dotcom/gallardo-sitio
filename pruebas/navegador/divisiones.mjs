@@ -102,6 +102,29 @@ for (const [ruta, did] of Object.entries(DIV)) {
   }
 }
 
+// Atribución de generate_lead al navegar entre divisiones (misma pestaña = misma sesión).
+async function recorrido(rutas) {
+  const { p, ev } = await pagina(rutas[0]);
+  for (const r of rutas.slice(1)) await pagina(r, 1280, p);
+  ev.length = 0;
+  await p.evaluate(() => window.dispatchEvent(new MessageEvent('message', { origin: 'https://gallardo-crewday.netlify.app', source: document.getElementById('forma').contentWindow, data: { crewday: 'solicitud', enviada: true } })));
+  await esperar(300);
+  const g = ev.filter((e) => e.n === 'generate_lead');
+  await p.close();
+  return g;
+}
+for (const [rutas, ultima, entrada] of [
+  [['/fence-solution/', '/lawn-mowing/', '/get-an-estimate/'], 'lawn-care', 'fencing'],
+  [['/lawn-mowing/', '/fence-solution/', '/get-an-estimate/'], 'fencing', 'lawn-care'],
+  [['/fence-solution/', '/', '/get-an-estimate/'], 'gallardo-landscaping', 'fencing'],
+  [['/', '/lawn-mowing/', '/get-an-estimate/', '/get-an-estimate/'], 'lawn-care', 'gallardo-landscaping'],
+  [['/get-an-estimate/'], 'gallardo-landscaping', 'gallardo-landscaping'],
+]) {
+  const g = await recorrido(rutas);
+  ok(`generate_lead ${rutas.join(' → ')}: última ${ultima}, entrada ${entrada}, una sola vez`,
+    g.length === 1 && g[0].p.division_name === ultima && g[0].p.entry_division === entrada, JSON.stringify(g.map((x) => x.p)));
+}
+
 // Fence Types: desplegable con anclas.
 {
   const { p } = await pagina('/fence-solution/');

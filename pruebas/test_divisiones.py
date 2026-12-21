@@ -168,7 +168,22 @@ class DivisionesPrototipo(unittest.TestCase):
         est = self.paginas["/get-an-estimate"]
         self.assertEqual(est.count('"generate_lead"'), 1, "generate_lead una sola vez")
         self.assertIn('division_name:(function(){try{return sessionStorage.getItem("gl-div")', est)
+        self.assertIn('entry_division:(function(){try{return sessionStorage.getItem("gl-div-entrada")', est)
         self.assertIn('id="services"', self.paginas["/"])
+
+    def test_portada_opcion_b(self):
+        h = self.paginas["/"]
+        tarjetas = re.findall(r'<a class="card serv" href="([^"]+)">(.*?)</a>', h, re.S)
+        con_sello = {href: ('class="serv-dv"' in t) for href, t in tarjetas}
+        self.assertEqual(sum('class="serv-dv"' in t for _, t in tarjetas), 3, "Lawn Maintenance, Lawn Care y Fencing")
+        self.assertTrue(con_sello["/fence-solution/"])
+        self.assertFalse(any('class="serv-dv"' in t for href, t in tarjetas if href in ("/landscaping/", "/get-an-estimate/")))
+        self.assertNotIn("Specialized Divisions", h, "la propuesta A no se usa")
+        self.assertNotIn("<a ", "".join(re.findall(r'<span class="serv-dv">.*?</span></span>', h, re.S)), "el sello no es un enlace dentro de otro")
+
+    def test_sin_barra_superior(self):
+        for ruta in DIVISIONES.values():
+            self.assertNotIn('class="dv-barra"', self.paginas[ruta])
 
     def test_galeria_se_oculta_sin_fotos_suficientes(self):
         f = self.paginas["/fence-solution"]

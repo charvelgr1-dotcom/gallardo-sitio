@@ -115,7 +115,11 @@ def _con_divisiones(ruta, cuerpo, ga_head, eventos):
         'function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;p=p||{};p.division_name=DV;', 1)
     eventos = eventos.replace('var b=document.body,v=b.getAttribute("data-ga-vista");',
         'var b=document.body,v=b.getAttribute("data-ga-vista");'
-        'if(b.getAttribute("data-ga-division")){var A0=window.glAnalitica;if(A0&&A0.activa){try{sessionStorage.setItem("gl-div",DV);}catch(x){}}}', 1)
+        # Atribución de la sesión (solo con analítica permitida; sin datos personales): "gl-div" es el grupo de la última
+        # página vista antes del formulario (último toque) y "gl-div-entrada" el de la primera página de la sesión.
+        # El formulario y la página de gracias no cuentan: no pisan la división que llevó al visitante hasta ahí.
+        'if(!/^\\/(get-an-estimate|thank-you)(\\/|$)/.test(location.pathname.replace(/\\/index\\.html$/,"/"))){var A0=window.glAnalitica;if(A0&&A0.activa){try{'
+        'sessionStorage.setItem("gl-div",DV);if(!sessionStorage.getItem("gl-div-entrada"))sessionStorage.setItem("gl-div-entrada",DV);}catch(x){}}}', 1)
     eventos = eventos.replace('var h=a.getAttribute("href")||"",l=donde(a);',
         'var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");'
         'if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest(".dv-barra")?"top_bar":"footer"});return;}', 1)
@@ -124,12 +128,14 @@ def _con_divisiones(ruta, cuerpo, ga_head, eventos):
             eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
                 '"footer":"content";}', '"footer":"content");}', 1)
     if ruta == "/":
+        cuerpo = divisiones.sellos_portada(cuerpo)
         cuerpo = cuerpo.replace('<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Services</span>',
                                 '<section class="s" id="services"><div class="wrap"><div class="center"><span class="eyebrow">Services</span>', 1)
     # Atribución hasta el formulario compartido: generate_lead lleva la última división visitada en la sesión.
+    leer = lambda k: ('(function(){try{return sessionStorage.getItem("' + k + '")||"' + divisiones.PRINCIPAL
+                      + '";}catch(x){return "' + divisiones.PRINCIPAL + '";}})()')
     cuerpo = cuerpo.replace('{form_name:"crewday_estimate",',
-        '{form_name:"crewday_estimate",division_name:(function(){try{return sessionStorage.getItem("gl-div")||"'
-        + divisiones.PRINCIPAL + '";}catch(x){return "' + divisiones.PRINCIPAL + '";}})(),', 1)
+        '{form_name:"crewday_estimate",division_name:' + leer("gl-div") + ',entry_division:' + leer("gl-div-entrada") + ',', 1)
     return cuerpo, ga_head, eventos
 
 def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=True):
@@ -181,6 +187,8 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     if divisiones.hay_activas():
         cuerpo, ga_head, eventos = _con_divisiones(ruta, cuerpo, ga_head, eventos)
         dv = divisiones.de_ruta(ruta)
+        if ruta == "/":
+            estilo_div = divisiones.ESTILO_PORTADA + "\n"
         if dv:
             so = divisiones.social(dv, SITIO)
             og_html = (f'<meta property="og:title" content="{e(so["titulo"])}"><meta property="og:description" content="{e(so["descripcion"])}">'
