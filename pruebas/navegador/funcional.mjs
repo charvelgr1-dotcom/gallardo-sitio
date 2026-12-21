@@ -589,11 +589,11 @@ for (const ancho of [1280, 390]) {
   await p.close();
 
   // En otra página, la ubicación de los botones sigue siendo la de siempre.
-  const o = await nuevaPagina('/landscaping/');
+  const o = await nuevaPagina('/fence-solution/');
   await o.p.$eval('a.btn[href="/get-an-estimate/"]', (a) => { a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); });
   await esperar(150);
   const oe = o.detalles.filter((d) => d.nombre === 'estimate_click').map((d) => d.params.link_location);
-  comprobar('Landscaping: estimate_click conserva link_location estándar', oe.length === 1 && ['content', 'header'].includes(oe[0]), JSON.stringify(oe));
+  comprobar('Fence Solutions: estimate_click conserva link_location estándar', oe.length === 1 && ['content', 'header'].includes(oe[0]), JSON.stringify(oe));
   await o.p.close();
 
   // Sin JavaScript: secciones, anclas y respuestas presentes.
@@ -605,6 +605,103 @@ for (const ancho of [1280, 390]) {
   const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
     top: Math.round(document.getElementById('fall-cleanup').getBoundingClientRect().top) }));
   comprobar('Property Cleanup sin JavaScript: 13 secciones, 12 respuestas y el ancla #fall-cleanup funciona', sj.h2 === 13 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
+  await nj.close();
+}
+
+// Fase 3.4.3-C: Landscaping (7 accesos rápidos, anclas, tabla comparativa en celular, botones por sección, anchos y sin JavaScript).
+{
+  const malos = [];
+  for (const w of [360, 390, 430, 768, 1024, 1440, 1920]) {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: w, height: 900, isMobile: w < 768 });
+    await p.setRequestInterception(true);
+    p.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+    await p.goto(url + '/landscaping/', { waitUntil: 'load', timeout: 60000 });
+    const r = await p.evaluate(() => {
+      const anchoVista = document.documentElement.clientWidth;
+      const fuera = [...document.querySelectorAll('main *')].filter((el) => { const b = el.getBoundingClientRect(); return b.width && (b.right > anchoVista + 1 || b.left < -1); })
+        .map((el) => el.tagName + '.' + el.className).slice(0, 3);
+      const tabla = document.querySelector('.comparativa table');
+      return { exceso: document.documentElement.scrollWidth - anchoVista, fuera,
+        accesos: [...document.querySelectorAll('.accesos a')].every((a) => a.getBoundingClientRect().height >= 44),
+        tabla: tabla.getBoundingClientRect().width <= anchoVista };
+    });
+    if (r.exceso > 0 || r.fuera.length || !r.accesos || !r.tabla) malos.push(`${w}px ${JSON.stringify(r)}`);
+    await p.close();
+  }
+  comprobar('Landscaping: sin desbordamiento horizontal, tabla dentro de la pantalla y accesos de 44 px o más en 360–1920 px', malos.length === 0, malos.join(' | '));
+
+  // Tabla comparativa en celular: cada valor muestra su columna (Mulch / Decorative Stone).
+  {
+    const p = await navegador.newPage();
+    await p.setViewport({ width: 390, height: 844, isMobile: true });
+    await p.setRequestInterception(true);
+    p.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+    await p.goto(url + '/landscaping/', { waitUntil: 'load', timeout: 60000 });
+    const m = await p.evaluate(() => {
+      const td = document.querySelector('.comparativa td');
+      return { etiqueta: getComputedStyle(td, '::before').content, cabecera: document.querySelector('.comparativa thead').getBoundingClientRect().height,
+        accesosCols: getComputedStyle(document.querySelector('.accesos.con-titulo ul')).gridTemplateColumns.split(' ').length };
+    });
+    comprobar('Landscaping en celular: la tabla muestra la etiqueta de cada columna y los accesos van en 2 columnas',
+      m.etiqueta === '"Mulch"' && m.cabecera <= 1 && m.accesosCols === 2, JSON.stringify(m));
+    await p.close();
+  }
+
+  const r = await nuevaPagina('/landscaping/');
+  const p = r.p;
+  const anclas = [['#mulch', 'Professional Mulch Installation'], ['#decorative-stone', 'Decorative Stone & Gravel Installation'],
+    ['#garden-beds', 'Flower Bed Installation & Landscape Maintenance'], ['#planting', 'Flower, Shrub & Tree Installation'],
+    ['#shrub-trimming', 'Shrub Trimming, Hedge Maintenance & Pruning'], ['#sod-installation', 'Professional Sod Installation'],
+    ['#grading-drainage', 'Yard Grading, Drainage & Topsoil Installation']];
+  const malAnclas = [];
+  for (const [ancla, titulo] of anclas) {
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.focus(`.accesos a[href="${ancla}"]`);
+    await p.keyboard.press('Enter');
+    await esperar(120);
+    const pos = await p.evaluate((a) => { const s = document.querySelector(a); const cab = document.querySelector('header.top').getBoundingClientRect().bottom;
+      return { hash: location.hash, top: Math.round(s.getBoundingClientRect().top), cab: Math.round(cab), h2: s.querySelector('h2').textContent,
+        suave: getComputedStyle(document.documentElement).scrollBehavior }; }, ancla);
+    if (!(pos.hash === ancla && pos.h2 === titulo && pos.top >= pos.cab - 2 && pos.top < 140 && pos.suave !== 'smooth')) malAnclas.push(`${ancla} ${JSON.stringify(pos)}`);
+  }
+  comprobar('Landscaping: los 7 accesos rápidos llegan a su sección con teclado, bajo la cabecera y sin desplazamiento suave', malAnclas.length === 0, malAnclas.join(' | '));
+
+  // Enlaces internos: todos responden 200.
+  const enlaces = await p.evaluate(() => [...new Set([...document.querySelectorAll('main a[href^="/"]')].map((a) => a.getAttribute('href')))]);
+  const estados = [];
+  for (const e of enlaces) estados.push([e, (await p.evaluate(async (h) => (await fetch(h)).status, e))]);
+  comprobar('Landscaping: enlaces internos responden 200', estados.every(([, s]) => s === 200), JSON.stringify(estados));
+
+  // Botones de estimado: cada sección envía su link_location; el hero sigue siendo "content".
+  await p.evaluate(() => window.scrollTo(0, 0));
+  const sels = ['.hero a[href="/get-an-estimate/"]', '#mulch a[href="/get-an-estimate/"]', '#decorative-stone a[href="/get-an-estimate/"]',
+    '#planting a[href="/get-an-estimate/"]', '#sod-installation a[href="/get-an-estimate/"]', '#grading-drainage a[href="/get-an-estimate/"]',
+    '.cta a[href="/get-an-estimate/"]'];
+  for (const sel of sels) {
+    await p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
+    await p.$eval(sel, (a) => a.click());
+  }
+  await p.$eval('.cta a[href^="tel:"]', (a) => { a.addEventListener('click', (e) => e.preventDefault(), { once: true }); a.click(); });
+  await esperar(200);
+  const ec = r.detalles.filter((d) => d.nombre === 'estimate_click').map((d) => d.params.link_location);
+  comprobar('Landscaping: estimate_click distingue content, mulch, decorative_stone, planting, sod, grading y landscaping_general',
+    JSON.stringify(ec) === JSON.stringify(['content', 'mulch', 'decorative_stone', 'planting', 'sod', 'grading', 'landscaping_general']), JSON.stringify(ec));
+  const ll = r.detalles.filter((d) => d.nombre === 'click_to_call');
+  comprobar('Landscaping: click_to_call una vez', ll.length === 1, JSON.stringify(ll));
+  const sv = r.detalles.filter((d) => d.nombre === 'service_view');
+  comprobar('Landscaping: service_view una vez con service_name=landscaping', sv.length === 1 && sv[0].params.service_name === 'landscaping');
+  await p.close();
+
+  // Sin JavaScript: secciones, respuestas y anclas presentes.
+  const nj = await navegador.newPage();
+  await nj.setJavaScriptEnabled(false);
+  await nj.setRequestInterception(true);
+  nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
+  await nj.goto(url + '/landscaping/#grading-drainage', { waitUntil: 'load', timeout: 60000 });
+  const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
+    top: Math.round(document.getElementById('grading-drainage').getBoundingClientRect().top) }));
+  comprobar('Landscaping sin JavaScript: 16 secciones, 12 respuestas y el ancla #grading-drainage funciona', sj.h2 === 16 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
   await nj.close();
 }
 

@@ -209,3 +209,45 @@ section[id]{scroll-margin-top:84px}
 .tono-otono .card .ic{background:#fbeedd;color:#9a4d05}
 .tono-otono .paso-num{background:#b0600f}
 .pasos .eyebrow{display:block;margin-bottom:4px}
+
+/* Fase 3.4.3-C: Landscaping (secciones de servicio con subtemas, comparativa y diagramas) */
+.accesos.con-titulo{padding:56px 0 8px;border-bottom:0}.accesos-enc{max-width:760px;margin:0 auto 6px}.accesos-enc h2{margin-top:0}
+.detalle .det-cab{max-width:860px}.detalle .det-cab>p{color:var(--s)}
+.det-sub{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:600;font-size:20px;color:var(--g);margin:-4px 0 14px}
+.det-split{align-items:start}.det-split .det-cab{max-width:none}
+.det-grupo{margin-top:44px}.det-h3{font-size:23px;margin:0 0 6px}.det-gintro{color:var(--s);max-width:760px}
+.det-grid{margin-top:18px}.det-gnota{color:var(--s);font-size:15px;margin:14px 0 0}
+.det-grupo>ul.chk{columns:2;column-gap:48px;max-width:760px;margin-top:14px}.det-grupo>ul.chk li{break-inside:avoid}
+.panel{background:var(--bg);border:1px solid var(--b);border-radius:16px;padding:26px}.alt .panel{background:#fff}
+.panel h3,.det-grid .card h3{font-size:19px;margin:0 0 8px}.panel p,.det-grid .card p{color:var(--s)}.panel p:last-child,.det-grid .card p:last-child{margin-bottom:0}
+.panel ul.chk{margin-top:12px}.nota-pie{color:var(--s);font-size:15px;border-top:1px solid var(--b);padding-top:12px;margin:14px 0 0}
+.prioridad .det-grid .card{border-top:3px solid var(--lime)}
+.prioridad .det-cab .eyebrow{background:var(--g3);padding:5px 12px;border-radius:999px}
+.muestras{display:flex;gap:6px;margin-bottom:14px}.muestras i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--b)}
+.diagrama{display:block;width:120px;height:70px;margin-bottom:12px}
+.dg-tierra{fill:#e9dfcf}.dg-suelo{fill:none;stroke:var(--g);stroke-width:3}.dg-tocon{fill:#8a5a36}
+.dg-medida{fill:none;stroke:var(--s);stroke-width:1.5}.dg-relleno{fill:none;stroke:#b08a62;stroke-width:2;stroke-dasharray:4 3}
+.det-aviso{margin-top:34px}.det-aviso h3{font-size:20px;margin:0 0 8px}.det-aviso p{color:var(--s)}.det-aviso p:last-child{margin-bottom:0}
+.notas{margin-top:26px}.nota h3{font-size:19px;margin:0 0 8px}.nota p{color:var(--s)}.nota ul.chk{margin-bottom:0}
+.comparativa{max-width:920px;margin:32px auto 0}
+.comparativa table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden}
+.comparativa th,.comparativa td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1px solid var(--b)}
+.comparativa thead th{background:var(--g);color:#fff;font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:600;font-size:17px}
+.comparativa tbody th{font-weight:700;width:24%}.comparativa td{color:var(--s)}.comparativa tbody tr:last-child>*{border-bottom:0}
+@media (max-width:720px){
+.accesos.con-titulo{padding:44px 0 4px}.accesos.con-titulo ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.accesos.con-titulo .acceso{min-height:48px;padding:6px 10px 6px 6px;font-size:14px;gap:8px;line-height:1.25}
+.accesos.con-titulo .acceso .ic{flex:0 0 30px;width:30px;height:30px}
+.det-grupo>ul.chk{columns:1}
+.comparativa table,.comparativa tbody,.comparativa tr,.comparativa th,.comparativa td{display:block;width:auto}
+.comparativa thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.comparativa table{border:0;background:none;border-radius:0}
+.comparativa tbody tr{background:#fff;border:1px solid var(--b);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.comparativa tbody th{background:var(--g);color:#fff;width:auto;border:0}
+.comparativa td{border-bottom:1px solid var(--b)}.comparativa tbody tr td:last-child{border-bottom:0}
+.comparativa td:before{content:attr(data-col);display:block;font-weight:700;color:var(--g);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+}
+.panel .ic{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;margin-bottom:14px}.alt .panel .ic{background:var(--g3)}
+.diagrama{width:100%;max-width:220px;height:auto;aspect-ratio:12/7}
+.card.aviso.det-aviso{margin-top:34px}.nota p+p,.det-aviso p+p,.panel p+p{margin-top:8px}
+@media (max-width:860px){.det-split .det-cab{order:-1}}

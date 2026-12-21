@@ -13,6 +13,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGINAS_AUTORIZADAS = {
     "docs/lawn-mowing/index.html": "Fase 3.4.3-A",
     "docs/property-cleanup/index.html": "Fase 3.4.3-B",
+    "docs/landscaping/index.html": "Fase 3.4.3-C",
 }
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 

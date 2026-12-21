@@ -26,25 +26,50 @@
       "id": "landscaping",
       "nombre": "Landscaping",
       "pagina": "landscaping",
-      "fuente": "Página /landscaping/ y tarjeta Landscaping de la portada",
+      "fuente": "Página /landscaping/ y tarjeta Landscaping de la portada; subservicios confirmados por el propietario (Fase 3.4.3-C)",
       "subservicios": [
         {
-          "id": "mulch",
-          "nombre": "Mulch"
+          "id": "mulch-installation",
+          "nombre": "Mulch installation",
+          "ancla": "#mulch"
         },
         {
-          "id": "plantings",
-          "nombre": "Plantings"
+          "id": "decorative-stone",
+          "nombre": "Decorative stone & gravel",
+          "ancla": "#decorative-stone"
         },
         {
-          "id": "ground-cover",
-          "nombre": "Ground cover"
+          "id": "garden-beds",
+          "nombre": "Garden beds & maintenance",
+          "ancla": "#garden-beds"
         },
         {
-          "id": "garden-design",
-          "nombre": "Garden design"
+          "id": "planting",
+          "nombre": "Planting & transplanting",
+          "ancla": "#planting"
+        },
+        {
+          "id": "shrub-trimming",
+          "nombre": "Shrub trimming & removal",
+          "ancla": "#shrub-trimming"
+        },
+        {
+          "id": "sod-installation",
+          "nombre": "Sod installation",
+          "ancla": "#sod-installation"
+        },
+        {
+          "id": "grading",
+          "nombre": "Yard grading & topsoil",
+          "ancla": "#grading-drainage"
+        },
+        {
+          "id": "drainage",
+          "nombre": "Drainage solutions",
+          "ancla": "#grading-drainage"
         }
-      ]
+      ],
+      "tarjeta": "Refresh your planting beds with mulch, plantings and ground cover. Gallardo serves Wilmington and Newark, DE and Chester County, PA."
     },
     {
       "id": "property-cleanup",

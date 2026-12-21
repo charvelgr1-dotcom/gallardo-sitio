@@ -4,107 +4,769 @@
   "slug": "landscaping",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-19",
+  "fecha_modificacion": "2026-12-21",
+  "migas": "Landscaping",
   "seo": {
-    "title": "Landscaping in Wilmington, Newark & Chester County · Gallardo",
-    "description": "Refresh your planting beds with mulch, plantings and ground cover. Gallardo serves Wilmington and Newark, DE and Chester County, PA."
+    "title": "Landscaping in Chester & New Castle Counties | Gallardo",
+    "description": "Mulch installation, decorative stone, garden beds, planting, sod and grading in Chester County, PA and New Castle County, DE. Request an estimate."
+  },
+  "servicio_schema": {
+    "name": "Landscaping Services",
+    "serviceType": "Residential and Commercial Landscaping",
+    "description": "Residential and commercial landscaping in Chester County, PA and New Castle County, DE: mulch installation, decorative stone and gravel, garden bed installation and maintenance, plant installation and transplanting, shrub trimming and removal, stump grinding, sod installation, yard grading, topsoil and drainage solutions."
+  },
+  "politicas": {
+    "_nota": "Políticas confirmadas por el propietario (Fase 3.4.3-C). Las pruebas comparan estos valores con el texto visible. Los nombres de proveedores son privados y nunca se escriben en el repositorio.",
+    "estimado_regular": "free",
+    "estimado_terceros_desde": "$100",
+    "visita_presencial": true,
+    "acceso": [
+      "Your presence at the property during the estimate",
+      "Proof of residency",
+      "Written permission to access the property"
+    ],
+    "deshierbe": "hourly, separate service",
+    "garantia_plantas": false,
+    "diseno": false,
+    "profundidad_mulch": {
+      "nuevas": "approximately three inches",
+      "renovacion": "approximately two inches"
+    },
+    "remocion": {
+      "raiz": "shrub and root ball removed",
+      "triturado": "approximately 6–8 inches below ground level",
+      "corte": "approximately 2–4 inches above ground level"
+    },
+    "experiencia_grading": "technicians with more than 15 years of experience (not the company)"
   },
   "secciones": [
     {
       "tipo": "hero",
       "mascota": "landscaping",
-      "titulo": "Landscaping in Wilmington and Newark, DE and Chester County, PA",
-      "subtitulo": "Enhance your outdoor space with professional landscaping tailored to your property."
+      "titulo": "Landscaping Services in Chester County, PA & New Castle County, DE",
+      "subtitulo": "Bring Your Outdoor Space to Life.",
+      "texto": [
+        "From fresh mulch and decorative stone to new garden beds, planting, sod installation, and grading, Gallardo Landscaping helps homeowners and businesses improve and maintain their outdoor spaces.",
+        "Our family-owned company works with you to understand your priorities and provide practical landscaping solutions tailored to your property."
+      ],
+      "indicadores": [
+        "Family-Owned Business",
+        "Residential & Commercial",
+        "Personalized Landscaping Services"
+      ]
     },
     {
-      "tipo": "beneficios",
-      "eyebrow": "Benefits",
-      "titulo": "Why choose our landscaping services",
+      "tipo": "accesos",
+      "etiqueta": "Landscaping services on this page",
+      "titulo": "Explore Our Landscaping Services",
+      "intro": "Whether you're refreshing an existing landscape, creating new garden beds, or improving the condition of your yard, our team can help with individual services or larger projects.",
       "items": [
         {
-          "titulo": "Comprehensive landscape care",
-          "texto": "From design to maintenance, we handle all aspects to keep your landscape stunning year-round.",
-          "icono": "hoja"
+          "texto": "Mulch Installation",
+          "href": "#mulch",
+          "icono": "mantillo"
         },
         {
-          "titulo": "Customized garden designs",
-          "texto": "We create personalized garden plans that reflect your style and suit your outdoor environment.",
-          "icono": "casa"
+          "texto": "Decorative Stone & Gravel",
+          "href": "#decorative-stone",
+          "icono": "piedra"
         },
         {
-          "titulo": "Seasonal maintenance & clean-ups",
-          "texto": "Our team provides regular upkeep and seasonal clean-ups to maintain your landscape's beauty.",
-          "icono": "cal"
+          "texto": "Garden Beds & Maintenance",
+          "href": "#garden-beds",
+          "icono": "flor"
         },
         {
-          "titulo": "Plant installations & renovations",
-          "texto": "We specialize in planting and renovating landscapes to enhance curb appeal and functionality.",
-          "icono": "pala"
+          "texto": "Planting & Transplanting",
+          "href": "#planting",
+          "icono": "brote"
+        },
+        {
+          "texto": "Shrub Trimming & Removal",
+          "href": "#shrub-trimming",
+          "icono": "tijera"
+        },
+        {
+          "texto": "Sod Installation",
+          "href": "#sod-installation",
+          "icono": "pasto"
+        },
+        {
+          "texto": "Grading & Drainage",
+          "href": "#grading-drainage",
+          "icono": "gota"
         }
       ]
     },
     {
-      "tipo": "texto_imagen",
-      "clase": "s alt",
-      "orden": "imagen-izq",
+      "tipo": "detalle",
+      "id": "mulch",
+      "prioridad": true,
+      "eyebrow": "Mulch Installation",
+      "titulo": "Professional Mulch Installation",
+      "subtitulo": "A Fresh, Finished Look for Your Landscape.",
+      "intro": [
+        "Fresh mulch can transform the appearance of your landscape beds while helping retain soil moisture and reduce weed growth.",
+        "Our mulch installation service includes the selected material, delivery, installation, and the refinement of your landscape bed edges. We offer a variety of natural and colored mulches to complement your property."
+      ],
       "imagen": {
         "archivo": "mulch.webp",
-        "alt": "Fresh mulch beds along a mowed lawn",
+        "alt": "Fresh mulch beds with clean edges along a mowed lawn",
+        "ancho": 1024,
+        "alto": 538,
         "loading": "lazy"
       },
-      "eyebrow": "Landscaping",
-      "titulo": "Ready to beautify your outdoor space?",
-      "parrafos": [
+      "grupos": [
         {
-          "clase": "lead",
-          "texto": "Contact Gallardo Landscaping today for a free quote and let us help transform your landscape into a stunning area."
+          "titulo": "Choose Your Mulch",
+          "presentacion": "tarjetas",
+          "items": [
+            {
+              "titulo": "Natural Hardwood Mulch",
+              "muestras": [
+                "#9a7552",
+                "#7d5b3d"
+              ],
+              "texto": "Available in double-shredded and triple-shredded options, offering different textures for a natural landscape appearance."
+            },
+            {
+              "titulo": "Natural Bark Mulch",
+              "muestras": [
+                "#5a3d2a",
+                "#4a3122"
+              ],
+              "texto": "A natural option for customers who prefer a darker, more traditional landscape finish. Available in double-shredded and triple-shredded options."
+            },
+            {
+              "titulo": "Black Mulch",
+              "muestras": [
+                "#2b2725"
+              ],
+              "texto": "A bold, contrasting appearance that helps highlight plants, flowers, and landscape borders."
+            },
+            {
+              "titulo": "Brown Mulch",
+              "muestras": [
+                "#6e4527"
+              ],
+              "texto": "A warm, natural-looking finish that complements a wide variety of homes and garden styles."
+            },
+            {
+              "titulo": "Red Mulch",
+              "muestras": [
+                "#8f3a28"
+              ],
+              "texto": "A distinctive color option for customers looking to add visual contrast to their landscape beds."
+            },
+            {
+              "titulo": "Playground Mulch",
+              "muestras": [
+                "#c8a679"
+              ],
+              "texto": "A wood mulch option available for designated play areas and other suitable outdoor spaces."
+            }
+          ]
+        },
+        {
+          "columnas": 2,
+          "items": [
+            {
+              "titulo": "How Much Mulch Do You Need?",
+              "texto": [
+                "For new landscape beds, approximately three inches of mulch is a common starting point.",
+                "Existing beds may require approximately two inches when being refreshed, depending on the amount and condition of the mulch already in place. We evaluate your existing beds before recommending the appropriate amount."
+              ]
+            },
+            {
+              "titulo": "What's Included in Mulch Installation?",
+              "lista": [
+                "Selected mulch material",
+                "Material delivery",
+                "Professional installation",
+                "Landscape bed edge refinement"
+              ],
+              "nota": "Existing mulch removal is available upon request and included in the estimate when selected. Garden bed weeding is a separate service charged by the hour."
+            }
+          ]
         }
       ],
       "boton": {
-        "texto": "Get an Estimate",
+        "texto": "Request a Mulch Estimate",
         "href": "/get-an-estimate/",
-        "clase": "btn v"
+        "ga": "mulch"
+      },
+      "clase": "s alt"
+    },
+    {
+      "tipo": "detalle",
+      "id": "decorative-stone",
+      "prioridad": true,
+      "clase": "s",
+      "eyebrow": "Decorative Stone & Gravel",
+      "titulo": "Decorative Stone & Gravel Installation",
+      "subtitulo": "Give Your Landscape a Different Look.",
+      "intro": [
+        "Decorative stone offers a variety of colors, textures, and sizes for garden beds, landscape borders, and other outdoor areas.",
+        "Whether you're replacing existing mulch or creating a new stone landscape bed, our team can help prepare the area and install the materials you select."
+      ],
+      "grupos": [
+        {
+          "titulo": "Popular Decorative Stone Options",
+          "presentacion": "tarjetas",
+          "columnas": 4,
+          "items": [
+            {
+              "titulo": "Delaware River Rock",
+              "muestras": [
+                "#5e7891",
+                "#8e9297",
+                "#7b3c47"
+              ],
+              "texto": "Smooth, rounded stones with natural variations in blue, gray, and burgundy tones, available in a range of sizes."
+            },
+            {
+              "titulo": "Salmon Stone",
+              "muestras": [
+                "#e8dbc6",
+                "#f3f0e9",
+                "#e5a780"
+              ],
+              "texto": "Rounded decorative stone featuring lighter shades of beige, white, and pink-orange."
+            },
+            {
+              "titulo": "Red Stone",
+              "muestras": [
+                "#9b4c36",
+                "#7b3a2b"
+              ],
+              "texto": "A chipped decorative stone with reddish-brown tones that can add contrast to outdoor spaces."
+            },
+            {
+              "titulo": "Gravel & Functional Stone",
+              "muestras": [
+                "#a3a29c",
+                "#7d7c77"
+              ],
+              "texto": "We also work with gravel and stone materials for drainage, ground preparation, and other landscape applications."
+            }
+          ],
+          "nota": "Material selection and availability vary by project."
+        },
+        {
+          "columnas": 2,
+          "items": [
+            {
+              "titulo": "Mulch to Decorative Stone Conversion",
+              "texto": [
+                "Looking for an alternative to regularly refreshing your mulch? We can convert existing mulch beds into decorative stone beds and customize the work based on the condition of your landscape.",
+                "Depending on the approved scope, this may include:"
+              ],
+              "lista": [
+                "Existing mulch removal",
+                "Bed preparation",
+                "Landscape fabric installation",
+                "Border installation",
+                "Decorative stone delivery and placement"
+              ],
+              "nota": "We strongly recommend landscape fabric beneath decorative stone where appropriate for the project."
+            },
+            {
+              "titulo": "Landscape Edging & Borders",
+              "texto": "Choose from metal, plastic, stone, and other available edging materials to help define your landscape beds and contain decorative materials.",
+              "lista": [
+                "Metal edging",
+                "Plastic edging",
+                "Stone edging",
+                "Other materials by project"
+              ]
+            }
+          ]
+        }
+      ],
+      "boton": {
+        "texto": "Request a Decorative Stone Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "decorative_stone"
       }
     },
     {
-      "tipo": "faqs",
-      "titulo": "Frequently asked questions about our landscaping services",
+      "tipo": "comparativa",
+      "eyebrow": "Compare",
+      "titulo": "Mulch or Decorative Stone? Which Is Right for Your Property?",
+      "etiqueta_aspecto": "Feature",
+      "columnas": [
+        "Mulch",
+        "Decorative Stone"
+      ],
+      "filas": [
+        {
+          "aspecto": "Appearance",
+          "valores": [
+            "Natural, soft, and available in several colors.",
+            "Available in a variety of natural colors, shapes, and sizes."
+          ]
+        },
+        {
+          "aspecto": "Maintenance",
+          "valores": [
+            "Requires periodic replenishment.",
+            "Long-lasting material that may still require cleaning, weeding, and occasional adjustments."
+          ]
+        },
+        {
+          "aspecto": "Material",
+          "valores": [
+            "Organic material that gradually decomposes.",
+            "Mineral material that does not decompose like organic mulch."
+          ]
+        },
+        {
+          "aspecto": "Initial Investment",
+          "valores": [
+            "Often has a lower initial installation cost.",
+            "May require a higher initial investment depending on preparation and material selection."
+          ]
+        }
+      ],
+      "cierre": "The right option depends on your landscape, plants, maintenance preferences, and budget. We can review your property and discuss the available options during your estimate.",
+      "clase": "s alt"
+    },
+    {
+      "tipo": "detalle",
+      "id": "garden-beds",
+      "prioridad": true,
+      "eyebrow": "Garden Beds",
+      "titulo": "Flower Bed Installation & Landscape Maintenance",
+      "intro": [
+        "Well-maintained garden beds can make a noticeable difference in the appearance of your property. We create new landscape beds and help maintain existing ones with services tailored to your needs."
+      ],
+      "grupos": [
+        {
+          "columnas": 4,
+          "items": [
+            {
+              "titulo": "New Garden Bed Installation",
+              "icono": "flor",
+              "texto": "We can create new garden beds, expand existing planting areas, and define borders throughout your landscape."
+            },
+            {
+              "titulo": "Landscape Bed Edging",
+              "icono": "pala",
+              "texto": "Refreshing the edges of your garden beds helps create clean, defined lines between your lawn and landscape."
+            },
+            {
+              "titulo": "Garden Bed Weeding",
+              "icono": "hoja",
+              "texto": "We provide garden bed weeding as a separate hourly service based on the maintenance required."
+            },
+            {
+              "titulo": "Recurring Garden Bed Maintenance",
+              "icono": "cal",
+              "texto": "Keep your landscape beds looking maintained with recurring service options tailored to your property. Garden bed maintenance is billed by the hour."
+            }
+          ]
+        }
+      ],
+      "clase": "s"
+    },
+    {
+      "tipo": "detalle",
+      "id": "planting",
+      "clase": "s alt",
+      "eyebrow": "Planting & Transplanting",
+      "titulo": "Flower, Shrub & Tree Installation",
+      "subtitulo": "You Choose the Plants. We Help Bring Them Home.",
+      "intro": [
+        "We believe your landscape should reflect your personal preferences. We encourage customers to visit their preferred local nursery and select the plants they would like to have installed. Our team can assist with pickup, transportation, and professional installation.",
+        "We install:"
+      ],
+      "lista": [
+        "Flowers",
+        "Perennials",
+        "Shrubs",
+        "Trees"
+      ],
+      "grupos": [
+        {
+          "columnas": 2,
+          "items": [
+            {
+              "titulo": "Plant Pickup & Installation",
+              "texto": "Once you have selected your plants, we can coordinate pickup from your preferred nursery and install them in the agreed locations on your property."
+            },
+            {
+              "titulo": "Plant & Shrub Transplanting",
+              "texto": "We also offer transplanting services for existing plants and shrubs when you would like to relocate them within your landscape."
+            }
+          ]
+        }
+      ],
+      "aviso": {
+        "icono": "documento",
+        "titulo": "Important Information About Plant Survival",
+        "texto": [
+          "Gallardo Landscaping does not provide a warranty on installed plants or guarantee the survival of transplanted plants.",
+          "Plant health and establishment can be affected by weather, soil conditions, watering, and ongoing maintenance."
+        ]
+      },
+      "boton": {
+        "texto": "Request a Planting Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "planting"
+      }
+    },
+    {
+      "tipo": "detalle",
+      "id": "shrub-trimming",
+      "eyebrow": "Shrub Trimming",
+      "titulo": "Shrub Trimming, Hedge Maintenance & Pruning",
+      "intro": [
+        "Regular trimming and seasonal pruning help maintain the shape and appearance of your landscape. We offer trimming and pruning services for shrubs, hedges, and small trees, depending on their size, condition, and location."
+      ],
+      "grupos": [
+        {
+          "titulo": "Available Services",
+          "lista": [
+            "Shrub trimming",
+            "Hedge trimming",
+            "Seasonal pruning",
+            "Small tree pruning",
+            "Overgrown shrub trimming",
+            "Branch cleanup and removal"
+          ],
+          "nota": [
+            "Pricing depends on the size and accessibility of the plants and the work required. Branch cleanup and removal are normally included according to the approved scope of work."
+          ]
+        }
+      ],
+      "clase": "s"
+    },
+    {
+      "tipo": "detalle",
+      "clase": "s",
+      "eyebrow": "Shrub & Stump Removal",
+      "titulo": "Shrub Removal & Stump Grinding",
+      "intro": [
+        "Whether you're removing an unwanted shrub or preparing a garden bed for a new landscape, we offer several removal options."
+      ],
+      "grupos": [
+        {
+          "presentacion": "tarjetas",
+          "items": [
+            {
+              "titulo": "Shrub & Root Removal",
+              "diagrama": "remocion",
+              "texto": "Removal of the shrub and its root ball to help prepare the area for future landscaping."
+            },
+            {
+              "titulo": "Stump Grinding",
+              "diagrama": "triturado",
+              "texto": "Grinding the remaining stump approximately 6–8 inches below ground level, depending on site conditions."
+            },
+            {
+              "titulo": "Cutting Above Ground",
+              "diagrama": "corte",
+              "texto": "Cutting the shrub approximately 2–4 inches above ground level while leaving the remaining stump and roots in place."
+            }
+          ]
+        }
+      ],
+      "cierre": "Each option provides a different result. We'll help you determine which approach fits your plans for the area and your budget."
+    },
+    {
+      "tipo": "detalle",
+      "id": "sod-installation",
+      "eyebrow": "Sod Installation",
+      "titulo": "Professional Sod Installation",
+      "subtitulo": "Refresh Your Lawn with New Sod.",
+      "intro": [
+        "Whether you're replacing damaged grass, improving bare areas, or establishing a new lawn, sod installation can provide immediate grass coverage for your property.",
+        "Gallardo Landscaping offers sod installation services for residential and commercial properties. Depending on the approved project, we can also assist with ground preparation, grading, and topsoil installation."
+      ],
+      "grupos": [
+        {
+          "items": [
+            {
+              "titulo": "New Lawn Installation",
+              "icono": "pasto",
+              "texto": "Establish grass coverage in newly prepared areas of your property."
+            },
+            {
+              "titulo": "Existing Lawn Replacement",
+              "icono": "ajustes",
+              "texto": "Replace damaged or unwanted lawn areas with new sod as part of a customized installation project."
+            },
+            {
+              "titulo": "Site Preparation",
+              "icono": "pala",
+              "texto": "Discuss your property's existing soil, grading, and preparation needs with our team before installation."
+            }
+          ]
+        }
+      ],
+      "boton": {
+        "texto": "Request a Sod Installation Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "sod"
+      },
+      "clase": "s alt"
+    },
+    {
+      "tipo": "detalle",
+      "id": "grading-drainage",
+      "clase": "s",
+      "eyebrow": "Grading & Drainage",
+      "titulo": "Yard Grading, Drainage & Topsoil Installation",
+      "intro": [
+        "Proper ground preparation is an important part of many landscaping projects. Our grading team includes specialized technicians with more than 15 years of experience.",
+        "We provide practical solutions for properties that need ground improvements, leveling, or drainage work."
+      ],
+      "grupos": [
+        {
+          "columnas": 4,
+          "items": [
+            {
+              "titulo": "Yard Grading & Leveling",
+              "icono": "ajustes",
+              "texto": "We provide grading services to reshape and prepare outdoor areas according to the needs of your project."
+            },
+            {
+              "titulo": "Topsoil Installation",
+              "icono": "pala",
+              "texto": "We deliver and install topsoil for lawn preparation, landscape improvements, and areas that require additional soil."
+            },
+            {
+              "titulo": "French Drain Installation",
+              "icono": "gota",
+              "texto": "We offer French drain installation to help manage excess water in suitable areas of your property."
+            },
+            {
+              "titulo": "Downspout Extensions",
+              "icono": "casa",
+              "texto": "We install downspout extensions to help direct roof runoff toward appropriate drainage areas."
+            }
+          ]
+        }
+      ],
+      "cierre": "Every property has different drainage and grading conditions. An on-site evaluation helps us determine which services may be appropriate for your project.",
+      "boton": {
+        "texto": "Request a Grading Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "grading"
+      }
+    },
+    {
+      "tipo": "proceso",
+      "eyebrow": "Estimates",
+      "titulo": "How Our Landscaping Estimates Work",
+      "pasos": [
+        {
+          "titulo": "Tell Us About Your Project",
+          "texto": "Let us know which landscaping services you're interested in and what you would like to accomplish."
+        },
+        {
+          "titulo": "Schedule an On-Site Visit",
+          "texto": "We visit your property to evaluate the work, materials, accessibility, and project requirements."
+        },
+        {
+          "titulo": "Review Your Personalized Estimate",
+          "texto": "Review the proposed services, materials, and associated costs before approving your project."
+        },
+        {
+          "titulo": "Schedule Your Landscaping Project",
+          "texto": "Once your estimate is approved, our team coordinates the next steps and keeps you informed throughout the process."
+        }
+      ],
+      "notas": [
+        {
+          "titulo": "Free Standard Landscaping Estimates",
+          "icono": "documento",
+          "texto": [
+            "Standard landscaping estimates are free.",
+            "Estimates prepared for submission to third parties, including insurance companies, start at $100. The final fee depends on the time required to prepare the estimate."
+          ]
+        },
+        {
+          "titulo": "Property Access Requirements",
+          "icono": "casa",
+          "texto": "All landscaping estimates require an on-site evaluation. Before visiting the property, we require one of the following:",
+          "lista": [
+            "Your presence at the property during the estimate",
+            "Proof of residency",
+            "Written permission to access the property"
+          ]
+        },
+        {
+          "titulo": "Materials for Your Project",
+          "icono": "equipo",
+          "texto": [
+            "We generally recommend allowing our team to coordinate landscaping materials to help avoid communication issues, material shortages, and differences in product quality.",
+            "For planting projects, we encourage you to select your preferred plants at a nursery. We can assist with pickup and installation."
+          ]
+        }
+      ],
+      "clase": "s alt"
+    },
+    {
+      "tipo": "incluye",
+      "eyebrow": "Why Gallardo",
+      "titulo": "Why Choose Gallardo Landscaping?",
       "items": [
         {
-          "pregunta": "What types of landscaping services do you offer?",
-          "respuesta": "We offer softscape installation, landscape maintenance, garden design, plant installations, mulching, landscape renovation, and seasonal clean-ups throughout the local area."
+          "titulo": "Clear Communication",
+          "icono": "chat",
+          "texto": "We keep you informed throughout your project, from the initial estimate to the completion of the approved work."
         },
         {
-          "pregunta": "How can landscaping improve my home's curb appeal?",
-          "respuesta": "Well-designed and maintained landscapes add beauty and value to your property by creating inviting outdoor spaces."
+          "titulo": "Reliable Scheduling",
+          "icono": "cal",
+          "texto": "We respect your time and are committed to showing up as scheduled and communicating any necessary changes."
         },
         {
-          "pregunta": "Do you provide customized landscaping plans?",
-          "respuesta": "Yes, we work with you to develop tailored landscape designs that match your preferences and the unique features of your property."
+          "titulo": "Flexible Landscaping Services",
+          "icono": "ajustes",
+          "texto": "Choose the services and materials that fit your property, preferences, and budget."
         },
         {
-          "pregunta": "How often should I schedule landscape maintenance?",
-          "respuesta": "Frequency depends on your landscape's needs; we recommend regular visits during growing seasons for optimal results."
-        },
-        {
-          "pregunta": "Can you help with landscape renovations?",
-          "respuesta": "Absolutely. We can update and transform existing landscapes to improve aesthetics and functionality."
+          "titulo": "Family-Owned & Locally Operated",
+          "icono": "casa",
+          "texto": "Our family and team take pride in working together to care for the outdoor spaces of our local communities."
         }
-      ]
+      ],
+      "clase": "s"
+    },
+    {
+      "tipo": "zonas",
+      "eyebrow": "Service areas",
+      "titulo": "Landscaping Services in Pennsylvania & Delaware",
+      "intro": "Gallardo Landscaping provides residential and commercial landscaping services throughout our service area in Chester County, Pennsylvania, and New Castle County, Delaware.",
+      "condados": [
+        {
+          "id": "chester-county-pa",
+          "titulo": "Chester County, PA",
+          "texto": "We serve communities including {comunidades}, and nearby areas.",
+          "comunidades": [
+            "oxford-pa",
+            "west-grove-pa",
+            "avondale-pa",
+            "kennett-square-pa",
+            "landenberg-pa"
+          ]
+        },
+        {
+          "id": "new-castle-county-de",
+          "titulo": "New Castle County, DE",
+          "texto": "We provide landscaping services throughout New Castle County, including {comunidades}, and surrounding communities.",
+          "comunidades": [
+            "wilmington-de",
+            "newark-de",
+            "bear-de",
+            "hockessin-de",
+            "claymont-de",
+            "newport-de",
+            "middletown-de"
+          ]
+        }
+      ],
+      "clase": "s alt"
     },
     {
       "tipo": "resenas",
       "servicio": "landscaping"
     },
     {
-      "tipo": "servicios_relacionados",
-      "eyebrow": "Related services",
-      "titulo": "Complete your outdoor space",
-      "servicios": [
-        "hardscaping",
-        "property-cleanup",
-        "lawn-mowing"
+      "tipo": "proyectos_relacionados",
+      "eyebrow": "Our work",
+      "titulo": "See Our Landscaping Work",
+      "con_imagen": true
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently Asked Questions About Landscaping",
+      "items": [
+        {
+          "pregunta": "Does mulch installation include delivery?",
+          "respuesta": "Yes. Our mulch installation service includes the selected mulch material, delivery, installation, and landscape bed edge refinement."
+        },
+        {
+          "pregunta": "Do you remove old mulch before installing new mulch?",
+          "respuesta": "Existing mulch removal is available upon request. We can include it in your estimate based on your preferences and bed conditions."
+        },
+        {
+          "pregunta": "Is weeding included in mulch installation?",
+          "respuesta": "Garden bed weeding is a separate service and is charged by the hour."
+        },
+        {
+          "pregunta": "Can I choose my own plants?",
+          "respuesta": "Yes. We encourage you to select plants at your preferred nursery. We can assist with pickup, transportation, and installation."
+        },
+        {
+          "pregunta": "Do you guarantee newly installed plants?",
+          "respuesta": "We do not provide a warranty on installed plants or guarantee the survival of transplanted plants."
+        },
+        {
+          "pregunta": "Do you offer landscape design?",
+          "respuesta": "We currently focus on landscape installation and maintenance. Formal landscape design services are not available at this time."
+        },
+        {
+          "pregunta": "Do you offer recurring garden bed maintenance?",
+          "respuesta": "Yes. We offer recurring garden bed maintenance based on your property's needs, billed by the hour."
+        },
+        {
+          "pregunta": "Do you remove shrubs and grind stumps?",
+          "respuesta": "Yes. We offer shrub and root removal, stump grinding, and above-ground cutting depending on the result you would like to achieve."
+        },
+        {
+          "pregunta": "Do you offer free landscaping estimates?",
+          "respuesta": "Yes. Standard landscaping estimates are free. Estimates prepared for third parties, including insurance companies, start at $100 and vary according to the time required."
+        },
+        {
+          "pregunta": "Do I need to be present for my landscaping estimate?",
+          "respuesta": "You may be present during the estimate, provide proof of residency, or provide written permission for our team to visit the property."
+        },
+        {
+          "pregunta": "Can I supply my own landscaping materials?",
+          "respuesta": "We generally recommend that our team coordinate the materials to help maintain consistency and avoid installation issues. Customers are encouraged to select their own plants at their preferred nursery."
+        },
+        {
+          "pregunta": "Do you offer grading and drainage services?",
+          "respuesta": "Yes. We provide yard grading, leveling, topsoil installation, French drains, and downspout extensions."
+        }
       ]
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "clase": "s alt",
+      "eyebrow": "Related services",
+      "titulo": "Explore Our Other Property Services",
+      "servicios": [
+        {
+          "id": "lawn-mowing",
+          "titulo": "Lawn Mowing",
+          "texto": "Keep your lawn maintained with weekly, biweekly, or one-time lawn mowing."
+        },
+        {
+          "id": "property-cleanup",
+          "titulo": "Spring & Fall Yard Cleanup",
+          "texto": "Prepare your property for the changing seasons with personalized yard cleanup services."
+        },
+        {
+          "id": "fence-solution",
+          "titulo": "Fence Installation & Repair",
+          "texto": "Complete your outdoor improvements with fencing options tailored to your property."
+        },
+        {
+          "id": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Patios, walkways and retaining walls."
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Let's Improve Your Outdoor Space",
+      "ga": "landscaping_general",
+      "texto": "Whether you're refreshing a few garden beds, replacing mulch with decorative stone, or starting a larger landscaping project, our family and team are here to help. Tell us about your project and let's discuss the services that fit your property."
     }
   ],
   "orden": 1
