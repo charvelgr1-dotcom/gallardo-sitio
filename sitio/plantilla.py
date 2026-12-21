@@ -128,7 +128,6 @@ def _con_divisiones(ruta, cuerpo, ga_head, eventos):
             eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
                 '"footer":"content";}', '"footer":"content");}', 1)
     if ruta == "/":
-        cuerpo = divisiones.sellos_portada(cuerpo)
         cuerpo = cuerpo.replace('<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Services</span>',
                                 '<section class="s" id="services"><div class="wrap"><div class="center"><span class="eyebrow">Services</span>', 1)
     # Atribución hasta el formulario compartido: generate_lead lleva la última división visitada en la sesión.
@@ -187,8 +186,6 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     if divisiones.hay_activas():
         cuerpo, ga_head, eventos = _con_divisiones(ruta, cuerpo, ga_head, eventos)
         dv = divisiones.de_ruta(ruta)
-        if ruta == "/":
-            estilo_div = divisiones.ESTILO_PORTADA + "\n"
         if dv:
             so = divisiones.social(dv, SITIO)
             og_html = (f'<meta property="og:title" content="{e(so["titulo"])}"><meta property="og:description" content="{e(so["descripcion"])}">'

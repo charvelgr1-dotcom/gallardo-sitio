@@ -117,6 +117,9 @@ footer.dv-pie a{color:var(--dv-pie-t)}footer.dv-pie a:hover{color:#fff}
 .dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 28px)}
 .dv-int-b .hero .wrap{padding-bottom:calc(var(--dv-tex) * .42)}
 .dv-int-b .hero .masc{filter:drop-shadow(0 10px 12px rgba(0,0,0,.32))}
+/* Fase 3.4.5.2: Fencing usa la alternativa A con 30 % menos espacio entre las patas y el remate de la cerca
+   (el remate tiene 13 px transparentes en escritorio y 9 px en celular, que también cuentan como espacio). */
+.dv-fencing.dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 16px)}
 .dv-int-b .hero .wrap>div:first-child{padding-bottom:calc(var(--dv-tex) * .6)}
 /* Sección que recibe el texto descriptivo y los beneficios que antes estaban en el hero */
 section.dv-intro{padding:44px 0 8px}
@@ -140,6 +143,7 @@ section.dv-intro{padding:44px 0 8px}
  .dv .hero .masc{max-width:224px;margin-top:4px}
  .dv-int-b .hero .wrap>div:first-child{padding-bottom:0}
  .dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 18px)}
+ .dv-fencing.dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 10px)}
  .dv-int-b .hero .wrap{padding-bottom:calc(var(--dv-tex) * .45)}
  section.dv-intro{padding-top:30px}
  .dv-intro p.hero-txt{font-size:17px}

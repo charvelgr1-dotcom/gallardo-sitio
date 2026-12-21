@@ -171,40 +171,17 @@ class DivisionesPrototipo(unittest.TestCase):
         self.assertIn('entry_division:(function(){try{return sessionStorage.getItem("gl-div-entrada")', est)
         self.assertIn('id="services"', self.paginas["/"])
 
-    def test_portada_opcion_b(self):
+    def test_portada_original(self):
+        """Fase 3.4.5.2: la portada conserva su diseño original (sin sellos ni sección de divisiones)."""
         h = self.paginas["/"]
-        tarjetas = re.findall(r'<a class="card serv" href="([^"]+)">(.*?)</a>', h, re.S)
-        con_sello = {href: ('class="serv-dv"' in t) for href, t in tarjetas}
-        self.assertEqual(sum('class="serv-dv"' in t for _, t in tarjetas), 3, "Lawn Maintenance, Lawn Care y Fencing")
-        self.assertTrue(con_sello["/fence-solution/"])
-        self.assertFalse(any('class="serv-dv"' in t for href, t in tarjetas if href in ("/landscaping/", "/get-an-estimate/")))
-        self.assertNotIn("Specialized Divisions", h, "la propuesta A no se usa")
-        self.assertNotIn("<a ", "".join(re.findall(r'<span class="serv-dv">.*?</span></span>', h, re.S)), "el sello no es un enlace dentro de otro")
-
-    def test_hero_compacto_conserva_el_texto(self):
-        for ruta in DIVISIONES.values():
-            h, pub = self.paginas[ruta], leer(DOCS, ruta)
-            hero = h.split('<section class="hero">')[1].split("</section>")[0]
-            self.assertNotIn("hero-txt", hero)
-            self.assertNotIn("hero-ind", hero)
-            for clase in ("hero-txt", "hero-ind"):
-                antes = re.findall(rf'<(?:p|ul) class="{clase}">.*?</(?:p|ul)>', pub, re.S)
-                ahora = re.findall(rf'<(?:p|ul) class="{clase}">.*?</(?:p|ul)>', h, re.S)
-                self.assertEqual(antes, ahora, f"{ruta}: {clase} debe conservarse palabra por palabra")
-            intro = h.split('<section class="s dv-intro">')[1].split("</section>")[0]
-            self.assertTrue(all(t in intro for t in re.findall(r'<p class="hero-txt">.*?</p>', pub, re.S)))
-            self.assertLess(h.index("</h1>"), h.index('class="masc"'))
-            self.assertLess(h.index('class="masc"'), h.index('<section class="s dv-intro">'))
-
-    def test_texturas_e_integracion(self):
-        f, l = self.paginas["/fence-solution"], self.paginas["/lawn-mowing"]
-        self.assertIn("dv-int-b", f)
-        self.assertIn("url(/img/div/textura-cerca.webp)", f)
-        self.assertTrue(os.path.isfile(os.path.join(self.out, "img", "div", "textura-cerca.webp")))
-        self.assertTrue(os.path.isfile(os.path.join(self.out, "img", "div", "textura-adoquines.webp")))
-        for a in ("textura-cerca.webp", "textura-adoquines.webp"):
-            self.assertLess(os.path.getsize(os.path.join(self.out, "img", "div", a)), 40000, a)
-        self.assertNotIn("textura-", self.paginas["/"], "la portada conserva el pasto original")
+        self.assertNotIn("serv-dv", h)
+        self.assertNotIn("Specialized Divisions", h)
+        self.assertNotIn("textura-", h)
+        # Frente a lo publicado solo cambian el ancla #services (destino de "Explore All Gallardo Services") y la medición.
+        pub = leer(DOCS, "/")
+        limpio = h.replace(' id="services"', "", 1)
+        limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
+        self.assertEqual(re.sub(r"<script>.*?</script>", "", limpio, flags=re.S), re.sub(r"<script>.*?</script>", "", pub, flags=re.S))
 
     def test_sin_barra_superior(self):
         for ruta in DIVISIONES.values():

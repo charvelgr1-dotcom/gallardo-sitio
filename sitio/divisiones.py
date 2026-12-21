@@ -254,21 +254,3 @@ SCRIPT_MENU = ("<script>(function(){var bs=[].slice.call(document.querySelectorA
                "[].forEach.call(document.querySelectorAll('.dv-nav a[href^=\"#\"]'),function(a){a.addEventListener('click',function(){cerrar(null);"
                "var m=document.getElementById('menu'),bu=document.querySelector('.burger');if(m.classList.contains('abierto')){m.classList.remove('abierto');bu.setAttribute('aria-expanded','false');}});});"
                "})();</script>")
-
-
-# --- Portada (opción B aprobada): sello de la división dentro de las tarjetas de servicios existentes ----------
-
-def sellos_portada(cuerpo_html):
-    """Agrega el logo y el nombre de la división a las tarjetas cuyo enlace es la página de una división activa.
-    El sello no es otro enlace (la tarjeta completa ya lo es) y su imagen es decorativa (el nombre va en texto)."""
-    for d in activas():
-        a = d["logo"]["archivo"]
-        sello = (f'<span class="serv-dv"><img src="{IMG_DIV}{a}-320.webp" width="96" height="36" alt="" loading="lazy">'
-                 f'{e(d["nombre"])} <span aria-hidden="true">→</span></span>')
-        patron = re.compile(r'(<a class="card serv" href="' + re.escape(d["pagina"]) + r'/">.*?</p>)(</a>)', re.S)
-        cuerpo_html = patron.sub(lambda m: m.group(1) + sello + m.group(2), cuerpo_html)
-    return cuerpo_html
-
-
-ESTILO_PORTADA = ("<style>.serv-dv{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--b);"
-                  "font-size:14px;font-weight:700;color:var(--g);justify-content:center}.serv-dv img{width:96px;height:auto;flex:none}</style>")
