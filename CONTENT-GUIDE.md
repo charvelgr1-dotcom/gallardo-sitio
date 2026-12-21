@@ -147,6 +147,17 @@ Todas son opcionales; si una página no las usa, su HTML no cambia.
 | `servicios_relacionados` | elementos `{id, titulo, texto}` | Texto propio de la tarjeta en esa página |
 | `zonas` | `condados` (`id`, `titulo`, `texto` con `{comunidades}`, `comunidades`) | Un H3 por condado; los nombres salen de `zonas.json` |
 
+### Opciones agregadas en la Fase 3.4.3-D (Fence Solutions)
+
+| Bloque | Opción | Uso |
+|---|---|---|
+| `detalle` → `grupos` | `nivel_items: 4` | Los títulos de los elementos pasan a H4 cuando el grupo ya tiene su H3. Sin la opción siguen en H3, como en Landscaping. |
+| `detalle` → `grupos` | `presentacion: "preguntas"` | Preguntas frecuentes propias de un servicio dentro de su sección (por ejemplo, buzones); cada elemento lleva `titulo` (pregunta) y `texto` (respuesta). No se repiten en el FAQ general. |
+| imágenes de `detalle` | `srcset`, `sizes` | Versiones por ancho de una foto, por ejemplo `[["cerca-madera-300.webp", 300], ["cerca-madera.webp", 508]]`. |
+| `comparativa` | más de 2 `columnas` | La tabla se ensancha y en celular cada fila es una tarjeta con los valores en 2 columnas. |
+| `servicios_relacionados` | `{ruta, titulo, texto}` | Tarjeta hacia una página publicada que no es un servicio (`/about-us`, `/get-an-estimate`). |
+| `zonas.json` | `west-chester-pa` | Comunidad confirmada por el propietario en la Fase 3.4.3-D. |
+
 ### Opciones agregadas en la Fase 3.4.3-C (Landscaping)
 
 | Bloque | Opción | Uso |

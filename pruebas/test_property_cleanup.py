@@ -160,7 +160,7 @@ class PropertyCleanup(unittest.TestCase):
         self.assertIn('href="/get-an-estimate/" data-ga-ubicacion="spring_cleanup">Request a Spring Cleanup Estimate</a>', self.seccion("spring-cleanup"))
         self.assertIn('href="/get-an-estimate/" data-ga-ubicacion="fall_cleanup">Request a Fall Cleanup Estimate</a>', self.seccion("fall-cleanup"))
         self.assertIn('function donde(a){return a.getAttribute("data-ga-ubicacion")||(', self.h)
-        with open(os.path.join(self.out, "fence-solution", "index.html"), encoding="utf-8") as f:
+        with open(os.path.join(self.out, "about-us", "index.html"), encoding="utf-8") as f:
             self.assertNotIn("data-ga-ubicacion", f.read())  # las páginas sin botones medidos conservan su script original
 
     def test_imagenes_existentes_con_proporcion_correcta(self):

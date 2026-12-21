@@ -100,29 +100,65 @@
       "id": "fence-solution",
       "nombre": "Fence Installation & Repair",
       "pagina": "fence-solution",
-      "fuente": "Página /fence-solution/ y tarjeta Fencing Solutions de la portada",
+      "fuente": "Página /fence-solution/ y tarjeta Fencing Solutions de la portada; subservicios confirmados por el propietario (Fase 3.4.3-D)",
       "subservicios": [
         {
           "id": "wood-fence",
-          "nombre": "Wood fence"
-        },
-        {
-          "id": "vinyl-fence",
-          "nombre": "Vinyl fence"
-        },
-        {
-          "id": "chain-link-fence",
-          "nombre": "Chain link fence"
+          "nombre": "Wood privacy fence",
+          "ancla": "#wood-privacy-fences"
         },
         {
           "id": "split-rail-fence",
-          "nombre": "Split rail fence"
+          "nombre": "Split rail fence",
+          "ancla": "#split-rail-fences"
+        },
+        {
+          "id": "vinyl-fence",
+          "nombre": "Vinyl fence",
+          "ancla": "#vinyl-fences"
+        },
+        {
+          "id": "chain-link-fence",
+          "nombre": "Chain link fence",
+          "ancla": "#chain-link-fences"
         },
         {
           "id": "fence-repair",
-          "nombre": "Fence repair"
+          "nombre": "Fence repair",
+          "ancla": "#fence-repair"
+        },
+        {
+          "id": "gates",
+          "nombre": "Gate installation & repair",
+          "ancla": "#gates"
+        },
+        {
+          "id": "mailbox-installation",
+          "nombre": "Mailbox installation",
+          "ancla": "#mailbox-installation"
+        },
+        {
+          "id": "aluminum-fence",
+          "nombre": "Aluminum fence",
+          "ancla": "#aluminum-pool-agricultural"
+        },
+        {
+          "id": "agricultural-fence",
+          "nombre": "Agricultural & animal fence",
+          "ancla": "#aluminum-pool-agricultural"
+        },
+        {
+          "id": "pool-fence",
+          "nombre": "Pool fence",
+          "ancla": "#aluminum-pool-agricultural"
+        },
+        {
+          "id": "fence-removal",
+          "nombre": "Fence removal & replacement",
+          "ancla": "#fence-removal"
         }
-      ]
+      ],
+      "tarjeta": "Explore wood, vinyl, chain link and split rail fencing. Request an installation or repair estimate in Chester County, PA or New Castle County, DE."
     },
     {
       "id": "hardscaping",

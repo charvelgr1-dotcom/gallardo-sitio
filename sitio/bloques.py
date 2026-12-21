@@ -20,7 +20,12 @@ def t(texto):
 
 def _img(im):
     """Imagen con atributos en orden fijo: src, alt, width, height, loading, style."""
-    partes = [f'src="{IMG}{im["archivo"]}"', f'alt="{e(im["alt"])}"']
+    partes = [f'src="{IMG}{im["archivo"]}"']
+    if im.get("srcset"):
+        # Fase 3.4.3-D (opcional): versiones por ancho, p. ej. [["foto-300.webp", 300], ["foto.webp", 600]].
+        partes.append('srcset="' + ", ".join(f"{IMG}{a} {w}w" for a, w in im["srcset"]) + '"')
+        partes.append(f'sizes="{e(im.get("sizes", "(max-width:860px) calc(100vw - 40px), 560px"))}"')
+    partes.append(f'alt="{e(im["alt"])}"')
     if "ancho" in im:
         partes += [f'width="{im["ancho"]}"', f'height="{im["alto"]}"']
     if "loading" in im:
@@ -376,6 +381,12 @@ def b_servicios_relacionados(s, ctx=None):
     tarjetas = []
     for x in s.get("servicios", []):
         item = x if isinstance(x, dict) else {"id": x}
+        if item.get("ruta"):
+            # Página publicada que no es un servicio (About Us, Get an Estimate), Fase 3.4.3-D.
+            # /get-an-estimate es una página fija del sitio (plantilla propia), siempre publicada.
+            if (item["ruta"] in por_ruta or item["ruta"] == "/get-an-estimate") and item["ruta"] != actual.get("ruta"):
+                tarjetas.append(f'<a class="card serv" href="{item["ruta"]}/"><h3>{e(item["titulo"])}</h3><p>{e(item["texto"])}</p></a>')
+            continue
         sid = item["id"]
         ruta = ruta_servicio(sid, sitio["catalogo"], sitio["publicados"])
         if not ruta or ruta == actual.get("ruta"):
@@ -551,12 +562,12 @@ def _diagrama(nombre):
     return (f'<svg class="diagrama" viewBox="0 0 120 70" aria-hidden="true" focusable="false">{_DIAGRAMAS[nombre]}</svg>')
 
 
-def _panel(x, clase="panel"):
-    """Subtema con H3: texto (uno o varios párrafos), lista y, opcionalmente, icono, muestras o diagrama."""
+def _panel(x, clase="panel", nivel=3):
+    """Subtema con H3 (o H4 si su grupo ya tiene título H3): texto, lista y, opcionalmente, icono, muestras o diagrama."""
     icono = f'<div class="ic" aria-hidden="true">{ic(x["icono"])}</div>' if x.get("icono") else ""
     textos = "".join(f"<p>{t(p)}</p>" for p in _parrafos(x.get("texto")))
     nota = f'<p class="nota-pie">{t(x["nota"])}</p>' if x.get("nota") else ""
-    return (f'<div class="{clase}">{_diagrama(x.get("diagrama"))}{icono}{_muestras(x.get("muestras"))}<h3>{t(x["titulo"])}</h3>'
+    return (f'<div class="{clase}">{_diagrama(x.get("diagrama"))}{icono}{_muestras(x.get("muestras"))}<h{nivel}>{t(x["titulo"])}</h{nivel}>'
             f'{textos}{_lista(x.get("lista"))}{nota}</div>')
 
 
@@ -577,9 +588,16 @@ def b_detalle(s, ctx=None):
         titulo = f'<h3 class="det-h3">{t(g["titulo"])}</h3>' if g.get("titulo") else ""
         gintro = "".join(f'<p class="det-gintro">{t(p)}</p>' for p in _parrafos(g.get("intro")))
         cuerpo = ""
-        if piezas:
+        # "nivel_items": 4 (Fase 3.4.3-D, opcional) pone los títulos de los elementos en H4 bajo el H3 del grupo.
+        nivel = g.get("nivel_items", 3)
+        if piezas and g.get("presentacion") == "preguntas":
+            # Preguntas frecuentes propias de un servicio (Fase 3.4.3-D), con el mismo acordeón de la página.
+            cuerpo = '<div class="det-faq">' + "".join(
+                f'<details class="faq"><summary>{e(x["titulo"])}</summary><p>{e(x.get("texto", ""))}</p></details>' for x in piezas) + "</div>"
+        elif piezas:
             clase = "card" if g.get("presentacion") == "tarjetas" else "panel"
-            cuerpo = f'<div class="{_columnas(len(piezas), g.get("columnas", 3))} det-grid">' + "".join(_panel(x, clase) for x in piezas) + "</div>"
+            cuerpo = (f'<div class="{_columnas(len(piezas), g.get("columnas", 3))} det-grid">'
+                      + "".join(_panel(x, clase, nivel) for x in piezas) + "</div>")
         glista = _lista(g.get("lista"))
         gnota = "".join(f'<p class="det-gnota">{t(p)}</p>' for p in _parrafos(g.get("nota")))
         if piezas or gintro or glista:
@@ -606,8 +624,10 @@ def b_comparativa(s, ctx=None):
     cuerpo = "".join("<tr>" + f'<th scope="row">{e(f["aspecto"])}</th>' + "".join(
         f'<td data-col="{e(c)}">{t(v)}</td>' for c, v in zip(columnas, f["valores"])) + "</tr>" for f in filas)
     caption = f'<caption class="sr-only">{e(s["titulo"])}</caption>'
+    # Con más de dos opciones la tabla se ensancha (Fase 3.4.3-D); con dos queda igual que en Landscaping.
+    clase_tabla = "comparativa ancha" if len(columnas) > 2 else "comparativa"
     return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap">{_encabezado(s, "")}'
-            f'<div class="comparativa"><table>{caption}<thead>{cab}</thead><tbody>{cuerpo}</tbody></table></div>'
+            f'<div class="{clase_tabla}"><table>{caption}<thead>{cab}</thead><tbody>{cuerpo}</tbody></table></div>'
             f'{_cierre(s)}{_boton(s)}</div></section>')
 
 

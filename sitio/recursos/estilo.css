@@ -251,3 +251,13 @@ section[id]{scroll-margin-top:84px}
 .diagrama{width:100%;max-width:220px;height:auto;aspect-ratio:12/7}
 .card.aviso.det-aviso{margin-top:34px}.nota p+p,.det-aviso p+p,.panel p+p{margin-top:8px}
 @media (max-width:860px){.det-split .det-cab{order:-1}}
+/* Fase 3.4.3-D: Fence Solutions (tabla de cuatro opciones, preguntas dentro de una sección, H4) */
+.comparativa.ancha{max-width:1120px}.comparativa.ancha tbody th{width:18%}
+.det-faq{max-width:860px;margin-top:16px}
+.det-grid h4{font-size:19px;margin:0 0 8px}
+@media (max-width:720px){
+.comparativa.ancha tbody tr{display:grid;grid-template-columns:1fr 1fr}
+.comparativa.ancha tbody th{grid-column:1/-1;width:auto}
+.comparativa.ancha td{border-right:1px solid var(--b)}.comparativa.ancha td:nth-of-type(2n){border-right:0}
+.comparativa.ancha tbody tr td:nth-last-of-type(-n+2){border-bottom:0}
+}

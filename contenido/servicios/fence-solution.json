@@ -4,160 +4,875 @@
   "slug": "fence-solution",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-19",
+  "fecha_modificacion": "2026-12-21",
+  "migas": "Fence Solutions",
   "seo": {
-    "title": "Fence Installation & Repair in PA & DE · Gallardo Landscaping",
-    "description": "Explore wood, vinyl, chain link and split rail fencing. Request an installation or repair estimate in Chester County, PA or New Castle County, DE."
+    "title": "Fence Installation & Repair in Chester & New Castle Counties",
+    "description": "Wood, vinyl, split rail and chain link fence installation, repairs, gates and mailbox installation in Chester County, PA and New Castle County, DE."
+  },
+  "servicio_schema": {
+    "name": "Fence Installation & Repair",
+    "serviceType": "Residential Fence Installation and Repair",
+    "description": "Wood privacy, split rail, white vinyl, galvanized chain link and aluminum fence installation, fence repair, custom gates, fence removal and mailbox installation in Chester County, PA and New Castle County, DE."
+  },
+  "politicas": {
+    "_nota": "Políticas confirmadas por el propietario (Fase 3.4.3-D). Las pruebas comparan estos valores con el texto visible. El mínimo interno de reparación NO se publica.",
+    "estimado_regular": "free",
+    "estimado_terceros_desde": "$100",
+    "deposito": "50% after estimate approval",
+    "profundidad_postes": "approximately three feet",
+    "vinilo_colores": [
+      "white"
+    ],
+    "chain_link_acabados": [
+      "galvanized"
+    ],
+    "malla_split_rail": [
+      "black",
+      "green"
+    ],
+    "experiencia": "over 10 years of hands-on fencing experience (team)",
+    "no_publicar": [
+      "painting or staining services",
+      "installation or material warranties",
+      "customer-supplied materials",
+      "other vinyl colors",
+      "black chain link",
+      "concrete commercial terms",
+      "internal repair rates"
+    ]
   },
   "secciones": [
     {
       "tipo": "hero",
       "mascota": "fence-solutions",
-      "titulo": "Fence Installation & Repair in Chester and New Castle Counties",
-      "subtitulo": "Professional installation & repair for durable, long-lasting fences."
+      "titulo": "Fence Installation & Repair in Chester County, PA & New Castle County, DE",
+      "subtitulo": "Built Around Your Property. Designed for Your Needs.",
+      "texto": [
+        "Whether you're looking for more privacy, a safer space for your pets, a defined property boundary, or help repairing an existing fence, Gallardo Landscaping provides professional fence installation and repair services tailored to your property.",
+        "With over 10 years of hands-on fencing experience, our team handles everything from individual fence repairs to complete fencing projects."
+      ],
+      "indicadores": [
+        "10+ Years of Fencing Experience",
+        "Custom-Built Wood Fences",
+        "Small Repairs to Complete Installations",
+        "Year-Round Service, Weather Permitting"
+      ]
     },
     {
-      "tipo": "beneficios",
-      "eyebrow": "Fence types",
-      "titulo": "Wood, vinyl, chain link and split rail",
+      "tipo": "accesos",
+      "etiqueta": "Fencing services on this page",
+      "titulo": "Explore Our Fencing Services",
+      "intro": "From a single damaged fence post to a complete property enclosure, we're here to help.",
       "items": [
         {
-          "titulo": "Wood privacy fences",
-          "texto": "Built for durability, privacy, and a clean natural look",
+          "texto": "Wood Privacy Fences",
+          "href": "#wood-privacy-fences",
           "icono": "cerca"
         },
         {
-          "titulo": "Split rail fences",
-          "texto": "Perfect for a classic, open, and decorative boundary",
+          "texto": "Split Rail Fences",
+          "href": "#split-rail-fences",
           "icono": "cerca"
         },
         {
-          "titulo": "Vinyl fences",
-          "texto": "Low maintenance, long-lasting, and modern appearance",
+          "texto": "Vinyl Fences",
+          "href": "#vinyl-fences",
           "icono": "cerca"
         },
         {
-          "titulo": "Chain link fences",
-          "texto": "Affordable, strong, and great for security",
+          "texto": "Chain Link Fences",
+          "href": "#chain-link-fences",
           "icono": "esc"
+        },
+        {
+          "texto": "Aluminum Fences",
+          "href": "#aluminum-pool-agricultural",
+          "icono": "ajustes"
+        },
+        {
+          "texto": "Gates",
+          "href": "#gates",
+          "icono": "casa"
+        },
+        {
+          "texto": "Fence Repairs",
+          "href": "#fence-repair",
+          "icono": "pala"
+        },
+        {
+          "texto": "Mailbox Installation",
+          "href": "#mailbox-installation",
+          "icono": "documento"
         }
       ]
     },
     {
-      "tipo": "galeria",
+      "tipo": "detalle",
+      "id": "wood-privacy-fences",
+      "prioridad": true,
       "clase": "s",
-      "estilo": "padding-top:0",
-      "columnas": 3,
-      "imagenes": [
-        {
-          "archivo": "cerca-madera.webp",
-          "alt": "Wood privacy fence",
-          "estilo": "aspect-ratio:4/3",
-          "loading": "lazy",
-          "srcset": [
-            [
-              "cerca-madera-300.webp",
-              300
-            ],
-            [
-              "cerca-madera.webp",
-              508
-            ]
-          ]
-        },
-        {
-          "archivo": "cerca-split-rail.webp",
-          "alt": "Split rail fence and gate",
-          "estilo": "aspect-ratio:4/3",
-          "loading": "lazy",
-          "srcset": [
-            [
-              "cerca-split-rail-300.webp",
-              300
-            ],
-            [
-              "cerca-split-rail.webp",
-              600
-            ]
-          ]
-        },
-        {
-          "archivo": "cerca-chain-link.webp",
-          "alt": "Chain link fence and gate",
-          "estilo": "aspect-ratio:4/3",
-          "loading": "lazy",
-          "srcset": [
-            [
-              "cerca-chain-link-300.webp",
-              300
-            ],
-            [
-              "cerca-chain-link.webp",
-              600
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "tipo": "texto_imagen",
-      "clase": "s alt",
-      "orden": "imagen-izq",
-      "imagen": {
-        "archivo": "cerca-split-rail.webp",
-        "alt": "Split rail fence with gate",
-        "loading": "lazy"
-      },
-      "eyebrow": "Our promise",
-      "titulo": "Reliable fence service you can count on",
-      "parrafos": [
-        {
-          "texto": "With years of hands-on experience, we help homeowners protect and enhance their properties with high-quality fence installation and repair services."
-        },
-        {
-          "texto": "We work closely with you to find the right solution that matches your property, your goals, and your budget — without cutting corners on quality."
-        }
-      ]
-    },
-    {
-      "tipo": "texto_imagen",
-      "clase": "s",
-      "orden": "imagen-der",
+      "eyebrow": "Wood Privacy Fences",
+      "titulo": "Custom-Built Wood Privacy Fences",
+      "subtitulo": "Privacy, craftsmanship and a natural look for your backyard.",
+      "intro": [
+        "A wood privacy fence is a practical way to create a more private and comfortable outdoor space for your family, pets, and everyday activities.",
+        "At Gallardo Landscaping, our wood privacy fences are built directly on your property using individually installed pickets and quality materials. This allows us to adapt the installation to your landscape, property layout, and specific needs."
+      ],
       "imagen": {
         "archivo": "cerca-madera.webp",
-        "alt": "New wood privacy fence",
-        "loading": "lazy"
+        "alt": "Wood privacy fence built on site by Gallardo Landscaping",
+        "ancho": 508,
+        "alto": 338,
+        "loading": "lazy",
+        "srcset": [
+          [
+            "cerca-madera-300.webp",
+            300
+          ],
+          [
+            "cerca-madera.webp",
+            508
+          ]
+        ],
+        "sizes": "(max-width:860px) calc(100vw - 40px), 508px"
       },
-      "eyebrow": "Installation & repair",
-      "titulo": "Professional fence installation and repair services",
-      "parrafos": [
+      "grupos": [
         {
-          "texto": "Whether you need a brand-new fence or repairs to an existing one, we've got you covered — from fixing damaged sections to building complete new fences."
+          "titulo": "Choose Your Wood Fence",
+          "presentacion": "tarjetas",
+          "nivel_items": 4,
+          "items": [
+            {
+              "titulo": "Pressure-Treated Wood Fencing",
+              "icono": "cerca",
+              "texto": "Pressure-treated pine is a practical option for homeowners looking for a traditional wood fence that balances durability, appearance, and budget."
+            },
+            {
+              "titulo": "Cedar Wood Fencing",
+              "icono": "hoja",
+              "texto": "Cedar offers a distinctive natural appearance with attractive grain patterns and natural resistance to decay. It's a popular choice for homeowners who appreciate the character of natural wood."
+            },
+            {
+              "titulo": "Shadowbox Fencing",
+              "icono": "ajustes",
+              "texto": "Shadowbox fencing features alternating boards on both sides of the fence, creating an attractive appearance from either side while allowing airflow and providing a degree of privacy."
+            }
+          ]
+        },
+        {
+          "titulo": "Installation Features",
+          "lista": [
+            "Standard 6-foot privacy fence height",
+            "Nominal 6-inch-wide pickets",
+            "Pressure-treated pine or cedar options",
+            "Individually installed pickets",
+            "On-site construction",
+            "Custom-sized gates",
+            "Installation on sloped and uneven properties"
+          ]
         }
       ],
       "boton": {
-        "texto": "Schedule an on-site estimate",
+        "texto": "Request a Wood Fence Estimate",
         "href": "/get-an-estimate/",
-        "clase": "btn v"
+        "ga": "wood_privacy"
       }
+    },
+    {
+      "tipo": "detalle",
+      "id": "split-rail-fences",
+      "prioridad": true,
+      "eyebrow": "Split Rail Fences",
+      "titulo": "Split Rail Fence Installation",
+      "subtitulo": "A classic outdoor look for open spaces and large properties.",
+      "intro": [
+        "Split rail fencing is an excellent option for homeowners who want to define their property boundaries while preserving an open, natural appearance.",
+        "Its traditional design works well with residential landscapes, larger properties, gardens, and rural settings throughout Pennsylvania and Delaware."
+      ],
+      "imagen": {
+        "archivo": "cerca-split-rail.webp",
+        "alt": "Split rail fence with a matching gate",
+        "ancho": 600,
+        "alto": 449,
+        "loading": "lazy",
+        "srcset": [
+          [
+            "cerca-split-rail-300.webp",
+            300
+          ],
+          [
+            "cerca-split-rail.webp",
+            600
+          ]
+        ],
+        "sizes": "(max-width:860px) calc(100vw - 40px), 600px"
+      },
+      "lista": [
+        "Two-rail split rail fencing",
+        "Three-rail split rail fencing",
+        "Pressure-treated wood",
+        "Standard 10-foot sections",
+        "Matching gates",
+        "Optional wire mesh"
+      ],
+      "grupos": [
+        {
+          "columnas": 2,
+          "items": [
+            {
+              "titulo": "Split Rail Fencing with Wire Mesh",
+              "icono": "cerca",
+              "texto": [
+                "Enjoy the open appearance of a split rail fence with the added functionality of wire mesh. This combination is especially popular among homeowners looking to create an enclosed outdoor area for their dogs and other pets.",
+                "We offer black and green wire mesh options to complement your fence and surrounding landscape."
+              ],
+              "muestras": [
+                "#1f2420",
+                "#2f6b3a"
+              ]
+            },
+            {
+              "titulo": "Common Applications",
+              "icono": "casa",
+              "lista": [
+                "Dog and pet enclosures",
+                "Residential property boundaries",
+                "Large backyards",
+                "Gardens and open spaces",
+                "Agricultural and animal enclosures, depending on project requirements"
+              ],
+              "nota": "The right mesh and fence layout depend on the animals and the area you want to enclose."
+            }
+          ]
+        }
+      ],
+      "boton": {
+        "texto": "Request a Split Rail Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "split_rail"
+      },
+      "clase": "s alt"
+    },
+    {
+      "tipo": "detalle",
+      "id": "vinyl-fences",
+      "clase": "s",
+      "eyebrow": "Vinyl Fences",
+      "titulo": "White Vinyl Fence Installation",
+      "subtitulo": "A clean, timeless appearance with minimal maintenance.",
+      "intro": [
+        "Vinyl fencing is a popular choice for homeowners who want a clean and consistent appearance without the regular painting or staining associated with traditional wood fencing.",
+        "Our white vinyl fencing options are available in privacy and open-picket styles to complement different property layouts."
+      ],
+      "grupos": [
+        {
+          "columnas": 2,
+          "items": [
+            {
+              "titulo": "6-Foot Vinyl Privacy Fence",
+              "icono": "cerca",
+              "lista": [
+                "White vinyl panels",
+                "Standard 8-foot-wide panels",
+                "Privacy-oriented design",
+                "Matching posts and caps",
+                "Custom gate options"
+              ]
+            },
+            {
+              "titulo": "4-Foot Vinyl Picket Fence",
+              "icono": "casa",
+              "lista": [
+                "Traditional white finish",
+                "Spaced pickets",
+                "Open visibility",
+                "Decorative property boundaries",
+                "Front yard and garden applications"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "chain-link-fences",
+      "eyebrow": "Chain Link Fences",
+      "titulo": "Galvanized Chain Link Fence Installation",
+      "intro": [
+        "Chain link fencing provides a practical way to enclose an outdoor area while maintaining visibility across your property.",
+        "This type of fencing is suitable for backyards, pet enclosures, gardens, and other areas where a functional boundary is needed."
+      ],
+      "imagen": {
+        "archivo": "cerca-chain-link.webp",
+        "alt": "Galvanized chain link fence with a gate",
+        "ancho": 600,
+        "alto": 383,
+        "loading": "lazy",
+        "srcset": [
+          [
+            "cerca-chain-link-300.webp",
+            300
+          ],
+          [
+            "cerca-chain-link.webp",
+            600
+          ]
+        ],
+        "sizes": "(max-width:860px) calc(100vw - 40px), 600px"
+      },
+      "grupos": [
+        {
+          "titulo": "Available Options",
+          "lista": [
+            "4-foot chain link fencing",
+            "6-foot chain link fencing",
+            "Traditional galvanized steel finish",
+            "Single and double gates",
+            "Custom gate dimensions",
+            "Posts installed with concrete footings"
+          ]
+        }
+      ],
+      "clase": "s alt"
+    },
+    {
+      "tipo": "detalle",
+      "id": "aluminum-pool-agricultural",
+      "clase": "s",
+      "eyebrow": "More Fencing Options",
+      "titulo": "Additional Fencing Solutions",
+      "grupos": [
+        {
+          "presentacion": "tarjetas",
+          "items": [
+            {
+              "titulo": "Aluminum Fencing",
+              "icono": "ajustes",
+              "texto": "Aluminum fencing offers an attractive, low-maintenance option for homeowners who want to define their outdoor spaces while maintaining an open view."
+            },
+            {
+              "titulo": "Pool Fencing",
+              "icono": "gota",
+              "texto": "We install fencing around swimming pools based on the property's layout, project requirements, and applicable local safety requirements."
+            },
+            {
+              "titulo": "Agricultural & Animal Fencing",
+              "icono": "brote",
+              "texto": "We provide fencing solutions for larger properties, agricultural areas, and animal enclosures. Material selection and fence design depend on the intended use of the enclosure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "comparativa",
+      "eyebrow": "Compare",
+      "titulo": "Which Fence Is Right for Your Property?",
+      "intro": "Every property is different. Compare the most common fencing options to find a style that fits your goals, maintenance preferences, and outdoor space.",
+      "clase": "s alt",
+      "etiqueta_aspecto": "Feature",
+      "columnas": [
+        "Wood Privacy",
+        "Split Rail",
+        "Vinyl",
+        "Chain Link"
+      ],
+      "filas": [
+        {
+          "aspecto": "Privacy",
+          "valores": [
+            "High",
+            "Low",
+            "High or partial",
+            "Low"
+          ]
+        },
+        {
+          "aspecto": "Maintenance",
+          "valores": [
+            "Moderate to high",
+            "Moderate",
+            "Low",
+            "Low"
+          ]
+        },
+        {
+          "aspecto": "Natural appearance",
+          "valores": [
+            "High",
+            "High",
+            "Varies",
+            "Low"
+          ]
+        },
+        {
+          "aspecto": "Open visibility",
+          "valores": [
+            "Low",
+            "High",
+            "Varies",
+            "High"
+          ]
+        },
+        {
+          "aspecto": "Pet enclosure",
+          "valores": [
+            "Depending on design",
+            "With appropriate mesh",
+            "Depending on design",
+            "Common application"
+          ]
+        },
+        {
+          "aspecto": "Custom gates",
+          "valores": [
+            "Yes",
+            "Yes",
+            "Yes",
+            "Yes"
+          ]
+        },
+        {
+          "aspecto": "Best suited for",
+          "valores": [
+            "Backyard privacy",
+            "Open properties",
+            "Low maintenance",
+            "Practical enclosures"
+          ]
+        }
+      ],
+      "cierre": "Still deciding? We can walk your property with you and help you compare fencing options.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "fence_comparison"
+      }
+    },
+    {
+      "tipo": "detalle",
+      "id": "gates",
+      "clase": "s",
+      "eyebrow": "Gates",
+      "titulo": "Custom Fence Gates Built Around Your Needs",
+      "intro": [
+        "Your fence should work with the way you use your property. Whether you need a simple backyard entrance or wider access for lawn equipment, we offer custom-sized gates designed to match your fencing style."
+      ],
+      "grupos": [
+        {
+          "columnas": 2,
+          "titulo": "Gate Services",
+          "nivel_items": 4,
+          "items": [
+            {
+              "titulo": "New Gates",
+              "icono": "casa",
+              "lista": [
+                "Single walk-through gates",
+                "Double gates",
+                "Custom-width gates",
+                "Wood privacy gates",
+                "Vinyl gates",
+                "Split rail gates",
+                "Chain link gates"
+              ]
+            },
+            {
+              "titulo": "Gate Repairs",
+              "icono": "pala",
+              "lista": [
+                "Gate hardware replacement",
+                "Hinge and latch repairs",
+                "Sagging gate adjustments",
+                "Damaged gate replacement"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "fence-repair",
+      "prioridad": true,
+      "eyebrow": "Fence Repair",
+      "titulo": "Professional Fence Repair Services",
+      "subtitulo": "Sometimes a repair is all your fence needs.",
+      "intro": [
+        "A damaged fence doesn't always require a complete replacement. Depending on its overall condition, repairing individual posts, boards, gates, or sections may be a practical solution.",
+        "At Gallardo Landscaping, we welcome both small repairs and larger fencing projects. We'll evaluate the condition of your existing fence and explain the available options."
+      ],
+      "grupos": [
+        {
+          "titulo": "Common Fence Repairs",
+          "lista": [
+            "Rotten or damaged fence posts",
+            "Broken wooden pickets",
+            "Damaged fence sections",
+            "Loose or leaning fences",
+            "Damaged rails",
+            "Gates that no longer close properly",
+            "Broken hinges and latches",
+            "Storm and wind damage",
+            "Fallen tree damage",
+            "Accidental fence damage"
+          ]
+        },
+        {
+          "titulo": "Repair or Replace Your Fence?",
+          "columnas": 2,
+          "nivel_items": 4,
+          "items": [
+            {
+              "titulo": "Repair may be appropriate when",
+              "icono": "pala",
+              "lista": [
+                "Damage is limited to individual sections",
+                "A few posts or boards need replacement",
+                "The remaining fence is in good condition",
+                "A gate needs adjustment or new hardware"
+              ]
+            },
+            {
+              "titulo": "Replacement may be appropriate when",
+              "icono": "ajustes",
+              "lista": [
+                "Multiple sections are deteriorating",
+                "Structural problems affect much of the fence",
+                "The existing design no longer meets your needs",
+                "Repeated repairs are becoming impractical"
+              ]
+            }
+          ],
+          "nota": "We'll look at your fence with you and explain which option makes more sense for your property."
+        }
+      ],
+      "boton": {
+        "texto": "Request a Fence Repair Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "fence_repair"
+      },
+      "clase": "s alt"
+    },
+    {
+      "tipo": "detalle",
+      "id": "fence-removal",
+      "clase": "s",
+      "eyebrow": "Removal & Replacement",
+      "titulo": "Existing Fence Removal & Replacement",
+      "intro": [
+        "If you're replacing an aging or damaged fence, our team can remove the existing fencing and prepare the area for a new installation.",
+        "Fence removal may include dismantling existing posts, rails, panels, and gates. Transportation and disposal of old fencing materials are quoted separately."
+      ],
+      "lista": [
+        "Existing fence dismantling",
+        "Post and panel removal",
+        "Removal of damaged sections",
+        "Material hauling and disposal",
+        "Preparation for new fencing"
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "mailbox-installation",
+      "prioridad": true,
+      "eyebrow": "Mailbox Installation",
+      "titulo": "Mailbox Installation & Replacement in Chester County, PA and New Castle County, DE",
+      "subtitulo": "A small improvement that makes a noticeable difference at the entrance to your home.",
+      "intro": [
+        "Your mailbox is one of the first things people notice when arriving at your property. Whether you're installing a new mailbox or replacing an old or damaged mailbox post, Gallardo Landscaping can help with professional residential mailbox installation.",
+        "We welcome small outdoor projects, including individual mailbox installations, even when you don't need a complete fencing project."
+      ],
+      "grupos": [
+        {
+          "columnas": 2,
+          "items": [
+            {
+              "titulo": "Mailbox Post Installation",
+              "icono": "documento",
+              "texto": "A properly installed mailbox post provides support for your mailbox and contributes to the overall appearance of your property's entrance. We can evaluate the location and discuss installation options based on your needs."
+            },
+            {
+              "titulo": "Mailbox Replacement",
+              "icono": "ajustes",
+              "texto": "Weather, age, vehicle impacts, and winter conditions can leave mailbox posts damaged or leaning. Contact our team to discuss replacement options for your existing mailbox or post."
+            }
+          ]
+        },
+        {
+          "titulo": "Frequently Asked Questions About Mailbox Installation",
+          "presentacion": "preguntas",
+          "items": [
+            {
+              "titulo": "Can I request mailbox installation without purchasing a fence?",
+              "texto": "Yes. Mailbox installation is available as an individual service."
+            },
+            {
+              "titulo": "Do you provide estimates for mailbox installation?",
+              "texto": "Yes. Contact our team with your property information and the details of your mailbox project."
+            },
+            {
+              "titulo": "Where do you install mailboxes?",
+              "texto": "We serve customers throughout Chester County, Pennsylvania, and New Castle County, Delaware."
+            }
+          ]
+        }
+      ],
+      "boton": {
+        "texto": "Request a Mailbox Installation Estimate",
+        "href": "/get-an-estimate/",
+        "ga": "mailbox"
+      },
+      "clase": "s alt"
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s",
+      "eyebrow": "Our process",
+      "titulo": "What to Expect From Your Fence Installation",
+      "pasos": [
+        {
+          "etiqueta": "Step 1",
+          "titulo": "Request an Estimate",
+          "texto": "Tell us about your property, preferred fence style, and project goals."
+        },
+        {
+          "etiqueta": "Step 2",
+          "titulo": "On-Site Evaluation",
+          "texto": "We visit your property to evaluate the proposed fence location, terrain, measurements, gate placement, and accessibility."
+        },
+        {
+          "etiqueta": "Step 3",
+          "titulo": "Review Your Options",
+          "texto": "We discuss available materials, fence styles, and project requirements before preparing your estimate."
+        },
+        {
+          "etiqueta": "Step 4",
+          "titulo": "Approve Your Estimate",
+          "texto": "Once you approve your estimate, a 50% deposit is required to move forward with your fencing installation."
+        },
+        {
+          "etiqueta": "Step 5",
+          "titulo": "Project Preparation",
+          "texto": "Required permits, HOA approvals, property boundaries, and underground utility coordination must be addressed before installation begins."
+        },
+        {
+          "etiqueta": "Step 6",
+          "titulo": "Installation & Cleanup",
+          "texto": "Our team completes the agreed installation and cleans the work area upon completion."
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "before-installation",
+      "eyebrow": "Good to know",
+      "titulo": "Important Information Before Installation",
+      "grupos": [
+        {
+          "items": [
+            {
+              "titulo": "Permits & HOA Approvals",
+              "icono": "documento",
+              "texto": "Customers are responsible for obtaining the applicable HOA approvals and permits required for their fencing project, subject to local requirements."
+            },
+            {
+              "titulo": "Property Boundaries",
+              "icono": "casa",
+              "texto": "Accurate property boundaries are important for fence placement. Please discuss any existing surveys, boundary markers, or property line concerns with our team before installation."
+            },
+            {
+              "titulo": "Underground Utilities",
+              "icono": "pala",
+              "texto": "Underground utilities must be appropriately located before excavation begins. Please inform our team about private underground installations, including irrigation systems, invisible dog fences, private electrical lines, and other buried features on your property."
+            }
+          ]
+        }
+      ],
+      "clase": "s alt"
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently Asked Questions About Fence Installation",
+      "items": [
+        {
+          "pregunta": "How much does fence installation cost?",
+          "respuesta": "Fence installation costs depend on the total length, selected material, fence height, number of gates, terrain, accessibility, and whether an existing fence needs to be removed."
+        },
+        {
+          "pregunta": "Do you offer free fence estimates?",
+          "respuesta": "Standard fence installation and repair estimates are free. Estimates prepared for third-party submissions, including insurance companies, start at $100 and vary based on the time required."
+        },
+        {
+          "pregunta": "Do you build wood fences on-site?",
+          "respuesta": "Yes. Our wood privacy fences are constructed directly on your property using individually installed pickets."
+        },
+        {
+          "pregunta": "How deep are fence posts installed?",
+          "respuesta": "Fence posts are typically installed approximately three feet below ground level, depending on the fence design, site conditions, and project requirements."
+        },
+        {
+          "pregunta": "Can you install a fence on a slope?",
+          "respuesta": "Yes. We evaluate sloped and uneven properties to determine an appropriate installation approach."
+        },
+        {
+          "pregunta": "Can you replace just one fence post?",
+          "respuesta": "Yes. We offer individual fence post replacement and other small fence repairs."
+        },
+        {
+          "pregunta": "Can I add wire mesh to a split rail fence?",
+          "respuesta": "Yes. Black and green wire mesh are available as optional additions."
+        },
+        {
+          "pregunta": "Do you install fences during winter?",
+          "respuesta": "Yes. We offer fence installation throughout the year when weather and ground conditions allow. Frozen ground may require rescheduling."
+        },
+        {
+          "pregunta": "How long does fence installation take?",
+          "respuesta": "Installation time depends on the size of the project, selected materials, site conditions, preparation requirements, and weather."
+        },
+        {
+          "pregunta": "Is a deposit required?",
+          "respuesta": "A 50% deposit is required for fence installation projects after estimate approval."
+        },
+        {
+          "pregunta": "Can you remove my old fence?",
+          "respuesta": "Yes. We offer fence removal, with hauling and disposal quoted separately."
+        },
+        {
+          "pregunta": "Do I need to be present for an estimate?",
+          "respuesta": "For an on-site estimate, we require your presence at the property, proof of residency, or written authorization to access the property."
+        }
+      ]
+    },
+    {
+      "tipo": "zonas",
+      "eyebrow": "Service areas",
+      "titulo": "Local Fence Installation in Pennsylvania & Delaware",
+      "condados": [
+        {
+          "id": "chester-county-pa",
+          "titulo": "Chester County, Pennsylvania",
+          "texto": "We install and repair fences in {comunidades}.",
+          "comunidades": [
+            "oxford-pa",
+            "west-grove-pa",
+            "avondale-pa",
+            "kennett-square-pa",
+            "landenberg-pa",
+            "west-chester-pa"
+          ],
+          "y_final": true
+        },
+        {
+          "id": "new-castle-county-de",
+          "titulo": "New Castle County, Delaware",
+          "texto": "We serve {comunidades}, and other communities throughout New Castle County.",
+          "comunidades": [
+            "wilmington-de",
+            "newark-de",
+            "bear-de",
+            "newport-de",
+            "claymont-de"
+          ]
+        }
+      ],
+      "clase": "s alt"
     },
     {
       "tipo": "resenas",
       "servicio": "fence-solution"
     },
     {
+      "tipo": "incluye",
+      "clase": "s",
+      "eyebrow": "Why Gallardo",
+      "titulo": "Why Choose Gallardo Landscaping?",
+      "items": [
+        {
+          "titulo": "10+ Years of Fencing Experience",
+          "icono": "cerca",
+          "texto": "Our team brings over 10 years of hands-on fencing experience to every project."
+        },
+        {
+          "titulo": "Small Repairs Welcome",
+          "icono": "pala",
+          "texto": "From a single post to a damaged section, no fence repair is too small to discuss."
+        },
+        {
+          "titulo": "Custom-Built Wood Fences",
+          "icono": "hoja",
+          "texto": "Wood privacy fences built on site with individually installed pickets."
+        },
+        {
+          "titulo": "Flexible Fencing Options",
+          "icono": "ajustes",
+          "texto": "Wood, split rail, vinyl, chain link, aluminum and custom gates to fit your property."
+        },
+        {
+          "titulo": "Clear Communication",
+          "icono": "chat",
+          "texto": "We explain your options and keep you informed from the estimate to cleanup."
+        },
+        {
+          "titulo": "Local, Family-Owned Service",
+          "icono": "casa",
+          "texto": "A family-owned team serving Chester County, PA and New Castle County, DE."
+        }
+      ],
+      "cierre": "Whether you need a single fence repair, a new mailbox post, or fencing around your entire property, we approach every project with the same commitment to quality, communication, and attention to detail."
+    },
+    {
+      "tipo": "proyectos_relacionados",
+      "eyebrow": "Our work",
+      "titulo": "See Our Fencing Work",
+      "con_imagen": true
+    },
+    {
       "tipo": "servicios_relacionados",
-      "eyebrow": "Related services",
-      "titulo": "Finish the space around your fence",
+      "clase": "s alt",
+      "eyebrow": "More services",
+      "titulo": "Complete Your Outdoor Project",
       "servicios": [
-        "landscaping",
-        "hardscaping"
+        {
+          "id": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Mulch, decorative stone, garden beds and planting to finish the space around your new fence."
+        },
+        {
+          "id": "property-cleanup",
+          "titulo": "Spring & Fall Yard Cleanup",
+          "texto": "Clear leaves and debris along your fence line and get your property ready for the season."
+        },
+        {
+          "id": "lawn-mowing",
+          "titulo": "Lawn Mowing",
+          "texto": "Keep the lawn inside your new enclosure neat with weekly, biweekly, or one-time mowing."
+        },
+        {
+          "ruta": "/about-us",
+          "titulo": "About Us",
+          "texto": "Meet the family-owned team behind Gallardo Landscaping."
+        },
+        {
+          "ruta": "/get-an-estimate",
+          "titulo": "Get an Estimate",
+          "texto": "Tell us about your fence, gate or mailbox project and schedule your on-site visit."
+        },
+        {
+          "id": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Patios, walkways and retaining walls."
+        }
       ]
     },
     {
       "tipo": "cta",
-      "titulo": "Ready for a new fence?",
-      "texto": "Request an estimate and we'll schedule your on-site visit."
+      "titulo": "Ready to Improve Your Property?",
+      "ga": "fencing_general",
+      "texto": "From a small fence repair to a complete privacy fence installation, our team is ready to discuss your project and help you find the right solution."
     }
   ],
   "orden": 4
