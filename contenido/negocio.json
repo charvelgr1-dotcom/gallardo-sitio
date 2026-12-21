@@ -114,6 +114,12 @@
       "fecha": "2026-12-18",
       "nota": "Unificado en todo el sitio el 2026-12-18 a petición del dueño."
     },
+    "registro_hic_pa": {
+      "valor": null,
+      "estado": "pendiente",
+      "fuente": "Fase 3.4.5: pendiente de confirmación del propietario. El número solo se muestra con estado 'confirmada' y formato PA seguido de 6 dígitos.",
+      "fecha": "2026-12-21"
+    },
     "privacidad_domicilio": {
       "estado": "retirado",
       "fuente": "Decisión del propietario (Fase 3.3)",

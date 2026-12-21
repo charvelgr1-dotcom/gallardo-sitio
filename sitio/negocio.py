@@ -45,3 +45,11 @@ CALIFICACION = PLATAFORMAS["google"]["calificacion"]
 DESTINO_GOOGLE = PLATAFORMAS["google"]["destino"]
 MENU = [(m["etiqueta"], m["ruta"]) for m in _neg["menu"]]
 HORAS = [(h["dia"], h["horas"]) for h in _neg["horarios"]]
+
+# Registro de contratista de mejoras del hogar de Pennsylvania (Fase 3.4.5). Solo se publica con estado "confirmada"
+# y formato oficial (PA seguido de 6 dígitos). Pendiente o vacío: no aparece en ninguna página.
+import re as _re
+_hic = VERIFICACION.get("registro_hic_pa") or {}
+if _hic.get("estado") == "confirmada" and not _re.fullmatch(r"PA\d{6}", str(_hic.get("valor") or "")):
+    raise SystemExit("ERROR: registro_hic_pa confirmado sin un número válido (PA seguido de 6 dígitos).")
+HIC_PA = _hic["valor"] if _hic.get("estado") == "confirmada" else None

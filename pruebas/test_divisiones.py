@@ -217,3 +217,45 @@ class DivisionesPrototipo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RegistroHIC(unittest.TestCase):
+    """El número HIC de Pennsylvania solo se publica confirmado y con formato oficial; hoy está pendiente."""
+
+    def test_pendiente_no_aparece(self):
+        from sitio import negocio
+        self.assertIsNone(negocio.HIC_PA)
+        for raiz, _, archivos in os.walk(DOCS):
+            for a in archivos:
+                if a.endswith(".html"):
+                    with open(os.path.join(raiz, a), encoding="utf-8") as f:
+                        self.assertNotIn("Home Improvement Contractor Registration", f.read())
+
+    def test_confirmado_aparece_en_el_pie(self):
+        from sitio import plantilla
+        ficticio = "PA" + "0" * 6  # valor de prueba en memoria; nunca se escribe en contenido/
+        original = plantilla.HIC_PA
+        try:
+            plantilla.HIC_PA = ficticio
+            h = plantilla.pagina("/about-us", "T", "D", "<p>x</p>", meta={"indexable": True, "nombre": None, "tipo": "estatica"}, con_analitica=False)
+            pie = h.split("<footer")[1]
+            self.assertIn(f"PA Home Improvement Contractor Registration {ficticio}.", pie)
+        finally:
+            plantilla.HIC_PA = original
+
+    def test_confirmado_sin_formato_valido_detiene_el_build(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            shutil.copytree(os.path.join(RAIZ, "sitio"), os.path.join(tmp, "sitio"))
+            shutil.copytree(os.path.join(RAIZ, "contenido"), os.path.join(tmp, "contenido"))
+            p = os.path.join(tmp, "contenido", "negocio.json")
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+            d["verificacion"]["registro_hic_pa"].update(estado="confirmada", valor="12345")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump(d, f)
+            r = subprocess.run([sys.executable, "-c", "import sitio.negocio"], cwd=tmp, capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("registro_hic_pa", r.stdout + r.stderr)
+        finally:
+            shutil.rmtree(tmp)

@@ -154,6 +154,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
         eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
             '"footer":"content";}', '"footer":"content");}', 1)
     # Partes comunes (Fase 3.4.5): sin división activa quedan exactamente como antes.
+    hic_txt = f" PA Home Improvement Contractor Registration {HIC_PA}." if HIC_PA else ""
     og_html = f"""<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">"""
     img_html = f"""<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir.png">"""
@@ -173,7 +174,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     <div><h2>Business hours</h2><table class="hrs">{horas}</table></div>
     <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
   </div>
-  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>
+  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.{hic_txt}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>
 </div></footer>"""
     estilo_div = script_div = ""
     ga_head = GA4_HEAD if con_analitica else ''
@@ -190,7 +191,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
             cabecera_html = divisiones.cabecera(dv, cuerpo, TEL, TEL_TXT)
             contacto = f"""<div><h2>Contact</h2><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{CORREO}">{CORREO}</a></li>
       <li class="area">{e(AREA_TEXTO)}</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>""".replace('</ul></div>', f'<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>')
-            cierre = f"""  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>""".replace(f'All rights reserved.', f'All rights reserved. {e(dv["nombre"])} is a division of {e(NOMBRE)}.')
+            cierre = f"""  <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.{hic_txt}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>""".replace(f'All rights reserved.', f'All rights reserved. {e(dv["nombre"])} is a division of {e(NOMBRE)}.')
             pie_html = divisiones.pie(dv, contacto, horas, cierre)
             estilo_div = divisiones.estilos(dv) + "\n"
             script_div = "\n" + divisiones.SCRIPT_MENU
