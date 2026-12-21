@@ -392,7 +392,7 @@ def revisar_duplicados(publicables, informe, umbral_parrafos=2):
 RE_RELLENO = re.compile(r"lorem|ipsum|\bplaceholder\b|\btbd\b|\btodo\b|\bxxx+\b|coming soon|your text here|"
                         r"\[[^\]]*\]|\{\{|\}\}|pendiente|por confirmar", re.I)
 _CLAVES_SIN_TEXTO = {"tipo", "archivo", "loading", "clase", "estilo", "orden", "mascota", "eyebrow_color", "icono",
-                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id", "tono", "ga", "presentacion"}
+                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id", "tono", "ga", "presentacion", "muestras", "diagrama", "prioridad", "columnas_grid"}
 
 
 def _textos_publicos(obj, clave=""):

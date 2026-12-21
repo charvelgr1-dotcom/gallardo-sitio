@@ -159,8 +159,8 @@ def b_faqs(s, ctx=None):
 def b_cta(s, ctx=None):
     """Estimate CTA. El texto del botón es configurable; el destino siempre es /get-an-estimate/."""
     if s.get("boton"):
-        return cta(s["titulo"], s["texto"], s["boton"])
-    return cta(s["titulo"], s["texto"])
+        return cta(s["titulo"], s["texto"], s["boton"], ga=s.get("ga"))
+    return cta(s["titulo"], s["texto"], ga=s.get("ga"))
 
 
 def b_resenas(s, ctx=None):
@@ -296,8 +296,11 @@ def b_proceso(s, ctx=None):
                     + f'<h3>{t(p["titulo"])}</h3>'
                     + "".join(f"<p>{t(x)}</p>" for x in _parrafos(p.get("texto"))) + "</li>"
                     for n, p in enumerate(pasos, 1))
+    # "notas" (Fase 3.4.3-C, opcional): tarjetas con políticas del proceso (H3 + texto o lista) bajo los pasos.
+    notas = [n for n in s.get("notas", []) if n and n.get("titulo")]
+    notas_html = (f'<div class="{_columnas(len(notas))} notas">' + "".join(_panel(n, "card nota") for n in notas) + "</div>") if notas else ""
     return (f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_encabezado(s, "How it works")}'
-            f'<ol class="{_columnas(len(pasos), 4)} pasos">{items}</ol>{_cierre(s)}{_boton(s)}</div></section>')
+            f'<ol class="{_columnas(len(pasos), 4)} pasos">{items}</ol>{notas_html}{_cierre(s)}{_boton(s)}</div></section>')
 
 
 def b_antes_despues(s, ctx=None):
@@ -458,7 +461,13 @@ def b_accesos(s, ctx=None):
         + (f'<span class="ic" aria-hidden="true">{ic(i["icono"])}</span>' if i.get("icono") else "")
         + f'<span>{e(i["texto"])}</span></a></li>' for i in items)
     etiqueta = e(s.get("etiqueta", "Jump to a section"))
-    return (f'<nav class="accesos" aria-label="{etiqueta}"><div class="wrap"><ul>{enlaces}</ul></div></nav>')
+    # "titulo" e "intro" (Fase 3.4.3-C, opcionales): encabezado H2 sobre los accesos; sin ellos, igual que antes.
+    enc = ""
+    if s.get("titulo"):
+        enc = f'<h2>{e(s["titulo"])}</h2>' + "".join(f'<p class="lead">{e(p)}</p>' for p in _parrafos(s.get("intro")))
+        enc = f'<div class="center accesos-enc">{enc}</div>'
+    clase = "accesos con-titulo" if enc else "accesos"
+    return (f'<nav class="{clase}" aria-label="{etiqueta}"><div class="wrap">{enc}<ul>{enlaces}</ul></div></nav>')
 
 
 def b_texto(s, ctx=None):
@@ -506,6 +515,102 @@ def b_capacidad(s, ctx=None):
             f'<div class="cap-grid">{tarjetas}</div>{galeria}</div></section>')
 
 
+# ---- Fase 3.4.3-C: secciones de servicio con subtemas, tablas comparativas y diagramas ----
+
+def _lista(items, clase="chk"):
+    items = [x for x in (items or []) if x]
+    return (f'<ul class="{clase}">' + "".join(f"<li>{t(x)}</li>" for x in items) + "</ul>") if items else ""
+
+
+def _muestras(colores):
+    """Puntos de color decorativos que orientan sobre el tono de un material (no son fotos de producto)."""
+    if not colores:
+        return ""
+    return '<span class="muestras" aria-hidden="true">' + "".join(f'<i style="background:{e(c)}"></i>' for c in colores) + "</span>"
+
+
+# Diagramas sencillos (SVG en línea, decorativos) para distinguir resultados de remoción.
+_DIAGRAMAS = {
+    # Arbusto y raíz retirados: suelo nivelado, sin tocón.
+    "remocion": '<path d="M8 52h104v14H8z" class="dg-tierra"/><path d="M8 52h104" class="dg-suelo"/>'
+                '<path d="M46 53c2 8 26 8 28 0" class="dg-relleno"/>',
+    # Tocón triturado por debajo del suelo.
+    "triturado": '<path d="M8 52h104v14H8z" class="dg-tierra"/><path d="M8 52h104" class="dg-suelo"/>'
+                 '<rect x="50" y="58" width="20" height="8" rx="2" class="dg-tocon"/><path d="M76 52v6" class="dg-medida"/>'
+                 '<path d="M73 52h6M73 58h6" class="dg-medida"/>',
+    # Corte sobre el suelo: queda el tocón y la raíz.
+    "corte": '<path d="M8 52h104v14H8z" class="dg-tierra"/><path d="M8 52h104" class="dg-suelo"/>'
+             '<rect x="50" y="44" width="20" height="22" rx="2" class="dg-tocon"/><path d="M76 44v8" class="dg-medida"/>'
+             '<path d="M73 44h6M73 52h6" class="dg-medida"/>',
+}
+
+
+def _diagrama(nombre):
+    if not nombre:
+        return ""
+    return (f'<svg class="diagrama" viewBox="0 0 120 70" aria-hidden="true" focusable="false">{_DIAGRAMAS[nombre]}</svg>')
+
+
+def _panel(x, clase="panel"):
+    """Subtema con H3: texto (uno o varios párrafos), lista y, opcionalmente, icono, muestras o diagrama."""
+    icono = f'<div class="ic" aria-hidden="true">{ic(x["icono"])}</div>' if x.get("icono") else ""
+    textos = "".join(f"<p>{t(p)}</p>" for p in _parrafos(x.get("texto")))
+    nota = f'<p class="nota-pie">{t(x["nota"])}</p>' if x.get("nota") else ""
+    return (f'<div class="{clase}">{_diagrama(x.get("diagrama"))}{icono}{_muestras(x.get("muestras"))}<h3>{t(x["titulo"])}</h3>'
+            f'{textos}{_lista(x.get("lista"))}{nota}</div>')
+
+
+def b_detalle(s, ctx=None):
+    """Sección de un servicio dentro de una página con varios servicios (Landscaping).
+    Campos: id (ancla), eyebrow, titulo (H2), subtitulo, intro (párrafos), imagen (opcional), lista,
+    grupos (cada uno con titulo H3, intro y tarjetas o paneles), aviso (recuadro destacado), cierre y boton.
+    'prioridad': true da más presencia visual a las categorías comerciales principales."""
+    eb = f'<span class="eyebrow">{e(s["eyebrow"])}</span>' if s.get("eyebrow") else ""
+    sub = f'<p class="det-sub">{e(s["subtitulo"])}</p>' if s.get("subtitulo") else ""
+    intro = "".join(f"<p>{t(p)}</p>" for p in _parrafos(s.get("intro")))
+    cabeza = f'<div class="det-cab">{eb}<h2>{e(s["titulo"])}</h2>{sub}{intro}{_lista(s.get("lista"))}</div>'
+    if s.get("imagen"):
+        cabeza = f'<div class="split det-split">{_img(s["imagen"])}{cabeza}</div>'
+    grupos = []
+    for g in s.get("grupos", []):
+        piezas = [x for x in g.get("items", []) if x and x.get("titulo")]
+        titulo = f'<h3 class="det-h3">{t(g["titulo"])}</h3>' if g.get("titulo") else ""
+        gintro = "".join(f'<p class="det-gintro">{t(p)}</p>' for p in _parrafos(g.get("intro")))
+        cuerpo = ""
+        if piezas:
+            clase = "card" if g.get("presentacion") == "tarjetas" else "panel"
+            cuerpo = f'<div class="{_columnas(len(piezas), g.get("columnas", 3))} det-grid">' + "".join(_panel(x, clase) for x in piezas) + "</div>"
+        glista = _lista(g.get("lista"))
+        gnota = "".join(f'<p class="det-gnota">{t(p)}</p>' for p in _parrafos(g.get("nota")))
+        if piezas or gintro or glista:
+            grupos.append(f'<div class="det-grupo">{titulo}{gintro}{cuerpo}{glista}{gnota}</div>')
+    aviso = ""
+    if s.get("aviso"):
+        a = s["aviso"]
+        aviso = (f'<div class="card aviso det-aviso"><div class="ic" aria-hidden="true">{ic(a.get("icono", "documento"))}</div>'
+                 f'<div><h3>{t(a["titulo"])}</h3>' + "".join(f"<p>{t(p)}</p>" for p in _parrafos(a.get("texto"))) + "</div></div>")
+    # La clase propia de la sección (por ejemplo "s alt") se conserva y se le suman detalle y prioridad.
+    attrs = dict(s, clase=s.get("clase", "s") + " detalle" + (" prioridad" if s.get("prioridad") else ""))
+    return (f'<section {_seccion_attrs(attrs, "s")}><div class="wrap">{cabeza}{"".join(grupos)}{aviso}'
+            f'{_cierre(s)}{_boton(s)}</div></section>')
+
+
+def b_comparativa(s, ctx=None):
+    """Tabla comparativa accesible (encabezados de fila y columna). En celular cada fila se muestra
+    como una tarjeta con la etiqueta de su columna, sin desplazamiento horizontal."""
+    columnas, filas = s.get("columnas", []), [f for f in s.get("filas", []) if f.get("aspecto")]
+    if len(columnas) < 2 or not filas:
+        return ""
+    cab = '<tr><th scope="col"><span class="sr-only">' + e(s.get("etiqueta_aspecto", "Feature")) + "</span></th>" + "".join(
+        f'<th scope="col">{e(c)}</th>' for c in columnas) + "</tr>"
+    cuerpo = "".join("<tr>" + f'<th scope="row">{e(f["aspecto"])}</th>' + "".join(
+        f'<td data-col="{e(c)}">{t(v)}</td>' for c, v in zip(columnas, f["valores"])) + "</tr>" for f in filas)
+    caption = f'<caption class="sr-only">{e(s["titulo"])}</caption>'
+    return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap">{_encabezado(s, "")}'
+            f'<div class="comparativa"><table>{caption}<thead>{cab}</thead><tbody>{cuerpo}</tbody></table></div>'
+            f'{_cierre(s)}{_boton(s)}</div></section>')
+
+
 BLOQUES = {
     "hero": b_hero, "beneficios": b_beneficios, "texto_imagen": b_texto_imagen, "galeria": b_galeria,
     "imagen_ancha": b_imagen_ancha, "cabecera": b_cabecera, "tres_tarjetas": b_tres_tarjetas,
@@ -518,6 +623,8 @@ BLOQUES = {
     "incluye": b_incluye, "opciones": b_opciones, "proceso": b_proceso, "antes_despues": b_antes_despues,
     "proyectos_relacionados": b_proyectos_relacionados, "servicios_relacionados": b_servicios_relacionados,
     "zonas": b_zonas, "accesos": b_accesos,
+    # Fase 3.4.3-C
+    "detalle": b_detalle, "comparativa": b_comparativa,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -533,6 +640,7 @@ CAMPOS_SECCION = {
     "incluye": ["titulo", "items"], "opciones": ["titulo", "items"], "proceso": ["titulo", "pasos"],
     "antes_despues": ["titulo", "pares"], "proyectos_relacionados": ["titulo"],
     "servicios_relacionados": ["titulo", "servicios"], "zonas": [], "accesos": ["items"],
+    "detalle": ["titulo"], "comparativa": ["titulo", "columnas", "filas"],
 }
 
 

@@ -147,6 +147,20 @@ Todas son opcionales; si una página no las usa, su HTML no cambia.
 | `servicios_relacionados` | elementos `{id, titulo, texto}` | Texto propio de la tarjeta en esa página |
 | `zonas` | `condados` (`id`, `titulo`, `texto` con `{comunidades}`, `comunidades`) | Un H3 por condado; los nombres salen de `zonas.json` |
 
+### Opciones agregadas en la Fase 3.4.3-C (Landscaping)
+
+| Bloque | Opción | Uso |
+|---|---|---|
+| `detalle` (nuevo) | `id`, `eyebrow`, `titulo`, `subtitulo`, `intro`, `imagen`, `lista`, `grupos`, `aviso`, `cierre`, `boton`, `prioridad` | Sección de un servicio dentro de una página con varios servicios. `prioridad: true` da más presencia a las categorías principales. La clase propia (`"s alt"`) se conserva. |
+| `detalle` → `grupos` | `titulo` (H3), `intro`, `items`, `presentacion: "tarjetas"`, `columnas`, `lista`, `nota` | Subtemas. Cada elemento lleva `titulo`, `texto`, `lista`, `nota` y, opcionales, `icono`, `muestras` (colores orientativos, decorativos) o `diagrama` (`remocion`, `triturado`, `corte`). |
+| `comparativa` (nuevo) | `titulo`, `columnas`, `filas` (`aspecto`, `valores`), `cierre` | Tabla accesible con encabezados de fila y columna; en celular cada fila es una tarjeta. |
+| `proceso` | `notas` | Tarjetas con políticas del proceso bajo los pasos (estimados, acceso, materiales). |
+| `accesos` | `titulo`, `intro` | Encabezado H2 sobre los accesos rápidos; en celular van en 2 columnas. |
+| `cta` | `ga` | Valor de `link_location` del botón principal (por ejemplo `landscaping_general`). |
+| catálogo → `subservicios` | `ancla` | Sección donde vive hoy cada subservicio, para separarlo en su propia página en el futuro sin cambiar URLs. |
+
+Proveedores: sus nombres son privados. Nunca se escriben en el contenido, el catálogo, las pruebas ni los comentarios. `test_landscaping.py` puede revisarlos con un archivo privado fuera del repositorio (variable `GALLARDO_PROVEEDORES`).
+
 ### Opciones agregadas en la Fase 3.4.3-B (Property Cleanup)
 
 | Bloque | Opción | Uso |

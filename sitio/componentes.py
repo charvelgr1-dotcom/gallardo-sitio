@@ -42,7 +42,12 @@ def ic(nombre):
          "ajustes": "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",
          "documento": "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
          "brote": "M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 7-8 7zM12 15c0-3-2-6-7-6 0 4 2 6 7 6z",
-         "otono": "M12 22v-7M12 15c-5 0-8-4-8-9 3 1 5 0 6-3 1 2 2 3 2 3s1-1 2-3c1 3 3 4 6 3 0 5-3 9-8 9zM12 15l-3-4M12 15l3-4"}[nombre]
+         "otono": "M12 22v-7M12 15c-5 0-8-4-8-9 3 1 5 0 6-3 1 2 2 3 2 3s1-1 2-3c1 3 3 4 6 3 0 5-3 9-8 9zM12 15l-3-4M12 15l3-4",
+         # Fase 3.4.3-C: mismo trazo que los demás
+         "mantillo": "M2 19h20M4 19c1-3 3-5 5-5s3 1 4 1 3-2 5-2 3 3 4 6M8 14l1-2M13 15l1-3M17 13l1-2",
+         "piedra": "M3 18c0-3 2-5 5-5s4 2 4 5H3zM12 18c0-2 1.5-3.5 3.5-3.5S19 16 19 18h-7zM8 11c0-2 1.5-4 4-4s4 2 4 4",
+         "flor": "M12 22v-8M12 14a3 3 0 100-6 3 3 0 000 6zM12 8V5M15 11h3M9 11H6M8 18c2 0 4-1 4-4M16 18c-2 0-4-1-4-4",
+         "gota": "M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11zM9 15a3 3 0 003 3"}[nombre]
     return f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg>'
 
 _MESES = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -100,9 +105,11 @@ def faqs(lista, titulo="Frequently asked questions", sub=""):
   <div style="margin-top:30px">{items}</div>
 </div></section>"""
 
-def cta(titulo, texto, boton="Get an Estimate"):
+def cta(titulo, texto, boton="Get an Estimate", ga=None):
+    # ga (Fase 3.4.3-C, opcional): ubicación para estimate_click; sin él el HTML es idéntico al de antes.
+    ga_attr = f' data-ga-ubicacion="{e(ga)}"' if ga else ""
     return f"""<section class="s"><div class="wrap"><div class="cta"><h2>{e(titulo)}</h2><p>{e(texto)}</p>
-  <a class="btn" href="/get-an-estimate/">{e(boton)}</a> <a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div></section>"""
+  <a class="btn" href="/get-an-estimate/"{ga_attr}>{e(boton)}</a> <a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div></section>"""
 
 
 def mascota_attrs(m, ancho):
