@@ -21,13 +21,19 @@ RECURSOS = os.path.join(RAIZ, "sitio", "recursos", "divisiones")
 IMG_DIV = IMG + "div/"
 PRINCIPAL = "gallardo-landscaping"  # grupo de contenido de las páginas que no son de una división
 
-ESTADO = {"forzar_prototipo": False, "barra_superior": None}
+ESTADO = {"forzar_prototipo": False, "barra_superior": None, "integracion": None}
 
 
-def configurar(forzar_prototipo=False, barra_superior=None):
-    """forzar_prototipo: activa las divisiones marcadas "prototipo" (solo vistas previas, nunca docs/)."""
+def configurar(forzar_prototipo=False, barra_superior=None, integracion=None):
+    """forzar_prototipo: activa las divisiones marcadas "prototipo" (solo vistas previas, nunca docs/).
+    integracion: "a" (textura como separador) o "b" (mascota sobre la textura); sin valor, la del JSON."""
     ESTADO["forzar_prototipo"] = bool(forzar_prototipo)
     ESTADO["barra_superior"] = barra_superior
+    ESTADO["integracion"] = integracion
+
+
+def integracion(d):
+    return ESTADO["integracion"] or d.get("integracion", "b")
 
 
 def todas(carpeta=CARPETA):
@@ -92,6 +98,19 @@ def _galeria(d):
             f'<h2>{e(g.get("titulo", "Our Work"))}</h2></div><div class="gal" style="margin-top:30px">{imgs}</div></div></section>')
 
 
+def hero_compacto(h):
+    """Fase 3.4.5.1: en el hero quedan reseñas, H1, frase, botones y mascota. Los párrafos descriptivos y los
+    indicadores se mueven, sin cambiar una palabra, a una sección inmediatamente después (mismo orden en el HTML)."""
+    textos = re.findall(r'<p class="hero-txt">.*?</p>', h, re.S)
+    ind = re.findall(r'<ul class="hero-ind">.*?</ul>', h, re.S)
+    if not textos and not ind:
+        return h
+    for t in textos + ind:
+        h = h.replace(t, "", 1)
+    intro = (f'<section class="s dv-intro"><div class="wrap">{"".join(textos)}{"".join(ind)}</div></section>')
+    return h + intro
+
+
 def cuerpo(rec, ctx, bloques, renderizar):
     """Cuerpo de una página de división: mismas secciones, con ids para las anclas del menú y la galería."""
     d = de_ruta(rec["ruta"])
@@ -102,6 +121,8 @@ def cuerpo(rec, ctx, bloques, renderizar):
     for s in rec["secciones"]:
         vistos[s["tipo"]] = vistos.get(s["tipo"], 0) + 1
         h = bloques[s["tipo"]](s, ctx)
+        if s["tipo"] == "hero":
+            h = hero_compacto(h)
         for a in d.get("anclas", []):
             if a["tipo"] == s["tipo"] and a.get("n", 1) == vistos[s["tipo"]]:
                 if not (a["id"] == "our-work" and galeria):
@@ -180,7 +201,7 @@ def cabecera(d, cuerpo_html, tel, tel_txt):
     ids = _menu_ids(cuerpo_html)
     return (barra_superior(d)
             + f'<header class="top dv-top"><div class="wrap">\n'
-            f'  <a class="dv-logo" href="{d["pagina"]}/" aria-label="{e(d["nombre"])} home">{_logo(d, 166, clase="dv-logo-img")}</a>\n'
+            f'  <a class="dv-logo" href="{d["pagina"]}/" aria-label="{e(d["nombre"])} home">{_logo(d, 183, clase="dv-logo-img")}</a>\n'
             f'  <nav class="m dv-nav" id="menu" aria-label="{e(d["nombre"])}">{_nav(d, ids)}{selector(d)}'
             f'<a class="dv-tel-m" href="tel:{tel}">Call {tel_txt}</a></nav>\n'
             f'  <a class="tel" href="tel:{tel}">{tel_txt}</a>\n'

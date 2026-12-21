@@ -22,7 +22,7 @@
 .dv-top .wrap{height:80px;gap:14px}
 .dv-top .btn{white-space:nowrap}
 .dv-logo{display:block;flex:none;line-height:0}
-.dv-logo-img{width:166px;height:auto}
+.dv-logo-img{width:183px;height:auto}
 nav.dv-nav{align-items:center;gap:4px;margin-left:auto}
 .dv-nav>a,.dv-dd-b{color:var(--g2);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;padding:8px 9px;border-radius:8px;background:none;border:0;font-family:inherit;cursor:pointer;line-height:1.3}
 .dv-nav>a:hover,.dv-dd-b:hover,.dv-dd-b[aria-expanded=true]{background:var(--g3);color:var(--g2)}
@@ -57,7 +57,7 @@ nav.dv-nav{align-items:center;gap:4px;margin-left:auto}
 .dv-lawn-care .dv-todos .dv-dd-b{border-color:rgba(134,223,4,.55)}
 .dv-lawn-care .burger span{background:#fff}
 .dv-lawn-care .dv-top .wrap{height:84px}
-.dv-lawn-care .dv-logo-img{width:180px}
+.dv-lawn-care .dv-logo-img{width:198px}
 .dv-lawn-care .hero{background:radial-gradient(120% 90% at 80% 40%,#0b6a3a 0%,#014627 55%,#012f1b 100%)}
 /* Pie */
 footer.dv-pie{background:var(--dv-pie);color:var(--dv-pie-t)}
@@ -98,10 +98,49 @@ footer.dv-pie a{color:var(--dv-pie-t)}footer.dv-pie a:hover{color:#fff}
 }
 @media (max-width:520px){
  .dv-top .wrap{gap:10px;height:68px;padding:0 14px}.dv-lawn-care .dv-top .wrap{height:72px}
- .dv-logo-img{width:108px}.dv-lawn-care .dv-logo-img{width:108px}
+ .dv-logo-img{width:119px}.dv-lawn-care .dv-logo-img{width:119px}
  .dv .top .btn{display:inline-flex;padding:9px 12px;font-size:13.5px}
  .dv .burger{padding:6px}
  .dv-nav{top:68px;max-height:calc(100vh - 68px)}.dv-lawn-care .dv-nav{top:72px}
  .dv-tel-ic{width:38px;height:38px}
 }
-@media (max-width:374px){.dv-tel-ic{display:none}.dv .top .btn{margin-left:auto;padding:8px 11px}.dv-logo-img{width:98px}.dv-lawn-care .dv-logo-img{width:98px}}
+@media (max-width:419px){.dv-tel-ic{display:none}.dv .top .btn{margin-left:auto}}
+@media (max-width:359px){.dv-top .wrap{gap:8px;padding:0 12px}.dv .top .btn{padding:8px 10px;font-size:13px}.dv-logo-img{width:108px}.dv-lawn-care .dv-logo-img{width:108px}}
+
+/* Fase 3.4.5.1: encabezado compacto, texturas por división e integración de la mascota */
+.dv{--dv-tex:70px}
+.dv-fencing{--dv-tex:120px}
+.dv-hardscaping{--dv-tex:110px}
+.dv-fencing .hero:after{background:url(/img/div/textura-cerca.webp) center bottom/auto 120px repeat-x;height:120px;opacity:1}
+.dv-hardscaping .hero:after{background:url(/img/div/textura-adoquines.webp) center top/auto 110px repeat-x;height:110px;opacity:1}
+.dv .hero .masc{position:relative;z-index:2;align-self:end}
+.dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 28px)}
+.dv-int-b .hero .wrap{padding-bottom:calc(var(--dv-tex) * .42)}
+.dv-int-b .hero .masc{filter:drop-shadow(0 10px 12px rgba(0,0,0,.32))}
+.dv-int-b .hero .wrap>div:first-child{padding-bottom:calc(var(--dv-tex) * .6)}
+/* Sección que recibe el texto descriptivo y los beneficios que antes estaban en el hero */
+section.dv-intro{padding:44px 0 8px}
+.dv-intro .wrap{max-width:860px}
+.dv-intro p.hero-txt{font-size:18px;color:var(--t);max-width:none;margin:0 0 14px}
+.dv-intro .hero-ind{color:var(--t);margin-top:18px;gap:10px 22px}
+.dv-intro .hero-ind li:before{background:var(--g3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23035603' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:860px){
+ .dv{--dv-tex:64px}
+ .dv-fencing{--dv-tex:86px}
+ .dv-hardscaping{--dv-tex:80px}
+ .dv-fencing .hero:after{background-size:auto 86px;height:86px}
+ .dv-hardscaping .hero:after{background-size:auto 80px;height:80px}
+ .dv-lawn-care .hero:after{height:64px;background-size:auto 150px}
+ .dv .hero{padding-top:22px}
+ .dv .hero .chip{margin-bottom:12px}
+ .dv .hero h1{font-size:clamp(27px,7.3vw,38px);margin-bottom:.3em}
+ .dv .hero p.sub{font-size:17px;margin:0;line-height:1.45}
+ .dv .hero .acc{margin-top:16px;gap:10px}
+ .dv .hero .acc .btn{padding:12px 15px;font-size:15px}
+ .dv .hero .masc{max-width:224px;margin-top:4px}
+ .dv-int-b .hero .wrap>div:first-child{padding-bottom:0}
+ .dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 18px)}
+ .dv-int-b .hero .wrap{padding-bottom:calc(var(--dv-tex) * .45)}
+ section.dv-intro{padding-top:30px}
+ .dv-intro p.hero-txt{font-size:17px}
+}

@@ -203,7 +203,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
             pie_html = divisiones.pie(dv, contacto, horas, cierre)
             estilo_div = divisiones.estilos(dv) + "\n"
             script_div = "\n" + divisiones.SCRIPT_MENU
-            cuerpo_attrs = f' class="dv dv-{dv["id"]}" data-ga-division="{dv["id"]}"' + cuerpo_attrs
+            cuerpo_attrs = f' class="dv dv-{dv["id"]} dv-int-{divisiones.integracion(dv)}" data-ga-division="{dv["id"]}"' + cuerpo_attrs
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -248,4 +248,6 @@ def relativos(txt, ruta, vista):
     txt = re.sub(r'(href|src)="(/[^"]*)"', r, txt)
     # srcset: cada candidato con ruta absoluta del sitio también se vuelve relativo (vista previa sin servidor).
     txt = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(?<![\w/])/(?!/)([^\s,]+)', lambda x: rel("/" + x.group(1)), m.group(1)) + '"', txt)
+    # Fase 3.4.5.1: fondos de los estilos incrustados (texturas de división) también relativos.
+    txt = txt.replace("url(/img/", f"url({sube}img/")
     return txt.replace('location.href="/thank-you/"', f'location.href="{sube}thank-you/index.html"')

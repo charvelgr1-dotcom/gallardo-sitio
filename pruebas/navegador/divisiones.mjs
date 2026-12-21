@@ -125,6 +125,21 @@ for (const [rutas, ultima, entrada] of [
     g.length === 1 && g[0].p.division_name === ultima && g[0].p.entry_division === entrada, JSON.stringify(g.map((x) => x.p)));
 }
 
+// Primera pantalla en celular: H1, botón principal y mascota visibles sin desplazarse.
+for (const [w, h] of [[375, 812], [390, 844], [430, 932]]) {
+  for (const ruta of Object.keys(DIV)) {
+    const p = await nav.newPage();
+    await p.setRequestInterception(true);
+    p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+    await p.setViewport({ width: w, height: h, isMobile: true, hasTouch: true });
+    await p.goto(url + ruta, { waitUntil: 'load' });
+    const d = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect();
+      return { h1: r('.hero h1').bottom, btn: r('.hero .acc .btn').bottom, masc: r('.hero .masc').bottom, mascW: r('.hero .masc').width, vh: innerHeight }; });
+    ok(`${ruta} ${w}×${h}: título, botón y mascota en la primera pantalla`, d.h1 <= d.vh && d.btn <= d.vh && d.masc <= d.vh && d.mascW >= 200, JSON.stringify(d));
+    await p.close();
+  }
+}
+
 // Fence Types: desplegable con anclas.
 {
   const { p } = await pagina('/fence-solution/');
@@ -145,7 +160,7 @@ for (const [rutas, ultima, entrada] of [
   p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
   const fallas = [];
   for (const ruta of Object.keys(DIV)) {
-    for (const w of [320, 360, 390, 414, 768, 1024, 1160, 1161, 1280, 1440, 1920]) {
+    for (const w of [320, 360, 375, 390, 414, 430, 768, 1024, 1160, 1161, 1280, 1440, 1920]) {
       await p.setViewport({ width: w, height: 800, isMobile: w < 700, hasTouch: w < 700 });
       await p.goto(url + ruta, { waitUntil: 'load' });
       for (const estado of ['cerrado', 'abierto']) {

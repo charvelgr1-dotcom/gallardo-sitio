@@ -32,6 +32,7 @@ def main(argv=None):
     p.add_argument("--salida")
     p.add_argument("--divisiones", action="store_true", help="prototipo: activa las divisiones marcadas como prototipo")
     p.add_argument("--barra-superior", action="store_true", help="prototipo: muestra la barra 'Back to Gallardo Landscaping'")
+    p.add_argument("--integracion", choices=["a", "b"], help="prototipo: a = textura como separador, b = mascota sobre la textura")
     a = p.parse_args(argv)
     salida = a.salida or os.path.join(RAIZ, "vista-previa" if a.modo == "vista" else "docs")
     publico = [os.path.join(RAIZ, "docs"), os.path.join(RAIZ, "vista-previa")]
@@ -41,7 +42,7 @@ def main(argv=None):
         print("ERROR: el prototipo de divisiones no puede generarse en docs/.")
         return 1
     from sitio import divisiones
-    divisiones.configurar(forzar_prototipo=a.divisiones, barra_superior=True if a.barra_superior else None)
+    divisiones.configurar(forzar_prototipo=a.divisiones, barra_superior=True if a.barra_superior else None, integracion=a.integracion)
 
     fict = _ficticios(a.contenido)
     if fict and destino_publico:
