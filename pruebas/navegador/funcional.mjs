@@ -148,9 +148,11 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
     const p = await navegador.newPage();
     await p.setViewport({ width: 390, height: 844, isMobile: true });
     await p.setRequestInterception(true);
-    p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
+    // Chrome 159 (CI, dic. 2026) se cae al abortar la carga del iframe externo de CrewDay en /get-an-estimate/:
+    // a los documentos externos se les responde vacío en lugar de abortarlos. El resto se sigue bloqueando.
+    p.on('request', (r) => (r.url().startsWith(url) ? r.continue()
+      : r.resourceType() === 'document' ? r.respond({ status: 204, body: '' }) : r.abort()));
     p.on('error', (e) => console.log(`  página caída en ${ruta}: ${e.message}`));
-    console.log(`  revisando ${ruta}`);
     await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch((e) => console.log(`  goto ${ruta}: ${e.message}`));
     const exceso = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (exceso > 0) malas.push(`${ruta} (+${exceso}px)`);
