@@ -11,6 +11,7 @@ const dir = process.argv[2] || path.resolve('../../docs');
 const chrome = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const { url, cerrar } = await servir(dir);
 const navegador = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+console.log(`Chrome: ${await navegador.version()}`);
 const resultados = [];
 const comprobar = (nombre, ok, detalle = '') => { resultados.push({ nombre, ok }); console.log(`${ok ? 'OK  ' : 'FALLA'} ${nombre}${detalle ? ' · ' + detalle : ''}`); };
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -148,7 +149,9 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
     await p.setViewport({ width: 390, height: 844, isMobile: true });
     await p.setRequestInterception(true);
     p.on('request', (r) => (r.url().startsWith(url) ? r.continue() : r.abort()));
-    await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+    p.on('error', (e) => console.log(`  página caída en ${ruta}: ${e.message}`));
+    console.log(`  revisando ${ruta}`);
+    await p.goto(url + ruta, { waitUntil: 'load', timeout: 60000 }).catch((e) => console.log(`  goto ${ruta}: ${e.message}`));
     const exceso = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (exceso > 0) malas.push(`${ruta} (+${exceso}px)`);
     await p.close();
