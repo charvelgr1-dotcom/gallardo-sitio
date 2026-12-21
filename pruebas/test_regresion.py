@@ -14,6 +14,7 @@ PAGINAS_AUTORIZADAS = {
     "docs/lawn-mowing/index.html": "Fase 3.4.3-A",
     "docs/property-cleanup/index.html": "Fase 3.4.3-B",
     "docs/landscaping/index.html": "Fase 3.4.3-C",
+    "docs/fence-solution/index.html": "Fase 3.4.3-D",
 }
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 

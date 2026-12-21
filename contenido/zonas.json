@@ -118,6 +118,14 @@
       "autorizada": true,
       "fuente": "Confirmada por el propietario en el brief de la Fase 3.4.3-A (Lawn Mowing, Service Areas)",
       "pagina": null
+    },
+    {
+      "id": "west-chester-pa",
+      "nombre": "West Chester",
+      "condado": "chester-county-pa",
+      "autorizada": true,
+      "fuente": "Brief de la Fase 3.4.3-D (cobertura de Fence Solutions), confirmada por el propietario",
+      "pagina": null
     }
   ]
 }
