@@ -7,6 +7,7 @@ disponible (checkout superficial), las pruebas se omiten.
 import os
 import subprocess
 import unittest
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,10 +26,11 @@ PAGINAS_AUTORIZADAS = {
 PAGINAS_AUTORIZADAS.update({f"docs/get-an-estimate/{x}index.html": "Fase 3.5.0 (estimado por división)" for x in ("", "landscaping/", "lawn-care/", "hardscaping/", "fencing/")})
 PAGINAS_AUTORIZADAS["docs/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/index.html"] = "Fase 3.5.0 (el botón lleva a la forma de Lawn Care)"
 PAGINAS_AUTORIZADAS["docs/thank-you/index.html"] = "Fase 3.5.1 (mascota en la página de gracias)"
+PAGINAS_AUTORIZADAS.update({f"docs/service-areas/{x}index.html": "Fase 3.7 (páginas nuevas)" for x in ("", "newark-de/", "wilmington-de/", "west-chester-pa/")})
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 # Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
 # En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
-PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming", "docs/img/mascota-estimate", "docs/img/mascota-gracias")  # Fase 3.4.6: tamaños de la mascota
+PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming", "docs/img/mascota-estimate", "docs/img/mascota-gracias", "docs/img/camioneta-gallardo")  # Fase 3.4.6: tamaños de la mascota
 
 
 def _git(*args):
@@ -61,7 +63,7 @@ class Regresion(unittest.TestCase):
             _l = limpio
             limpio = lambda t: _l(t).replace('<a href="/lawn-mowing/">Lawn Mowing</a>', '<a href="/lawn-care/">Lawn Care</a>', 2)  # menú y pie, Fase 3.4.8
             sin_casa = lambda t: re.sub(r'\n  <a class="casita".*?</a>', "", limpio(t), flags=re.S)  # casita junto al logo, Fase 3.5.0
-            self.assertEqual(sin_casa(antes), sin_casa(ahora), f"{c}: solo puede cambiar la medición")
+            self.assertEqual(sin_cobertura(sin_casa(antes)), sin_cobertura(sin_casa(ahora)), f"{c}: solo puede cambiar la medición")
         extra = {c for c in extra if not c.endswith(".html")}
         self.assertEqual(extra, set(), "archivos modificados sin autorización")
 

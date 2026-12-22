@@ -100,10 +100,11 @@ def pagina_acerca(canon, titulo, desc, lastmod):
             "about": {"@id": ID_NEGOCIO}, "mainEntity": {"@id": ID_NEGOCIO}}
 
 
-def migas(canon, nombre):
+def migas(canon, nombre, padre=None):
+    # padre (Fase 3.7, opcional): {"nombre", "ruta"} de la página intermedia, por ejemplo Service Areas.
+    pasos = [("Home", SITIO + "/")] + ([(padre["nombre"], SITIO + padre["ruta"])] if padre else []) + [(nombre, canon)]
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITIO + "/"},
-        {"@type": "ListItem", "position": 2, "name": nombre, "item": canon}]}
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(pasos, 1)]}
 
 
 def bloques(ruta, titulo, desc, canon, meta):
@@ -116,7 +117,7 @@ def bloques(ruta, titulo, desc, canon, meta):
     if meta.get("schema") == "AboutPage":
         nodos.append(pagina_acerca(canon, titulo, desc, meta.get("lastmod")))
     if meta.get("indexable") and ruta != "/":
-        nodos.append(migas(canon, meta.get("nombre") or titulo))
+        nodos.append(migas(canon, meta.get("nombre") or titulo, meta.get("padre")))
     return nodos
 
 

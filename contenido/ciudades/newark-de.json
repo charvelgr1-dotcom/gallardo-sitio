@@ -1,0 +1,197 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-22",
+  "id": "ciu-newark-de",
+  "tipo": "ciudad",
+  "slug": "newark-de",
+  "nombre": "Newark",
+  "condado": "New Castle County",
+  "region": "DE",
+  "orden": 1,
+  "migas": "Newark, DE",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Lawn Mowing & Landscaping in Newark, DE | Gallardo",
+    "description": "Request weekly mowing, seasonal cleanups and fence repairs in Newark, DE. Tell us about your lawn, beds and gate, and we'll confirm availability by address."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "lawn-mowing",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Newark, DE"
+        }
+      ],
+      "titulo": "Lawn Mowing & Landscaping in Newark, DE",
+      "subtitulo": "Need weekly mowing and a spring cleanup in Newark? Tell us which areas need regular care and which beds need attention. We’ll check your address and confirm availability.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    },
+    {
+      "tipo": "necesidades",
+      "titulo": "What you can request in Newark",
+      "items": [
+        {
+          "icono": "pasto",
+          "titulo": "Regular mowing",
+          "texto": "Weekly, biweekly or one-time visits from April 1 through November 15. Trimming and edging are included, and there’s no contract to sign.",
+          "enlaces": [
+            {
+              "texto": "How our mowing works",
+              "href": "/lawn-mowing/"
+            }
+          ],
+          "boton": {
+            "texto": "Lawn care estimate",
+            "href": "/get-an-estimate/lawn-care/"
+          }
+        },
+        {
+          "icono": "hoja",
+          "titulo": "Mowing and a cleanup together",
+          "texto": "One request is enough. Check both services on the general form and tell us which beds need attention.",
+          "enlaces": [
+            {
+              "texto": "Spring and fall cleanup",
+              "href": "/property-cleanup/"
+            },
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ],
+          "boton": {
+            "texto": "Request both",
+            "href": "/get-an-estimate/"
+          }
+        },
+        {
+          "icono": "cerca",
+          "titulo": "Fences and gates",
+          "texto": "Loose posts, broken boards, a gate that drags, or a new fence around the yard.",
+          "enlaces": [
+            {
+              "texto": "Fence solutions",
+              "href": "/fence-solution/"
+            }
+          ],
+          "boton": {
+            "texto": "Fence estimate",
+            "href": "/get-an-estimate/fencing/"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "fondo": true,
+      "titulo": "Clippings, leaves and Newark’s yard waste pickup",
+      "items": [
+        {
+          "titulo": "On regular mowing visits",
+          "texto": [
+            "Grass clippings stay on the lawn. We don’t bag them. Before we leave, we clear them off the driveway, walkways and other hard surfaces."
+          ]
+        },
+        {
+          "titulo": "After a cleanup",
+          "texto": [
+            "Delaware keeps yard waste out of household trash statewide, so leaves, clippings and brush need another place to go.",
+            "Inside city limits, Newark empties yard waste carts on “Green Wednesday,” from March into early December. It has to be in the city’s own cart. When you request a cleanup, tell us if you want the debris hauled away instead."
+          ],
+          "fuentes": [
+            {
+              "texto": "Delaware DNREC",
+              "url": "https://dnrec.delaware.gov/waste-hazardous/yard-waste/"
+            },
+            {
+              "texto": "City of Newark",
+              "url": "https://newarkde.gov/1221"
+            }
+          ]
+        },
+        {
+          "titulo": "Newark address, outside the city?",
+          "texto": [
+            "Newark mailing addresses include ZIP codes 19702, 19711 and 19713, and some of those homes are outside city limits. City pickup may not apply to you there.",
+            "For our service, the address matters more than the ZIP code. Send it with your request and we’ll confirm."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Have a fenced yard? Include these details",
+      "intro": "They help us work out how to reach the back lawn before we price it.",
+      "items": [
+        {
+          "titulo": "The gate",
+          "lista": [
+            "Width of the opening at its narrowest point",
+            "Whether it’s locked, and how we’d get in",
+            "A photo, if you have one"
+          ]
+        },
+        {
+          "titulo": "The way to the backyard",
+          "lista": [
+            "Steps between the street and the lawn",
+            "Slopes or tight turns beside the house",
+            "Anything stored along the path"
+          ]
+        },
+        {
+          "titulo": "The lawn itself",
+          "lista": [
+            "Which areas need regular mowing",
+            "Beds you’d like cleaned up separately",
+            "How tall the grass is now"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Newark lawn and cleanup questions",
+      "items": [
+        {
+          "pregunta": "Does a narrow gate matter for mowing?",
+          "respuesta": "Yes. The gate and any steps affect which mower can reach the backyard, so include the gate width in your request."
+        },
+        {
+          "pregunta": "Is weeding the beds part of a mowing visit?",
+          "respuesta": "No. A mowing visit covers cutting, trimming, edging and clearing clippings off hard surfaces. Request bed work as a cleanup or landscaping service."
+        },
+        {
+          "pregunta": "What happens if it rains on my mowing day?",
+          "respuesta": "We typically move the visit to the next day and let you know if the schedule changes."
+        }
+      ]
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Tell us about your Newark yard",
+      "texto": "Send the address, the services you want and the width of your gate if the yard is fenced.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

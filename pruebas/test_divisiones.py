@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
@@ -172,7 +173,7 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
-            if ruta in NUEVAS:
+            if ruta in NUEVAS or ruta.startswith("/service-areas"):
                 continue  # páginas nuevas: no existen en el sitio de referencia
             pub = leer(publicado_o_docs(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
@@ -183,7 +184,7 @@ class DivisionesPrototipo(unittest.TestCase):
         for a in ("sitemap.xml", "robots.txt"):
             with open(os.path.join(self.out, a), "rb") as x, open(os.path.join(publicado_o_docs(), a), "rb") as y:
                 # Se quita de ambos lados: sin historial de git (CI) la referencia es el propio docs/.
-                quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
+                quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding|service-areas(?:/[a-z-]+)?)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
                 self.assertEqual(quitar(x.read()), quitar(y.read()))
 
     def test_una_sola_entidad(self):
@@ -258,7 +259,7 @@ class DivisionesPrototipo(unittest.TestCase):
         pub = leer(exigir_publicado(self), "/")
         limpio = h.replace(' id="services"', "", 1)
         limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
-        self.assertEqual(sin_cambios_348(limpio), sin_cambios_348(pub.replace(' id="services"', "", 1)))
+        self.assertEqual(sin_cobertura(sin_cambios_348(limpio)), sin_cobertura(sin_cambios_348(pub.replace(' id="services"', "", 1))))
 
     def test_paginas_interiores_de_lawn_care(self):
         """Fase 3.4.8: corte y aeración son páginas de la división; el logo vuelve a /lawn-care/ y el menú marca la actual."""

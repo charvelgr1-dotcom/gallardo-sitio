@@ -1,0 +1,174 @@
+"""Páginas de zonas de servicio (Fase 3.7): encabezado, mapa, necesidades y contenido local con fuentes.
+
+El mapa es un SVG propio generado al construir (contenido/mapa-cobertura.json). No carga nada de terceros, no usa
+claves ni pide la ubicación del visitante, y los marcadores son enlaces normales: funciona sin JavaScript.
+El script solo agrega el acercamiento y resalta la ciudad equivalente en la lista.
+"""
+import html
+import json
+import os
+
+from .componentes import e, ic, mascota_attrs, calificacion_visible, CALIFICACION
+from .config import IMG, RAIZ
+from .negocio import TEL, TEL_TXT
+
+RUTA = "/service-areas"
+GENERAL = "/get-an-estimate/"
+
+with open(os.path.join(RAIZ, "contenido", "mapa-cobertura.json"), encoding="utf-8") as _f:
+    MAPA = json.load(_f)
+
+
+def t(x):
+    return html.escape(str(x), quote=False)
+
+
+def _ps(x):
+    return [x] if isinstance(x, str) else list(x or [])
+
+
+def _enc(s):
+    eb = f'<span class="eyebrow">{e(s["eyebrow"])}</span>' if s.get("eyebrow") else ""
+    return f'<div class="center">{eb}<h2>{t(s["titulo"])}</h2>' + "".join(f'<p class="lead">{t(p)}</p>' for p in _ps(s.get("intro"))) + "</div>"
+
+
+def _enlaces(items, clase):
+    if not items:
+        return ""
+    return f'<ul class="{clase}">' + "".join(f'<li><a href="{e(i["href"])}">{t(i["texto"])}</a></li>' for i in items) + "</ul>"
+
+
+def _fuentes(items):
+    """Fuente oficial de un dato local: enlace visible junto al texto."""
+    if not items:
+        return ""
+    return ('<p class="fuente">' + ("Source: " if len(items) == 1 else "Sources: ")
+            + " · ".join(f'<a href="{e(f["url"])}" rel="noopener">{t(f["texto"])}</a>' for f in items) + "</p>")
+
+
+def b_hero_zona(s, ctx=None):
+    """Encabezado de Service Areas (camioneta) y de cada ciudad (mascota de servicio). Mismo fondo y botones del sitio."""
+    migas = s.get("migas") or []
+    ruta = ""
+    if migas:
+        ruta = ('<nav class="migas-v" aria-label="Breadcrumb"><ol>'
+                + "".join(f'<li><a href="{e(m["href"])}">{t(m["texto"])}</a></li>' if m.get("href")
+                          else f'<li aria-current="page">{t(m["texto"])}</li>' for m in migas) + "</ol></nav>")
+    b = s.get("boton") or {"texto": "Get an Estimate", "href": GENERAL}
+    if s["mascota"] == "camioneta":
+        img = (f'<img class="masc cam" src="{IMG}camioneta-gallardo-800.webp" srcset="{IMG}camioneta-gallardo-480.webp 480w, '
+               f'{IMG}camioneta-gallardo-800.webp 800w, {IMG}camioneta-gallardo-1200.webp 1200w" '
+               'sizes="(max-width:860px) calc(100vw - 40px), 600px" alt="Gallardo Landscaping dog mascot waving from the company truck" '
+               'width="800" height="406" fetchpriority="high">')
+    else:
+        m = s["mascota"]
+        img = (f'<img class="masc" src="{IMG}mascota-{m}-480.webp" srcset="{IMG}mascota-{m}-400.webp 400w, {IMG}mascota-{m}-480.webp 480w, '
+               f'{IMG}mascota-{m}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(m, 420)} fetchpriority="high">')
+    chip = (f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>'
+            if s.get("chip") and calificacion_visible() else "")
+    clase = "hero zona-h con-cam" if s["mascota"] == "camioneta" else "hero zona-h"
+    return (f'<section class="{clase}"><div class="wrap"><div>{ruta}{chip}\n  <h1>{t(s["titulo"])}</h1><p class="sub">{t(s["subtitulo"])}</p>\n'
+            f'  <div class="acc"><a class="btn" href="{e(b["href"])}">{t(b["texto"])}</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>\n'
+            f'  {img}\n</div></section>')
+
+
+# Lado de la etiqueta de cada marcador, para que ningún nombre tape a otro.
+_LADO = {"newark-de": "izq", "wilmington-de": "der", "west-chester-pa": "der"}
+
+
+def _svg(ciudades):
+    m = MAPA
+    w, h = m["ancho"], m["alto"]
+    c = m["condados"]
+    pines = []
+    for x in ciudades:
+        px, py = m["ciudades"][x["id"]]
+        ancho = 26 + 13.5 * len(x["nombre"])
+        izq = _LADO.get(x["id"]) == "izq"
+        tx = px - 26 - ancho if izq else px + 26
+        ax = tx if izq else px - 24
+        pines.append(
+            f'<a class="pin" href="/{e(x["pagina"])}/" data-ciudad="{e(x["id"])}" aria-label="{e(x["nombre"])}, {e(x["estado"])}: see services">'
+            f'<rect class="toque" x="{ax:.0f}" y="{py - 50:.0f}" width="{ancho + 50:.0f}" height="88" fill="transparent"/>'
+            f'<path class="gota" d="M{px} {py}c-6-14-19-22-19-37a19 19 0 0 1 38 0c0 15-13 23-19 37z"/><circle class="ojo" cx="{px}" cy="{py - 37:.1f}" r="7"/>'
+            f'<rect class="et" x="{tx:.0f}" y="{py - 40:.0f}" width="{ancho:.0f}" height="44" rx="22"/>'
+            f'<text class="et-t" x="{tx + ancho / 2:.0f}" y="{py - 10:.0f}">{t(x["nombre"])}</text></a>')
+    che, ncc = c["chester"]["centro"], c["newcastle"]["centro"]
+    return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="group" aria-label="Map of Chester County, Pennsylvania and New Castle County, Delaware">'
+            f'<rect class="fondo" x="-220" y="-220" width="{w + 440}" height="{h + 440}"/><g aria-hidden="true">'
+            f'<path class="vecino" d="{"".join(m["vecinos"])}"/><path class="cond" d="{c["chester"]["d"]}"/><path class="cond de" d="{c["newcastle"]["d"]}"/>'
+            f'<path class="lim" d="{m["estados"]}"/>'
+            f'<text class="edo" x="{che[0] - 70}" y="{che[1] - 60}">Chester County</text><text class="edo sub" x="{che[0] - 70}" y="{che[1] - 34}">Pennsylvania</text>'
+            f'<text class="edo" x="{ncc[0] - 2}" y="{ncc[1] + 18}">New Castle</text><text class="edo" x="{ncc[0] - 2}" y="{ncc[1] + 44}">County</text><text class="edo sub" x="{ncc[0] - 2}" y="{ncc[1] + 70}">Delaware</text>'
+            f'<text class="edo sub" x="105" y="560">Maryland</text><text class="edo sub" x="560" y="560">New Jersey</text></g>{"".join(pines)}</svg>')
+
+
+_SCRIPT = """<script>(function(){var c=document.querySelector('.mapa');if(!c)return;var s=c.querySelector('svg'),z=c.querySelector('.mapa-z'),b=s.viewBox.baseVal,W=b.width,H=b.height,n=1;
+function v(){var w=W/n,h=H/n,x=n===1?0:Math.min(Math.max(385-w/2,0),W-w),y=n===1?0:Math.min(Math.max(345-h/2,0),H-h);s.setAttribute('viewBox',[x,y,w,h].join(' '));
+z.children[0].disabled=n>=1.29;z.children[1].disabled=n<=1;}
+z.hidden=false;z.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;n=t===z.children[0]?Math.min(n+.15,1.3):Math.max(n-.15,1);v();});v();
+var r=document.querySelector('.mapa-sec');function m(e,on){var a=e.target.closest&&e.target.closest('[data-ciudad]');if(!a)return;
+r.querySelectorAll('[data-ciudad="'+a.getAttribute('data-ciudad')+'"]').forEach(function(x){x.classList.toggle('activa',on);});}
+[['mouseover',1],['mouseout',0],['focusin',1],['focusout',0]].forEach(function(p){r.addEventListener(p[0],function(e){m(e,!!p[1]);});});})();</script>"""
+
+
+def b_mapa(s, ctx=None):
+    """Mapa y lista equivalente por estado. Las ciudades con página enlazan; las demás solo se nombran."""
+    zonas = ((ctx or {}).get("_sitio") or {}).get("zonas") or {"condados": {}, "comunidades": {}}
+    condados = zonas["condados"]
+    todas = [dict(c, estado=condados[c["condado"]]["estado"]) for c in zonas["comunidades"].values() if c.get("autorizada") is True]
+    con = {c["id"]: c for c in todas if c.get("pagina") and c["id"] in MAPA["ciudades"]}
+    ciudades = [con[i] for i in s["textos"] if i in con]
+    if not ciudades:
+        return ""
+    grupos = []
+    for cid in s["orden_condados"]:
+        cond = condados[cid]
+        propias = [c for c in ciudades if c["condado"] == cid]
+        otras = [c["nombre"] for c in todas if c["condado"] == cid and c["id"] not in con]
+        tarjetas = "".join(f'<li><a class="ciudad" data-ciudad="{e(c["id"])}" href="/{e(c["pagina"])}/"><b>{t(c["nombre"])}, {e(c["estado"])}</b>'
+                           f'<span>{t(s["textos"][c["id"]])}</span></a></li>' for c in propias)
+        tambien = f'<p class="tambien">We also take requests from {t(", ".join(otras[:-1]) + " and " + otras[-1])}.</p>' if len(otras) > 1 else ""
+        grupos.append(f'<div class="edo-g"><h3>{t(cond["estado_nombre"])}</h3><ul>{tarjetas}</ul>{tambien}</div>')
+    return (f'<section class="s mapa-sec" id="map"><div class="wrap">{_enc(s)}<div class="mapa-g"><div class="mapa"><div class="mapa-m">{_svg(ciudades)}'
+            '<div class="mapa-z" hidden><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button></div></div>'
+            f'<p class="mapa-n">{t(s["nota"])} {t(s["credito"]["antes"])} '
+            + " ".join(f'<a href="{e(f["url"])}" rel="noopener">{t(f["texto"])}</a>{f.get("despues", "")}' for f in s["credito"]["fuentes"])
+            + f'</p></div><div class="mapa-l">{"".join(grupos)}'
+            f'<div class="falta"><p><b>{t(s["falta"]["pregunta"])}</b> <a href="{GENERAL}">{t(s["falta"]["enlace"])}</a> {t(s["falta"]["texto"])}</p></div>'
+            f'</div></div></div></section>{_SCRIPT}')
+
+
+def b_necesidades(s, ctx=None):
+    """Lo que el cliente puede pedir: texto, enlaces a las páginas del servicio y botón a la forma que corresponde."""
+    n = len(s["items"])
+    tarjetas = "".join(
+        f'<div class="card nec"><div class="ic" aria-hidden="true">{ic(i["icono"])}</div><h3>{t(i["titulo"])}</h3>'
+        + "".join(f"<p>{t(p)}</p>" for p in _ps(i["texto"])) + _enlaces(i.get("enlaces"), "nec-e")
+        + f'<a class="btn v" href="{e(i["boton"]["href"])}">{t(i["boton"]["texto"])}</a></div>' for i in s["items"])
+    pie = s.get("pie")
+    pie_html = f'<p class="cierre center">{t(pie["texto"])} <a href="{e(pie["href"])}">{t(pie["enlace"])}</a></p>' if pie else ""
+    clase = "s alt" if s.get("fondo") else "s"
+    return (f'<section class="{clase}"><div class="wrap">{_enc(s)}<div class="grid {"g3" if n == 3 else "g2" if n == 2 else "g4"} necs">{tarjetas}</div>{pie_html}</div></section>')
+
+
+def b_local(s, ctx=None):
+    """Contenido propio de la ciudad: temas con párrafos o lista y su fuente oficial cuando el dato no es del negocio."""
+    temas = "".join(
+        f'<div class="tema"><h3>{t(i["titulo"])}</h3>' + "".join(f"<p>{t(p)}</p>" for p in _ps(i.get("texto")))
+        + ('<ul class="chk">' + "".join(f"<li>{t(x)}</li>" for x in i["lista"]) + "</ul>" if i.get("lista") else "")
+        + _fuentes(i.get("fuentes")) + "</div>" for i in s["items"])
+    clase = "s alt" if s.get("fondo") else "s"
+    return f'<section class="{clase}"><div class="wrap">{_enc(s)}<div class="temas t{len(s["items"])}">{temas}</div></div></section>'
+
+
+def b_cta_zona(s, ctx=None):
+    b = s["boton"]
+    return (f'<section class="s"><div class="wrap"><div class="cta"><h2>{t(s["titulo"])}</h2><p>{t(s["texto"])}</p>\n'
+            f'  <div class="cta-b"><a class="btn" href="{e(b["href"])}">{t(b["texto"])}</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>'
+            + (f'<p class="center volver-z"><a href="{RUTA}/">See all service areas</a></p>' if s.get("volver") else "") + "</div></section>")
+
+
+BLOQUES = {"hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
+CAMPOS = {"hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
+          "necesidades": ["titulo", "items"], "local": ["titulo", "items"], "cta_zona": ["titulo", "texto", "boton"]}

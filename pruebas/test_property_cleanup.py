@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitio.privacidad import revisar_texto  # noqa: E402
 from sitio.paginas import construir  # noqa: E402
 from test_contenido import copia_contenido, escribir, generar, leer_json  # noqa: E402
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
 
 JSON_PC = os.path.join(RAIZ, "contenido", "servicios", "property-cleanup.json")
 
@@ -154,7 +155,7 @@ class PropertyCleanup(unittest.TestCase):
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
         self.assertEqual(enlaces, {"#spring-cleanup", "#fall-cleanup", "/get-an-estimate/landscaping/", "tel:+14847536742",
-                                   "/lawn-mowing/", "/landscaping/"})
+                                   "/lawn-mowing/", "/landscaping/"} | ZONAS_37 - {"/service-areas/west-chester-pa/"})
 
     def test_botones_de_temporada_con_medicion(self):
         self.assertIn('href="/get-an-estimate/landscaping/" data-ga-ubicacion="spring_cleanup">Request a Spring Cleanup Estimate</a>', self.seccion("spring-cleanup"))
@@ -176,8 +177,9 @@ class PropertyCleanup(unittest.TestCase):
         self.assertTrue(all(q.strip() and a.strip() for q, a in faqs))
 
     def test_zonas(self):
-        self.assertIn("We serve communities including Oxford, West Grove, Avondale, Kennett Square, and Landenberg.", self.t)
-        self.assertIn("including Newark, Bear, Wilmington, Hockessin, Middletown, Claymont, and nearby communities.", self.t)
+        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sin_cobertura(self.main)))
+        self.assertIn("We serve communities including Oxford, West Grove, Avondale, Kennett Square, and Landenberg.", t)
+        self.assertIn("including Newark, Bear, Wilmington, Hockessin, Middletown, Claymont, and nearby communities.", t)
 
     def test_ancla_inexistente_bloquea_el_build(self):
         tmp = tempfile.mkdtemp()
