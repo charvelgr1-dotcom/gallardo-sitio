@@ -57,7 +57,7 @@ def sin_cambios_348(t):
     """Deshace en la portada solo los cambios autorizados de la Fase 3.4.8 (menú, pie y tarjeta Lawn Care)."""
     t = re.sub(r"<script.*?</script>", "", t, flags=re.S)
     t = t.replace('<a href="/lawn-care/">Lawn Care</a>', '<a href="/lawn-mowing/">Lawn Mowing</a>')
-    t = t.replace('<a class="card serv" href="/lawn-care/">', '<a class="card serv" href="/lawn-mowing/">')
+    t = t.replace('<a class="card serv" href="/aeration-overseeding/">', '<a class="card serv" href="/lawn-mowing/">')
     return t.replace("Mowing, aeration and overseeding for a thicker, greener lawn.", "Aeration and overseeding for a thicker, greener lawn.")
 
 

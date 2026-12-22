@@ -46,8 +46,8 @@
     {
       "id": "lawn-care",
       "titulo": "Lawn Care",
-      "texto": "Mowing, aeration and overseeding for a thicker, greener lawn.",
-      "enlace": "/lawn-care",
+      "texto": "Aeration and overseeding for a thicker, greener lawn.",
+      "enlace": "/aeration-overseeding",
       "home_icon": {
         "archivo": "icono-lawn-care-300.webp",
         "archivo_1x": "icono-lawn-care-150.webp",
@@ -55,7 +55,7 @@
         "alto": 300
       },
       "service_mascot": "lawn-care",
-      "pagina": "lawn-care"
+      "pagina": "aeration-overseeding"
     },
     {
       "id": "fencing-solutions",
