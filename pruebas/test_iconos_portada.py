@@ -66,7 +66,7 @@ class TestSalida(unittest.TestCase):
         self.assertEqual({t[2].replace("&amp;", "&"): t[1] for t in tarjetas}, ESPERADO)
         enlaces = [t[0] for t in tarjetas]
         self.assertEqual(enlaces, ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/lawn-mowing/",
-                                   "/fence-solution/", "/get-an-estimate/"])
+                                   "/fence-solution/", "/snow-removal/"])
         for e in set(enlaces):
             self.assertTrue(os.path.isfile(os.path.join(self.out, e.strip("/"), "index.html")), e)
 

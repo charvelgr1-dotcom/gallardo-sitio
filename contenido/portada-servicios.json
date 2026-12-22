@@ -73,15 +73,16 @@
     {
       "id": "snow-removal",
       "titulo": "Snow Removal",
-      "texto": "Residential and commercial snow plowing.",
-      "enlace": "/get-an-estimate",
+      "texto": "Reserved for commercial and recurring customers.",
+      "enlace": "/snow-removal",
       "home_icon": {
         "archivo": "icono-snow-removal-300.webp",
         "archivo_1x": "icono-snow-removal-150.webp",
         "ancho": 300,
         "alto": 300
       },
-      "service_mascot": "snow-removal"
+      "service_mascot": "snow-removal",
+      "pagina": "snow-removal"
     }
   ],
   "iconos_disponibles": {
