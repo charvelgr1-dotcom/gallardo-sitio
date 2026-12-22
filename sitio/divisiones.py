@@ -59,8 +59,13 @@ def hay_activas():
 
 
 def de_ruta(ruta):
+    """División de una página. Una división puede tener varias (Fase 3.4.8): "pagina" es la principal y "paginas"
+    lista las demás, con su propio menú, anclas y tarjeta social (lo que no indiquen se toma de la división)."""
     r = ruta.rstrip("/") or "/"
-    return next((d for d in activas() if d["pagina"] == r), None)
+    for d in activas():
+        if d["pagina"] == r or r in (d.get("paginas") or {}):
+            return dict(d, **(d.get("paginas") or {}).get(r, {}), _ruta=r)
+    return None
 
 
 def grupo(ruta):
@@ -74,6 +79,9 @@ def validar(informe, rutas_publicadas):
         o = f"divisiones/{d['id']}.json"
         if d["pagina"] not in rutas_publicadas:
             informe.error(o, f"la página {d['pagina']} no está publicada: una división no puede apuntar a una página inexistente")
+        for extra in d.get("paginas") or {}:
+            if extra not in rutas_publicadas:
+                informe.error(o, f"la página {extra} no está publicada: una división no puede apuntar a una página inexistente")
         for w in (320, 480, 640):
             if not os.path.isfile(os.path.join(RECURSOS, f"{d['logo']['archivo']}-{w}.webp")):
                 informe.error(o, f"falta el logo {d['logo']['archivo']}-{w}.webp")
@@ -165,7 +173,10 @@ def _menu_ids(cuerpo_html):
 def _nav(d, ids):
     partes, n = [], 0
     for it in d["navegacion"]:
-        if it.get("hijos"):
+        if it.get("ruta"):  # otra página de la misma división
+            aqui = ' class="on" aria-current="page"' if it["ruta"] == d.get("_ruta") else ""
+            partes.append(f'<a href="{it["ruta"]}/"{aqui}>{e(it["texto"])}</a>')
+        elif it.get("hijos"):
             hijos = [h for h in it["hijos"] if h["ancla"] in ids]
             if not hijos:
                 continue
@@ -186,7 +197,8 @@ def selector(actual):
                  f'<span class="dv-op-d">Explore all our landscaping services.</span></a>')]
     for d in activas():
         es = d["id"] == fuente
-        marca = ' aria-current="page"' if es else ""
+        # En una página interior de la división se marca la división, no la página actual.
+        marca = f' aria-current="{"page" if actual.get("_ruta", d["pagina"]) == d["pagina"] else "true"}"' if es else ""
         aqui = '<span class="dv-aqui">You are here</span>' if es else ""
         tarjetas.append(f'<a class="dv-op{" dv-op-on" if es else ""}" href="{d["pagina"]}/" data-dv-destino="{d["id"]}"{marca}>'
                         f'{_logo(d, 150, "lazy")}<span class="dv-op-t">{e(d["nombre"])}</span>'

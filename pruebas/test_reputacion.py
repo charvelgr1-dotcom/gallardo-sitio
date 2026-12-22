@@ -172,8 +172,8 @@ class TestCalificacionesIndependientes(unittest.TestCase):
 
 class TestSeleccion(unittest.TestCase):
     def test_por_servicio_y_por_ids(self):
-        self.assertEqual([t["nombre"] for t in seleccionar_testimonios(servicio="lawn-mowing")],
-                         ["UK Guru", "L S", "Cindy M."])
+        self.assertEqual([t["nombre"] for t in seleccionar_testimonios(servicio="lawn-mowing")], ["Cindy M."])
+        self.assertEqual([t["nombre"] for t in seleccionar_testimonios(servicio="aeration-overseeding")], ["UK Guru", "L S"])
         self.assertEqual(seleccionar_testimonios(servicio="fence-solution"), [])
         self.assertEqual([t["nombre"] for t in seleccionar_testimonios(ids=["tst-cindy-m-lawn-mowing", "tst-kate-becker"])],
                          ["Cindy M."])  # una reseña sin verificar nunca se selecciona

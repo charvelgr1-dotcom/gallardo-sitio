@@ -1,0 +1,280 @@
+{
+  "id": "srv-aeration-overseeding",
+  "tipo": "servicio",
+  "slug": "aeration-overseeding",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-21",
+  "migas": "Aeration & Overseeding",
+  "seo": {
+    "title": "Lawn Aeration & Overseeding in Chester & New Castle Counties",
+    "description": "Core aeration and overseeding in Chester County, PA and New Castle County, DE. Learn the best time to aerate here, the benefits and how to care for new seed."
+  },
+  "servicio_schema": {
+    "name": "Lawn Aeration & Overseeding",
+    "serviceType": "Lawn Aeration and Overseeding",
+    "description": "Core aeration and overseeding for lawns in Chester County, PA and New Castle County, DE."
+  },
+  "politicas": {
+    "_nota": "Fase 3.4.8. Fechas y beneficios tomados de guías de extensión universitaria. El propietario confirmó (21/12/2026) que la máquina saca tapones de tierra (core aeration).",
+    "fuentes": [
+      "Penn State Extension, Lawn Management Through the Seasons: https://extension.psu.edu/lawn-management-through-the-seasons",
+      "University of Delaware, Fall lawn care (2024): https://www.udel.edu/academics/colleges/canr/news/2024/august/fall-lawn-care",
+      "University of Delaware, Preparations for fall turfgrass establishment (2026): https://www.udel.edu/academics/colleges/canr/news/2026/july/preparations-for-fall-turfgrass-establishment/",
+      "University of Maryland Extension, Lawn maintenance calendar: https://extension.umd.edu/resource/lawn-maintenance-calendar"
+    ]
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "lawn-care",
+      "titulo": "Lawn Aeration & Overseeding in Chester County, PA & New Castle County, DE",
+      "subtitulo": "Give your soil room to breathe and your lawn a thicker start.",
+      "texto": [
+        "If your lawn feels hard underfoot, looks thin, or puddles after rain, the problem may be under the grass. Aeration opens up compacted soil. Overseeding adds new grass where the lawn has thinned out. Done together, at the right time of year, each one helps the other."
+      ]
+    },
+    {
+      "tipo": "incluye",
+      "id": "what-it-is",
+      "clase": "s alt",
+      "eyebrow": "The basics",
+      "titulo": "What Are Aeration and Overseeding?",
+      "items": [
+        {
+          "titulo": "Core Aeration",
+          "icono": "ajustes",
+          "texto": "A machine pulls small plugs of soil out of the lawn. The holes it leaves loosen the ground and let water, air and nutrients move down toward the roots."
+        },
+        {
+          "titulo": "Overseeding",
+          "icono": "brote",
+          "texto": "New grass seed is spread over your existing lawn to fill in thin areas, without tearing it up and starting over."
+        }
+      ]
+    },
+    {
+      "tipo": "incluye",
+      "id": "benefits",
+      "clase": "s",
+      "eyebrow": "Why do it",
+      "titulo": "Benefits for Your Lawn",
+      "items": [
+        {
+          "titulo": "Relieves Compacted Soil",
+          "icono": "pala",
+          "texto": "Foot traffic, pets and mowers press the soil down over time. Pulling plugs loosens it again."
+        },
+        {
+          "titulo": "Better Use of Water",
+          "icono": "gota",
+          "texto": "Water has a path into the soil instead of sitting on top or running off."
+        },
+        {
+          "titulo": "Less Thatch",
+          "icono": "mantillo",
+          "texto": "Aeration can reduce the layer of dead stems and roots that builds up under the grass."
+        },
+        {
+          "titulo": "Better Seed Contact",
+          "icono": "brote",
+          "texto": "New seed needs to touch soil to grow. The holes and loosened soil give it a place to settle."
+        },
+        {
+          "titulo": "A Thicker Lawn",
+          "icono": "pasto",
+          "texto": "New grass fills thin and worn spots, and a dense lawn leaves less room for weeds."
+        },
+        {
+          "titulo": "Faster Recovery",
+          "icono": "cal",
+          "texto": "At the right time of year, the grass is growing actively and heals quickly."
+        }
+      ]
+    },
+    {
+      "tipo": "comparativa",
+      "id": "best-time",
+      "clase": "s alt",
+      "eyebrow": "Best time to do it",
+      "titulo": "When to Aerate and Overseed in Our Area",
+      "intro": "Most lawns in southeastern Pennsylvania and northern Delaware are cool-season grasses such as tall fescue and Kentucky bluegrass. They recover best when days are cooler.",
+      "etiqueta_aspecto": "Time of year",
+      "columnas": [
+        "Aeration",
+        "Overseeding"
+      ],
+      "filas": [
+        {
+          "aspecto": "Mid-August to end of September",
+          "valores": [
+            "Best time",
+            "Best time: warm soil, cooler days and fewer weeds"
+          ]
+        },
+        {
+          "aspecto": "Early to mid-October",
+          "valores": [
+            "Still possible",
+            "Late. Seeding after mid-October is not recommended"
+          ]
+        },
+        {
+          "aspecto": "Early to mid-spring",
+          "valores": [
+            "Good second choice",
+            "Possible, but new grass competes with weeds and faces summer heat sooner"
+          ]
+        },
+        {
+          "aspecto": "Summer",
+          "valores": [
+            "Not recommended",
+            "Not recommended: heat and drought stress"
+          ]
+        },
+        {
+          "aspecto": "Late fall and winter",
+          "valores": [
+            "Wait for spring",
+            "Wait for the right season"
+          ]
+        }
+      ],
+      "cierre": "Dates follow lawn guidance from Penn State Extension and the University of Delaware. Weather changes every year, so the exact dates can shift a little."
+    },
+    {
+      "tipo": "incluye",
+      "id": "signs",
+      "presentacion": "lista",
+      "clase": "s",
+      "eyebrow": "Is it time?",
+      "titulo": "Signs Your Lawn Could Use It",
+      "items": [
+        {
+          "titulo": "The Ground Feels Hard",
+          "texto": "A screwdriver is difficult to push into the soil, even when it is not dry."
+        },
+        {
+          "titulo": "Water Puddles or Runs Off",
+          "texto": "Rain sits on the surface instead of soaking in."
+        },
+        {
+          "titulo": "Thin or Bare Spots",
+          "texto": "Grass is sparse where people, pets or equipment pass often."
+        },
+        {
+          "titulo": "Summer Damage",
+          "texto": "Areas that thinned out in the heat did not fill back in."
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "id": "aftercare",
+      "clase": "s alt",
+      "eyebrow": "After your service",
+      "titulo": "How to Care for New Seed",
+      "pasos": [
+        {
+          "titulo": "Leave the Plugs",
+          "texto": "The small plugs of soil on the lawn are normal. They break down on their own and return to the soil."
+        },
+        {
+          "titulo": "Keep the Seed Moist",
+          "texto": "Water lightly and often until the seed sprouts. The surface should stay damp, without puddles."
+        },
+        {
+          "titulo": "Then Water Deeper",
+          "texto": "Once the new grass is growing, water less often but for longer, so roots grow down."
+        },
+        {
+          "titulo": "Go Easy on It",
+          "texto": "Limit foot traffic and pets on seeded areas while the new grass gets established."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "eyebrow": "Reviews",
+      "titulo": "What Our Aeration Customers Say",
+      "ids": [
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently Asked Questions",
+      "items": [
+        {
+          "pregunta": "When is the best time to aerate a lawn in Chester or New Castle County?",
+          "respuesta": "Mid-August through the end of September. Early to mid-spring is a good second choice for aeration."
+        },
+        {
+          "pregunta": "Should I aerate and overseed at the same time?",
+          "respuesta": "It is a good combination. Aeration opens the soil, which helps new seed make contact and sprout. Not every lawn needs both, and we can talk about yours during your estimate."
+        },
+        {
+          "pregunta": "Can I overseed in spring?",
+          "respuesta": "Yes, but late summer to early fall usually gives better results. Spring seedlings compete with more weeds and have less time to grow roots before summer heat."
+        },
+        {
+          "pregunta": "I put down crabgrass preventer. Can I still overseed?",
+          "respuesta": "Tell us before scheduling. Many crabgrass preventers also stop new grass seed from sprouting, so the product label may require a waiting period."
+        },
+        {
+          "pregunta": "Should I mark anything in my yard first?",
+          "respuesta": "Yes. Please mark sprinkler heads, invisible dog fences, shallow cables and any other buried features so they are not damaged."
+        },
+        {
+          "pregunta": "What are the plugs left on my lawn?",
+          "respuesta": "They are small cores of soil pulled out by the machine. Leave them in place. They break down with rain and mowing."
+        }
+      ]
+    },
+    {
+      "tipo": "zonas",
+      "id": "service-areas",
+      "clase": "s",
+      "eyebrow": "Service areas",
+      "titulo": "Aeration & Overseeding Service Areas",
+      "condados": [
+        {
+          "id": "chester-county-pa",
+          "titulo": "Chester County, Pennsylvania",
+          "texto": "We provide aeration and overseeding in {comunidades}, and other communities within our service area.",
+          "comunidades": [
+            "oxford-pa",
+            "west-grove-pa",
+            "avondale-pa",
+            "kennett-square-pa",
+            "landenberg-pa"
+          ]
+        },
+        {
+          "id": "new-castle-county-de",
+          "titulo": "New Castle County, Delaware",
+          "texto": "We provide aeration and overseeding in {comunidades}, and surrounding communities.",
+          "comunidades": [
+            "newark-de",
+            "bear-de",
+            "wilmington-de",
+            "new-castle-de",
+            "hockessin-de",
+            "claymont-de",
+            "newport-de",
+            "middletown-de"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Plan Ahead for the Best Window",
+      "ga": "aeration",
+      "texto": "The best weeks of the year go by quickly. Request your estimate early and we will help you plan the right time for your lawn."
+    }
+  ],
+  "orden": 1
+}

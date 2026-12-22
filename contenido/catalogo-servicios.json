@@ -183,8 +183,8 @@
     {
       "id": "lawn-care",
       "nombre": "Lawn Care",
-      "pagina": null,
-      "fuente": "Tarjeta Lawn Care de la portada (aeration and overseeding). Sin página propia todavía.",
+      "pagina": "aeration-overseeding",
+      "fuente": "Aeración y resiembra: página /aeration-overseeding/ (Fase 3.4.8). La página principal de la división es /lawn-care/.",
       "subservicios": [
         {
           "id": "aeration",
