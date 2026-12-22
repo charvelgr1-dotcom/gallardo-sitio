@@ -33,14 +33,15 @@
       "id": "hardscaping",
       "titulo": "Hardscaping",
       "texto": "Patios, pathways and retaining walls.",
-      "enlace": "/get-an-estimate",
+      "enlace": "/hardscaping",
       "home_icon": {
         "archivo": "icono-hardscaping-300.webp",
         "archivo_1x": "icono-hardscaping-150.webp",
         "ancho": 300,
         "alto": 300
       },
-      "service_mascot": "hardscaping"
+      "service_mascot": "hardscaping",
+      "pagina": "hardscaping"
     },
     {
       "id": "lawn-care",

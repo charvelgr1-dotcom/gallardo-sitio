@@ -448,7 +448,7 @@ for (const ancho of [1280, 390]) {
   const p = r.p;
   const tarjeta = await p.$eval('a.card.proy', (a) => ({ href: a.getAttribute('href'), visible: a.getBoundingClientRect().height > 0 })).catch(() => null);
   comprobar('Lawn Mowing: tarjeta del proyecto de Landenberg visible', !!tarjeta && tarjeta.visible && tarjeta.href === '/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/', JSON.stringify(tarjeta));
-  const futuras = await p.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')).filter((h) => /^\/(hardscaping|lawn-care|snow-removal|our-work|areas)\b/.test(h)));
+  const futuras = await p.$$eval('a[href]', (as) => as.map((a) => a.getAttribute('href')).filter((h) => /^\/(lawn-care|snow-removal|our-work|areas)\b/.test(h)));
   comprobar('Lawn Mowing: ningún enlace a páginas futuras', futuras.length === 0, futuras.join(', '));
   // Teclado: la tarjeta del proyecto recibe foco con Tab.
   let enfocada = false;

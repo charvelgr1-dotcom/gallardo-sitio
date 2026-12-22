@@ -163,8 +163,8 @@
     {
       "id": "hardscaping",
       "nombre": "Hardscaping",
-      "pagina": null,
-      "fuente": "Tarjeta Hardscaping de la portada (patios, pathways, retaining walls). Sin página propia todavía.",
+      "pagina": "hardscaping",
+      "fuente": "Página propia /hardscaping/ (Fase 3.4.6, entrevista del propietario del 21/12/2026).",
       "subservicios": [
         {
           "id": "paver-patios",

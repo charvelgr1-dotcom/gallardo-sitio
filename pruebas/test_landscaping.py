@@ -237,8 +237,7 @@ class Landscaping(unittest.TestCase):
     # --- Enlaces y medición ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"#][^"]*)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/", "tel:+14847536742", "/lawn-mowing/", "/property-cleanup/", "/fence-solution/"})
-        self.assertNotIn("/hardscaping/", self.h)
+        self.assertEqual(enlaces, {"/get-an-estimate/", "tel:+14847536742", "/lawn-mowing/", "/property-cleanup/", "/fence-solution/", "/hardscaping/"})  # Hardscaping: Fase 3.4.6
 
     def test_botones_por_seccion_con_medicion(self):
         esperado = {"mulch": "mulch", "decorative-stone": "decorative_stone", "planting": "planting",

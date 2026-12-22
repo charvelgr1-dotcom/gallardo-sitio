@@ -1,0 +1,629 @@
+{
+  "id": "srv-hardscaping",
+  "tipo": "servicio",
+  "slug": "hardscaping",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-21",
+  "migas": "Hardscaping",
+  "seo": {
+    "title": "Paver Patios & Retaining Walls in Chester & New Castle Counties",
+    "description": "Paver and natural stone patios, walkways, steps and retaining walls, plus paver repairs and sealing in Chester County, PA and New Castle County, DE."
+  },
+  "servicio_schema": {
+    "name": "Hardscaping: Paver Patios, Walkways & Retaining Walls",
+    "serviceType": "Hardscaping and Paver Installation",
+    "description": "Paver, natural stone, flagstone, brick and porcelain patios, walkways, steps, retaining walls, paver driveways, wood-burning fire pits, paver repairs and paver sealing for homes and businesses in Chester County, PA and New Castle County, DE."
+  },
+  "politicas": {
+    "_nota": "Fase 3.4.6. Políticas confirmadas por el propietario en la entrevista del 21/12/2026. Solo vista previa privada.",
+    "estimado_regular": "free",
+    "estimado_terceros_desde": "$100",
+    "precio": "per square foot, no project minimum",
+    "limpieza_final": "quoted separately",
+    "experiencia": "10 years of hardscaping experience",
+    "no_publicar": [
+      "outdoor kitchens",
+      "financing",
+      "deposit percentages",
+      "installation or material warranties",
+      "a specific maximum wall height",
+      "base depths as construction instructions",
+      "certifications",
+      "supplier or brand names",
+      "project photos (not authorized yet)",
+      "lifting and reinstalling existing pavers"
+    ]
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "hardscaping",
+      "titulo": "Paver Patios, Walkways & Retaining Walls in Chester County, PA & New Castle County, DE",
+      "subtitulo": "Tell us how you want to use your outdoor space. Our dedicated hardscaping crew will walk you through materials, layout and drainage before work begins.",
+      "texto": [
+        "Gallardo Hardscaping, a division of Gallardo Landscaping, LLC, builds patios, walkways, steps and retaining walls for homes and businesses throughout Chester County, PA and New Castle County, DE.",
+        "With 10 years of hardscaping experience, we handle every stage, from excavation and base preparation to the final installation, and we keep you informed along the way."
+      ],
+      "indicadores": [
+        "10 Years of Hardscaping Experience",
+        "Dedicated Hardscaping Crew",
+        "Homes & Businesses",
+        "Year-Round Service, Weather & Ground Permitting"
+      ]
+    },
+    {
+      "tipo": "accesos",
+      "etiqueta": "Hardscaping services on this page",
+      "titulo": "Explore Our Hardscaping Services",
+      "intro": "From replacing a few broken pavers to building a new patio, here is what we can do for your property.",
+      "items": [
+        {
+          "texto": "Paver Patios",
+          "href": "#patios",
+          "icono": "piedra"
+        },
+        {
+          "texto": "Walkways & Steps",
+          "href": "#walkways-steps",
+          "icono": "casa"
+        },
+        {
+          "texto": "Retaining Walls",
+          "href": "#retaining-walls",
+          "icono": "pala"
+        },
+        {
+          "texto": "Driveways & More",
+          "href": "#more-hardscaping",
+          "icono": "ajustes"
+        },
+        {
+          "texto": "Repairs & Maintenance",
+          "href": "#repairs-maintenance",
+          "icono": "gota"
+        },
+        {
+          "texto": "How We Build",
+          "href": "#how-we-build",
+          "icono": "documento"
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "patios",
+      "prioridad": true,
+      "clase": "s",
+      "eyebrow": "Paver Patios",
+      "titulo": "Paver & Natural Stone Patios",
+      "subtitulo": "A patio planned around the way you want to use your yard.",
+      "intro": [
+        "Whether you want a place for family dinners, a quiet corner for morning coffee, or more room to entertain, we build patios from the ground up: excavation, base preparation and installation.",
+        "We are not tied to a single brand. We help you compare materials, colors and patterns, and the final options depend on your project and the material you choose."
+      ],
+      "grupos": [
+        {
+          "titulo": "Patio Materials",
+          "presentacion": "tarjetas",
+          "nivel_items": 4,
+          "items": [
+            {
+              "titulo": "Concrete Pavers",
+              "icono": "piedra",
+              "texto": "A versatile choice with many shapes, colors and laying patterns to match your home."
+            },
+            {
+              "titulo": "Natural Stone",
+              "icono": "hoja",
+              "texto": "The character of real stone, with natural variations in color and texture."
+            },
+            {
+              "titulo": "Flagstone",
+              "icono": "piedra",
+              "texto": "Irregular or cut flat stones for a relaxed, natural look."
+            },
+            {
+              "titulo": "Brick",
+              "icono": "casa",
+              "texto": "A classic, warm appearance that suits traditional homes and garden settings."
+            },
+            {
+              "titulo": "Porcelain Pavers",
+              "icono": "ajustes",
+              "texto": "A clean, modern surface available in a range of finishes."
+            }
+          ]
+        },
+        {
+          "titulo": "Patio Projects",
+          "columnas": 3,
+          "nivel_items": 4,
+          "items": [
+            {
+              "titulo": "New Patios",
+              "texto": "Complete installation, from excavation to the last paver."
+            },
+            {
+              "titulo": "Concrete Patio Replacement",
+              "texto": "We remove an existing concrete patio and replace it with pavers."
+            },
+            {
+              "titulo": "Patio Extensions",
+              "texto": "We can add to an existing patio when the patio and its base are in good condition."
+            }
+          ]
+        },
+        {
+          "titulo": "Design Details",
+          "lista": [
+            "Colors, designs and laying patterns, depending on the project and material",
+            "Circles and curved layouts",
+            "Decorative borders"
+          ]
+        }
+      ],
+      "boton": {
+        "texto": "Get a Patio Estimate",
+        "ga": "hardscaping_patios"
+      }
+    },
+    {
+      "tipo": "detalle",
+      "id": "walkways-steps",
+      "prioridad": true,
+      "clase": "s alt",
+      "eyebrow": "Walkways & Steps",
+      "titulo": "Walkways, Stepping Stones & Steps",
+      "subtitulo": "Comfortable, good-looking ways to move around your property.",
+      "intro": [
+        "A well-built walkway connects the places you use every day. We install walkways, stepping stone paths and steps that fit your layout and the materials around your home."
+      ],
+      "grupos": [
+        {
+          "columnas": 3,
+          "items": [
+            {
+              "titulo": "Walkways",
+              "icono": "casa",
+              "lista": [
+                "From the driveway to the front door",
+                "Garden paths",
+                "Walkways around pools"
+              ]
+            },
+            {
+              "titulo": "Stepping Stones",
+              "icono": "piedra",
+              "texto": "Individually set stepping stones for a lighter, more natural path through the lawn or garden."
+            },
+            {
+              "titulo": "Steps",
+              "icono": "pala",
+              "lista": [
+                "Natural stone steps",
+                "Precast block steps"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "retaining-walls",
+      "prioridad": true,
+      "clase": "s",
+      "eyebrow": "Retaining Walls",
+      "titulo": "Retaining Walls, Garden Walls & Seat Walls",
+      "subtitulo": "Hold back soil, level your yard and add places to sit and plant.",
+      "intro": [
+        "We build retaining walls and decorative walls with block, stone and timber. Our retaining walls include drainage behind the wall, which helps manage water that collects in the soil behind it.",
+        "From low garden walls to taller retaining walls, we evaluate the site first and explain the approach that fits your property."
+      ],
+      "grupos": [
+        {
+          "columnas": 3,
+          "nivel_items": 3,
+          "items": [
+            {
+              "titulo": "Retaining Walls",
+              "icono": "pala",
+              "lista": [
+                "Block, stone or timber",
+                "Drainage behind the wall",
+                "Repairs and complete rebuilds"
+              ]
+            },
+            {
+              "titulo": "Decorative Walls",
+              "icono": "flor",
+              "lista": [
+                "Garden walls",
+                "Raised planters",
+                "Seat walls"
+              ]
+            },
+            {
+              "titulo": "Wall Repairs",
+              "icono": "ajustes",
+              "texto": "Leaning or damaged wall? We evaluate it and explain whether a repair or a complete rebuild makes more sense."
+            }
+          ]
+        }
+      ],
+      "boton": {
+        "texto": "Get a Retaining Wall Estimate",
+        "ga": "hardscaping_walls"
+      }
+    },
+    {
+      "tipo": "detalle",
+      "id": "more-hardscaping",
+      "clase": "s alt",
+      "eyebrow": "More Hardscaping",
+      "titulo": "Driveways, Fire Pits & Other Outdoor Features",
+      "grupos": [
+        {
+          "presentacion": "tarjetas",
+          "items": [
+            {
+              "titulo": "Paver Driveways",
+              "icono": "casa",
+              "texto": "Complete paver driveway installations."
+            },
+            {
+              "titulo": "Wood-Burning Fire Pits",
+              "icono": "piedra",
+              "texto": "Stone and paver fire pits designed for wood fires."
+            },
+            {
+              "titulo": "Stone Benches",
+              "icono": "hoja",
+              "texto": "Permanent stone benches that become part of your patio or garden."
+            },
+            {
+              "titulo": "Outdoor Lighting",
+              "icono": "rayo",
+              "texto": "Lighting added as part of a hardscaping project, depending on the design."
+            },
+            {
+              "titulo": "Bases for Outdoor Structures",
+              "icono": "ajustes",
+              "texto": "Bases for gazebos, sheds, hot tubs and pergolas."
+            },
+            {
+              "titulo": "Excavation, Grading & Drainage",
+              "icono": "pala",
+              "texto": "Available as part of your project or as separate services."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "repairs-maintenance",
+      "clase": "s",
+      "eyebrow": "Repairs & Maintenance",
+      "titulo": "Paver Repairs, Cleaning & Sealing",
+      "subtitulo": "Small repairs are welcome.",
+      "intro": [
+        "You don't need a large project to call us. We replace individual broken pavers and take care of the surfaces you already have."
+      ],
+      "grupos": [
+        {
+          "columnas": 2,
+          "nivel_items": 3,
+          "items": [
+            {
+              "titulo": "Paver Repairs",
+              "icono": "pala",
+              "texto": [
+                "We replace broken pavers with new pavers.",
+                "Sunken or uneven patios, and work installed by other companies, are evaluated first so we can explain your options before any work begins."
+              ]
+            },
+            {
+              "titulo": "Cleaning & Joint Sand",
+              "icono": "gota",
+              "lista": [
+                "Pressure washing, available as a separate service",
+                "Removal of old joint sand",
+                "New polymeric sand in the joints",
+                "Paver sealing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "detalle",
+      "id": "how-we-build",
+      "clase": "s alt",
+      "eyebrow": "How We Build",
+      "titulo": "What Goes Under Your Patio Matters",
+      "intro": [
+        "Much of a patio's long-term performance depends on the work you don't see. Here is how our crew typically prepares a walk-on patio."
+      ],
+      "grupos": [
+        {
+          "columnas": 4,
+          "nivel_items": 3,
+          "items": [
+            {
+              "titulo": "Excavation",
+              "icono": "pala",
+              "texto": "We remove the existing soil to make room for a solid base."
+            },
+            {
+              "titulo": "Compacted Base",
+              "icono": "piedra",
+              "texto": "Crushed stone is installed and compacted in layers, usually over geotextile fabric."
+            },
+            {
+              "titulo": "Slope & Drainage",
+              "icono": "gota",
+              "texto": "We set the slope so water runs off and add drainage where it's needed."
+            },
+            {
+              "titulo": "Edges & Joints",
+              "icono": "ajustes",
+              "texto": "A leveling layer, concrete edge restraints and joint sand suited to the material."
+            }
+          ],
+          "nota": "Every site is different. Soil, drainage and the material you choose shape the final approach, and driveways and retaining walls are planned for their own requirements."
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s",
+      "eyebrow": "Our process",
+      "titulo": "What to Expect From Your Hardscaping Project",
+      "pasos": [
+        {
+          "etiqueta": "Step 1",
+          "titulo": "Request an Estimate",
+          "texto": "Tell us about your property and how you want to use your outdoor space."
+        },
+        {
+          "etiqueta": "Step 2",
+          "titulo": "Site Visit & Conversation",
+          "texto": "We visit the property, listen to your ideas and talk through materials, layout and drainage."
+        },
+        {
+          "etiqueta": "Step 3",
+          "titulo": "Concept Sketch",
+          "texto": "When it helps, we can prepare an AI-assisted concept sketch to visualize the idea. It is a conversation tool, not a technical plan or 3D rendering."
+        },
+        {
+          "etiqueta": "Step 4",
+          "titulo": "Your Estimate",
+          "texto": "Projects are quoted per square foot. Final cleanup and debris removal are quoted separately."
+        },
+        {
+          "etiqueta": "Step 5",
+          "titulo": "Permits & Approvals",
+          "texto": "Customers take care of the permits and HOA approvals their project requires."
+        },
+        {
+          "etiqueta": "Step 6",
+          "titulo": "Construction",
+          "texto": "Our crew builds your project and keeps you informed until it's complete."
+        }
+      ],
+      "boton": {
+        "texto": "Get an Estimate",
+        "ga": "hardscaping_proceso"
+      }
+    },
+    {
+      "tipo": "detalle",
+      "id": "good-to-know",
+      "clase": "s alt",
+      "eyebrow": "Good to know",
+      "titulo": "Important Information Before Your Project",
+      "grupos": [
+        {
+          "items": [
+            {
+              "titulo": "Permits & HOA Approvals",
+              "icono": "documento",
+              "texto": "Customers are responsible for obtaining the permits and HOA approvals required for their project, subject to local requirements."
+            },
+            {
+              "titulo": "Customer-Supplied Materials",
+              "icono": "piedra",
+              "texto": "If you'd like to provide your own pavers or stone, we need to review them before the project is confirmed."
+            },
+            {
+              "titulo": "Cleanup & Debris Removal",
+              "icono": "pala",
+              "texto": "Final cleanup and debris removal are quoted separately, so you can see them clearly in your estimate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Frequently Asked Questions About Hardscaping",
+      "items": [
+        {
+          "pregunta": "How do you price paver patios?",
+          "respuesta": "We quote hardscaping projects per square foot, based on the material, layout and site conditions. There is no minimum project size. Final cleanup and debris removal are quoted separately."
+        },
+        {
+          "pregunta": "Are your estimates free?",
+          "respuesta": "Yes. Standard estimates are free. Estimates prepared for third parties, such as insurance companies, start at $100 depending on the time required. That fee covers preparing the estimate and is separate from the price of the work."
+        },
+        {
+          "pregunta": "Do I need to be home for the site visit?",
+          "respuesta": "Please be present for the visit, or provide proof of residence or written permission for us to access the property."
+        },
+        {
+          "pregunta": "Can you show me what my patio will look like?",
+          "respuesta": "We can prepare an AI-assisted concept sketch to help visualize the layout. Concept sketches are for discussion only; they are not technical plans or 3D renderings, and the finished project may look different."
+        },
+        {
+          "pregunta": "Can you replace my concrete patio with pavers?",
+          "respuesta": "Yes. We remove the existing concrete patio and install a new paver patio in its place."
+        },
+        {
+          "pregunta": "Can you extend my existing patio?",
+          "respuesta": "Often, yes. Extensions are possible when the existing patio and its base are in good condition. We check that during the site visit."
+        },
+        {
+          "pregunta": "Can you replace a few broken pavers?",
+          "respuesta": "Yes. Small repairs are welcome. We replace broken pavers with new pavers."
+        },
+        {
+          "pregunta": "My patio is sinking or uneven. Can you fix it?",
+          "respuesta": "We evaluate sunken or uneven patios first, including work installed by other companies, and then explain the options that make sense for your property."
+        },
+        {
+          "pregunta": "Do your retaining walls include drainage?",
+          "respuesta": "Yes. Our retaining walls include drainage behind the wall."
+        },
+        {
+          "pregunta": "Can I supply my own pavers or stone?",
+          "respuesta": "Customer-supplied materials must be reviewed by our team before the project is confirmed."
+        },
+        {
+          "pregunta": "Who handles permits and HOA approvals?",
+          "respuesta": "Customers are responsible for obtaining the permits and HOA approvals required for their project."
+        },
+        {
+          "pregunta": "How are payments handled?",
+          "respuesta": "Payment arrangements depend on the size and scope of the project and are explained before work begins."
+        },
+        {
+          "pregunta": "Do you offer paver cleaning and sealing?",
+          "respuesta": "Yes. We offer pressure washing as a separate service, removal of old joint sand, new polymeric sand and paver sealing."
+        },
+        {
+          "pregunta": "Do you work with businesses?",
+          "respuesta": "Yes. We work with homeowners and businesses throughout Chester County, PA and New Castle County, DE."
+        },
+        {
+          "pregunta": "Do you build patios in winter?",
+          "respuesta": "We work throughout the year when weather and ground conditions allow. Frozen or saturated ground may require rescheduling."
+        }
+      ]
+    },
+    {
+      "tipo": "zonas",
+      "eyebrow": "Service areas",
+      "titulo": "Local Hardscaping in Pennsylvania & Delaware",
+      "condados": [
+        {
+          "id": "chester-county-pa",
+          "titulo": "Chester County, Pennsylvania",
+          "texto": "We build patios, walkways and retaining walls in {comunidades}.",
+          "comunidades": [
+            "oxford-pa",
+            "west-grove-pa",
+            "avondale-pa",
+            "kennett-square-pa",
+            "landenberg-pa",
+            "west-chester-pa"
+          ],
+          "y_final": true
+        },
+        {
+          "id": "new-castle-county-de",
+          "titulo": "New Castle County, Delaware",
+          "texto": "We serve {comunidades}, and other communities throughout New Castle County.",
+          "comunidades": [
+            "wilmington-de",
+            "newark-de",
+            "bear-de",
+            "newport-de",
+            "claymont-de"
+          ]
+        }
+      ],
+      "clase": "s alt"
+    },
+    {
+      "tipo": "incluye",
+      "clase": "s",
+      "eyebrow": "Why Gallardo",
+      "titulo": "Why Choose Gallardo Hardscaping?",
+      "items": [
+        {
+          "titulo": "Clear Communication",
+          "icono": "chat",
+          "texto": "We explain materials, layout and drainage before work begins, and keep you informed until the project is complete."
+        },
+        {
+          "titulo": "Dedicated Hardscaping Crew",
+          "icono": "pala",
+          "texto": "A crew that focuses on hardscaping projects."
+        },
+        {
+          "titulo": "10 Years of Hardscaping Experience",
+          "icono": "medalla",
+          "texto": "A decade of building patios, walkways and walls."
+        },
+        {
+          "titulo": "Small Repairs Welcome",
+          "icono": "ajustes",
+          "texto": "From a few broken pavers to a complete new patio."
+        },
+        {
+          "titulo": "Homes & Businesses",
+          "icono": "casa",
+          "texto": "Residential and commercial projects in Chester County, PA and New Castle County, DE."
+        },
+        {
+          "titulo": "Year-Round Service",
+          "icono": "cal",
+          "texto": "We work throughout the year when weather and ground conditions allow."
+        }
+      ]
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "clase": "s alt",
+      "eyebrow": "More services",
+      "titulo": "Complete Your Outdoor Project",
+      "servicios": [
+        {
+          "id": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Plantings, mulch and garden beds to finish the space around your new patio or wall."
+        },
+        {
+          "id": "fence-solution",
+          "titulo": "Fencing",
+          "texto": "Privacy fences, gates and fence repairs to complete your backyard."
+        },
+        {
+          "id": "lawn-mowing",
+          "titulo": "Lawn Mowing",
+          "texto": "Keep the lawn around your new hardscape neat with regular mowing."
+        },
+        {
+          "ruta": "/about-us",
+          "titulo": "About Us",
+          "texto": "Meet the team behind Gallardo Landscaping."
+        },
+        {
+          "ruta": "/get-an-estimate",
+          "titulo": "Get an Estimate",
+          "texto": "Tell us about your patio, walkway or wall project and schedule your site visit."
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Ready to Plan Your Outdoor Space?",
+      "ga": "hardscaping_general",
+      "texto": "From replacing a few broken pavers to building a new patio, walkway or retaining wall, our crew is ready to talk through your project."
+    }
+  ],
+  "orden": 5
+}
