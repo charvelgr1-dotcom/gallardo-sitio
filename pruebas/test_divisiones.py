@@ -5,7 +5,8 @@ Comprueban que con todas las divisiones apagadas el sitio sea idéntico al publi
 - el SEO no cambie (title, canonical, H1, JSON-LD con una sola entidad #business, sitemap y robots);
 - cada página de división tenga su tarjeta social completa;
 - la medición use content_group, division_name y division_switch sin datos personales;
-- la galería se oculte sin fotos suficientes y Hardscaping nunca se enlace.
+- la galería se oculte sin fotos suficientes.
+Fase 3.4.6: Hardscaping se publicó; frente al sitio anterior solo se permiten sus cambios autorizados.
 Ejecutar: python3 -m unittest discover -s pruebas -p "test_*.py"
 """
 import hashlib
@@ -46,7 +47,39 @@ def exigir_publicado(test):
     if publicado() is None:
         test.skipTest("sin historial de git para comparar con el sitio anterior")
     return publicado()
-DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-mowing"}
+DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-mowing", "hardscaping": "/hardscaping"}
+
+# Fase 3.4.6: cambios autorizados por la publicación de Hardscaping frente al sitio anterior a las divisiones.
+NUEVOS_HARDSCAPING = {"hardscaping/index.html", "img/mascota-hardscaping-400.webp", "img/mascota-hardscaping-480.webp"}
+TARJETA_HS = '<a class="card serv" href="/hardscaping/"><h3>Hardscaping</h3><p>Patios, walkways and retaining walls.</p></a>'
+
+
+def sin_hardscaping(nombre, datos):
+    """Normaliza un archivo quitando solo los cambios autorizados de Hardscaping (Fase 3.4.6):
+    el enlace de la tarjeta de la portada, las tarjetas "More services" que aparecen solas al publicarse,
+    la URL del sitemap y la lista de servicios de los scripts de medición."""
+    if nombre.endswith(".html"):
+        t = re.sub(r"<script.*?</script>", "", datos.decode("utf-8"), flags=re.S)
+        t = t.replace(TARJETA_HS, "")
+        if nombre == "index.html":
+            t = t.replace('<a class="card serv" href="/hardscaping/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"',
+                          '<a class="card serv" href="/get-an-estimate/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"')
+        return t
+    if nombre == "sitemap.xml":
+        return re.sub(r"<url><loc>https://www\.gallardolandscape\.com/hardscaping/</loc>.*?</url>\s*", "", datos.decode("utf-8"), flags=re.S)
+    return datos
+
+
+def comparar_sin_hardscaping(test, a_dir, b_dir):
+    a, b = hashes(a_dir), hashes(b_dir)
+    a.pop("CNAME", None); b.pop("CNAME", None)
+    test.assertEqual(set(a) - set(b), NUEVOS_HARDSCAPING, "archivos nuevos no autorizados")
+    test.assertEqual(set(b) - set(a), set(), "faltan archivos")
+    for k in sorted(set(a) & set(b)):
+        if a[k] == b[k]:
+            continue
+        with open(os.path.join(a_dir, k), "rb") as fa, open(os.path.join(b_dir, k), "rb") as fb:
+            test.assertEqual(sin_hardscaping(k, fa.read()), sin_hardscaping(k, fb.read()), f"{k}: cambio no autorizado")
 
 
 def build(*args, salida):
@@ -82,10 +115,7 @@ class DivisionesApagadas(unittest.TestCase):
             salida = os.path.join(tmp, "out")
             r = build("--sin-divisiones", salida=salida)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            a, b = hashes(salida), hashes(exigir_publicado(self))
-            a.pop("CNAME", None); b.pop("CNAME", None)
-            self.assertEqual(sorted(a), sorted(b), "archivos distintos al apagar las divisiones")
-            self.assertEqual([k for k in a if a[k] != b[k]], [], "contenido distinto al apagar las divisiones")
+            comparar_sin_hardscaping(self, salida, exigir_publicado(self))
         finally:
             shutil.rmtree(tmp)
 
@@ -104,22 +134,23 @@ class DivisionesApagadas(unittest.TestCase):
     def test_activaciones_autorizadas(self):
         from sitio import divisiones
         por_id = {d["id"]: d for d in divisiones.todas()}
-        for i in ("fencing", "lawn-care"):
+        for i in ("fencing", "lawn-care", "hardscaping"):
             d = por_id[i]
             self.assertTrue(d["activa"])
             self.assertTrue(all(d["registro_nombre_comercial"].values()) or d["excepcion_propietario"]["fecha"])
-        self.assertIsNot(por_id["hardscaping"].get("activa"), True, "Hardscaping sigue privado")
-        self.assertFalse(por_id["hardscaping"].get("prototipo"))
 
-    def test_hardscaping_no_aparece_en_publico(self):
+    def test_hardscaping_publicado_sin_material_conceptual(self):
+        """Fase 3.4.6: /hardscaping/ está publicada con su tarjeta social definitiva, sin la imagen conceptual."""
+        self.assertTrue(os.path.isfile(os.path.join(DOCS, "hardscaping", "index.html")))
+        self.assertTrue(os.path.isfile(os.path.join(DOCS, "img", "div", "og-hardscaping.jpg")))
         for raiz, _, archivos in os.walk(DOCS):
             for a in archivos:
-                self.assertNotIn("hardscaping-", a if "div" in raiz else "")
+                self.assertNotIn("concepto", a)
                 if a.endswith(".html"):
                     with open(os.path.join(raiz, a), encoding="utf-8") as f:
                         t = f.read()
-                    self.assertNotIn("Gallardo Hardscaping", t, a)
-                    self.assertNotIn('href="/hardscaping', t, a)
+                    self.assertNotIn("Concept layout", t, a)
+                    self.assertNotIn("og-hardscaping-concepto", t, a)
 
     def test_prototipo_no_puede_ir_a_docs(self):
         r = subprocess.run([sys.executable, os.path.join(RAIZ, "build.py"), "--divisiones"], capture_output=True, text=True, cwd=RAIZ)
@@ -147,6 +178,8 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
+            if ruta == "/hardscaping":
+                continue  # página nueva de la Fase 3.4.6: no existe en el sitio anterior
             pub = leer(publicado_o_docs(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
                 self.assertEqual(re.findall(patron, h), re.findall(patron, pub), f"{ruta}: {patron}")
@@ -154,7 +187,8 @@ class DivisionesPrototipo(unittest.TestCase):
             self.assertEqual(jsonld(h), jsonld(pub), f"{ruta}: el JSON-LD no debe cambiar")
             self.assertNotIn("aggregateRating", h)
         for a in ("sitemap.xml", "robots.txt"):
-            self.assertEqual(open(os.path.join(self.out, a)).read(), open(os.path.join(publicado_o_docs(), a)).read())
+            with open(os.path.join(self.out, a), "rb") as x, open(os.path.join(publicado_o_docs(), a), "rb") as y:
+                self.assertEqual(sin_hardscaping(a, x.read()), sin_hardscaping(a, y.read()))
 
     def test_una_sola_entidad(self):
         for ruta, h in self.paginas.items():
@@ -185,8 +219,6 @@ class DivisionesPrototipo(unittest.TestCase):
     def test_solo_enlaces_a_destinos_publicados(self):
         rutas = set(self.paginas)
         for ruta, h in self.paginas.items():
-            self.assertNotIn("/hardscaping", re.sub(r"<script.*?</script>", "", h, flags=re.S).replace("Hardscaping</", ""),
-                             f"{ruta}: no se enlaza Hardscaping")
             for href in re.findall(r'href="(/[^"#]*)', h):
                 if href.startswith(("/img/", "/estilo.css", "/fuentes/", "/favicon")):
                     continue
@@ -207,7 +239,7 @@ class DivisionesPrototipo(unittest.TestCase):
         for ruta, h in self.paginas.items():
             if 'gtag(' not in h:
                 continue
-            self.assertRegex(h, r"content_group:'(gallardo-landscaping|fencing|lawn-care)'")
+            self.assertRegex(h, r"content_group:'(gallardo-landscaping|fencing|lawn-care|hardscaping)'")
         for did, ruta in DIVISIONES.items():
             h = self.paginas[ruta]
             self.assertIn(f"content_group:'{did}'", h)
@@ -230,7 +262,7 @@ class DivisionesPrototipo(unittest.TestCase):
         pub = leer(exigir_publicado(self), "/")
         limpio = h.replace(' id="services"', "", 1)
         limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
-        self.assertEqual(re.sub(r"<script>.*?</script>", "", limpio, flags=re.S), re.sub(r"<script>.*?</script>", "", pub, flags=re.S))
+        self.assertEqual(sin_hardscaping("index.html", limpio.encode()), sin_hardscaping("index.html", pub.encode()))
 
     def test_sin_barra_superior(self):
         for ruta in DIVISIONES.values():

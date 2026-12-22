@@ -13,7 +13,7 @@ const nav = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 
 const res = [];
 const ok = (n, c, d = '') => { res.push(c); console.log(`${c ? 'OK  ' : 'FALLA'} ${n}${d ? ' · ' + d : ''}`); };
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const DIV = { '/fence-solution/': 'fencing', '/lawn-mowing/': 'lawn-care' };
+const DIV = { '/fence-solution/': 'fencing', '/lawn-mowing/': 'lawn-care', '/hardscaping/': 'hardscaping' };
 
 async function pagina(ruta, ancho = 1280, pagina = null) {
   const p = pagina || await nav.newPage();
@@ -47,7 +47,7 @@ for (const [ruta, did] of Object.entries(DIV)) {
     const ops = await p.$$eval('#dv-sel a', (as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('aria-current')]));
     ok(`${did}: primero el sitio principal y último Explore All`, ops[0][0] === '/' && ops[ops.length - 1][0] === '/#services', JSON.stringify(ops.map((o) => o[0])));
     ok(`${did}: marca la división actual`, ops.some((o) => o[0] === ruta && o[1] === 'page'));
-    ok(`${did}: sin enlaces a Hardscaping`, !ops.some((o) => /hardscap/.test(o[0])));
+    ok(`${did}: All Services enlaza Hardscaping (Fase 3.4.6)`, ops.some((o) => o[0] === '/hardscaping/'));
     await p.keyboard.press('Escape');
     ok(`${did}: Escape cierra y devuelve el foco`, !(await abierto()) && await p.evaluate(() => document.activeElement.getAttribute('aria-controls') === 'dv-sel'));
     await p.keyboard.press('Enter');

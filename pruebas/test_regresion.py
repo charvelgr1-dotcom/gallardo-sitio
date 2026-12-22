@@ -15,11 +15,13 @@ PAGINAS_AUTORIZADAS = {
     "docs/property-cleanup/index.html": "Fase 3.4.3-B",
     "docs/landscaping/index.html": "Fase 3.4.3-C",
     "docs/fence-solution/index.html": "Fase 3.4.3-D",
+    "docs/hardscaping/index.html": "Fase 3.4.6 (página nueva)",
+    "docs/index.html": "Fase 3.4.6 (la tarjeta Hardscaping de la portada lleva a /hardscaping/)",
 }
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 # Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
 # En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
-PREFIJOS_PERMITIDOS = ("docs/img/div/",)
+PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-")  # Fase 3.4.6: tamaños de la mascota
 
 
 def _git(*args):

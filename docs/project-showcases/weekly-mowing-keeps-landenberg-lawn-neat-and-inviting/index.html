@@ -77,7 +77,7 @@ b.addEventListener('click',function(){c.checked=A.activa;c.disabled=A.gpc;d.quer
 document.getElementById('gl-cookies-g').addEventListener('click',function(){if(A.gpc){ok.textContent='Analytics stay off because of your Global Privacy Control signal.';return;}
 if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. Analytics are on.':'Saved. Analytics are off and analytics cookies were removed.';});})();</script><script>
 // Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
-(function(){var S=["/fence-solution/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/"];
+(function(){var S=["/fence-solution/", "/hardscaping/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/"];
 var DV=document.body.getAttribute("data-ga-division")||"gallardo-landscaping";function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;p=p||{};p.division_name=DV;if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
 function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
 function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}

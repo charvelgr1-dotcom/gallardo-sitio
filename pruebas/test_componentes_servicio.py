@@ -72,7 +72,7 @@ class BloquesVacios(unittest.TestCase):
                   {"tipo": "proceso", "titulo": "x", "pasos": []},
                   {"tipo": "antes_despues", "titulo": "x", "pares": []},
                   {"tipo": "proyectos_relacionados", "titulo": "x", "servicio": "hardscaping"},
-                  {"tipo": "servicios_relacionados", "titulo": "x", "servicios": ["hardscaping", "lawn-care", "snow-removal"]},
+                  {"tipo": "servicios_relacionados", "titulo": "x", "servicios": ["lawn-care", "snow-removal"]},
                   {"tipo": "relacionados", "titulo": "x", "ids": ["no-existe"]}]
         for s in vacios:
             self.assertEqual(renderizar([s], ctx), "", s["tipo"])
@@ -115,10 +115,10 @@ class BloquesConContenido(unittest.TestCase):
 
     def test_servicios_relacionados_solo_paginas_publicadas(self):
         actual = self.por_slug["landscaping"]
-        s = {"tipo": "servicios_relacionados", "titulo": "R", "servicios": ["hardscaping", "landscaping", "property-cleanup", "lawn-mowing"]}
+        s = {"tipo": "servicios_relacionados", "titulo": "R", "servicios": ["snow-removal", "landscaping", "property-cleanup", "lawn-mowing"]}
         html = renderizar([s], dict(self.ctx, _actual=actual))
         self.assertEqual(re.findall(r'href="([^"]+)"', html), ["/property-cleanup/", "/lawn-mowing/"])
-        self.assertNotIn("hardscaping", html)
+        self.assertNotIn("snow-removal", html)  # servicio futuro (Hardscaping se publicó en la Fase 3.4.6)
 
     def test_proyectos_relacionados_por_servicio(self):
         s = {"tipo": "proyectos_relacionados", "titulo": "P"}
@@ -248,15 +248,30 @@ class RevisionPublicacion(TmpMixin, unittest.TestCase):
     def test_enlace_a_pagina_inexistente_bloquea(self):
         ruta = os.path.join(self.cont, "servicios", "landscaping.json")
         d = leer_json(ruta)
-        d["secciones"][2]["boton"] = {"texto": "See patios", "href": "/hardscaping/", "clase": "btn"}
+        d["secciones"][2]["boton"] = {"texto": "See snow removal", "href": "/snow-removal/", "clase": "btn"}
         escribir(self.cont, "servicios/landscaping.json", d)
-        self.assertTrue(any("página inexistente: /hardscaping/" in e for e in self.errores()))
+        self.assertTrue(any("página inexistente: /snow-removal/" in e for e in self.errores()))
         d["secciones"][2]["boton"]["href"] = "/lawn-mowing/#faq"
         escribir(self.cont, "servicios/landscaping.json", d)
         self.assertEqual(self.errores(), [])
 
     def test_pagina_futura_aparece_al_publicarse(self):
         """Al publicar una página de servicio (con su catálogo), los enlaces aparecen solos; antes no existen."""
+        # Hardscaping ya está publicada (Fase 3.4.6): para probar el mecanismo se retira primero en esta copia.
+        c = leer_json(os.path.join(self.cont, "catalogo-servicios.json"))
+        next(s for s in c["servicios"] if s["id"] == "hardscaping")["pagina"] = None
+        escribir(self.cont, "catalogo-servicios.json", c)
+        os.remove(os.path.join(self.cont, "servicios", "hardscaping.json"))
+        p = leer_json(os.path.join(self.cont, "portada-servicios.json"))
+        for t in p["tarjetas"]:
+            if t["id"] == "hardscaping":
+                t["enlace"] = "/get-an-estimate"; t.pop("pagina", None)
+        escribir(self.cont, "portada-servicios.json", p)
+        # Las divisiones se leen del repositorio: se apagan durante esta prueba para que la división
+        # Hardscaping no exija su página retirada.
+        from sitio import divisiones
+        divisiones.configurar(apagar=True)
+        self.addCleanup(divisiones.configurar)
         salida = os.path.join(self.tmp, "out")
         generar(self.cont, salida)
         with open(os.path.join(salida, "landscaping", "index.html"), encoding="utf-8") as f:
@@ -286,7 +301,7 @@ class SitioReal(unittest.TestCase):
     def test_sin_enlaces_a_paginas_futuras(self):
         for ruta, valor in self.registro.items():
             cuerpo = valor[2] if isinstance(valor, tuple) else str(valor)
-            for futura in ("/hardscaping", "/lawn-care", "/snow-removal", "/areas/", "/our-work"):
+            for futura in ("/lawn-care", "/snow-removal", "/areas/", "/our-work"):
                 self.assertNotIn(f'href="{futura}', cuerpo, f"{ruta} enlaza {futura}")
 
     def test_portada_sin_bloques_nuevos(self):
