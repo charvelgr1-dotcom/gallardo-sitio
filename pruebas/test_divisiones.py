@@ -31,9 +31,21 @@ def publicado():
     if "dir" not in _PUBLICADO:
         tmp = tempfile.mkdtemp()
         ref = os.environ.get("GALLARDO_REF_PUBLICADO", "9e5afe7")
-        r = subprocess.run(f"git archive {ref} docs | tar -x -C {tmp}", shell=True, cwd=RAIZ, capture_output=True)
-        _PUBLICADO["dir"] = os.path.join(tmp, "docs") if r.returncode == 0 else DOCS
+        r = subprocess.run(f"set -o pipefail; git archive {ref} docs | tar -x -C {tmp}", shell=True, executable="/bin/bash", cwd=RAIZ, capture_output=True)
+        ok = r.returncode == 0 and os.path.isfile(os.path.join(tmp, "docs", "index.html"))
+        _PUBLICADO["dir"] = os.path.join(tmp, "docs") if ok else None
     return _PUBLICADO["dir"]
+
+
+def publicado_o_docs():
+    return publicado() or DOCS
+
+
+def exigir_publicado(test):
+    """Las comparaciones contra el sitio anterior necesitan el historial de git (en CI el checkout es superficial)."""
+    if publicado() is None:
+        test.skipTest("sin historial de git para comparar con el sitio anterior")
+    return publicado()
 DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-mowing"}
 
 
@@ -70,7 +82,7 @@ class DivisionesApagadas(unittest.TestCase):
             salida = os.path.join(tmp, "out")
             r = build("--sin-divisiones", salida=salida)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            a, b = hashes(salida), hashes(publicado())
+            a, b = hashes(salida), hashes(exigir_publicado(self))
             a.pop("CNAME", None); b.pop("CNAME", None)
             self.assertEqual(sorted(a), sorted(b), "archivos distintos al apagar las divisiones")
             self.assertEqual([k for k in a if a[k] != b[k]], [], "contenido distinto al apagar las divisiones")
@@ -135,14 +147,14 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
-            pub = leer(publicado(), ruta)
+            pub = leer(publicado_o_docs(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
                 self.assertEqual(re.findall(patron, h), re.findall(patron, pub), f"{ruta}: {patron}")
             self.assertEqual(re.findall(r"<h1[^>]*>.*?</h1>", h, re.S), re.findall(r"<h1[^>]*>.*?</h1>", pub, re.S), ruta)
             self.assertEqual(jsonld(h), jsonld(pub), f"{ruta}: el JSON-LD no debe cambiar")
             self.assertNotIn("aggregateRating", h)
         for a in ("sitemap.xml", "robots.txt"):
-            self.assertEqual(open(os.path.join(self.out, a)).read(), open(os.path.join(publicado(), a)).read())
+            self.assertEqual(open(os.path.join(self.out, a)).read(), open(os.path.join(publicado_o_docs(), a)).read())
 
     def test_una_sola_entidad(self):
         for ruta, h in self.paginas.items():
@@ -215,7 +227,7 @@ class DivisionesPrototipo(unittest.TestCase):
         self.assertNotIn("Specialized Divisions", h)
         self.assertNotIn("textura-", h)
         # Frente a lo publicado solo cambian el ancla #services (destino de "Explore All Gallardo Services") y la medición.
-        pub = leer(publicado(), "/")
+        pub = leer(exigir_publicado(self), "/")
         limpio = h.replace(' id="services"', "", 1)
         limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
         self.assertEqual(re.sub(r"<script>.*?</script>", "", limpio, flags=re.S), re.sub(r"<script>.*?</script>", "", pub, flags=re.S))
