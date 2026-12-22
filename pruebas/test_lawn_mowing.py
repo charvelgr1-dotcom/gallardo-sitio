@@ -124,11 +124,13 @@ class LawnMowing(unittest.TestCase):
 
     # --- Componentes ---
     def test_hero(self):
+        # Fase 3.4.5.1: los indicadores pasan a la sección inmediatamente después del hero (división Lawn Care).
         hero = self.main.split("</section>")[0]
+        inicio = "</section>".join(self.main.split("</section>")[:2])
         self.assertIn("Spend less time mowing and more time enjoying your yard.", hero)
-        self.assertEqual(re.findall(r'<ul class="hero-ind">(.*?)</ul>', hero)[0].count("<li>"), 3)
+        self.assertEqual(re.findall(r'<ul class="hero-ind">(.*?)</ul>', inicio)[0].count("<li>"), 3)
         for i in ("Family-Owned Business", "No Contracts Required", "Residential &amp; Commercial"):
-            self.assertIn(i, hero)
+            self.assertIn(i, inicio)
         self.assertIn('href="/get-an-estimate/">Get an Estimate</a>', hero)
         self.assertIn('href="tel:+14847536742">Call (484) 753-6742</a>', hero)
         self.assertIn('src="/img/mascota-lawn-mowing-480.webp"', hero)

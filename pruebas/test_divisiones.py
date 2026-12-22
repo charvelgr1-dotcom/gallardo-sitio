@@ -22,6 +22,18 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
 DOCS = os.path.join(RAIZ, "docs")
+_PUBLICADO = {}
+
+
+def publicado():
+    """docs/ de la rama main (el sitio antes de las divisiones), para comparar SEO y la reversión.
+    Si main ya incluye las divisiones (después de fusionar), se usa el commit anterior a la fusión."""
+    if "dir" not in _PUBLICADO:
+        tmp = tempfile.mkdtemp()
+        ref = os.environ.get("GALLARDO_REF_PUBLICADO", "9e5afe7")
+        r = subprocess.run(f"git archive {ref} docs | tar -x -C {tmp}", shell=True, cwd=RAIZ, capture_output=True)
+        _PUBLICADO["dir"] = os.path.join(tmp, "docs") if r.returncode == 0 else DOCS
+    return _PUBLICADO["dir"]
 DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-mowing"}
 
 
@@ -51,26 +63,51 @@ def jsonld(h):
 
 
 class DivisionesApagadas(unittest.TestCase):
-    def test_salida_identica_a_docs(self):
+    def test_reversion_identica_al_sitio_anterior(self):
+        """build.py --sin-divisiones genera exactamente el sitio que había antes de las divisiones (reversión rápida)."""
+        tmp = tempfile.mkdtemp()
+        try:
+            salida = os.path.join(tmp, "out")
+            r = build("--sin-divisiones", salida=salida)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            a, b = hashes(salida), hashes(publicado())
+            a.pop("CNAME", None); b.pop("CNAME", None)
+            self.assertEqual(sorted(a), sorted(b), "archivos distintos al apagar las divisiones")
+            self.assertEqual([k for k in a if a[k] != b[k]], [], "contenido distinto al apagar las divisiones")
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_docs_coincide_con_el_build(self):
         tmp = tempfile.mkdtemp()
         try:
             salida = os.path.join(tmp, "out")
             r = build(salida=salida)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             a, b = hashes(salida), hashes(DOCS)
-            b.pop("CNAME", None)
-            a.pop("CNAME", None)
-            self.assertEqual(sorted(a), sorted(b), "archivos distintos con las divisiones apagadas")
-            distintos = [k for k in a if a[k] != b[k]]
-            self.assertEqual(distintos, [], f"contenido distinto con las divisiones apagadas: {distintos}")
+            a.pop("CNAME", None); b.pop("CNAME", None)
+            self.assertEqual(a, b)
         finally:
             shutil.rmtree(tmp)
 
-    def test_todas_apagadas_en_el_repositorio(self):
+    def test_activaciones_autorizadas(self):
         from sitio import divisiones
-        for d in divisiones.todas():
-            self.assertIsNot(d.get("activa"), True, f"{d['id']} no debe estar activa sin aprobación")
-        self.assertFalse(any(d.get("prototipo") for d in divisiones.todas() if d["id"] == "hardscaping"))
+        por_id = {d["id"]: d for d in divisiones.todas()}
+        for i in ("fencing", "lawn-care"):
+            d = por_id[i]
+            self.assertTrue(d["activa"])
+            self.assertTrue(all(d["registro_nombre_comercial"].values()) or d["excepcion_propietario"]["fecha"])
+        self.assertIsNot(por_id["hardscaping"].get("activa"), True, "Hardscaping sigue privado")
+        self.assertFalse(por_id["hardscaping"].get("prototipo"))
+
+    def test_hardscaping_no_aparece_en_publico(self):
+        for raiz, _, archivos in os.walk(DOCS):
+            for a in archivos:
+                self.assertNotIn("hardscaping-", a if "div" in raiz else "")
+                if a.endswith(".html"):
+                    with open(os.path.join(raiz, a), encoding="utf-8") as f:
+                        t = f.read()
+                    self.assertNotIn("Gallardo Hardscaping", t, a)
+                    self.assertNotIn('href="/hardscaping', t, a)
 
     def test_prototipo_no_puede_ir_a_docs(self):
         r = subprocess.run([sys.executable, os.path.join(RAIZ, "build.py"), "--divisiones"], capture_output=True, text=True, cwd=RAIZ)
@@ -98,14 +135,14 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
-            pub = leer(DOCS, ruta)
+            pub = leer(publicado(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
                 self.assertEqual(re.findall(patron, h), re.findall(patron, pub), f"{ruta}: {patron}")
             self.assertEqual(re.findall(r"<h1[^>]*>.*?</h1>", h, re.S), re.findall(r"<h1[^>]*>.*?</h1>", pub, re.S), ruta)
             self.assertEqual(jsonld(h), jsonld(pub), f"{ruta}: el JSON-LD no debe cambiar")
             self.assertNotIn("aggregateRating", h)
         for a in ("sitemap.xml", "robots.txt"):
-            self.assertEqual(open(os.path.join(self.out, a)).read(), open(os.path.join(DOCS, a)).read())
+            self.assertEqual(open(os.path.join(self.out, a)).read(), open(os.path.join(publicado(), a)).read())
 
     def test_una_sola_entidad(self):
         for ruta, h in self.paginas.items():
@@ -178,7 +215,7 @@ class DivisionesPrototipo(unittest.TestCase):
         self.assertNotIn("Specialized Divisions", h)
         self.assertNotIn("textura-", h)
         # Frente a lo publicado solo cambian el ancla #services (destino de "Explore All Gallardo Services") y la medición.
-        pub = leer(DOCS, "/")
+        pub = leer(publicado(), "/")
         limpio = h.replace(' id="services"', "", 1)
         limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
         self.assertEqual(re.sub(r"<script>.*?</script>", "", limpio, flags=re.S), re.sub(r"<script>.*?</script>", "", pub, flags=re.S))
@@ -200,10 +237,15 @@ class DivisionesPrototipo(unittest.TestCase):
         d = json.load(open(os.path.join(RAIZ, "contenido", "divisiones", "fencing.json")))
         original = divisiones.activas
         try:
-            divisiones.activas = lambda: [dict(d, activa=True)]
+            divisiones.activas = lambda: [dict(d, activa=True, excepcion_propietario=None)]
             inf = Informe()
             divisiones.validar(inf, {"/fence-solution"})
             self.assertTrue(any("nombre comercial" in x for x in inf.errores))
+            inf = Informe()
+            divisiones.activas = lambda: [dict(d, activa=True)]
+            divisiones.validar(inf, {"/fence-solution"})
+            self.assertFalse(inf.errores)
+            self.assertTrue(any("excepción del propietario" in x for x in inf.avisos))
             inf = Informe()
             divisiones.activas = lambda: [dict(d, pagina="/hardscaping", prototipo=True)]
             divisiones.validar(inf, {"/fence-solution"})

@@ -96,7 +96,8 @@ class TestSalida(unittest.TestCase):
         self.assertIn("'utm_source'", head)
 
     def test_vistas_de_pagina_por_tipo(self):
-        self.assertIn('<body data-ga-vista="service_view" data-ga-valor="lawn-mowing">', self.paginas["lawn-mowing/index.html"])
+        # Fase 3.4.5: la página de la división lleva además su clase y data-ga-division.
+        self.assertRegex(self.paginas["lawn-mowing/index.html"], r'<body[^>]* data-ga-vista="service_view" data-ga-valor="lawn-mowing">')
         self.assertIn('<body data-ga-vista="about_us_view">', self.paginas["about-us/index.html"])
         proy = next(t for n, t in self.paginas.items() if n.startswith("project-showcases/"))
         self.assertIn('data-ga-vista="project_view"', proy)
@@ -118,7 +119,8 @@ class TestSalida(unittest.TestCase):
                 if prohibido == "name:" and ("service_name" in params or "form_name" in params):
                     continue
                 self.assertNotIn(prohibido, params.lower(), params)
-        self.assertIn('generate_lead",{form_name:"crewday_estimate",event_callback:ir}', self.paginas["get-an-estimate/index.html"])
+        # Fase 3.4.5: generate_lead lleva la división de la sesión (sin datos personales).
+        self.assertRegex(self.paginas["get-an-estimate/index.html"], r'generate_lead",\{form_name:"crewday_estimate",(division_name:.*?,entry_division:.*?,)?event_callback:ir\}')
 
     def test_politica_de_privacidad_actualizada_sin_tocar_sms(self):
         t = self.paginas["privacy-policy/index.html"]

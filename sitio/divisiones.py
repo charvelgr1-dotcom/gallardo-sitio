@@ -21,15 +21,16 @@ RECURSOS = os.path.join(RAIZ, "sitio", "recursos", "divisiones")
 IMG_DIV = IMG + "div/"
 PRINCIPAL = "gallardo-landscaping"  # grupo de contenido de las páginas que no son de una división
 
-ESTADO = {"forzar_prototipo": False, "barra_superior": None, "integracion": None}
+ESTADO = {"forzar_prototipo": False, "barra_superior": None, "integracion": None, "apagar": False}
 
 
-def configurar(forzar_prototipo=False, barra_superior=None, integracion=None):
+def configurar(forzar_prototipo=False, barra_superior=None, integracion=None, apagar=False):
     """forzar_prototipo: activa las divisiones marcadas "prototipo" (solo vistas previas, nunca docs/).
     integracion: "a" (textura como separador) o "b" (mascota sobre la textura); sin valor, la del JSON."""
     ESTADO["forzar_prototipo"] = bool(forzar_prototipo)
     ESTADO["barra_superior"] = barra_superior
     ESTADO["integracion"] = integracion
+    ESTADO["apagar"] = bool(apagar)  # reversión y pruebas: genera el sitio como si ninguna división estuviera activa
 
 
 def integracion(d):
@@ -48,6 +49,8 @@ def todas(carpeta=CARPETA):
 
 
 def activas():
+    if ESTADO["apagar"]:
+        return []
     return [d for d in todas() if d.get("activa") is True or (ESTADO["forzar_prototipo"] and d.get("prototipo") is True)]
 
 
@@ -76,8 +79,13 @@ def validar(informe, rutas_publicadas):
                 informe.error(o, f"falta el logo {d['logo']['archivo']}-{w}.webp")
         if not os.path.isfile(os.path.join(RECURSOS, d["social"]["imagen"])):
             informe.error(o, f"falta la imagen social {d['social']['imagen']}")
-        if d.get("activa") is True and not all((d.get("registro_nombre_comercial") or {}).values()):
-            informe.error(o, "el nombre comercial no puede publicarse sin registro confirmado en PA y DE")
+        registrado = all((d.get("registro_nombre_comercial") or {}).values())
+        excepcion = (d.get("excepcion_propietario") or {}).get("fecha")
+        if d.get("activa") is True and not registrado:
+            if excepcion:
+                informe.aviso(o, f"publicada sin registro de nombre comercial por excepción del propietario ({excepcion}): pendiente registrar en PA y DE")
+            else:
+                informe.error(o, "el nombre comercial no puede publicarse sin registro confirmado en PA y DE")
 
 
 # --- Secciones: anclas para el menú y galería que se oculta sola --------------------------------------
@@ -213,19 +221,19 @@ def cabecera(d, cuerpo_html, tel, tel_txt):
 
 def pie(d, contacto_html, horas_html, cierre_html):
     familia = ['<li><a href="/" data-dv-destino="gallardo-landscaping">Gallardo Landscaping</a></li>']
-    for x in todas():
+    # Solo divisiones activas: una división en prototipo (Hardscaping) no se nombra en páginas públicas.
+    for x in activas():
         if x["id"] == d["id"]:
             familia.append(f'<li><span class="dv-fam-on">{e(x["nombre"])}</span></li>')
-        elif x in activas():
-            familia.append(f'<li><a href="{x["pagina"]}/" data-dv-destino="{x["id"]}">{e(x["nombre"])}</a></li>')
         else:
-            familia.append(f'<li><span>{e(x["nombre"])}</span></li>')
+            familia.append(f'<li><a href="{x["pagina"]}/" data-dv-destino="{x["id"]}">{e(x["nombre"])}</a></li>')
     return (f'<footer class="dv-pie"><div class="wrap">\n  <div class="grid">\n'
             f'    <div><a class="dv-pie-logo" href="{d["pagina"]}/" aria-label="{e(d["nombre"])} home">{_logo(d, 220, "lazy")}</a>'
             f'<p>{e(d["pie"])}</p>\n      <p><a class="btn" href="/get-an-estimate/" data-ga-ubicacion="division_footer">Get an Estimate</a></p></div>\n'
             f'    {contacto_html}\n    <div><h2>Business hours</h2><table class="hrs">{horas_html}</table></div>\n'
             f'    <div><h2>Part of the Gallardo Family of Services</h2><ul>{"".join(familia)}</ul>'
-            f'<p class="dv-volver"><a href="/" data-dv-destino="gallardo-landscaping"><span aria-hidden="true">←</span> Back to Gallardo Landscaping</a></p></div>\n'
+            f'<p class="dv-volver"><a href="/" data-dv-destino="gallardo-landscaping"><span aria-hidden="true">←</span> Back to Gallardo Landscaping</a></p>'
+            f'<p class="dv-volver"><a href="/about-us/">About Us</a></p></div>\n'
             f'  </div>\n{cierre_html}\n</div></footer>')
 
 
@@ -254,3 +262,17 @@ SCRIPT_MENU = ("<script>(function(){var bs=[].slice.call(document.querySelectorA
                "[].forEach.call(document.querySelectorAll('.dv-nav a[href^=\"#\"]'),function(a){a.addEventListener('click',function(){cerrar(null);"
                "var m=document.getElementById('menu'),bu=document.querySelector('.burger');if(m.classList.contains('abierto')){m.classList.remove('abierto');bu.setAttribute('aria-expanded','false');}});});"
                "})();</script>")
+
+
+TEXTURAS = {"fencing": "textura-cerca.webp", "hardscaping": "textura-adoquines.webp"}
+
+
+def recursos_publicos():
+    """Archivos de sitio/recursos/divisiones que se copian a la salida: solo los de divisiones activas."""
+    nombres = set()
+    for d in activas():
+        nombres |= {f'{d["logo"]["archivo"]}-{w}.webp' for w in (320, 480, 640)}
+        nombres.add(d["social"]["imagen"])
+        if d["id"] in TEXTURAS:
+            nombres.add(TEXTURAS[d["id"]])
+    return sorted(nombres)

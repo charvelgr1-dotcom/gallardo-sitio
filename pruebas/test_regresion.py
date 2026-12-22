@@ -17,6 +17,9 @@ PAGINAS_AUTORIZADAS = {
     "docs/fence-solution/index.html": "Fase 3.4.3-D",
 }
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
+# Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
+# En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
+PREFIJOS_PERMITIDOS = ("docs/img/div/",)
 
 
 def _git(*args):
@@ -36,8 +39,18 @@ class Regresion(unittest.TestCase):
 
     def test_solo_cambian_paginas_autorizadas(self):
         cambiados = set(_git("diff", "--name-only", self.base, "--", "docs").split())
-        extra = cambiados - set(PAGINAS_AUTORIZADAS) - SIEMPRE_PERMITIDOS
-        self.assertEqual(extra, set(), "páginas modificadas sin autorización")
+        extra = {c for c in cambiados - set(PAGINAS_AUTORIZADAS) - SIEMPRE_PERMITIDOS if not c.startswith(PREFIJOS_PERMITIDOS)}
+        import re
+        for c in sorted(extra):
+            if not c.endswith(".html"):
+                continue
+            antes = _git("show", f"{self.base}:{c}")
+            with open(os.path.join(RAIZ, c), encoding="utf-8") as f:
+                ahora = f.read()
+            limpio = lambda t: re.sub(r"<script>.*?</script>", "", t, flags=re.S).replace(' id="services"', "", 1)
+            self.assertEqual(limpio(antes), limpio(ahora), f"{c}: solo puede cambiar la medición")
+        extra = {c for c in extra if not c.endswith(".html")}
+        self.assertEqual(extra, set(), "archivos modificados sin autorización")
 
     def test_estilo_solo_agrega_reglas(self):
         antes = _git("show", f"{self.base}:docs/estilo.css")

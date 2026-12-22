@@ -44,9 +44,8 @@ def _escribir(salida, registro, pagina_404, meta, vista=False):
     from . import divisiones
     if divisiones.hay_activas():
         os.makedirs(os.path.join(salida, "img", "div"))
-        for a in sorted(os.listdir(divisiones.RECURSOS)):
-            if a.endswith((".webp", ".jpg")):
-                shutil.copy(os.path.join(divisiones.RECURSOS, a), os.path.join(salida, "img", "div", a))
+        for a in divisiones.recursos_publicos():
+            shutil.copy(os.path.join(divisiones.RECURSOS, a), os.path.join(salida, "img", "div", a))
 
     # Rutas de servicio para el evento service_click de GA4.
     plantilla.RUTAS_SERVICIO = sorted(r for r in registro if (meta.get(r) or {}).get("tipo") == "servicio")

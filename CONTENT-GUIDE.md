@@ -408,3 +408,5 @@ Una división es una capa de presentación sobre una página de servicio que ya 
   - `division_switch` (con `source_division`, `destination_division` y `link_location`) en los enlaces del selector y del pie;
   - `division_name` de la sesión en `generate_lead`.
 - **Pruebas de navegador:** `python3 build.py --divisiones --salida /tmp/div && node pruebas/navegador/divisiones.mjs /tmp/div`.
+- **Publicación (21/12/2026):** Fencing y Lawn Care están activas con `excepcion_propietario`. El propietario autorizó publicarlas antes de registrar los nombres comerciales; el build muestra un aviso mientras falte el registro. Al registrarlos se anotan en `registro_nombre_comercial` y se retira la excepción. Hardscaping sigue apagada y no se nombra ni se copia nada suyo a docs/.
+- **Reversión rápida:** `"activa": false` en las dos divisiones (o `python3 build.py --sin-divisiones` para comprobarlo). El sitio vuelve exactamente al anterior; lo verifica `pruebas/test_divisiones.py`.
