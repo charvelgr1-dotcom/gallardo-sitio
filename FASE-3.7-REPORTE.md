@@ -1,6 +1,6 @@
 # Fase 3.7 · Service Areas y páginas de Newark, Wilmington y West Chester
 
-Estado: vista previa. No está publicado ni fusionado. 22 de diciembre de 2026.
+Estado: publicación autorizada por el propietario el 22 de diciembre de 2026 (PR 21).
 
 ## Qué se agregó
 - `/service-areas/`, `/service-areas/newark-de/`, `/service-areas/wilmington-de/` y `/service-areas/west-chester-pa/`, con canonical propia, migas y entrada en el sitemap. Sin entidades nuevas de empresa.
