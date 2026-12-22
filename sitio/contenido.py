@@ -24,7 +24,7 @@ ESTADOS_VERIFICACION = {"verificada", "no_verificada"}
 COLECCIONES = {
     "servicios": {"tipo": "servicio", "prefijo": "/", "rango": 1},
     "proyectos": {"tipo": "proyecto", "prefijo": "/project-showcases/", "rango": 2},
-    "ciudades": {"tipo": "ciudad", "prefijo": "/areas/", "rango": 3},
+    "ciudades": {"tipo": "ciudad", "prefijo": "/service-areas/", "rango": 3},
     "articulos": {"tipo": "articulo", "prefijo": "/articles/", "rango": 4},
     "paginas": {"tipo": "pagina", "prefijo": "/", "rango": 5},
 }
@@ -351,6 +351,9 @@ def _textos_de(rec):
     for sec in rec.get("secciones", []):
         if sec.get("tipo") in ("texto_imagen", "texto"):
             textos += [p["texto"] if isinstance(p, dict) else p for p in sec.get("parrafos", [])]
+        if sec.get("tipo") in ("local", "necesidades"):  # Fase 3.7: el texto propio de cada ciudad también cuenta
+            for i in sec.get("items", []):
+                textos += [i["texto"]] if isinstance(i.get("texto"), str) else list(i.get("texto") or [])
         if sec.get("tipo") == "faqs":
             textos += [i["respuesta"] for i in sec.get("items", [])]
     return [t.strip() for t in textos if len(t.strip()) >= 80]
@@ -392,7 +395,7 @@ def revisar_duplicados(publicables, informe, umbral_parrafos=2):
 RE_RELLENO = re.compile(r"lorem|ipsum|\bplaceholder\b|\btbd\b|\btodo\b|\bxxx+\b|coming soon|your text here|"
                         r"\[[^\]]*\]|\{\{|\}\}|pendiente|por confirmar", re.I)
 _CLAVES_SIN_TEXTO = {"tipo", "archivo", "loading", "clase", "estilo", "orden", "mascota", "eyebrow_color", "icono",
-                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id", "tono", "ga", "presentacion", "muestras", "diagrama", "prioridad", "columnas_grid"}
+                     "href", "ids", "servicio", "servicios", "comunidades", "srcset", "id", "tono", "ga", "url", "presentacion", "muestras", "diagrama", "prioridad", "columnas_grid"}
 
 
 def _textos_publicos(obj, clave=""):
@@ -446,7 +449,7 @@ def revisar_publicacion(publicables, informe, rutas_extra=()):
 
 def _h1(rec):
     for s in rec.get("secciones", []):
-        if s.get("tipo") in ("hero", "cabecera"):
+        if s.get("tipo") in ("hero", "cabecera", "hero_zona"):
             return s["titulo"]
     return rec["seo"]["title"]
 

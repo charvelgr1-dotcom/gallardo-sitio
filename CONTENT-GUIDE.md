@@ -81,7 +81,7 @@ Copia un registro de `contenido/ciudades/` (si ya hay uno) o usa la estructura d
 
 - `region` es `PA` o `DE`.
 - Regla de contenido: cada ciudad necesita texto propio, escrito para esa zona. El build avisa si hay párrafos repetidos entre páginas o si una página tiene menos de dos textos propios. No publiques decenas de ciudades con el mismo texto cambiando solo el nombre: `SEO-RULES.md` lo prohíbe.
-- No agregues zonas donde el negocio no trabaja. Las ciudades se generan en `/areas/<slug>/`.
+- No agregues zonas donde el negocio no trabaja. Las ciudades se generan en `/service-areas/<slug>/`.
 
 ## Agregar un proyecto (vitrina de trabajo)
 
@@ -126,7 +126,7 @@ Todos son opcionales. Si un bloque no tiene contenido real, **no aparece**: no h
 | `proyectos_relacionados` | *`titulo`, `servicio`, `ids`, `limite` (3) | Related Projects: proyectos publicados del servicio de la página |
 | `servicios_relacionados` | *`titulo`, *`servicios` (ids del catálogo) | Related Services: solo servicios con página publicada. Los futuros (hardscaping, lawn-care, snow-removal) aparecen solos cuando se publique su página y se ponga su `pagina` en el catálogo |
 | `resenas` | `servicio`, `titulo` | Customer Reviews: solo reseñas verificadas de ese servicio |
-| `zonas` | `titulo`, `texto`, `comunidades` (ids), `mostrar_comunidades` | Service Areas: condados y comunidades autorizadas. Sin direcciones y sin páginas por ciudad |
+| `zonas` | `titulo`, `texto`, `comunidades` (ids), `mostrar_comunidades` | Service Areas: condados y comunidades autorizadas. Sin direcciones; las comunidades con `pagina` enlazan a su página |
 | `faqs` | *`titulo`, *`items` | Frequently Asked Questions |
 | `cta` | *`titulo`, *`texto`, `boton` | Estimate CTA: siempre lleva a `/get-an-estimate/` |
 

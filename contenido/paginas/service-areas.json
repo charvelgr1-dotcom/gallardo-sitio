@@ -1,0 +1,151 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-22",
+  "id": "pag-service-areas",
+  "tipo": "pagina",
+  "slug": "service-areas",
+  "orden": 2,
+  "migas": "Service Areas",
+  "seo": {
+    "title": "Service Areas in PA & DE | Gallardo Landscaping, LLC",
+    "description": "See where Gallardo Landscaping works in Chester County, PA and New Castle County, DE. Pick your city on the map or send us your address to check availability."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "camioneta",
+      "titulo": "Where We Work in Pennsylvania and Delaware",
+      "subtitulo": "We work in Chester County, Pennsylvania and New Castle County, Delaware, and we check availability by address."
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Find your city",
+      "intro": "Choose a city on the map or from the list to see what you can request there.",
+      "orden_condados": [
+        "new-castle-county-de",
+        "chester-county-pa"
+      ],
+      "textos": {
+        "newark-de": "Weekly mowing, cleanups and fenced yards",
+        "wilmington-de": "Gate repairs, new fences and lawn care",
+        "west-chester-pa": "Spring cleanup, mulch and lawn care"
+      },
+      "nota": "County lines are for reference. They don't mark the limits of our service, and city markers are approximate.",
+      "credito": {
+        "antes": "Map data:",
+        "fuentes": [
+          {
+            "texto": "U.S. Census Bureau",
+            "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+            "despues": " (counties),"
+          },
+          {
+            "texto": "GeoNames",
+            "url": "https://www.geonames.org/",
+            "despues": " (cities, CC BY 4.0)."
+          }
+        ]
+      },
+      "falta": {
+        "pregunta": "Don’t see your town?",
+        "enlace": "Send us your address",
+        "texto": "and we’ll check availability."
+      }
+    },
+    {
+      "tipo": "necesidades",
+      "fondo": true,
+      "titulo": "What do you need done?",
+      "intro": "Pick the closest match. Each button opens the form for that type of work.",
+      "items": [
+        {
+          "icono": "pasto",
+          "titulo": "Lawn care",
+          "texto": "Weekly, biweekly or one-time mowing, plus fall aeration and overseeding.",
+          "enlaces": [
+            {
+              "texto": "Lawn care",
+              "href": "/lawn-care/"
+            },
+            {
+              "texto": "Lawn mowing",
+              "href": "/lawn-mowing/"
+            },
+            {
+              "texto": "Aeration and overseeding",
+              "href": "/aeration-overseeding/"
+            }
+          ],
+          "boton": {
+            "texto": "Lawn care estimate",
+            "href": "/get-an-estimate/lawn-care/"
+          }
+        },
+        {
+          "icono": "hoja",
+          "titulo": "Landscaping and cleanup",
+          "texto": "Mulch, planting, shrub trimming and seasonal cleanups.",
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            },
+            {
+              "texto": "Property cleanup",
+              "href": "/property-cleanup/"
+            }
+          ],
+          "boton": {
+            "texto": "Landscaping estimate",
+            "href": "/get-an-estimate/landscaping/"
+          }
+        },
+        {
+          "icono": "cerca",
+          "titulo": "Fences and gates",
+          "texto": "Post, board and gate repairs, or a new fence in wood, vinyl, chain link or aluminum.",
+          "enlaces": [
+            {
+              "texto": "Fence solutions",
+              "href": "/fence-solution/"
+            }
+          ],
+          "boton": {
+            "texto": "Fence estimate",
+            "href": "/get-an-estimate/fencing/"
+          }
+        },
+        {
+          "icono": "pala",
+          "titulo": "Patios, walkways and walls",
+          "texto": "New patios, walkways, steps and retaining walls, and repairs to existing ones.",
+          "enlaces": [
+            {
+              "texto": "Hardscaping",
+              "href": "/hardscaping/"
+            }
+          ],
+          "boton": {
+            "texto": "Hardscaping estimate",
+            "href": "/get-an-estimate/hardscaping/"
+          }
+        }
+      ],
+      "pie": {
+        "texto": "Need more than one service, or not sure which fits?",
+        "href": "/get-an-estimate/",
+        "enlace": "Use the general estimate form."
+      }
+    },
+    {
+      "tipo": "cta_zona",
+      "titulo": "Send us the address and the work you need",
+      "texto": "We’ll check that we can reach your property and follow up about your estimate.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

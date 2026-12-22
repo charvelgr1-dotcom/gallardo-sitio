@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sitio.privacidad import revisar_texto  # noqa: E402
 from test_contenido import copia_contenido, escribir, generar, leer_json  # noqa: E402
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
 
 JSON_LS = os.path.join(RAIZ, "contenido", "servicios", "landscaping.json")
 ANCLAS = ["mulch", "decorative-stone", "garden-beds", "planting", "shrub-trimming", "sod-installation", "grading-drainage"]
@@ -237,7 +238,7 @@ class Landscaping(unittest.TestCase):
     # --- Enlaces y medición ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"#][^"]*)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/landscaping/", "tel:+14847536742", "/lawn-mowing/", "/property-cleanup/", "/fence-solution/", "/hardscaping/"})  # Hardscaping: Fase 3.4.6
+        self.assertEqual(enlaces, {"/get-an-estimate/landscaping/", "tel:+14847536742", "/lawn-mowing/", "/property-cleanup/", "/fence-solution/", "/hardscaping/"} | ZONAS_37 - {"/service-areas/west-chester-pa/"})  # Hardscaping: Fase 3.4.6
 
     def test_botones_por_seccion_con_medicion(self):
         esperado = {"mulch": "mulch", "decorative-stone": "decorative_stone", "planting": "planting",
@@ -255,7 +256,7 @@ class Landscaping(unittest.TestCase):
         self.assertEqual(len(set(preguntas)), 12)
 
     def test_zonas(self):
-        sec = texto(self.seccion_con("Landscaping Services in Pennsylvania &amp; Delaware"))
+        sec = texto(sin_cobertura(self.seccion_con("Landscaping Services in Pennsylvania &amp; Delaware")))
         self.assertIn("We serve communities including Oxford, West Grove, Avondale, Kennett Square, Landenberg, and nearby areas.", sec)
         self.assertIn("throughout New Castle County, including Wilmington, Newark, Bear, Hockessin, Claymont, Newport, Middletown, "
                       "and surrounding communities.", sec)

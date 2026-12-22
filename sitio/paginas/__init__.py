@@ -31,7 +31,7 @@ def construir(carpeta=CONTENIDO):
     publicables, por_id = construir_indice(carpeta, informe, FOTOS)
     # Fase 3.4.2: catálogo de servicios, zonas autorizadas y proyectos (privacidad y permiso de publicación).
     catalogo, zonas = proyectos.validar(list(por_id.values()), carpeta, informe, FOTOS)
-    revisar_publicacion(publicables, informe)
+    revisar_publicacion(publicables, informe, rutas_extra=RUTAS_ESTIMADO)
     # Fase 3.4.3-A: una comunidad solo puede enlazar a su página si esa página está publicada.
     rutas_publicadas = {r["ruta"] for r in publicables}
     for cid, c in zonas["comunidades"].items():

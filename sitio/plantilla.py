@@ -73,6 +73,7 @@ if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. An
 
 
 GA4_HEAD = ga4_head()
+ZONAS = ("Service Areas", "/service-areas")  # Fase 3.7
 
 # Rutas de páginas de servicio, para el evento service_click. salida.escribir_sitio las fija antes de generar.
 RUTAS_SERVICIO = []
@@ -142,6 +143,9 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     meta = meta or {"indexable": ruta not in ("/thank-you", "/404"), "nombre": None}
     indexable = meta["indexable"]
     nav = "".join(f'<a href="{h}/"{" class=on" if h == activa else ""}>{e(t)}</a>' for t, h in MENU)
+    # Fase 3.7: Service Areas va en el menú del celular y, en computadora, solo cuando la pantalla tiene espacio (clase "za").
+    zonas_nav = f'<a class="za{" on" if activa.startswith(ZONAS[1]) else ""}" href="{ZONAS[1]}/">{ZONAS[0]}</a>'
+    nav = nav.replace('<a href="/about-us/"', zonas_nav + '<a href="/about-us/"', 1)
     horas = "".join(f"<tr><td>{d}</td><td>{h}</td></tr>" for d, h in HORAS)
     canon = SITIO + (ruta if ruta == "/" else ruta + "/")
     # Gracias y 404 no se indexan; las demás páginas llevan canonical absoluta a su URL final.
@@ -179,7 +183,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     <div><h2>Contact</h2><ul><li><a href="tel:{TEL}">{TEL_TXT}</a></li><li><a href="mailto:{CORREO}">{CORREO}</a></li>
       <li class="area">{e(AREA_TEXTO)}</li><li><a href="https://www.facebook.com/Gallardoservice/" rel="noopener">Facebook</a> · <a href="https://maps.google.com/?cid=1721833662391659041" rel="noopener">Google</a></li></ul></div>
     <div><h2>Business hours</h2><table class="hrs">{horas}</table></div>
-    <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
+    <div><h2>Links</h2><ul>{"".join(f'<li><a href="{h}/">{e(t)}</a></li>' for t, h in MENU)}<li><a href="{ZONAS[1]}/">{ZONAS[0]}</a></li><li><a href="{HUB}" rel="noopener">Client Login</a></li></ul></div>
   </div>
   <div class="bottom"><span>© 2026 {e(NOMBRE)}. All rights reserved.{hic_txt}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a>{boton_cookies}</span></div>
 </div></footer>"""

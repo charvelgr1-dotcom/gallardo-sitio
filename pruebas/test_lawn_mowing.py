@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sitio.privacidad import revisar_texto  # noqa: E402
 from test_contenido import copia_contenido, generar, leer_json  # noqa: E402
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
 
 JSON_LM = os.path.join(RAIZ, "contenido", "servicios", "lawn-mowing.json")
 PROYECTO = "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/"
@@ -159,8 +160,10 @@ class LawnMowing(unittest.TestCase):
         self.assertIn("View Project", sec)
         self.assertRegex(sec, r'<img class="proy-img" src="/img/podadora-equipo-800\.webp" alt="[^"]+" width="800" height="800" loading="lazy">')
 
-    def test_zonas_por_condado_sin_enlaces_ni_direcciones(self):
+    def test_zonas_por_condado_sin_direcciones(self):
         sec = re.search(r'<div class="zonas-condados">.*?</div></div>', self.main, re.S).group(0)
+        self.assertEqual(set(re.findall(r'href="([^"]+)"', sec)), {"/service-areas/newark-de/", "/service-areas/wilmington-de/"})  # Fase 3.7
+        sec = sin_cobertura(sec)
         self.assertIn("including Newark, Bear, Wilmington, New Castle, Hockessin, Claymont, Newport, Middletown, and surrounding communities.", sec)
         self.assertIn("We serve Oxford, West Grove, Avondale, Kennett Square, Landenberg, and other communities", sec)
         self.assertNotIn("href", sec)
@@ -169,7 +172,7 @@ class LawnMowing(unittest.TestCase):
     # --- Enlaces ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/lawn-care/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO})
+        self.assertEqual(enlaces, {"/get-an-estimate/lawn-care/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO} | ZONAS_37 - {"/service-areas/west-chester-pa/"})
 
     def test_cta_en_puntos_estrategicos(self):
         # Hero, después de How It Works y cierre (más el botón fijo de la cabecera, fuera de <main>).

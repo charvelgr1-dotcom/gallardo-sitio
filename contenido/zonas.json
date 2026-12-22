@@ -1,5 +1,5 @@
 {
-  "_nota": "Zonas de servicio (Fase 3.4.2). Negocio de área de servicio: nunca direcciones, códigos postales ni coordenadas. Solo comunidades con 'autorizada': true pueden mostrarse o usarse en proyectos. Las comunidades marcadas aquí ya aparecían publicadas en el sitio antes de esta fase (FAQ de la portada y de Lawn Mowing); el propietario debe confirmarlas en el cuestionario. Agregar una comunidad nueva solo con su autorización. No se crean páginas por ciudad. Fase 3.4.3-A: el propietario confirmó todo New Castle County, DE y Chester County, PA, y las comunidades de la sección Service Areas de Lawn Mowing. 'pagina' queda en null hasta que existan páginas geográficas (Fase 3.5); mientras sea null no se genera ningún enlace.",
+  "_nota": "Zonas de servicio (Fase 3.4.2). Negocio de área de servicio: nunca direcciones, códigos postales ni coordenadas. Solo comunidades con 'autorizada': true pueden mostrarse o usarse en proyectos. Las comunidades marcadas aquí ya aparecían publicadas en el sitio antes de esta fase (FAQ de la portada y de Lawn Mowing); el propietario debe confirmarlas en el cuestionario. Agregar una comunidad nueva solo con su autorización. Fase 3.4.3-A: el propietario confirmó todo New Castle County, DE y Chester County, PA, y las comunidades de la sección Service Areas de Lawn Mowing. Fase 3.7: 'pagina' es la ruta de la página de la ciudad (service-areas/<slug>); con null la comunidad se nombra sin enlace. Solo se crea una página con contenido local propio y verificable.",
   "condados": [
     {
       "id": "chester-county-pa",
@@ -53,7 +53,7 @@
       "condado": "new-castle-county-de",
       "autorizada": true,
       "fuente": "FAQ de la portada y de Lawn Mowing; reconfirmada en el brief de la Fase 3.4.3-A",
-      "pagina": null
+      "pagina": "service-areas/wilmington-de"
     },
     {
       "id": "newark-de",
@@ -61,7 +61,7 @@
       "condado": "new-castle-county-de",
       "autorizada": true,
       "fuente": "FAQ de la portada y de Lawn Mowing; reconfirmada en el brief de la Fase 3.4.3-A",
-      "pagina": null
+      "pagina": "service-areas/newark-de"
     },
     {
       "id": "bear-de",
@@ -125,7 +125,7 @@
       "condado": "chester-county-pa",
       "autorizada": true,
       "fuente": "Brief de la Fase 3.4.3-D (cobertura de Fence Solutions), confirmada por el propietario",
-      "pagina": null
+      "pagina": "service-areas/west-chester-pa"
     }
   ]
 }

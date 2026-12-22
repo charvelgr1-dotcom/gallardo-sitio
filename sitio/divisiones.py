@@ -251,7 +251,7 @@ def pie(d, contacto_html, horas_html, cierre_html):
             f'    {contacto_html}\n    <div><h2>Business hours</h2><table class="hrs">{horas_html}</table></div>\n'
             f'    <div><h2>Part of the Gallardo Family of Services</h2><ul>{"".join(familia)}</ul>'
             f'<p class="dv-volver"><a href="/" data-dv-destino="gallardo-landscaping"><span aria-hidden="true">←</span> Back to Gallardo Landscaping</a></p>'
-            f'<p class="dv-volver"><a href="/about-us/">About Us</a></p></div>\n'
+            f'<p class="dv-volver"><a href="/about-us/">About Us</a></p><p class="dv-volver"><a href="/service-areas/">Service Areas</a></p></div>\n'
             f'  </div>\n{cierre_html}\n</div></footer>')
 
 

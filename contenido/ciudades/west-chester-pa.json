@@ -1,0 +1,176 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-22",
+  "id": "ciu-west-chester-pa",
+  "tipo": "ciudad",
+  "slug": "west-chester-pa",
+  "nombre": "West Chester",
+  "condado": "Chester County",
+  "region": "PA",
+  "orden": 3,
+  "migas": "West Chester, PA",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Landscaping & Lawn Care in West Chester, PA | Gallardo",
+    "description": "Plan a spring cleanup, fresh mulch or regular mowing in West Chester, PA. Ask for separate cleanup and mulch prices and choose what works for your yard."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "property-cleanup",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "West Chester, PA"
+        }
+      ],
+      "titulo": "Landscaping & Lawn Care in West Chester, PA",
+      "subtitulo": "Planning a spring cleanup in West Chester? Tell us which beds need weeding, edging or fresh mulch. We can price the cleanup and mulch separately so you can choose what works for your yard.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/landscaping/"
+      }
+    },
+    {
+      "tipo": "necesidades",
+      "titulo": "One cleanup, or care all season?",
+      "items": [
+        {
+          "icono": "hoja",
+          "titulo": "One-time cleanup",
+          "texto": "For beds full of leaves and winter debris. Spring cleanups start in March, and regular fall cleanups run from late November through December.",
+          "enlaces": [
+            {
+              "texto": "What a cleanup can include",
+              "href": "/property-cleanup/"
+            }
+          ],
+          "boton": {
+            "texto": "Cleanup estimate",
+            "href": "/get-an-estimate/landscaping/"
+          }
+        },
+        {
+          "icono": "cal",
+          "titulo": "Recurring bed care",
+          "texto": "For beds that need weeding and touch-ups through the season. We bill this work by the hour.",
+          "enlaces": [
+            {
+              "texto": "Bed maintenance and mulch",
+              "href": "/landscaping/"
+            }
+          ],
+          "boton": {
+            "texto": "Bed care estimate",
+            "href": "/get-an-estimate/landscaping/"
+          }
+        },
+        {
+          "icono": "pasto",
+          "titulo": "Regular mowing",
+          "texto": "For the lawn itself, weekly or biweekly from April 1 through November 15. Bed work is priced apart from mowing.",
+          "enlaces": [
+            {
+              "texto": "Lawn mowing",
+              "href": "/lawn-mowing/"
+            },
+            {
+              "texto": "All lawn care",
+              "href": "/lawn-care/"
+            }
+          ],
+          "boton": {
+            "texto": "Lawn care estimate",
+            "href": "/get-an-estimate/lawn-care/"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "fondo": true,
+      "titulo": "When to ask for two prices",
+      "intro": "Cleanup and mulch are often done together, but you don’t have to buy them together.",
+      "items": [
+        {
+          "titulo": "Cleanup only",
+          "texto": "Choose this if last year’s mulch still covers the soil and the beds mainly need debris removed, weeds pulled or shrubs pruned."
+        },
+        {
+          "titulo": "Cleanup and mulch, priced apart",
+          "texto": "Choose this if you’re deciding on a budget. You’ll see what the cleanup costs by itself and what fresh mulch adds."
+        },
+        {
+          "titulo": "What the mulch price covers",
+          "texto": "The mulch you pick, delivery, installation and a refined bed edge. Removing old mulch is extra, so tell us if you want it gone."
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Borough or township?",
+      "intro": "West Chester mailing addresses, including ZIP codes 19380 and 19382, reach well past the Borough line. That affects where your leaves and branches can go.",
+      "items": [
+        {
+          "titulo": "In the Borough",
+          "texto": [
+            "West Chester Borough picks up yard waste every week on trash day. Leaves go in biodegradable paper bags and branches in tied bundles up to 4 feet long.",
+            "Loose piles stay behind, and so do branches more than 4 inches thick. Fall leaf collection has its own schedule."
+          ],
+          "fuentes": [
+            {
+              "texto": "West Chester Borough",
+              "url": "https://www.west-chester.com/179/Yard-Waste-Collection"
+            }
+          ]
+        },
+        {
+          "titulo": "In a nearby township",
+          "texto": [
+            "Your township sets its own yard waste rules. Check with them before asking us to leave anything at the curb.",
+            "You can also ask us to include hauling in the cleanup estimate."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "West Chester landscaping questions",
+      "items": [
+        {
+          "pregunta": "Do you cover my West Chester address?",
+          "respuesta": "Send the full street address with your request. We’ll check it and confirm before scheduling an estimate."
+        },
+        {
+          "pregunta": "Do I need to be home for the cleanup?",
+          "respuesta": "No. Once you approve the estimate, our team can do the work while you’re out."
+        },
+        {
+          "pregunta": "Can I choose the mulch?",
+          "respuesta": "Yes. The price depends in part on the type you choose, so tell us if you have one in mind."
+        }
+      ]
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Tell us which beds need work",
+      "texto": "Send your West Chester address and note whether you want cleanup, mulch or a price for each.",
+      "boton": {
+        "texto": "Get a Landscaping Estimate",
+        "href": "/get-an-estimate/landscaping/"
+      }
+    }
+  ]
+}

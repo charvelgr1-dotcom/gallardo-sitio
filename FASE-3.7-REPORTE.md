@@ -1,0 +1,30 @@
+# Fase 3.7 · Service Areas y páginas de Newark, Wilmington y West Chester
+
+Estado: vista previa. No está publicado ni fusionado. 22 de diciembre de 2026.
+
+## Qué se agregó
+- `/service-areas/`, `/service-areas/newark-de/`, `/service-areas/wilmington-de/` y `/service-areas/west-chester-pa/`, con canonical propia, migas y entrada en el sitemap. Sin entidades nuevas de empresa.
+- Mapa propio (SVG) hecho al construir el sitio: condados del U.S. Census Bureau y puntos aproximados de GeoNames (CC BY 4.0). Sin claves, sin geolocalización, sin servicios externos. Funciona sin JavaScript y tiene una lista equivalente.
+- Mascota de la camioneta solo en Service Areas. El logo de la puerta no era el oficial: se reemplazó por `fotos/logo.png`. La gorra no se tocó.
+- Enlace "Service Areas" en el menú del celular, en el menú de computadora desde 1340 px y en todos los pies. Entre 981 y 1339 px no cabe en la barra y queda en el pie. Desde 1340 px la cabecera es 130 px más ancha.
+- Las ciudades mencionadas en las secciones de cobertura enlazan a su página.
+
+## Archivos
+- Nuevos: `sitio/cobertura.py`, `contenido/mapa-cobertura.json`, `contenido/ciudades/*.json`, `contenido/paginas/service-areas.json`, `herramientas/generar_mapa.mjs`, `fotos/camioneta-gallardo-*.webp`, `pruebas/test_cobertura.py`, `pruebas/util_cobertura.py`, `pruebas/navegador/cobertura.mjs`.
+- Modificados: `sitio/` (bloques, contenido, divisiones, esquema, plantilla, páginas, estilo.css), `contenido/zonas.json`, pruebas existentes, guías y `docs/` generado.
+
+## Resultados
+- 326 pruebas unitarias, validación estructural sin problemas, 99 pruebas funcionales, 83 de divisiones y 272 comprobaciones nuevas (375 a 1440 px, teclado, foco, contraste, mapa, sin JavaScript, destinos, teléfono y medición simulada). Ninguna solicitud real enviada.
+- Lighthouse móvil, una ejecución local por página: rendimiento 99 a 100; accesibilidad, buenas prácticas y SEO 100. Falta la mediana de tres.
+- Entre 981 y 1159 px el botón de la cabecera se parte en dos líneas. Ya pasaba antes de esta fase.
+
+## Fuentes de los datos locales (consultadas el 22/12/2026)
+DNREC (residuos de jardín), City of Newark (Green Wednesday), City of Wilmington (solicitud de permiso), New Castle County (preguntas y hoja de cercas), West Chester Borough (residuos de jardín). Revisar una vez al año.
+
+## Pendiente
+- Un trabajo local autorizado (foto, servicio y mes) por ciudad. No hay ninguno verificable de estas tres.
+- West Chester no enlaza Hardscaping porque no hay material local.
+- Fase 3.10: los formularios no reciben la ciudad de origen; el general no ofrece cercas, por eso Wilmington usa el de Fencing.
+
+## Cómo revertir
+Antes de publicar: cerrar el PR y borrar la rama. Después de publicar: revertir el commit de fusión y volver a generar con `python3 build.py`.

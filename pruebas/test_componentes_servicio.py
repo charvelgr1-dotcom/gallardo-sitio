@@ -269,6 +269,13 @@ class RevisionPublicacion(TmpMixin, unittest.TestCase):
             if t["id"] == "hardscaping":
                 t["enlace"] = "/get-an-estimate"; t.pop("pagina", None)
         escribir(self.cont, "portada-servicios.json", p)
+        # Service Areas enlaza Hardscaping (Fase 3.7): también se retira en esta copia, con sus ciudades.
+        shutil.rmtree(os.path.join(self.cont, "ciudades"))
+        os.remove(os.path.join(self.cont, "paginas", "service-areas.json"))
+        z = leer_json(os.path.join(self.cont, "zonas.json"))
+        for com in z["comunidades"]:
+            com["pagina"] = None
+        escribir(self.cont, "zonas.json", z)
         # El menú principal (negocio.json del repositorio) ya enlaza Hardscaping: se retira durante esta prueba.
         from sitio import plantilla
         menu = plantilla.MENU

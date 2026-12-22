@@ -6,6 +6,7 @@ su función y regístrala en BLOQUES.
 """
 import html
 
+from . import cobertura
 from .config import IMG
 from .estadisticas import html_indicadores
 from .reputacion import html_reputacion, html_reconocimientos
@@ -402,14 +403,21 @@ def b_servicios_relacionados(s, ctx=None):
 
 
 def _nombre_comunidad(c):
-    """Nombre de la comunidad; con enlace solo si existe su página (Fase 3.5) — hoy ninguna."""
+    """Nombre de la comunidad; con enlace solo si existe su página (Fase 3.7)."""
     if c.get("pagina"):
         return f'<a href="/{e(c["pagina"])}/">{e(c["nombre"])}</a>'
     return e(c["nombre"])
 
 
+def _ver_zonas(sitio):
+    """Enlace a Service Areas, solo si la página está publicada (Fase 3.7)."""
+    if not any(r.get("ruta") == cobertura.RUTA for r in sitio.get("publicados", [])):
+        return ""
+    return f'<p class="center ver-zonas"><a href="{cobertura.RUTA}/">See our service area map</a></p>'
+
+
 def b_zonas(s, ctx=None):
-    """Service Areas: condados y comunidades autorizadas (sin direcciones). No existen páginas por ciudad.
+    """Service Areas: condados y comunidades autorizadas (sin direcciones). Solo enlazan las que tienen página.
     - Por defecto: lista de comunidades; una con proyecto publicado enlaza a ese proyecto.
     - Con "condados" (Fase 3.4.3-A): un H3 por condado y su texto; "{comunidades}" se reemplaza por los
       nombres autorizados indicados, en ese orden."""
@@ -438,7 +446,7 @@ def b_zonas(s, ctx=None):
         if not bloques:
             return ""
         return (f'<section {_seccion_attrs(s, "s alt")}><div class="wrap">{_encabezado(s, "Service area")}'
-                f'<div class="zonas-condados">{"".join(bloques)}</div>{_cierre(s)}</div></section>')
+                f'<div class="zonas-condados">{"".join(bloques)}</div>{_cierre(s)}{_ver_zonas(sitio)}</div></section>')
     comunidades = list(autorizadas.values())
     if s.get("comunidades"):
         comunidades = [autorizadas[i] for i in s["comunidades"] if i in autorizadas]
@@ -645,6 +653,8 @@ BLOQUES = {
     "zonas": b_zonas, "accesos": b_accesos,
     # Fase 3.4.3-C
     "detalle": b_detalle, "comparativa": b_comparativa,
+    # Fase 3.7: zonas de servicio
+    **cobertura.BLOQUES,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -661,6 +671,7 @@ CAMPOS_SECCION = {
     "antes_despues": ["titulo", "pares"], "proyectos_relacionados": ["titulo"],
     "servicios_relacionados": ["titulo", "servicios"], "zonas": [], "accesos": ["items"],
     "detalle": ["titulo"], "comparativa": ["titulo", "columnas", "filas"],
+    **cobertura.CAMPOS,
 }
 
 
