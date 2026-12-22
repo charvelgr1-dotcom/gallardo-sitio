@@ -22,7 +22,7 @@ from test_contenido import generar  # noqa: E402
 
 RUTA = os.path.join(CONTENIDO, "portada-servicios.json")
 ESPERADO = {"Lawn Maintenance": "lawn-mowing", "Landscaping": "landscaping", "Hardscaping": "hardscaping",
-            "Lawn Care": "lawn-care", "Fencing Solutions": "fence-solutions", "Snow Removal": "snow-removal"}
+            "Aeration & Overseeding": "lawn-care", "Fencing Solutions": "fence-solutions", "Snow Removal": "snow-removal"}
 
 
 def leer(r):

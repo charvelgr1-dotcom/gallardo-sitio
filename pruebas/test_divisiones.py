@@ -58,6 +58,7 @@ def sin_cambios_348(t):
     t = re.sub(r"<script.*?</script>", "", t, flags=re.S)
     t = t.replace('<a href="/lawn-care/">Lawn Care</a>', '<a href="/lawn-mowing/">Lawn Mowing</a>')
     t = t.replace('<a class="card serv" href="/aeration-overseeding/">', '<a class="card serv" href="/lawn-mowing/">')
+    t = t.replace("<h3>Aeration &amp; Overseeding</h3><p>Loosen compacted soil and thicken your lawn.", "<h3>Lawn Care</h3><p>Aeration and overseeding for a thicker, greener lawn.")
     return t.replace("Mowing, aeration and overseeding for a thicker, greener lawn.", "Aeration and overseeding for a thicker, greener lawn.")
 
 

@@ -45,8 +45,8 @@
     },
     {
       "id": "lawn-care",
-      "titulo": "Lawn Care",
-      "texto": "Aeration and overseeding for a thicker, greener lawn.",
+      "titulo": "Aeration & Overseeding",
+      "texto": "Loosen compacted soil and thicken your lawn.",
       "enlace": "/aeration-overseeding",
       "home_icon": {
         "archivo": "icono-lawn-care-300.webp",
