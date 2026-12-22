@@ -261,3 +261,5 @@ section[id]{scroll-margin-top:84px}
 .comparativa.ancha td{border-right:1px solid var(--b)}.comparativa.ancha td:nth-of-type(2n){border-right:0}
 .comparativa.ancha tbody tr td:nth-last-of-type(-n+2){border-bottom:0}
 }
+/* Fase 3.4.6: con Hardscaping el menú principal tiene siete opciones; en computadora van en una sola línea y el logo no se encoge. */
+@media (min-width:1160px){.top:not(.dv-top) .logo{flex:none}.top:not(.dv-top) .wrap{gap:16px}.top:not(.dv-top) nav.m{gap:14px}.top:not(.dv-top) nav.m a{font-size:14px;white-space:nowrap}.top:not(.dv-top) .tel{font-size:14px}.top:not(.dv-top) .btn{font-size:14px;padding:10px 14px;white-space:nowrap}}

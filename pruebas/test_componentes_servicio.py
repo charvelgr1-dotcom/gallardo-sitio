@@ -267,6 +267,11 @@ class RevisionPublicacion(TmpMixin, unittest.TestCase):
             if t["id"] == "hardscaping":
                 t["enlace"] = "/get-an-estimate"; t.pop("pagina", None)
         escribir(self.cont, "portada-servicios.json", p)
+        # El menú principal (negocio.json del repositorio) ya enlaza Hardscaping: se retira durante esta prueba.
+        from sitio import plantilla
+        menu = plantilla.MENU
+        plantilla.MENU = [m for m in menu if m[1] != "/hardscaping"]
+        self.addCleanup(setattr, plantilla, "MENU", menu)
         # Las divisiones se leen del repositorio: se apagan durante esta prueba para que la división
         # Hardscaping no exija su página retirada.
         from sitio import divisiones
