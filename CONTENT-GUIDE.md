@@ -392,3 +392,21 @@ Iconos disponibles sin usar (Property Cleanup y Get an Estimate) en `iconos_disp
 - **Horarios.** `horarios` alimenta la tabla del pie y el JSON-LD. Usa el formato `7:00 AM – 6:30 PM` o `Closed`.
 - **Perfiles externos.** En `perfiles`, un perfil entra en `sameAs` solo con `verificado: true` (mismo teléfono o dominio) y `en_schema: true`. No marques `en_schema` si la página externa muestra el domicilio.
 - **Galerías.** Para fotos que en el celular se ven pequeñas, agrega `"srcset": [["foto-300.webp", 300], ["foto.webp", 600]]` con la variante creada en `fotos/`.
+
+## Divisiones comerciales (Fase 3.4.5)
+
+Una división es una capa de presentación sobre una página de servicio que ya existe. Incluye cabecera, menú especializado, selector "All Services", pie y tarjeta social propios. No crea URLs, páginas ni entidades: el contenido, las reseñas, el JSON-LD (#business), GA4 y el formulario siguen siendo los mismos.
+
+- **Configuración:** `contenido/divisiones/<id>.json`. Define nombre, página, logo, navegación (anclas), anclas por tipo de sección, galería con mínimo de fotos autorizadas, tarjeta social, código interno y dominio comercial.
+- **Activación:** `"activa": true`. El build lo rechaza si el nombre comercial no tiene registro confirmado en PA y DE, o si la página no está publicada. Con todas apagadas, el sitio sale idéntico byte por byte (lo comprueba `pruebas/test_divisiones.py`).
+- **Prototipo privado:** `python3 build.py vista --divisiones [--barra-superior] --salida <carpeta>`. Nunca se genera en `docs/`.
+- **Recursos:** `sitio/recursos/divisiones/`. Contiene los logos WebP (320, 480 y 640 px), las tarjetas sociales y `divisiones.css`, que solo se incrusta en páginas de división. Los originales de los logos no se modifican.
+- **Menú:** un enlace del menú solo aparece si su ancla existe en la página. "Our Work" desaparece si no hay proyectos ni galería suficiente. All Services solo enlaza divisiones activas con página publicada.
+- **Medición (solo con divisiones activas):**
+  - `content_group` en la configuración de gtag de cada página;
+  - `division_name` en todos los eventos;
+  - `division_switch` (con `source_division`, `destination_division` y `link_location`) en los enlaces del selector y del pie;
+  - `division_name` de la sesión en `generate_lead`.
+- **Pruebas de navegador:** `python3 build.py --divisiones --salida /tmp/div && node pruebas/navegador/divisiones.mjs /tmp/div`.
+- **Publicación (21/12/2026):** Fencing y Lawn Care están activas con `excepcion_propietario`. El propietario autorizó publicarlas antes de registrar los nombres comerciales; el build muestra un aviso mientras falte el registro. Al registrarlos se anotan en `registro_nombre_comercial` y se retira la excepción. Hardscaping sigue apagada y no se nombra ni se copia nada suyo a docs/.
+- **Reversión rápida:** `"activa": false` en las dos divisiones (o `python3 build.py --sin-divisiones` para comprobarlo). El sitio vuelve exactamente al anterior; lo verifica `pruebas/test_divisiones.py`.

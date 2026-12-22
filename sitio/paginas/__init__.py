@@ -36,6 +36,8 @@ def construir(carpeta=CONTENIDO):
     for cid, c in zonas["comunidades"].items():
         if c.get("pagina") and "/" + c["pagina"].strip("/") not in rutas_publicadas:
             informe.error("zonas.json", f"comunidad {cid}: la página '{c['pagina']}' no está publicada")
+    from .. import divisiones
+    divisiones.validar(informe, rutas_publicadas)
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)
     validar_estadisticas(os.path.join(CONTENIDO, "estadisticas.json"), informe)
     validar_reconocimientos(os.path.join(CONTENIDO, "reconocimientos.json"), informe, FOTOS)

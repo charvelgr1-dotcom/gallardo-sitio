@@ -171,7 +171,8 @@ class TestSalidaAboutUs(Base):
             with open(os.path.join(out, rel), encoding="utf-8") as f:
                 t = f.read()
             self.assertIn('href="/about-us/"', t, rel)
-            self.assertGreaterEqual(t.count('href="/about-us/"'), 2, rel)  # menú y pie
+            # Menú y pie; en las páginas de división (Fase 3.4.5) el menú es especializado y el enlace va en el pie.
+            self.assertGreaterEqual(t.count('href="/about-us/"'), 1 if 'class="dv ' in t else 2, rel)
 
 
 class TestFotosAboutUs(Base):

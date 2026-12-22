@@ -62,7 +62,8 @@ class FenceSolutions(unittest.TestCase):
         self.assertIn('<meta name="description" content="Wood, vinyl, split rail and chain link fence installation, repairs, gates and '
                       'mailbox installation in Chester County, PA and New Castle County, DE.">', self.h)
         self.assertIn('<link rel="canonical" href="https://www.gallardolandscape.com/fence-solution/">', self.h)
-        self.assertIn('<meta property="og:title" content="Fence Installation &amp; Repair in Chester &amp; New Castle Counties">', self.h)
+        # Fase 3.4.5: og:title comercial de la división; el <title> de buscadores no cambia.
+        self.assertIn('<meta property="og:title" content="Gallardo Fencing | Fence Installation &amp; Repair">', self.h)
         self.assertEqual(re.findall(r"<h1[^>]*>(.*?)</h1>", self.h),
                          ["Fence Installation &amp; Repair in Chester County, PA &amp; New Castle County, DE"])
 

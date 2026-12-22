@@ -1,0 +1,150 @@
+/* Divisiones comerciales (Fase 3.4.5). Se incrusta solo en las páginas de una división activa. */
+/* Colores tomados de los logos originales: Fencing azul #0A2F55 y dorado #FFB134; Lawn Care verde bosque #014627
+   (fondo exacto del logo) y hoja #86DF04; Hardscaping carbón #333333, terracota #C36F42 y piedra #8B857B. */
+.dv-fencing{--g:#0a2f55;--g2:#071f3b;--g3:#eaf0f7;--lime:#ffb134;--dv-btn-t:#0a2f55;--dv-btn-h:#ffc463;--dv-foco:#0a2f55;--dv-hero1:#164a80;--dv-hero2:#0a2f55;--dv-hero3:#061a30;--dv-pie:#0a2f55;--dv-pie-t:#d6e0ec}
+.dv-lawn-care{--g:#0b5a33;--g2:#014627;--g3:#ebf7da;--lime:#86df04;--dv-btn-t:#012d18;--dv-btn-h:#9cf020;--dv-foco:#014627;--dv-hero1:#0b6a3a;--dv-hero2:#014627;--dv-hero3:#002a17;--dv-pie:#014627;--dv-pie-t:#d3e8d9}
+.dv-hardscaping{--g:#333333;--g2:#1f1f1f;--g3:#f3ece6;--lime:#9bd32a;--dv-btn-t:#14300d;--dv-btn-h:#b0e04a;--dv-foco:#a3542c;--dv-hero1:#4a4540;--dv-hero2:#333333;--dv-hero3:#1f1f1f;--dv-pie:#2b2b2b;--dv-pie-t:#ddd6cf}
+.dv .btn{background:var(--lime);color:var(--dv-btn-t)}
+.dv .btn:hover{background:var(--dv-btn-h)}
+.dv .btn.o{background:transparent;color:#fff}
+.dv .eyebrow{color:var(--g)}
+.dv a:focus-visible,.dv button:focus-visible,.dv summary:focus-visible{outline:3px solid var(--dv-foco);outline-offset:3px;border-radius:6px}
+.dv .hero{background:radial-gradient(120% 90% at 80% 40%,var(--dv-hero1) 0%,var(--dv-hero2) 45%,var(--dv-hero3) 100%)}
+.dv .hero a:focus-visible,.dv-lawn-care .dv-top a:focus-visible,.dv-lawn-care .dv-top button:focus-visible,.dv-pie a:focus-visible{outline-color:#fff}
+.dv main [id]{scroll-margin-top:96px}
+.dv-fencing .hero .chip b{color:#ffb134}
+/* Barra superior opcional */
+.dv-barra{background:#132a0e;color:#e2ecdf;font-size:14px}
+.dv-barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px}
+.dv-barra a{color:#fff;font-weight:600;text-decoration:none}.dv-barra a:hover{text-decoration:underline}
+@media (max-width:640px){.dv-barra span:first-child{display:none}.dv-barra .wrap{justify-content:center}}
+/* Cabecera */
+.dv-top .wrap{height:80px;gap:14px}
+.dv-top .btn{white-space:nowrap}
+.dv-logo{display:block;flex:none;line-height:0}
+.dv-logo-img{width:183px;height:auto}
+nav.dv-nav{align-items:center;gap:4px;margin-left:auto}
+.dv-nav>a,.dv-dd-b{color:var(--g2);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;padding:8px 9px;border-radius:8px;background:none;border:0;font-family:inherit;cursor:pointer;line-height:1.3}
+.dv-nav>a:hover,.dv-dd-b:hover,.dv-dd-b[aria-expanded=true]{background:var(--g3);color:var(--g2)}
+.dv-dd{position:relative}
+.dv-dd-b:after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px;transition:transform .15s}
+.dv-dd-b[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-1px}
+.dv-dd-p{position:absolute;top:calc(100% + 10px);left:0;background:#fff;border:1px solid var(--b);border-radius:14px;box-shadow:0 18px 40px rgba(10,30,20,.16);z-index:30}
+.dv-dd-p[hidden]{display:none}
+.dv-lista{min-width:250px;padding:8px;display:flex;flex-direction:column}
+.dv-nav .dv-lista a{color:var(--t);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.dv-lista a:hover{background:var(--g3);color:var(--g2)}
+.dv-todos .dv-dd-b{border:2px solid var(--g3)}
+.dv-sel{left:auto;right:-150px;width:620px;padding:18px}
+.dv-sel-t{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s)}
+.dv-ops{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dv-nav .dv-op{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--b);border-radius:12px;text-decoration:none;color:var(--t);position:relative;background:#fff}
+.dv-op img{width:150px;height:auto;margin-bottom:8px}
+.dv-op:hover{border-color:var(--g)}
+.dv-op-on{border:2px solid var(--g);background:var(--g3)}
+.dv-op-t{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-weight:700;font-size:16px;color:var(--t)}
+.dv-op-s{font-size:13px;font-weight:700;color:var(--s);text-transform:uppercase;letter-spacing:.06em}
+.dv-op-d{font-size:14px;color:var(--s);line-height:1.4}
+.dv-aqui{position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;background:var(--g);color:#fff;padding:3px 9px;border-radius:999px}
+.dv-nav .dv-todo{display:block;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--g2);color:#fff;text-decoration:none;font-weight:700;text-align:center}
+.dv-nav .dv-todo:hover{color:#fff;background:var(--g)}
+.dv-tel-m,.dv-tel-ic{display:none}
+.dv-top .tel{color:var(--g2);font-weight:700;text-decoration:none;white-space:nowrap}
+/* Lawn Care: cabecera verde bosque continua con el fondo del logo */
+.dv-lawn-care header.dv-top{background:#014627;border-bottom:0;backdrop-filter:none}
+.dv-lawn-care .dv-nav>a,.dv-lawn-care .dv-top .dv-dd-b,.dv-lawn-care .dv-top .tel,.dv-lawn-care .dv-tel-ic{color:#fff}
+.dv-lawn-care .dv-nav>a:hover,.dv-lawn-care .dv-top .dv-dd-b:hover,.dv-lawn-care .dv-top .dv-dd-b[aria-expanded=true]{background:rgba(255,255,255,.12);color:#fff}
+.dv-lawn-care .dv-todos .dv-dd-b{border-color:rgba(134,223,4,.55)}
+.dv-lawn-care .burger span{background:#fff}
+.dv-lawn-care .dv-top .wrap{height:84px}
+.dv-lawn-care .dv-logo-img{width:198px}
+.dv-lawn-care .hero{background:radial-gradient(120% 90% at 80% 40%,#0b6a3a 0%,#014627 55%,#012f1b 100%)}
+/* Pie */
+footer.dv-pie{background:var(--dv-pie);color:var(--dv-pie-t)}
+footer.dv-pie a{color:var(--dv-pie-t)}footer.dv-pie a:hover{color:#fff}
+.dv-pie-logo{display:inline-block;line-height:0;margin-bottom:16px}
+.dv-pie-logo img{width:220px;height:auto}
+.dv-fencing .dv-pie-logo img,.dv-hardscaping .dv-pie-logo img{border-radius:12px}
+.dv-pie .btn{color:var(--dv-btn-t)}
+.dv-fam-on{color:#fff;font-weight:700}
+.dv-volver{margin-top:16px}.dv-volver a{color:#fff !important;font-weight:600}
+/* Móvil */
+/* El número completo está en el hero, el menú móvil y el pie; en la cabecera de escritorio va como icono. */
+.dv-top .tel{display:none}
+@media (min-width:1161px){.dv-tel-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--g3);color:var(--g2);flex:none}.dv-lawn-care .dv-tel-ic{color:#fff;border-color:rgba(255,255,255,.35)}}
+@media (max-width:1160px){
+ nav.dv-nav{display:none;position:absolute;top:80px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--b);padding:8px 20px 18px;max-height:calc(100vh - 80px);overflow:auto;box-shadow:0 18px 30px rgba(0,0,0,.12)}
+ nav.dv-nav.abierto{display:flex}
+ .dv-nav>a,.dv-dd-b{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--b);border-radius:0;font-size:16px}
+ .dv-dd-b:after{float:right;margin-top:8px}
+ .dv-dd-p{position:static;box-shadow:none;border:0;border-radius:0;padding:4px 0 10px}
+ .dv-sel{width:auto}
+ .dv-ops{grid-template-columns:1fr}
+ nav.dv-nav .dv-op{display:grid;grid-template-columns:120px 1fr;column-gap:14px;row-gap:2px;align-items:center;text-align:left;padding:12px;border:1px solid var(--b)}
+ nav.dv-nav .dv-op-on{border:2px solid var(--g)}
+ .dv-op img{width:120px;margin:0;grid-row:1/span 4}
+ .dv-op>span{grid-column:2}
+ .dv-aqui{position:static;justify-self:start;margin-top:4px}
+ .dv-todos .dv-dd-b{border:0;border-bottom:1px solid var(--b)}
+ .dv-tel-m{display:block;margin-top:14px;text-align:center;padding:12px;border-radius:999px;border:2px solid var(--g);color:var(--g2);font-weight:700;text-decoration:none}
+ .dv-tel-ic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--g3);color:var(--g2);margin-left:auto;flex:none}
+ .dv .burger{display:block;margin-left:0}
+ .dv-lawn-care .dv-nav{top:84px;background:#014627;border-bottom:0}
+ .dv-lawn-care .dv-nav>a,.dv-lawn-care .dv-top .dv-dd-b{border-bottom-color:rgba(255,255,255,.16)}
+ .dv-lawn-care .dv-nav .dv-lista a{color:#fff}.dv-lawn-care .dv-lista a:hover{background:rgba(255,255,255,.12);color:#fff}
+ .dv-lawn-care .dv-dd-p{background:transparent}.dv-lawn-care .dv-sel-t{color:#cfe5d6}
+ .dv-lawn-care .dv-tel-m{border-color:#86df04;color:#fff}
+ .dv-lawn-care .dv-tel-ic{border-color:rgba(255,255,255,.35)}
+}
+@media (max-width:520px){
+ .dv-top .wrap{gap:10px;height:68px;padding:0 14px}.dv-lawn-care .dv-top .wrap{height:72px}
+ .dv-logo-img{width:119px}.dv-lawn-care .dv-logo-img{width:119px}
+ .dv .top .btn{display:inline-flex;padding:9px 12px;font-size:13.5px}
+ .dv .burger{padding:6px}
+ .dv-nav{top:68px;max-height:calc(100vh - 68px)}.dv-lawn-care .dv-nav{top:72px}
+ .dv-tel-ic{width:38px;height:38px}
+}
+@media (max-width:419px){.dv-tel-ic{display:none}.dv .top .btn{margin-left:auto}}
+@media (max-width:359px){.dv-top .wrap{gap:8px;padding:0 12px}.dv .top .btn{padding:8px 10px;font-size:13px}.dv-logo-img{width:108px}.dv-lawn-care .dv-logo-img{width:108px}}
+
+/* Fase 3.4.5.1: encabezado compacto, texturas por división e integración de la mascota */
+.dv{--dv-tex:70px}
+.dv-fencing{--dv-tex:120px}
+.dv-hardscaping{--dv-tex:110px}
+.dv-fencing .hero:after{background:url(/img/div/textura-cerca.webp) center bottom/auto 120px repeat-x;height:120px;opacity:1}
+.dv-hardscaping .hero:after{background:url(/img/div/textura-adoquines.webp) center top/auto 110px repeat-x;height:110px;opacity:1}
+.dv .hero .masc{position:relative;z-index:2;align-self:end}
+.dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 28px)}
+.dv-int-b .hero .wrap{padding-bottom:calc(var(--dv-tex) * .42)}
+.dv-int-b .hero .masc{filter:drop-shadow(0 10px 12px rgba(0,0,0,.32))}
+/* Fase 3.4.5.2: Fencing usa la alternativa A con 30 % menos espacio entre las patas y el remate de la cerca
+   (el remate tiene 13 px transparentes en escritorio y 9 px en celular, que también cuentan como espacio). */
+.dv-fencing.dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 16px)}
+.dv-int-b .hero .wrap>div:first-child{padding-bottom:calc(var(--dv-tex) * .6)}
+/* Sección que recibe el texto descriptivo y los beneficios que antes estaban en el hero */
+section.dv-intro{padding:44px 0 8px}
+.dv-intro .wrap{max-width:860px}
+.dv-intro p.hero-txt{font-size:18px;color:var(--t);max-width:none;margin:0 0 14px}
+.dv-intro .hero-ind{color:var(--t);margin-top:18px;gap:10px 22px}
+.dv-intro .hero-ind li:before{background:var(--g3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23035603' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:860px){
+ .dv{--dv-tex:64px}
+ .dv-fencing{--dv-tex:86px}
+ .dv-hardscaping{--dv-tex:80px}
+ .dv-fencing .hero:after{background-size:auto 86px;height:86px}
+ .dv-hardscaping .hero:after{background-size:auto 80px;height:80px}
+ .dv-lawn-care .hero:after{height:64px;background-size:auto 150px}
+ .dv .hero{padding-top:22px}
+ .dv .hero .chip{margin-bottom:12px}
+ .dv .hero h1{font-size:clamp(27px,7.3vw,38px);margin-bottom:.3em}
+ .dv .hero p.sub{font-size:17px;margin:0;line-height:1.45}
+ .dv .hero .acc{margin-top:16px;gap:10px}
+ .dv .hero .acc .btn{padding:12px 15px;font-size:15px}
+ .dv .hero .masc{max-width:224px;margin-top:4px}
+ .dv-int-b .hero .wrap>div:first-child{padding-bottom:0}
+ .dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 18px)}
+ .dv-fencing.dv-int-a .hero .wrap{padding-bottom:calc(var(--dv-tex) + 10px)}
+ .dv-int-b .hero .wrap{padding-bottom:calc(var(--dv-tex) * .45)}
+ section.dv-intro{padding-top:30px}
+ .dv-intro p.hero-txt{font-size:17px}
+}

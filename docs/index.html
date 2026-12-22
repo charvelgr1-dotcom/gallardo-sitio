@@ -32,7 +32,7 @@ if(A.cargada){if(window.gtag)window.gtag('consent','update',{analytics_storage:'
 window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
 gtag('js',new Date());
-gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});
+gtag('config',ID,{content_group:'gallardo-landscaping',allow_google_signals:false,allow_ad_personalization_signals:false,page_location:L(location.href,true),page_referrer:document.referrer?L(document.referrer,false):undefined});
 var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);A.cargada=true;};
 A.activar=function(){if(A.gpc)return false;guardar('granted');A.cargar();return true;};
 A.desactivar=function(){guardar('denied');A.activa=false;window['ga-disable-'+ID]=true;if(A.cargada&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied'});borrar();return true;};
@@ -54,7 +54,7 @@ return A;})();</script>
   <h1>Lawn Care &amp; Landscaping in Chester County, PA and New Castle County, DE</h1><p class="sub">From weekly mowing to mulch installation and fence repairs, our family-owned team keeps you informed from the first estimate to the final cleanup.</p>
   <div class="acc"><a class="btn" href="/get-an-estimate/">Get an Estimate</a><a class="btn o" href="tel:+14847536742">Call (484) 753-6742</a></div></div>
   <img class="masc" src="/img/mascota-home-480.webp" srcset="/img/mascota-home-400.webp 400w, /img/mascota-home-480.webp 480w, /img/mascota-home.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" width="420" height="396" fetchpriority="high">
-</div></section><section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Services</span><h2>Services offered</h2>
+</div></section><section class="s" id="services"><div class="wrap"><div class="center"><span class="eyebrow">Services</span><h2>Services offered</h2>
   <p class="lead">One local, family-owned team for your lawn, landscape, fence and snow.</p></div>
   <div class="grid g3" style="margin-top:34px"><a class="card serv" href="/lawn-mowing/"><img class="serv-ic" src="/img/icono-lawn-mowing-150.webp" srcset="/img/icono-lawn-mowing-150.webp 150w, /img/icono-lawn-mowing-300.webp 300w" sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>Lawn Maintenance</h3><p>Weekly and bi-weekly mowing, edging and trimming.</p></a><a class="card serv" href="/landscaping/"><img class="serv-ic" src="/img/icono-landscaping-150.webp" srcset="/img/icono-landscaping-150.webp 150w, /img/icono-landscaping-300.webp 300w" sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>Landscaping</h3><p>Spring and fall clean-ups, mulch, plantings, ground cover and more.</p></a><a class="card serv" href="/get-an-estimate/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp" srcset="/img/icono-hardscaping-150.webp 150w, /img/icono-hardscaping-300.webp 300w" sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>Hardscaping</h3><p>Patios, pathways and retaining walls.</p></a><a class="card serv" href="/lawn-mowing/"><img class="serv-ic" src="/img/icono-lawn-care-150.webp" srcset="/img/icono-lawn-care-150.webp 150w, /img/icono-lawn-care-300.webp 300w" sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>Lawn Care</h3><p>Aeration and overseeding for a thicker, greener lawn.</p></a><a class="card serv" href="/fence-solution/"><img class="serv-ic" src="/img/icono-fence-solutions-150.webp" srcset="/img/icono-fence-solutions-150.webp 150w, /img/icono-fence-solutions-300.webp 300w" sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>Fencing Solutions</h3><p>New installations and repairs: wood, vinyl, chain link and split rail.</p></a><a class="card serv" href="/get-an-estimate/"><img class="serv-ic" src="/img/icono-snow-removal-150.webp" srcset="/img/icono-snow-removal-150.webp 150w, /img/icono-snow-removal-300.webp 300w" sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>Snow Removal</h3><p>Residential and commercial snow plowing.</p></a></div></div></section><section class="s alt"><div class="wrap split">
   <img src="/img/podadora.webp" alt="Mowing a lawn" loading="lazy">
@@ -104,14 +104,14 @@ document.getElementById('gl-cookies-g').addEventListener('click',function(){if(A
 if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. Analytics are on.':'Saved. Analytics are off and analytics cookies were removed.';});})();</script><script>
 // Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
 (function(){var S=["/fence-solution/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/"];
-function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
+var DV=document.body.getAttribute("data-ga-division")||"gallardo-landscaping";function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;p=p||{};p.division_name=DV;if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
 function donde(a){return a.closest("header")?"header":a.closest("footer")?"footer":"content";}
 function plataforma(h){if(/thumbtack\.com/.test(h))return "thumbtack";if(/nextdoor\.com/.test(h))return "nextdoor";if(/(maps\.google\.|google\.com\/maps|g\.page)/.test(h))return "google";return "";}
-var b=document.body,v=b.getAttribute("data-ga-vista");
+var b=document.body,v=b.getAttribute("data-ga-vista");if(!/^\/(get-an-estimate|thank-you)(\/|$)/.test(location.pathname.replace(/\/index\.html$/,"/"))){var A0=window.glAnalitica;if(A0&&A0.activa){try{sessionStorage.setItem("gl-div",DV);if(!sessionStorage.getItem("gl-div-entrada"))sessionStorage.setItem("gl-div-entrada",DV);}catch(x){}}}
 if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
 else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
 else if(v==="about_us_view")g("about_us_view");
-document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest(".dv-barra")?"top_bar":"footer"});return;}
 if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
 else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
 else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});
