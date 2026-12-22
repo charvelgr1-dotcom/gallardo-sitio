@@ -42,28 +42,33 @@ return A;})();</script>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="Gallardo Landscaping, LLC home"><img src="/img/logo-242.webp" alt="Gallardo Landscaping, LLC logo" width="121" height="46"></a>
+  <a class="casita" href="/" data-dv-destino="gallardo-landscaping" aria-label="Gallardo Landscaping home page" title="Gallardo Landscaping home page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
   <nav class="m" id="menu"><a href="/lawn-care/">Lawn Care</a><a href="/landscaping/">Landscaping</a><a href="/property-cleanup/">Property Cleanup</a><a href="/fence-solution/">Fence Solutions</a><a href="/hardscaping/">Hardscaping</a><a href="/about-us/">About Us</a><a href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">Our Work</a></nav>
   <a class="tel" href="tel:+14847536742">(484) 753-6742</a>
   <a class="btn" href="/get-an-estimate/">Get an Estimate</a>
   <button class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('abierto');this.setAttribute('aria-expanded',m.classList.contains('abierto'))"><span></span><span></span><span></span></button>
 </div></header>
 <main>
-<section class="page-h"><div class="wrap"><h1>Request an estimate</h1>
-  <p>Tell us about your property and what you need. We'll get back to you with next steps, usually within one business day. Prefer to talk? Call <a href="tel:+14847536742" style="color:#fff">(484) 753-6742</a>.</p></div></section>
+<section class="page-h est-h"><div class="wrap"><div><h1>Request an estimate</h1>
+  <p>Tell us about your property and what you need. We'll get back to you with next steps, usually within one business day. Prefer to talk? Call <a href="tel:+14847536742" style="color:#fff;white-space:nowrap">(484) 753-6742</a>.</p></div><img src="/img/mascota-estimate-480.webp" srcset="/img/mascota-estimate-400.webp 400w, /img/mascota-estimate-480.webp 480w, /img/mascota-estimate.webp 640w" sizes="(max-width:640px) 140px, 230px" width="230" height="251" alt="Gallardo mascot with a tablet and a measuring wheel" fetchpriority="high"></div></section>
 <section class="s" style="padding-top:40px"><div class="wrap" style="max-width:760px"><div class="forma-box">
   <iframe id="forma" src="https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping" title="Estimate request form" loading="eager"></iframe>
 </div>
 <p style="font-size:14px;color:var(--s);margin-top:14px">If the form doesn't load, <a href="https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping">open it here</a>.</p></div></section>
 <script>
-// La forma avisa su altura y cuándo se mandó; aquí se ajusta el tamaño y se lleva al cliente a la página de gracias.
-// Solo se acepta un mensaje del origen y de la ventana del iframe. generate_lead se envía una vez.
-var enviada=false,yaFue=false,forma=document.getElementById("forma");
-var ir=function(){if(yaFue)return;yaFue=true;location.href="/thank-you/";};
+// La forma avisa su altura, cuándo llegó la solicitud y cuándo terminó el cliente. Solo se acepta un mensaje del origen y de
+// la ventana del iframe. generate_lead se envía una vez: al llegar la solicitud (expres, en las formas por división) o al
+// terminar. A la página de gracias se va solo al terminar, para no cortar los detalles opcionales.
+var enviada=false,fin=false,yaFue=false,forma=document.getElementById("forma");
+var ir=function(){if(!fin||yaFue)return;yaFue=true;location.href="/thank-you/";};
 window.addEventListener("message",function(ev){
   if(ev.origin!=="https://gallardo-crewday.netlify.app"||ev.source!==forma.contentWindow)return;
   if(!ev.data||ev.data.crewday!=="solicitud")return;
-  if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000)forma.style.height=(ev.data.alto+20)+"px";
-  if(ev.data.enviada===true&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",{form_name:"crewday_estimate",division_name:(function(){try{return sessionStorage.getItem("gl-div")||"gallardo-landscaping";}catch(x){return "gallardo-landscaping";}})(),entry_division:(function(){try{return sessionStorage.getItem("gl-div-entrada")||"gallardo-landscaping";}catch(x){return "gallardo-landscaping";}})(),event_callback:ir});setTimeout(ir,1000);}else ir();}
+  if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000){forma.style.minHeight="0";forma.style.height=(ev.data.alto+20)+"px";}
+  if(ev.data.paso===true&&forma.getBoundingClientRect().top<90)forma.scrollIntoView();
+  var termino=ev.data.enviada===true;if(termino)fin=true;
+  if((termino||ev.data.expres===true)&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",{form_name:"crewday_estimate",division_name:(function(){try{return sessionStorage.getItem("gl-div")||"gallardo-landscaping";}catch(x){return "gallardo-landscaping";}})(),entry_division:(function(){try{return sessionStorage.getItem("gl-div-entrada")||"gallardo-landscaping";}catch(x){return "gallardo-landscaping";}})(),event_callback:ir});if(termino)setTimeout(ir,1000);}else ir();}
+  else if(termino)ir();
 });
 </script>
 </main>
@@ -100,7 +105,7 @@ var b=document.body,v=b.getAttribute("data-ga-vista");if(!/^\/(get-an-estimate|t
 if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
 else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
 else if(v==="about_us_view")g("about_us_view");
-document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest(".dv-barra")?"top_bar":"footer"});return;}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest("header")?"home_icon":a.closest(".dv-barra")?"top_bar":"footer"});return;}
 if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
 else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
 else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});

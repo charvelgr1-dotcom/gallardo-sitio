@@ -245,12 +245,12 @@ class TestMetadatos(Base):
             self.assertEqual(p.h1, 1, rel)
             self.assertEqual(p.meta.get("og:image", "")[:8], "https://", rel)
             self.assertEqual(p.meta.get("twitter:card"), "summary_large_image", rel)
-            if "thank-you" in rel or rel.startswith("404"):
+            if "thank-you" in rel or rel.startswith("404") or rel.startswith("get-an-estimate") and rel.count(os.sep) > 1:  # Fase 3.5.0: formularios por división
                 self.assertIn("noindex", p.meta.get("robots", ""), rel)
                 self.assertNotIn("canonical", p.links, rel)
             else:
                 self.assertTrue(p.links.get("canonical", "").startswith("https://www.gallardolandscape.com/"), rel)
-            if rel != "index.html" and "thank-you" not in rel:
+            if rel != "index.html" and "thank-you" not in rel and not (rel.startswith("get-an-estimate") and rel.count(os.sep) > 1):
                 tipos = [x.get("@type") for x in p.ld]
                 self.assertIn("BreadcrumbList", tipos, rel)
 

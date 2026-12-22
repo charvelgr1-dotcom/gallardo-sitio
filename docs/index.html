@@ -111,7 +111,7 @@ var b=document.body,v=b.getAttribute("data-ga-vista");if(!/^\/(get-an-estimate|t
 if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
 else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
 else if(v==="about_us_view")g("about_us_view");
-document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest(".dv-barra")?"top_bar":"footer"});return;}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest("header")?"home_icon":a.closest(".dv-barra")?"top_bar":"footer"});return;}
 if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
 else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
 else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});

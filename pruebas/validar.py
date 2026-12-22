@@ -16,7 +16,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 from sitio.negocio import SITIO  # noqa: E402
 
-NO_INDEXAR = {"/thank-you", "/404"}
+from sitio.estimados import RUTAS as RUTAS_ESTIMADO  # noqa: E402
+
+NO_INDEXAR = {"/thank-you", "/404"} | RUTAS_ESTIMADO
 
 
 class Pagina(HTMLParser):

@@ -35,6 +35,10 @@
     "property-cleanup": [
       640,
       490
+    ],
+    "estimate": [
+      640,
+      698
     ]
   }
 }

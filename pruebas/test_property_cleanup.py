@@ -153,12 +153,12 @@ class PropertyCleanup(unittest.TestCase):
 
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
-        self.assertEqual(enlaces, {"#spring-cleanup", "#fall-cleanup", "/get-an-estimate/", "tel:+14847536742",
+        self.assertEqual(enlaces, {"#spring-cleanup", "#fall-cleanup", "/get-an-estimate/landscaping/", "tel:+14847536742",
                                    "/lawn-mowing/", "/landscaping/"})
 
     def test_botones_de_temporada_con_medicion(self):
-        self.assertIn('href="/get-an-estimate/" data-ga-ubicacion="spring_cleanup">Request a Spring Cleanup Estimate</a>', self.seccion("spring-cleanup"))
-        self.assertIn('href="/get-an-estimate/" data-ga-ubicacion="fall_cleanup">Request a Fall Cleanup Estimate</a>', self.seccion("fall-cleanup"))
+        self.assertIn('href="/get-an-estimate/landscaping/" data-ga-ubicacion="spring_cleanup">Request a Spring Cleanup Estimate</a>', self.seccion("spring-cleanup"))
+        self.assertIn('href="/get-an-estimate/landscaping/" data-ga-ubicacion="fall_cleanup">Request a Fall Cleanup Estimate</a>', self.seccion("fall-cleanup"))
         self.assertIn('function donde(a){return a.getAttribute("data-ga-ubicacion")||(', self.h)
         with open(os.path.join(self.out, "about-us", "index.html"), encoding="utf-8") as f:
             self.assertNotIn("data-ga-ubicacion", f.read())  # las páginas sin botones medidos conservan su script original

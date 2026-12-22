@@ -12,13 +12,14 @@ from ..contenido import (Informe, construir_indice, validar_testimonios, validar
                          validar_reconocimientos, validar_portada_servicios, revisar_publicacion)
 from .. import proyectos
 from ..negocio import VERIFICACION
+from ..estimados import RUTAS as RUTAS_ESTIMADO
 from . import inicio, sistema, legal
 from .datos import entradas
 
 CONTENIDO = os.path.join(RAIZ, "contenido")
 FOTOS = os.path.join(RAIZ, "fotos")
 PAGINA_404 = sistema.PAGINA_404
-_NO_INDEXABLES_ESTATICAS = {"/thank-you"}
+_NO_INDEXABLES_ESTATICAS = {"/thank-you"} | RUTAS_ESTIMADO  # formularios por división: no compiten con las páginas de servicio
 
 
 def construir(carpeta=CONTENIDO):
@@ -37,7 +38,7 @@ def construir(carpeta=CONTENIDO):
         if c.get("pagina") and "/" + c["pagina"].strip("/") not in rutas_publicadas:
             informe.error("zonas.json", f"comunidad {cid}: la página '{c['pagina']}' no está publicada")
     from .. import divisiones
-    divisiones.validar(informe, rutas_publicadas)
+    divisiones.validar(informe, rutas_publicadas | RUTAS_ESTIMADO)
     validar_testimonios(os.path.join(CONTENIDO, "resenas.json"), informe)
     validar_estadisticas(os.path.join(CONTENIDO, "estadisticas.json"), informe)
     validar_reconocimientos(os.path.join(CONTENIDO, "reconocimientos.json"), informe, FOTOS)

@@ -6,6 +6,7 @@ from .componentes import *
 from .seo import *
 from . import esquema
 from . import divisiones
+from . import estimados
 
 # Snippet de GA4 (Fase 3.2). Una sola etiqueta por página, carga asíncrona.
 # - Respeta Global Privacy Control: si el navegador lo envía, GA4 no se carga.
@@ -122,7 +123,7 @@ def _con_divisiones(ruta, cuerpo, ga_head, eventos):
         'sessionStorage.setItem("gl-div",DV);if(!sessionStorage.getItem("gl-div-entrada"))sessionStorage.setItem("gl-div-entrada",DV);}catch(x){}}}', 1)
     eventos = eventos.replace('var h=a.getAttribute("href")||"",l=donde(a);',
         'var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");'
-        'if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest(".dv-barra")?"top_bar":"footer"});return;}', 1)
+        'if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest("header")?"home_icon":a.closest(".dv-barra")?"top_bar":"footer"});return;}', 1)
     if 'data-ga-ubicacion="' in cuerpo or divisiones.de_ruta(ruta):
         if 'a.getAttribute("data-ga-ubicacion")' not in eventos:
             eventos = eventos.replace('function donde(a){return ', 'function donde(a){return a.getAttribute("data-ga-ubicacion")||(', 1).replace(
@@ -134,7 +135,7 @@ def _con_divisiones(ruta, cuerpo, ga_head, eventos):
     leer = lambda k: ('(function(){try{return sessionStorage.getItem("' + k + '")||"' + divisiones.PRINCIPAL
                       + '";}catch(x){return "' + divisiones.PRINCIPAL + '";}})()')
     cuerpo = cuerpo.replace('{form_name:"crewday_estimate",',
-        '{form_name:"crewday_estimate",division_name:' + leer("gl-div") + ',entry_division:' + leer("gl-div-entrada") + ',', 1)
+        '{form_name:"crewday_estimate",division_name:' + (json.dumps(grupo) if ruta in estimados.RUTAS else leer("gl-div")) + ',entry_division:' + leer("gl-div-entrada") + ',', 1)
     return cuerpo, ga_head, eventos
 
 def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=True):
@@ -163,8 +164,9 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     og_html = f"""<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">"""
     img_html = f"""<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir.png">"""
+    casa = "" if ruta == "/" else "\n  " + divisiones.casita()  # en la portada no hace falta: ya se está ahí
     cabecera_html = f"""<header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>
+  <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>{casa}
   <nav class="m" id="menu">{nav}</nav>
   <a class="tel" href="tel:{TEL}">{TEL_TXT}</a>
   <a class="btn" href="/get-an-estimate/">Get an Estimate</a>
@@ -201,7 +203,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
             estilo_div = divisiones.estilos(dv) + "\n"
             script_div = "\n" + divisiones.SCRIPT_MENU
             cuerpo_attrs = f' class="dv dv-{dv["id"]} dv-int-{divisiones.integracion(dv)}" data-ga-division="{dv["id"]}"' + cuerpo_attrs
-    return f"""<!DOCTYPE html>
+    return estimados.enlazar(ruta, f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -226,7 +228,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
 {dialogo_cookies}{eventos}{script_div}
 </body>
 </html>
-"""
+""")
 
 def relativos(txt, ruta, vista):
     if not vista: return txt

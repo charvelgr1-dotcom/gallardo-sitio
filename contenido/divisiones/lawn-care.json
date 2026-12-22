@@ -71,6 +71,7 @@
   "barra_superior": false,
   "integracion": "b",
   "paginas": {
+    "/get-an-estimate/lawn-care": {"navegacion": [{"texto": "Lawn Care", "ruta": "/lawn-care"}], "anclas": [], "social": {"titulo": "Get a Lawn Care Estimate | Gallardo Lawn Care", "descripcion": "Lawn mowing, aeration and overseeding from one local team in Chester County, PA and New Castle County, DE.", "imagen": "og-lawn-care.jpg", "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"}},
     "/lawn-mowing": {
       "navegacion": [
         {

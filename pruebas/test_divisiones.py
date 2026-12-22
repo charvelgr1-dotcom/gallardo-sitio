@@ -51,6 +51,7 @@ DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-care", "hardscap
 
 # Referencia: el sitio en vivo antes de la Fase 3.4.8 (commit bd7433d). Cambios autorizados de la 3.4.8:
 NUEVAS = ("/lawn-care", "/aeration-overseeding")
+NUEVAS = set(NUEVAS) | {"/get-an-estimate/" + x for x in ("landscaping", "lawn-care", "hardscaping", "fencing")}  # Fase 3.5.0
 
 
 def sin_cambios_348(t):
@@ -293,16 +294,16 @@ class DivisionesPrototipo(unittest.TestCase):
         try:
             divisiones.activas = lambda: [dict(d, activa=True, excepcion_propietario=None)]
             inf = Informe()
-            divisiones.validar(inf, {"/fence-solution"})
+            divisiones.validar(inf, {"/fence-solution", "/get-an-estimate/fencing"})
             self.assertTrue(any("nombre comercial" in x for x in inf.errores))
             inf = Informe()
             divisiones.activas = lambda: [dict(d, activa=True)]
-            divisiones.validar(inf, {"/fence-solution"})
+            divisiones.validar(inf, {"/fence-solution", "/get-an-estimate/fencing"})
             self.assertFalse(inf.errores)
             self.assertTrue(any("excepción del propietario" in x for x in inf.avisos))
             inf = Informe()
             divisiones.activas = lambda: [dict(d, pagina="/hardscaping", prototipo=True)]
-            divisiones.validar(inf, {"/fence-solution"})
+            divisiones.validar(inf, {"/fence-solution", "/get-an-estimate/fencing"})
             self.assertTrue(any("no está publicada" in x for x in inf.errores))
         finally:
             divisiones.activas = original

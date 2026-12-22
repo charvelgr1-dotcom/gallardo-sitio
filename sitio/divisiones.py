@@ -166,6 +166,12 @@ def _logo_principal(ancho):
             f'width="{ancho}" height="{alto}" alt="Gallardo Landscaping logo" loading="lazy">')
 
 
+def casita():
+    """Icono de casa junto al logo: vuelve a la portada de Gallardo Landscaping (Fase 3.5.0)."""
+    return (f'<a class="casita" href="/" data-dv-destino="{PRINCIPAL}" aria-label="Gallardo Landscaping home page" title="Gallardo Landscaping home page">'
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>')
+
+
 def _menu_ids(cuerpo_html):
     return set(re.findall(r'\sid="([^"]+)"', cuerpo_html))
 
@@ -221,7 +227,7 @@ def cabecera(d, cuerpo_html, tel, tel_txt):
     ids = _menu_ids(cuerpo_html)
     return (barra_superior(d)
             + f'<header class="top dv-top"><div class="wrap">\n'
-            f'  <a class="dv-logo" href="{d["pagina"]}/" aria-label="{e(d["nombre"])} home">{_logo(d, 183, clase="dv-logo-img")}</a>\n'
+            f'  <a class="dv-logo" href="{d["pagina"]}/" aria-label="{e(d["nombre"])} home">{_logo(d, 183, clase="dv-logo-img")}</a>\n  {casita()}\n'
             f'  <nav class="m dv-nav" id="menu" aria-label="{e(d["nombre"])}">{_nav(d, ids)}{selector(d)}'
             f'<a class="dv-tel-m" href="tel:{tel}">Call {tel_txt}</a></nav>\n'
             f'  <a class="tel" href="tel:{tel}">{tel_txt}</a>\n'

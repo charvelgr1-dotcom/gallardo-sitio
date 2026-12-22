@@ -1,0 +1,9 @@
+{
+  "_nota": "Fase 3.5.0. Una página de Get an Estimate por división, cada una con su forma de CrewDay (Settings → Forma de solicitud → Formas por división). La forma tiene que estar prendida en CrewDay antes de publicar. noindex: son páginas de formulario; las que deben salir en Google son las de servicio. 'desde' son las páginas cuyos botones Get an Estimate llevan a esta forma; las demás usan la general.",
+  "paginas": [
+    {"slug": "landscaping", "clave": "gallardo-landscaping-landscaping", "h1": "Get a Landscaping Estimate", "desc": "Request a landscaping estimate from Gallardo Landscaping, LLC: mulch, planting, garden beds, sod, shrub trimming and seasonal cleanup.", "desde": ["/landscaping", "/property-cleanup"]},
+    {"slug": "lawn-care", "clave": "gallardo-landscaping-lawn-care", "h1": "Get a Lawn Care Estimate", "desc": "Request a lawn care estimate from Gallardo Lawn Care: lawn mowing, aeration and overseeding.", "desde": ["/lawn-care", "/lawn-mowing", "/aeration-overseeding", "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting"]},
+    {"slug": "hardscaping", "clave": "gallardo-landscaping-hardscaping", "h1": "Get a Hardscaping Estimate", "desc": "Request a hardscaping estimate from Gallardo Hardscaping: patios, walkways, steps, retaining walls and repairs.", "desde": ["/hardscaping"]},
+    {"slug": "fencing", "clave": "gallardo-landscaping-fencing", "h1": "Get a Fence Estimate", "desc": "Request a fence estimate from Gallardo Fencing: new fences, replacements, repairs, gates and mailboxes.", "desde": ["/fence-solution"]}
+  ]
+}
