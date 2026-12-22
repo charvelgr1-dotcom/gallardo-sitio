@@ -8,6 +8,9 @@
   "leyenda": "A division of Gallardo Landscaping, LLC",
   "resumen": "Patios, Walkways & Retaining Walls.",
   "pagina": "/hardscaping",
+  "paginas": {
+    "/get-an-estimate/hardscaping": {"navegacion": [{"texto": "Hardscaping", "ruta": "/hardscaping"}], "anclas": [], "social": {"titulo": "Get a Hardscaping Estimate | Gallardo Hardscaping", "descripcion": "Paver and natural stone patios, walkways, steps and retaining walls in Chester County, PA and New Castle County, DE.", "imagen": "og-hardscaping.jpg", "alt": "Gallardo Hardscaping: paver patios, walkways and retaining walls in Chester County, PA and New Castle County, DE"}}
+  },
   "registro_nombre_comercial": {
     "pa": null,
     "de": null

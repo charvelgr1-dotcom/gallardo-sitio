@@ -198,7 +198,7 @@ class FenceSolutions(unittest.TestCase):
         sec = self.seccion("mailbox-installation")
         self.assertIn("<h2>Mailbox Installation &amp; Replacement in Chester County, PA and New Castle County, DE</h2>", sec)
         self.assertEqual(len(re.findall(r'<details class="faq">', sec)), 3)
-        self.assertIn('href="/get-an-estimate/" data-ga-ubicacion="mailbox"', sec)
+        self.assertIn('href="/get-an-estimate/fencing/" data-ga-ubicacion="mailbox"', sec)
         st = texto(sec).lower()
         for x in ("usps", "postal regulation", "inches", "feet from", "height of"):
             self.assertNotIn(x, st)
@@ -234,7 +234,7 @@ class FenceSolutions(unittest.TestCase):
     # --- Enlaces, zonas y medición ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"#][^"]*)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/", "tel:+14847536742", "/landscaping/", "/property-cleanup/", "/lawn-mowing/", "/about-us/", "/hardscaping/"})  # Hardscaping: Fase 3.4.6
+        self.assertEqual(enlaces, {"/get-an-estimate/fencing/", "tel:+14847536742", "/landscaping/", "/property-cleanup/", "/lawn-mowing/", "/about-us/", "/hardscaping/"})  # Hardscaping: Fase 3.4.6
 
     def test_botones_por_seccion_con_medicion(self):
         esperado = {"wood-privacy-fences": "wood_privacy", "split-rail-fences": "split_rail", "fence-repair": "fence_repair", "mailbox-installation": "mailbox"}

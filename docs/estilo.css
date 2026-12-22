@@ -263,3 +263,12 @@ section[id]{scroll-margin-top:84px}
 }
 /* Fase 3.4.6: con Hardscaping el menú principal tiene siete opciones; en computadora van en una sola línea y el logo no se encoge. */
 @media (min-width:1160px){.top:not(.dv-top) .logo{flex:none}.top:not(.dv-top) .wrap{gap:16px}.top:not(.dv-top) nav.m{gap:14px}.top:not(.dv-top) nav.m a{font-size:14px;white-space:nowrap}.top:not(.dv-top) .tel{font-size:14px}.top:not(.dv-top) .btn{font-size:14px;padding:10px 14px;white-space:nowrap}}
+/* Fase 3.5.0: casita junto al logo (vuelve a la portada) y encabezado de estimados con mascota */
+.casita{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--g2);background:var(--g3)}.casita:hover{background:var(--g2);color:#fff}
+.top .logo+.casita,.dv-logo+.casita{margin-left:-6px}
+.dv-lawn-care .dv-top .casita{color:#fff;background:rgba(255,255,255,.14)}.dv-lawn-care .dv-top .casita:hover{background:rgba(255,255,255,.28)}
+#forma{scroll-margin-top:92px}
+.est-h{padding:34px 0 0}.est-h .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.est-h .wrap>div{padding-bottom:38px}.est-h img{flex:none;width:230px;height:auto;display:block}
+@media (max-width:640px){.est-h{padding-top:24px}.est-h .wrap{gap:8px}.est-h .wrap>div{padding-bottom:24px}.est-h img{width:140px;margin-right:-8px}.est-h h1{font-size:26px}.est-h p{font-size:16px}}
+@media (max-width:360px){.est-h img{width:112px}.est-h h1{font-size:23px}}
+@media (min-width:1160px){.top:not(.dv-top) .casita{width:36px;height:36px}.top:not(.dv-top) .casita~nav.m{gap:11px}.top:not(.dv-top) .casita~.btn{padding:10px 12px}}

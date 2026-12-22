@@ -1,31 +1,55 @@
 """Páginas de sistema: solicitud de estimado y gracias."""
+from html import escape as e
+
 from ..config import IMG
 from ..negocio import *
 from ..componentes import *
+from ..componentes import MASCOTA_DIM
 from ..seo import *
+from ..estimados import ESTIMADOS
 
 PAGINAS = {}
 
-PAGINAS["/get-an-estimate"] = ("Get an Estimate | Gallardo Landscaping, LLC",
-    "Request a free estimate from Gallardo Landscaping, LLC for lawn mowing, landscaping, hardscaping, fences or snow removal.",
-    f"""<section class="page-h"><div class="wrap"><h1>Request an estimate</h1>
-  <p>Tell us about your property and what you need. We'll get back to you with next steps, usually within one business day. Prefer to talk? Call <a href="tel:{TEL}" style="color:#fff">{TEL_TXT}</a>.</p></div></section>
-<section class="s" style="padding-top:40px"><div class="wrap" style="max-width:760px"><div class="forma-box">
-  <iframe id="forma" src="{FORMA}" title="Estimate request form" loading="eager"></iframe>
-</div>
-<p style="font-size:14px;color:var(--s);margin-top:14px">If the form doesn't load, <a href="{FORMA}">open it here</a>.</p></div></section>
-<script>
-// La forma avisa su altura y cuándo se mandó; aquí se ajusta el tamaño y se lleva al cliente a la página de gracias.
-// Solo se acepta un mensaje del origen y de la ventana del iframe. generate_lead se envía una vez.
-var enviada=false,yaFue=false,forma=document.getElementById("forma");
-var ir=function(){{if(yaFue)return;yaFue=true;location.href="/thank-you/";}};
-window.addEventListener("message",function(ev){{
+_SCRIPT_FORMA = """<script>
+// La forma avisa su altura, cuándo llegó la solicitud y cuándo terminó el cliente. Solo se acepta un mensaje del origen y de
+// la ventana del iframe. generate_lead se envía una vez: al llegar la solicitud (expres, en las formas por división) o al
+// terminar. A la página de gracias se va solo al terminar, para no cortar los detalles opcionales.
+var enviada=false,fin=false,yaFue=false,forma=document.getElementById("forma");
+var ir=function(){if(!fin||yaFue)return;yaFue=true;location.href="/thank-you/";};
+window.addEventListener("message",function(ev){
   if(ev.origin!=="https://gallardo-crewday.netlify.app"||ev.source!==forma.contentWindow)return;
   if(!ev.data||ev.data.crewday!=="solicitud")return;
-  if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000)forma.style.height=(ev.data.alto+20)+"px";
-  if(ev.data.enviada===true&&!enviada){{enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){{window.gtag("event","generate_lead",{{form_name:"crewday_estimate",event_callback:ir}});setTimeout(ir,1000);}}else ir();}}
-}});
-</script>""", "")
+  if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000){forma.style.minHeight="0";forma.style.height=(ev.data.alto+20)+"px";}
+  if(ev.data.paso===true&&forma.getBoundingClientRect().top<90)forma.scrollIntoView();
+  var termino=ev.data.enviada===true;if(termino)fin=true;
+  if((termino||ev.data.expres===true)&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",{form_name:"crewday_estimate",event_callback:ir});if(termino)setTimeout(ir,1000);}else ir();}
+  else if(termino)ir();
+});
+</script>"""
+
+
+def _estimado(h1, texto, forma, nota="", mascota=""):
+    return f"""<section class="page-h{" est-h" if mascota else ""}"><div class="wrap">{"<div>" if mascota else ""}<h1>{h1}</h1>
+  <p>{texto} Prefer to talk? Call <a href="tel:{TEL}" style="color:#fff;white-space:nowrap">{TEL_TXT}</a>.</p>{"</div>" if mascota else ""}{mascota}</div></section>
+<section class="s" style="padding-top:40px"><div class="wrap" style="max-width:760px"><div class="forma-box">
+  <iframe id="forma" src="{e(forma)}" title="Estimate request form" loading="eager"></iframe>
+</div>
+<p style="font-size:14px;color:var(--s);margin-top:14px">If the form doesn't load, <a href="{e(forma)}">open it here</a>.{nota}</p></div></section>
+{_SCRIPT_FORMA}"""
+
+
+_MASCOTA = (f'<img src="{IMG}mascota-estimate-480.webp" srcset="{IMG}mascota-estimate-400.webp 400w, {IMG}mascota-estimate-480.webp 480w, {IMG}mascota-estimate.webp 640w" '
+            f'sizes="(max-width:640px) 140px, 230px" width="230" height="{round(230 * MASCOTA_DIM["estimate"][1] / 640)}" alt="Gallardo mascot with a tablet and a measuring wheel" fetchpriority="high">')
+
+PAGINAS["/get-an-estimate"] = ("Get an Estimate | Gallardo Landscaping, LLC",
+    "Request a free estimate from Gallardo Landscaping, LLC for lawn mowing, landscaping, hardscaping, fences or snow removal.",
+    _estimado("Request an estimate", "Tell us about your property and what you need. We'll get back to you with next steps, usually within one business day.", FORMA, mascota=_MASCOTA), "")
+
+# Una por división (Fase 3.5.0, contenido/estimados.json): misma plantilla con la forma de CrewDay de esa división.
+for _x in ESTIMADOS:
+    PAGINAS[_x["ruta"]] = (f'{_x["h1"]} | Gallardo Landscaping, LLC', _x["desc"],
+        _estimado(e(_x["h1"]), "Start with your contact information and what you need. Extra details and photos are optional.",
+                  _x["formulario"], ' Need a different service? <a href="/get-an-estimate/" data-general>Use our general form</a>.', _MASCOTA), "")
 
 PAGINAS["/thank-you"] = ("Thank you | Gallardo Landscaping, LLC", "We received your request. Gallardo Landscaping will contact you soon.",
     f"""<section class="page-h"><div class="wrap"><h1>Thanks for reaching out!</h1>

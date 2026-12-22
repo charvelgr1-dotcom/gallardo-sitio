@@ -131,7 +131,7 @@ class LawnMowing(unittest.TestCase):
         self.assertEqual(re.findall(r'<ul class="hero-ind">(.*?)</ul>', inicio)[0].count("<li>"), 3)
         for i in ("Family-Owned Business", "No Contracts Required", "Residential &amp; Commercial"):
             self.assertIn(i, inicio)
-        self.assertIn('href="/get-an-estimate/">Get an Estimate</a>', hero)
+        self.assertIn('href="/get-an-estimate/lawn-care/">Get an Estimate</a>', hero)
         self.assertIn('href="tel:+14847536742">Call (484) 753-6742</a>', hero)
         self.assertIn('src="/img/mascota-lawn-mowing-480.webp"', hero)
         self.assertIn('fetchpriority="high"', hero)
@@ -169,11 +169,11 @@ class LawnMowing(unittest.TestCase):
     # --- Enlaces ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO})
+        self.assertEqual(enlaces, {"/get-an-estimate/lawn-care/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO})
 
     def test_cta_en_puntos_estrategicos(self):
         # Hero, después de How It Works y cierre (más el botón fijo de la cabecera, fuera de <main>).
-        self.assertEqual(self.main.count('href="/get-an-estimate/"'), 3)
+        self.assertEqual(self.main.count('href="/get-an-estimate/lawn-care/"'), 3)
 
     def test_proyecto_enlaza_a_lawn_mowing(self):
         with open(os.path.join(self.out, PROYECTO.strip("/"), "index.html"), encoding="utf-8") as f:

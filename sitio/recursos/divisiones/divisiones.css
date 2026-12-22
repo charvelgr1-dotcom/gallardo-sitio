@@ -151,3 +151,10 @@ section.dv-intro{padding:44px 0 8px}
 
 /* Fase 3.4.8: página actual en el menú de una división con varias páginas. */
 .dv-lawn-care .dv-nav>a.on{color:#86df04;font-weight:700}
+
+/* Fase 3.5.0: espacio para la casita junto al logo sin que la cabecera se desborde. */
+header.dv-top .wrap{gap:13px}
+.dv-logo+.casita{margin-left:-2px}
+@media (max-width:520px){header.dv-top .wrap{gap:8px;padding:0 12px}.dv-top .casita{width:36px;height:36px}.dv .burger{padding:5px}}
+@media (max-width:359px){header.dv-top .wrap{gap:5px;padding:0 9px}.dv-top .casita{width:34px;height:34px}}
+@media (min-width:1161px) and (max-width:1279px){.dv-nav>a,.dv-dd-b{padding:8px 6px;font-size:14.5px}.dv-lawn-care .dv-logo-img{width:183px}}

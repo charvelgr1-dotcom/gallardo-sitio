@@ -22,10 +22,12 @@ PAGINAS_AUTORIZADAS = {
     "docs/hardscaping/index.html": "Fase 3.4.8 (menú All Services)",
     "docs/index.html": "Fase 3.4.6 (la tarjeta Hardscaping de la portada lleva a /hardscaping/)",
 }
+PAGINAS_AUTORIZADAS.update({f"docs/get-an-estimate/{x}index.html": "Fase 3.5.0 (estimado por división)" for x in ("", "landscaping/", "lawn-care/", "hardscaping/", "fencing/")})
+PAGINAS_AUTORIZADAS["docs/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/index.html"] = "Fase 3.5.0 (el botón lleva a la forma de Lawn Care)"
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 # Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
 # En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
-PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming")  # Fase 3.4.6: tamaños de la mascota
+PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming", "docs/img/mascota-estimate")  # Fase 3.4.6: tamaños de la mascota
 
 
 def _git(*args):
@@ -57,7 +59,8 @@ class Regresion(unittest.TestCase):
                 '<li><a href="/hardscaping/">Hardscaping</a></li>', "", 1).replace('<a href="/hardscaping/">Hardscaping</a>', "", 1)  # menú y pie, Fase 3.4.6
             _l = limpio
             limpio = lambda t: _l(t).replace('<a href="/lawn-mowing/">Lawn Mowing</a>', '<a href="/lawn-care/">Lawn Care</a>', 2)  # menú y pie, Fase 3.4.8
-            self.assertEqual(limpio(antes), limpio(ahora), f"{c}: solo puede cambiar la medición")
+            sin_casa = lambda t: re.sub(r'\n  <a class="casita".*?</a>', "", limpio(t), flags=re.S)  # casita junto al logo, Fase 3.5.0
+            self.assertEqual(sin_casa(antes), sin_casa(ahora), f"{c}: solo puede cambiar la medición")
         extra = {c for c in extra if not c.endswith(".html")}
         self.assertEqual(extra, set(), "archivos modificados sin autorización")
 

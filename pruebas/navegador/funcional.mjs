@@ -114,6 +114,21 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   await p.close();
 }
 
+// --- 4b. Estimado por división (Fase 3.5.0): el lead cuenta al llegar lo exprés; a gracias se va solo al terminar ---
+for (const [ruta, conCallback] of [['/get-an-estimate/fencing/', true], ['/get-an-estimate/landscaping/', false]]) {
+  const { p, eventos, navegaciones } = await nuevaPagina(ruta, { conCallback });
+  const manda = (data) => p.evaluate((data) => window.dispatchEvent(new MessageEvent('message', {
+    origin: 'https://gallardo-crewday.netlify.app', source: document.getElementById('forma').contentWindow, data: { crewday: 'solicitud', ...data } })), data);
+  await manda({ expres: true }); await esperar(1500);
+  comprobar(`${ruta}: lo exprés cuenta el lead y no interrumpe los detalles`, eventos.filter((e) => e === 'generate_lead').length === 1 && navegaciones.length === 0, JSON.stringify([eventos, navegaciones.length]));
+  await p.evaluate(() => window.scrollTo(0, 900)); await manda({ paso: true }); await esperar(600);
+  const top = await p.$eval('#forma', (f) => Math.round(f.getBoundingClientRect().top));
+  comprobar(`${ruta}: al cambiar de paso se ve el inicio de la forma`, top >= 60 && top <= 130, String(top));
+  await manda({ enviada: true }); await esperar(1500);
+  comprobar(`${ruta}: al terminar va una vez a gracias, sin contar otro lead`, eventos.filter((e) => e === 'generate_lead').length === 1 && navegaciones.length === 1, JSON.stringify([eventos, navegaciones.length]));
+  await p.close();
+}
+
 // --- 5. Navegación móvil: el menú abre y cierra con el botón ---
 {
   const p = await navegador.newPage();
@@ -519,7 +534,7 @@ for (const ancho of [1280, 390]) {
   const sv = r.detalles.filter((d) => d.nombre === 'service_view');
   comprobar('Lawn Mowing: service_view una vez con service_name=lawn-mowing', sv.length === 1 && sv[0].params.service_name === 'lawn-mowing', JSON.stringify(sv));
   const evitar = (sel) => p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
-  await evitar('.hero a[href="/get-an-estimate/"]'); await p.click('.hero a[href="/get-an-estimate/"]');
+  await evitar('.hero a[href="/get-an-estimate/lawn-care/"]'); await p.click('.hero a[href="/get-an-estimate/lawn-care/"]');
   await evitar('.hero a[href^="tel:"]'); await p.click('.hero a[href^="tel:"]');
   await evitar('section a.card.serv[href="/landscaping/"]'); await p.click('section a.card.serv[href="/landscaping/"]');
   await esperar(200);
@@ -580,7 +595,7 @@ for (const ancho of [1280, 390]) {
   }
   // Botones de estimado: primavera y otoño se distinguen con link_location; el del hero sigue siendo "content".
   await p.evaluate(() => window.scrollTo(0, 0));
-  for (const sel of ['.hero a[href="/get-an-estimate/"]', '#spring-cleanup a[href="/get-an-estimate/"]', '#fall-cleanup a[href="/get-an-estimate/"]']) {
+  for (const sel of ['.hero a[href="/get-an-estimate/landscaping/"]', '#spring-cleanup a[href="/get-an-estimate/landscaping/"]', '#fall-cleanup a[href="/get-an-estimate/landscaping/"]']) {
     await p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
     await p.$eval(sel, (a) => a.click());
   }
@@ -679,9 +694,9 @@ for (const ancho of [1280, 390]) {
 
   // Botones de estimado: cada sección envía su link_location; el hero sigue siendo "content".
   await p.evaluate(() => window.scrollTo(0, 0));
-  const sels = ['.hero a[href="/get-an-estimate/"]', '#mulch a[href="/get-an-estimate/"]', '#decorative-stone a[href="/get-an-estimate/"]',
-    '#planting a[href="/get-an-estimate/"]', '#sod-installation a[href="/get-an-estimate/"]', '#grading-drainage a[href="/get-an-estimate/"]',
-    '.cta a[href="/get-an-estimate/"]'];
+  const sels = ['.hero a[href="/get-an-estimate/landscaping/"]', '#mulch a[href="/get-an-estimate/landscaping/"]', '#decorative-stone a[href="/get-an-estimate/landscaping/"]',
+    '#planting a[href="/get-an-estimate/landscaping/"]', '#sod-installation a[href="/get-an-estimate/landscaping/"]', '#grading-drainage a[href="/get-an-estimate/landscaping/"]',
+    '.cta a[href="/get-an-estimate/landscaping/"]'];
   for (const sel of sels) {
     await p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
     await p.$eval(sel, (a) => a.click());
@@ -777,9 +792,9 @@ for (const ancho of [1280, 390]) {
 
   // Botones de estimado: cada sección envía su link_location; el hero sigue siendo "content".
   await p.evaluate(() => window.scrollTo(0, 0));
-  const sels = ['.hero a[href="/get-an-estimate/"]', '#wood-privacy-fences a[href="/get-an-estimate/"]', '#split-rail-fences a[href="/get-an-estimate/"]',
-    'a[data-ga-ubicacion="fence_comparison"]', '#fence-repair a[href="/get-an-estimate/"]',
-    '#mailbox-installation a[href="/get-an-estimate/"]', '.cta a[href="/get-an-estimate/"]'];
+  const sels = ['.hero a[href="/get-an-estimate/fencing/"]', '#wood-privacy-fences a[href="/get-an-estimate/fencing/"]', '#split-rail-fences a[href="/get-an-estimate/fencing/"]',
+    'a[data-ga-ubicacion="fence_comparison"]', '#fence-repair a[href="/get-an-estimate/fencing/"]',
+    '#mailbox-installation a[href="/get-an-estimate/fencing/"]', '.cta a[href="/get-an-estimate/fencing/"]'];
   for (const sel of sels) {
     await p.$eval(sel, (a) => a.addEventListener('click', (e) => e.preventDefault(), { once: true }));
     await p.$eval(sel, (a) => a.click());
