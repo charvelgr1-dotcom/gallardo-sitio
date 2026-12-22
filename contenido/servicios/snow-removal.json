@@ -1,0 +1,57 @@
+{
+  "id": "srv-snow-removal",
+  "tipo": "servicio",
+  "slug": "snow-removal",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-21",
+  "migas": "Snow Removal",
+  "seo": {
+    "title": "Snow Removal for Commercial & Recurring Customers | Gallardo",
+    "description": "Exclusive snow removal for commercial customers and Gallardo Landscaping's recurring customers in Chester County, PA and New Castle County, DE."
+  },
+  "servicio_schema": {
+    "name": "Snow Removal",
+    "serviceType": "Snow Removal",
+    "description": "Snow plowing reserved for commercial customers and recurring Gallardo Landscaping customers in Chester County, PA and New Castle County, DE."
+  },
+  "politicas": {
+    "_nota": "Fase 3.4.7. Decisión del propietario (21/12/2026): página corta; servicio reservado para clientes comerciales y clientes recurrentes de Gallardo Landscaping. No detallar superficies, sal, precios ni tiempos de respuesta sin confirmación."
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "snow-removal",
+      "titulo": "Snow Removal in Chester County, PA & New Castle County, DE",
+      "subtitulo": "An exclusive service, reserved for commercial customers and recurring Gallardo Landscaping customers."
+    },
+    {
+      "tipo": "incluye",
+      "id": "who-we-serve",
+      "clase": "s",
+      "eyebrow": "Exclusive service",
+      "titulo": "Who We Plow For",
+      "intro": "Our snow removal service is available only to these two groups.",
+      "items": [
+        {
+          "titulo": "Commercial Customers",
+          "icono": "documento",
+          "texto": "Snow plowing for businesses and commercial properties. Contact us to talk about your property."
+        },
+        {
+          "titulo": "Recurring Customers",
+          "icono": "casa",
+          "texto": "Customers who already have recurring service with Gallardo Landscaping can ask about snow removal for their property."
+        }
+      ],
+      "cierre": "We do not offer one-time snow removal to new residential customers."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Need Snow Removal This Winter?",
+      "ga": "snow_removal",
+      "texto": "If you manage a commercial property or are already a recurring customer, get in touch with our team."
+    }
+  ],
+  "orden": 6
+}

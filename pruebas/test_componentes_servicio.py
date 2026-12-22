@@ -72,7 +72,7 @@ class BloquesVacios(unittest.TestCase):
                   {"tipo": "proceso", "titulo": "x", "pasos": []},
                   {"tipo": "antes_despues", "titulo": "x", "pares": []},
                   {"tipo": "proyectos_relacionados", "titulo": "x", "servicio": "hardscaping"},
-                  {"tipo": "servicios_relacionados", "titulo": "x", "servicios": ["lawn-care", "snow-removal"]},
+                  {"tipo": "servicios_relacionados", "titulo": "x", "servicios": ["lawn-care"]},
                   {"tipo": "relacionados", "titulo": "x", "ids": ["no-existe"]}]
         for s in vacios:
             self.assertEqual(renderizar([s], ctx), "", s["tipo"])
@@ -115,10 +115,10 @@ class BloquesConContenido(unittest.TestCase):
 
     def test_servicios_relacionados_solo_paginas_publicadas(self):
         actual = self.por_slug["landscaping"]
-        s = {"tipo": "servicios_relacionados", "titulo": "R", "servicios": ["snow-removal", "landscaping", "property-cleanup", "lawn-mowing"]}
+        s = {"tipo": "servicios_relacionados", "titulo": "R", "servicios": ["lawn-care", "landscaping", "property-cleanup", "lawn-mowing"]}
         html = renderizar([s], dict(self.ctx, _actual=actual))
         self.assertEqual(re.findall(r'href="([^"]+)"', html), ["/property-cleanup/", "/lawn-mowing/"])
-        self.assertNotIn("snow-removal", html)  # servicio futuro (Hardscaping se publicó en la Fase 3.4.6)
+        self.assertNotIn("lawn-care", html)  # servicio sin página propia
 
     def test_proyectos_relacionados_por_servicio(self):
         s = {"tipo": "proyectos_relacionados", "titulo": "P"}
@@ -225,7 +225,7 @@ class ModeloProyectos(TmpMixin, unittest.TestCase):
 
     def test_catalogo_con_pagina_inexistente(self):
         c = leer_json(os.path.join(self.cont, "catalogo-servicios.json"))
-        c["servicios"][-1]["pagina"] = "snow-removal"
+        c["servicios"][-1]["pagina"] = "pagina-inexistente"
         escribir(self.cont, "catalogo-servicios.json", c)
         self.assertTrue(any("no existe en contenido/servicios" in e for e in self.errores()))
 
@@ -248,9 +248,9 @@ class RevisionPublicacion(TmpMixin, unittest.TestCase):
     def test_enlace_a_pagina_inexistente_bloquea(self):
         ruta = os.path.join(self.cont, "servicios", "landscaping.json")
         d = leer_json(ruta)
-        d["secciones"][2]["boton"] = {"texto": "See snow removal", "href": "/snow-removal/", "clase": "btn"}
+        d["secciones"][2]["boton"] = {"texto": "See lawn care", "href": "/lawn-care/", "clase": "btn"}
         escribir(self.cont, "servicios/landscaping.json", d)
-        self.assertTrue(any("página inexistente: /snow-removal/" in e for e in self.errores()))
+        self.assertTrue(any("página inexistente: /lawn-care/" in e for e in self.errores()))
         d["secciones"][2]["boton"]["href"] = "/lawn-mowing/#faq"
         escribir(self.cont, "servicios/landscaping.json", d)
         self.assertEqual(self.errores(), [])
@@ -306,7 +306,7 @@ class SitioReal(unittest.TestCase):
     def test_sin_enlaces_a_paginas_futuras(self):
         for ruta, valor in self.registro.items():
             cuerpo = valor[2] if isinstance(valor, tuple) else str(valor)
-            for futura in ("/lawn-care", "/snow-removal", "/areas/", "/our-work"):
+            for futura in ("/lawn-care", "/areas/", "/our-work"):
                 self.assertNotIn(f'href="{futura}', cuerpo, f"{ruta} enlaza {futura}")
 
     def test_portada_sin_bloques_nuevos(self):

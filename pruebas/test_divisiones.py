@@ -50,7 +50,9 @@ def exigir_publicado(test):
 DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-mowing", "hardscaping": "/hardscaping"}
 
 # Fase 3.4.6: cambios autorizados por la publicación de Hardscaping frente al sitio anterior a las divisiones.
-NUEVOS_HARDSCAPING = {"hardscaping/index.html", "img/mascota-hardscaping-400.webp", "img/mascota-hardscaping-480.webp"}
+NUEVOS_HARDSCAPING = {"hardscaping/index.html", "img/mascota-hardscaping-400.webp", "img/mascota-hardscaping-480.webp",
+                      # Fase 3.4.7: página corta de nieve
+                      "snow-removal/index.html", "img/mascota-snow-removal-400.webp", "img/mascota-snow-removal-480.webp"}
 TARJETA_HS = '<a class="card serv" href="/hardscaping/"><h3>Hardscaping</h3><p>Patios, walkways and retaining walls.</p></a>'
 
 
@@ -68,9 +70,12 @@ def sin_hardscaping(nombre, datos):
         if nombre == "index.html":
             t = t.replace('<a class="card serv" href="/hardscaping/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"',
                           '<a class="card serv" href="/get-an-estimate/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"')
+            # Fase 3.4.7: la tarjeta de nieve lleva a su página y dice que el servicio es exclusivo.
+            t = t.replace('<a class="card serv" href="/snow-removal/">', '<a class="card serv" href="/get-an-estimate/">').replace(
+                "Reserved for commercial and recurring customers.", "Residential and commercial snow plowing.")
         return t
     if nombre == "sitemap.xml":
-        return re.sub(r"<url><loc>https://www\.gallardolandscape\.com/hardscaping/</loc>.*?</url>\s*", "", datos.decode("utf-8"), flags=re.S)
+        return re.sub(r"<url><loc>https://www\.gallardolandscape\.com/(?:hardscaping|snow-removal)/</loc>.*?</url>\s*", "", datos.decode("utf-8"), flags=re.S)
     return datos
 
 
@@ -191,8 +196,8 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
-            if ruta == "/hardscaping":
-                continue  # página nueva de la Fase 3.4.6: no existe en el sitio anterior
+            if ruta in ("/hardscaping", "/snow-removal"):
+                continue  # páginas nuevas (Fases 3.4.6 y 3.4.7): no existen en el sitio anterior
             pub = leer(publicado_o_docs(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
                 self.assertEqual(re.findall(patron, h), re.findall(patron, pub), f"{ruta}: {patron}")

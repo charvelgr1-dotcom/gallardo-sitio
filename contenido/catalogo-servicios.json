@@ -199,8 +199,8 @@
     {
       "id": "snow-removal",
       "nombre": "Snow Removal",
-      "pagina": null,
-      "fuente": "Tarjeta Snow Removal de la portada (residential and commercial). Sin página propia todavía.",
+      "pagina": "snow-removal",
+      "fuente": "Página corta /snow-removal/ (Fase 3.4.7, decisión del propietario del 21/12/2026).",
       "subservicios": [
         {
           "id": "residential-snow-removal",
