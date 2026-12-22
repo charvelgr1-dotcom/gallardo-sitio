@@ -180,8 +180,9 @@ class DivisionesPrototipo(unittest.TestCase):
             self.assertNotIn("aggregateRating", h)
         for a in ("sitemap.xml", "robots.txt"):
             with open(os.path.join(self.out, a), "rb") as x, open(os.path.join(publicado_o_docs(), a), "rb") as y:
-                nuevo = re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding)/</loc>.*?</url>\s*", "", x.read().decode(), flags=re.S)
-                self.assertEqual(nuevo, y.read().decode())
+                # Se quita de ambos lados: sin historial de git (CI) la referencia es el propio docs/.
+                quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
+                self.assertEqual(quitar(x.read()), quitar(y.read()))
 
     def test_una_sola_entidad(self):
         for ruta, h in self.paginas.items():
