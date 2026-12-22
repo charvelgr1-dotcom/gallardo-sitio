@@ -22,7 +22,7 @@ from test_contenido import generar  # noqa: E402
 
 RUTA = os.path.join(CONTENIDO, "portada-servicios.json")
 ESPERADO = {"Lawn Maintenance": "lawn-mowing", "Landscaping": "landscaping", "Hardscaping": "hardscaping",
-            "Lawn Care": "lawn-care", "Fencing Solutions": "fence-solutions", "Snow Removal": "snow-removal"}
+            "Aeration & Overseeding": "lawn-care", "Fencing Solutions": "fence-solutions", "Snow Removal": "snow-removal"}
 
 
 def leer(r):
@@ -65,7 +65,7 @@ class TestSalida(unittest.TestCase):
                               r'[^>]*><h3>([^<]+)</h3>', self.home)
         self.assertEqual({t[2].replace("&amp;", "&"): t[1] for t in tarjetas}, ESPERADO)
         enlaces = [t[0] for t in tarjetas]
-        self.assertEqual(enlaces, ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/lawn-care/",
+        self.assertEqual(enlaces, ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/",
                                    "/fence-solution/", "/snow-removal/"])
         for e in set(enlaces):
             self.assertTrue(os.path.isfile(os.path.join(self.out, e.strip("/"), "index.html")), e)
