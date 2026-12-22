@@ -169,8 +169,7 @@ class LawnMowing(unittest.TestCase):
     # --- Enlaces ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", PROYECTO})
-        self.assertNotIn("/lawn-care", self.h)
+        self.assertEqual(enlaces, {"/get-an-estimate/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO})
 
     def test_cta_en_puntos_estrategicos(self):
         # Hero, después de How It Works y cierre (más el botón fijo de la cabecera, fuera de <main>).

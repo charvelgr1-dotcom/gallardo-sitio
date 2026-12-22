@@ -148,3 +148,6 @@ section.dv-intro{padding:44px 0 8px}
  section.dv-intro{padding-top:30px}
  .dv-intro p.hero-txt{font-size:17px}
 }
+
+/* Fase 3.4.8: página actual en el menú de una división con varias páginas. */
+.dv-lawn-care .dv-nav>a.on{color:#86df04;font-weight:700}

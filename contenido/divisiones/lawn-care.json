@@ -1,43 +1,160 @@
 {
-  "_nota": "Fase 3.4.5. División comercial (prototipo privado). Aeration, overseeding y lawn care no tienen página ni contenido aprobado: no se enlazan hasta que existan.",
+  "_nota": "Fase 3.4.8: división con varias páginas. /lawn-care es la principal; 'paginas' ajusta menú, anclas y tarjeta social de cada servicio. Fertilización y control de maleza: solo cuando exista la licencia.",
   "id": "lawn-care",
   "orden": 2,
   "activa": true,
   "prototipo": true,
   "nombre": "Gallardo Lawn Care",
   "leyenda": "A division of Gallardo Landscaping, LLC",
-  "resumen": "Lawn Mowing & Lawn Maintenance.",
-  "pagina": "/lawn-mowing",
-  "registro_nombre_comercial": {"pa": null, "de": null},
-  "excepcion_propietario": {"fecha": "2026-12-21", "nota": "El propietario autorizó por escrito (chat del 21 de diciembre de 2026) publicar la división antes de registrar el nombre comercial en PA y DE, asumiendo el riesgo. Al registrarlo, anotar los datos en registro_nombre_comercial y retirar esta excepción."},
-  "dominio_comercial": {"nombre": "gallardolawncare.com", "alias": ["gallardolawncare.online"], "registrador": "Bluehost", "redireccion_activa": false},
+  "resumen": "Mowing, Aeration & Overseeding.",
+  "pagina": "/lawn-care",
+  "registro_nombre_comercial": {
+    "pa": null,
+    "de": null
+  },
+  "excepcion_propietario": {
+    "fecha": "2026-12-21",
+    "nota": "El propietario autorizó por escrito (chat del 21 de diciembre de 2026) publicar la división antes de registrar el nombre comercial en PA y DE, asumiendo el riesgo. Al registrarlo, anotar los datos en registro_nombre_comercial y retirar esta excepción."
+  },
+  "dominio_comercial": {
+    "nombre": "gallardolawncare.com",
+    "alias": [
+      "gallardolawncare.online"
+    ],
+    "registrador": "Bluehost",
+    "redireccion_activa": false
+  },
   "codigo_crewday": "MWG",
-  "logo": {"archivo": "gallardo-lawn-care", "fondo": "verde", "alt": "Gallardo Lawn Care logo"},
+  "logo": {
+    "archivo": "gallardo-lawn-care",
+    "fondo": "verde",
+    "alt": "Gallardo Lawn Care logo"
+  },
   "tema": "lawn",
   "navegacion": [
-    {"texto": "Mowing Plans", "ancla": "mowing-plans"},
-    {"texto": "What's Included", "ancla": "whats-included"},
-    {"texto": "Our Work", "ancla": "our-work"},
-    {"texto": "Service Areas", "ancla": "service-areas"},
-    {"texto": "FAQs", "ancla": "faqs"}
+    {
+      "texto": "Lawn Mowing",
+      "ruta": "/lawn-mowing"
+    },
+    {
+      "texto": "Aeration & Overseeding",
+      "ruta": "/aeration-overseeding"
+    },
+    {
+      "texto": "Lawn Calendar",
+      "ancla": "lawn-calendar"
+    },
+    {
+      "texto": "Service Areas",
+      "ancla": "service-areas"
+    }
   ],
-  "anclas": [
-    {"id": "whats-included", "tipo": "incluye", "n": 1},
-    {"id": "mowing-plans", "tipo": "opciones"},
-    {"id": "our-work", "tipo": "proyectos_relacionados"},
-    {"id": "service-areas", "tipo": "zonas"},
-    {"id": "faqs", "tipo": "faqs"}
-  ],
-  "galeria": {"minimo": 6, "titulo": "Recent Lawn Care Work", "fotos": [
-    {"archivo": "podadora-equipo-800.webp", "alt": "Gallardo crew member mowing a residential lawn", "autorizada": true}
-  ]},
-  "social": {
-    "titulo": "Gallardo Lawn Care | Professional Lawn Mowing & Maintenance",
-    "descripcion": "Weekly and bi-weekly lawn mowing, edging and trimming for homes and businesses in Chester County, PA and New Castle County, DE.",
-    "imagen": "og-lawn-care.jpg",
-    "alt": "Gallardo Lawn Care: professional lawn mowing in Chester County, PA and New Castle County, DE"
+  "anclas": [],
+  "galeria": {
+    "minimo": 6,
+    "titulo": "Recent Lawn Care Work",
+    "fotos": [
+      {
+        "archivo": "podadora-equipo-800.webp",
+        "alt": "Gallardo crew member mowing a residential lawn",
+        "autorizada": true
+      }
+    ]
   },
-  "pie": "Weekly and bi-weekly lawn mowing, edging and trimming for homes and businesses in Chester County, PA and New Castle County, DE.",
+  "social": {
+    "titulo": "Gallardo Lawn Care | Mowing, Aeration & Overseeding",
+    "descripcion": "Lawn mowing, aeration and overseeding from one local team in Chester County, PA and New Castle County, DE.",
+    "imagen": "og-lawn-care.jpg",
+    "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"
+  },
+  "pie": "Lawn mowing, aeration and overseeding for homes and businesses in Chester County, PA and New Castle County, DE.",
   "barra_superior": false,
-  "integracion": "b"
+  "integracion": "b",
+  "paginas": {
+    "/lawn-mowing": {
+      "navegacion": [
+        {
+          "texto": "Lawn Mowing",
+          "ruta": "/lawn-mowing"
+        },
+        {
+          "texto": "Aeration & Overseeding",
+          "ruta": "/aeration-overseeding"
+        },
+        {
+          "texto": "Mowing Plans",
+          "ancla": "mowing-plans"
+        },
+        {
+          "texto": "FAQs",
+          "ancla": "faqs"
+        }
+      ],
+      "anclas": [
+        {
+          "id": "whats-included",
+          "tipo": "incluye",
+          "n": 1
+        },
+        {
+          "id": "mowing-plans",
+          "tipo": "opciones"
+        },
+        {
+          "id": "our-work",
+          "tipo": "proyectos_relacionados"
+        },
+        {
+          "id": "service-areas",
+          "tipo": "zonas"
+        },
+        {
+          "id": "faqs",
+          "tipo": "faqs"
+        }
+      ],
+      "social": {
+        "titulo": "Gallardo Lawn Care | Professional Lawn Mowing & Maintenance",
+        "descripcion": "Weekly and bi-weekly lawn mowing, edging and trimming for homes and businesses in Chester County, PA and New Castle County, DE.",
+        "imagen": "og-lawn-care.jpg",
+        "alt": "Gallardo Lawn Care: professional lawn mowing in Chester County, PA and New Castle County, DE"
+      }
+    },
+    "/aeration-overseeding": {
+      "navegacion": [
+        {
+          "texto": "Lawn Mowing",
+          "ruta": "/lawn-mowing"
+        },
+        {
+          "texto": "Aeration & Overseeding",
+          "ruta": "/aeration-overseeding"
+        },
+        {
+          "texto": "Best Time",
+          "ancla": "best-time"
+        },
+        {
+          "texto": "Benefits",
+          "ancla": "benefits"
+        },
+        {
+          "texto": "FAQs",
+          "ancla": "faqs"
+        }
+      ],
+      "anclas": [
+        {
+          "id": "faqs",
+          "tipo": "faqs"
+        }
+      ],
+      "social": {
+        "titulo": "Gallardo Lawn Care | Aeration & Overseeding",
+        "descripcion": "When to aerate and overseed in Chester County, PA and New Castle County, DE, the benefits, and how to care for new seed.",
+        "imagen": "og-lawn-care.jpg",
+        "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"
+      }
+    }
+  }
 }

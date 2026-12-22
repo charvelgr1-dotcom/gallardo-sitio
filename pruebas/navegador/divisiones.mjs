@@ -13,7 +13,7 @@ const nav = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || 
 const res = [];
 const ok = (n, c, d = '') => { res.push(c); console.log(`${c ? 'OK  ' : 'FALLA'} ${n}${d ? ' · ' + d : ''}`); };
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const DIV = { '/fence-solution/': 'fencing', '/lawn-mowing/': 'lawn-care', '/hardscaping/': 'hardscaping' };
+const DIV = { '/fence-solution/': 'fencing', '/lawn-care/': 'lawn-care', '/hardscaping/': 'hardscaping' };
 
 async function pagina(ruta, ancho = 1280, pagina = null) {
   const p = pagina || await nav.newPage();
@@ -60,7 +60,7 @@ for (const [ruta, did] of Object.entries(DIV)) {
     await sinNav(p);
     await p.click('button[aria-controls=dv-sel]');
     ev.length = 0;
-    const otra = ruta === '/fence-solution/' ? '/lawn-mowing/' : '/fence-solution/';
+    const otra = ruta === '/fence-solution/' ? '/lawn-care/' : '/fence-solution/';
     await p.click(`#dv-sel a[href="${otra}"]`);
     await esperar(150);
     const sw = ev.filter((e) => e.n === 'division_switch');

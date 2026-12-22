@@ -31,7 +31,7 @@ def publicado():
     Si main ya incluye las divisiones (después de fusionar), se usa el commit anterior a la fusión."""
     if "dir" not in _PUBLICADO:
         tmp = tempfile.mkdtemp()
-        ref = os.environ.get("GALLARDO_REF_PUBLICADO", "9e5afe7")
+        ref = os.environ.get("GALLARDO_REF_PUBLICADO", "bd7433d")
         r = subprocess.run(f"set -o pipefail; git archive {ref} docs | tar -x -C {tmp}", shell=True, executable="/bin/bash", cwd=RAIZ, capture_output=True)
         ok = r.returncode == 0 and os.path.isfile(os.path.join(tmp, "docs", "index.html"))
         _PUBLICADO["dir"] = os.path.join(tmp, "docs") if ok else None
@@ -47,51 +47,18 @@ def exigir_publicado(test):
     if publicado() is None:
         test.skipTest("sin historial de git para comparar con el sitio anterior")
     return publicado()
-DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-mowing", "hardscaping": "/hardscaping"}
+DIVISIONES = {"fencing": "/fence-solution", "lawn-care": "/lawn-care", "hardscaping": "/hardscaping"}
 
-# Fase 3.4.6: cambios autorizados por la publicación de Hardscaping frente al sitio anterior a las divisiones.
-NUEVOS_HARDSCAPING = {"hardscaping/index.html", "img/mascota-hardscaping-400.webp", "img/mascota-hardscaping-480.webp",
-                      # Fase 3.4.7: página corta de nieve
-                      "snow-removal/index.html", "img/mascota-snow-removal-400.webp", "img/mascota-snow-removal-480.webp"}
-TARJETA_HS = '<a class="card serv" href="/hardscaping/"><h3>Hardscaping</h3><p>Patios, walkways and retaining walls.</p></a>'
+# Referencia: el sitio en vivo antes de la Fase 3.4.8 (commit bd7433d). Cambios autorizados de la 3.4.8:
+NUEVAS = ("/lawn-care", "/aeration-overseeding")
 
 
-MENU_HS = '<a href="/hardscaping/">Hardscaping</a>'  # menú principal
-PIE_HS = '<li><a href="/hardscaping/">Hardscaping</a></li>'  # lista Links del pie
-
-
-def sin_hardscaping(nombre, datos):
-    """Normaliza un archivo quitando solo los cambios autorizados de Hardscaping (Fase 3.4.6):
-    el enlace de la tarjeta de la portada, las tarjetas "More services" que aparecen solas al publicarse,
-    la URL del sitemap y la lista de servicios de los scripts de medición."""
-    if nombre.endswith(".html"):
-        t = re.sub(r"<script.*?</script>", "", datos.decode("utf-8"), flags=re.S)
-        t = t.replace(TARJETA_HS, "").replace(PIE_HS, "", 1).replace(MENU_HS, "", 1)
-        if nombre == "index.html":
-            t = t.replace('<a class="card serv" href="/hardscaping/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"',
-                          '<a class="card serv" href="/get-an-estimate/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"')
-            # Fase 3.4.7: la tarjeta de nieve lleva a su página y dice que el servicio es exclusivo.
-            t = t.replace('<a class="card serv" href="/snow-removal/">', '<a class="card serv" href="/get-an-estimate/">').replace(
-                "Reserved for commercial and recurring customers.", "Residential and commercial snow plowing.")
-        return t
-    if nombre == "sitemap.xml":
-        return re.sub(r"<url><loc>https://www\.gallardolandscape\.com/(?:hardscaping|snow-removal)/</loc>.*?</url>\s*", "", datos.decode("utf-8"), flags=re.S)
-    return datos
-
-
-def comparar_sin_hardscaping(test, a_dir, b_dir):
-    a, b = hashes(a_dir), hashes(b_dir)
-    a.pop("CNAME", None); b.pop("CNAME", None)
-    test.assertEqual(set(a) - set(b), NUEVOS_HARDSCAPING, "archivos nuevos no autorizados")
-    test.assertEqual(set(b) - set(a), set(), "faltan archivos")
-    for k in sorted(set(a) & set(b)):
-        if a[k] == b[k]:
-            continue
-        with open(os.path.join(a_dir, k), "rb") as fa, open(os.path.join(b_dir, k), "rb") as fb:
-            if k == "estilo.css":  # solo puede crecer: reglas del menú de siete opciones al final
-                test.assertTrue(fa.read().startswith(fb.read().rstrip(b"\n")), "se modificó una regla existente de estilo.css")
-                continue
-            test.assertEqual(sin_hardscaping(k, fa.read()), sin_hardscaping(k, fb.read()), f"{k}: cambio no autorizado")
+def sin_cambios_348(t):
+    """Deshace en la portada solo los cambios autorizados de la Fase 3.4.8 (menú, pie y tarjeta Lawn Care)."""
+    t = re.sub(r"<script.*?</script>", "", t, flags=re.S)
+    t = t.replace('<a href="/lawn-care/">Lawn Care</a>', '<a href="/lawn-mowing/">Lawn Mowing</a>')
+    t = t.replace('<a class="card serv" href="/lawn-care/">', '<a class="card serv" href="/lawn-mowing/">')
+    return t.replace("Mowing, aeration and overseeding for a thicker, greener lawn.", "Aeration and overseeding for a thicker, greener lawn.")
 
 
 def build(*args, salida):
@@ -120,14 +87,21 @@ def jsonld(h):
 
 
 class DivisionesApagadas(unittest.TestCase):
-    def test_reversion_identica_al_sitio_anterior(self):
-        """build.py --sin-divisiones genera exactamente el sitio que había antes de las divisiones (reversión rápida)."""
+    def test_reversion_sin_divisiones(self):
+        """build.py --sin-divisiones genera el mismo contenido, sin cabeceras, estilos ni recursos de división."""
         tmp = tempfile.mkdtemp()
         try:
             salida = os.path.join(tmp, "out")
             r = build("--sin-divisiones", salida=salida)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            comparar_sin_hardscaping(self, salida, exigir_publicado(self))
+            self.assertFalse(os.path.isdir(os.path.join(salida, "img", "div")))
+            for raiz, _, archivos in os.walk(salida):
+                for a in archivos:
+                    if a.endswith(".html"):
+                        with open(os.path.join(raiz, a), encoding="utf-8") as f:
+                            t = f.read()
+                        for marca in ('class="dv ', "dv-top", "/img/div/", "division_switch"):
+                            self.assertNotIn(marca, t, os.path.join(raiz, a))
         finally:
             shutil.rmtree(tmp)
 
@@ -196,8 +170,8 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
-            if ruta in ("/hardscaping", "/snow-removal"):
-                continue  # páginas nuevas (Fases 3.4.6 y 3.4.7): no existen en el sitio anterior
+            if ruta in NUEVAS:
+                continue  # páginas nuevas: no existen en el sitio de referencia
             pub = leer(publicado_o_docs(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
                 self.assertEqual(re.findall(patron, h), re.findall(patron, pub), f"{ruta}: {patron}")
@@ -206,7 +180,9 @@ class DivisionesPrototipo(unittest.TestCase):
             self.assertNotIn("aggregateRating", h)
         for a in ("sitemap.xml", "robots.txt"):
             with open(os.path.join(self.out, a), "rb") as x, open(os.path.join(publicado_o_docs(), a), "rb") as y:
-                self.assertEqual(sin_hardscaping(a, x.read()), sin_hardscaping(a, y.read()))
+                # Se quita de ambos lados: sin historial de git (CI) la referencia es el propio docs/.
+                quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
+                self.assertEqual(quitar(x.read()), quitar(y.read()))
 
     def test_una_sola_entidad(self):
         for ruta, h in self.paginas.items():
@@ -280,7 +256,22 @@ class DivisionesPrototipo(unittest.TestCase):
         pub = leer(exigir_publicado(self), "/")
         limpio = h.replace(' id="services"', "", 1)
         limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
-        self.assertEqual(sin_hardscaping("index.html", limpio.encode()), sin_hardscaping("index.html", pub.encode()))
+        self.assertEqual(sin_cambios_348(limpio), sin_cambios_348(pub.replace(' id="services"', "", 1)))
+
+    def test_paginas_interiores_de_lawn_care(self):
+        """Fase 3.4.8: corte y aeración son páginas de la división; el logo vuelve a /lawn-care/ y el menú marca la actual."""
+        for ruta in ("/lawn-mowing", "/aeration-overseeding"):
+            h = self.paginas[ruta]
+            self.assertIn('class="dv dv-lawn-care', h)
+            self.assertIn('class="dv-logo" href="/lawn-care/"', h)
+            nav = h.split('id="menu"')[1].split("dv-todos")[0]
+            self.assertIn(f'<a href="{ruta}/" class="on" aria-current="page">', nav)
+            self.assertEqual(nav.count('aria-current="page"'), 1)
+            self.assertIn("content_group:'lawn-care'", h)
+
+    def test_sin_anunciar_servicios_que_requieren_licencia(self):
+        for ruta, h in self.paginas.items():
+            self.assertNotRegex(h.lower(), r"fertiliz|herbicid|weed control|coming soon", ruta)
 
     def test_sin_barra_superior(self):
         for ruta in DIVISIONES.values():

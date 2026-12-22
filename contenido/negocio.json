@@ -37,8 +37,8 @@
   },
   "menu": [
     {
-      "etiqueta": "Lawn Mowing",
-      "ruta": "/lawn-mowing"
+      "etiqueta": "Lawn Care",
+      "ruta": "/lawn-care"
     },
     {
       "etiqueta": "Landscaping",

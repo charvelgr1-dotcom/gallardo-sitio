@@ -105,7 +105,7 @@ class TestSalida(unittest.TestCase):
 
     def test_lista_de_servicios_para_service_click(self):
         m = re.search(r"var S=(\[[^\]]*\])", self.paginas["index.html"])
-        self.assertEqual(json.loads(m.group(1)), ["/fence-solution/", "/hardscaping/", "/landscaping/", "/lawn-mowing/", "/property-cleanup/", "/snow-removal/"])
+        self.assertEqual(json.loads(m.group(1)), ["/aeration-overseeding/", "/fence-solution/", "/hardscaping/", "/landscaping/", "/lawn-care/", "/lawn-mowing/", "/property-cleanup/", "/snow-removal/"])
 
     def test_eventos_definidos_sin_datos_personales(self):
         t = self.paginas["index.html"] + self.paginas["get-an-estimate/index.html"]

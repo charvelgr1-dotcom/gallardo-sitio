@@ -67,12 +67,13 @@ class BloquesVacios(unittest.TestCase):
 
     def test_vacios_no_generan_html(self):
         ctx, _ = ctx_real()
+        ctx["_sitio"]["catalogo"] = dict(ctx["_sitio"]["catalogo"], **{"servicio-futuro": {"id": "servicio-futuro", "nombre": "Servicio futuro", "pagina": None}})
         vacios = [{"tipo": "incluye", "titulo": "x", "items": []},
                   {"tipo": "opciones", "titulo": "x", "items": []},
                   {"tipo": "proceso", "titulo": "x", "pasos": []},
                   {"tipo": "antes_despues", "titulo": "x", "pares": []},
                   {"tipo": "proyectos_relacionados", "titulo": "x", "servicio": "hardscaping"},
-                  {"tipo": "servicios_relacionados", "titulo": "x", "servicios": ["lawn-care"]},
+                  {"tipo": "servicios_relacionados", "titulo": "x", "servicios": ["servicio-futuro"]},
                   {"tipo": "relacionados", "titulo": "x", "ids": ["no-existe"]}]
         for s in vacios:
             self.assertEqual(renderizar([s], ctx), "", s["tipo"])
@@ -85,6 +86,7 @@ class BloquesVacios(unittest.TestCase):
 class BloquesConContenido(unittest.TestCase):
     def setUp(self):
         self.ctx, self.por_slug = ctx_real()
+        self.ctx["_sitio"]["catalogo"] = dict(self.ctx["_sitio"]["catalogo"], **{"servicio-futuro": {"id": "servicio-futuro", "nombre": "Servicio futuro", "pagina": None}})
 
     def test_incluye_lista_y_tarjetas(self):
         html = renderizar([{"tipo": "incluye", "titulo": "What's included", "items": ["Uno ficticio", "Dos ficticio"]}], self.ctx)
@@ -115,10 +117,10 @@ class BloquesConContenido(unittest.TestCase):
 
     def test_servicios_relacionados_solo_paginas_publicadas(self):
         actual = self.por_slug["landscaping"]
-        s = {"tipo": "servicios_relacionados", "titulo": "R", "servicios": ["lawn-care", "landscaping", "property-cleanup", "lawn-mowing"]}
+        s = {"tipo": "servicios_relacionados", "titulo": "R", "servicios": ["servicio-futuro", "landscaping", "property-cleanup", "lawn-mowing"]}
         html = renderizar([s], dict(self.ctx, _actual=actual))
         self.assertEqual(re.findall(r'href="([^"]+)"', html), ["/property-cleanup/", "/lawn-mowing/"])
-        self.assertNotIn("lawn-care", html)  # servicio sin página propia
+        self.assertNotIn("servicio-futuro", html)  # servicio sin página propia
 
     def test_proyectos_relacionados_por_servicio(self):
         s = {"tipo": "proyectos_relacionados", "titulo": "P"}
@@ -248,9 +250,9 @@ class RevisionPublicacion(TmpMixin, unittest.TestCase):
     def test_enlace_a_pagina_inexistente_bloquea(self):
         ruta = os.path.join(self.cont, "servicios", "landscaping.json")
         d = leer_json(ruta)
-        d["secciones"][2]["boton"] = {"texto": "See lawn care", "href": "/lawn-care/", "clase": "btn"}
+        d["secciones"][2]["boton"] = {"texto": "See more", "href": "/pagina-futura/", "clase": "btn"}
         escribir(self.cont, "servicios/landscaping.json", d)
-        self.assertTrue(any("página inexistente: /lawn-care/" in e for e in self.errores()))
+        self.assertTrue(any("página inexistente: /pagina-futura/" in e for e in self.errores()))
         d["secciones"][2]["boton"]["href"] = "/lawn-mowing/#faq"
         escribir(self.cont, "servicios/landscaping.json", d)
         self.assertEqual(self.errores(), [])
@@ -306,7 +308,7 @@ class SitioReal(unittest.TestCase):
     def test_sin_enlaces_a_paginas_futuras(self):
         for ruta, valor in self.registro.items():
             cuerpo = valor[2] if isinstance(valor, tuple) else str(valor)
-            for futura in ("/lawn-care", "/areas/", "/our-work"):
+            for futura in ("/fertilization", "/weed-control", "/areas/", "/our-work"):
                 self.assertNotIn(f'href="{futura}', cuerpo, f"{ruta} enlaza {futura}")
 
     def test_portada_sin_bloques_nuevos(self):

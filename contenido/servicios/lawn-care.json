@@ -1,0 +1,137 @@
+{
+  "id": "srv-lawn-care",
+  "tipo": "servicio",
+  "slug": "lawn-care",
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-21",
+  "migas": "Lawn Care",
+  "seo": {
+    "title": "Lawn Care in Chester & New Castle Counties | Gallardo",
+    "description": "Lawn mowing, aeration and overseeding from one local team in Chester County, PA and New Castle County, DE. See what your lawn needs and when."
+  },
+  "servicio_schema": {
+    "name": "Lawn Care",
+    "serviceType": "Lawn Care",
+    "description": "Lawn mowing, lawn aeration and overseeding for homes and businesses in Chester County, PA and New Castle County, DE."
+  },
+  "politicas": {
+    "_nota": "Fase 3.4.8. Página principal de la división. Solo servicios que hoy se ofrecen: corte, aeración y resiembra. NO anunciar fertilizantes ni herbicidas (ni como 'coming soon') hasta que el propietario confirme la licencia en PA y DE."
+  },
+  "secciones": [
+    {
+      "tipo": "hero",
+      "mascota": "lawn-care",
+      "titulo": "Lawn Care in Chester County, PA & New Castle County, DE",
+      "subtitulo": "Mowing, aeration and overseeding from one local, family-owned team.",
+      "indicadores": [
+        "Family-Owned Business",
+        "Residential & Commercial"
+      ],
+      "texto": [
+        "A healthy lawn needs more than a good cut. Gallardo Lawn Care, a division of Gallardo Landscaping, LLC, keeps your grass mowed through the season and helps thin, compacted lawns fill back in."
+      ]
+    },
+    {
+      "tipo": "servicios_relacionados",
+      "id": "our-services",
+      "clase": "s alt",
+      "eyebrow": "Our services",
+      "titulo": "What Does Your Lawn Need?",
+      "servicios": [
+        {
+          "ruta": "/lawn-mowing",
+          "titulo": "Lawn Mowing",
+          "texto": "Weekly, biweekly or one-time mowing, with trimming, edging and cleanup on every visit."
+        },
+        {
+          "ruta": "/aeration-overseeding",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Loosen compacted soil and add new seed for a thicker lawn. Learn the best time to do it here."
+        }
+      ]
+    },
+    {
+      "tipo": "incluye",
+      "id": "lawn-calendar",
+      "clase": "s",
+      "eyebrow": "When to do it",
+      "titulo": "Your Lawn Care Year",
+      "intro": "Most lawns in our area are cool-season grasses, which grow best in spring and fall.",
+      "items": [
+        {
+          "titulo": "Early to Mid-Spring",
+          "icono": "brote",
+          "texto": "Mowing season begins April 1. Spring is also the second-best time to aerate if you missed the fall."
+        },
+        {
+          "titulo": "Summer",
+          "icono": "pasto",
+          "texto": "Regular mowing. Hot, dry weather is not the time to aerate or seed."
+        },
+        {
+          "titulo": "Mid-August to September",
+          "icono": "otono",
+          "texto": "The best window of the year for aeration and overseeding."
+        },
+        {
+          "titulo": "Fall",
+          "icono": "cal",
+          "texto": "Mowing continues through November 15 while new grass gets established."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "eyebrow": "Reviews",
+      "titulo": "What Our Lawn Care Customers Say",
+      "ids": [
+        "tst-l-s-aeration-overseeding",
+        "tst-cindy-m-lawn-mowing"
+      ]
+    },
+    {
+      "tipo": "zonas",
+      "id": "service-areas",
+      "clase": "s",
+      "eyebrow": "Service areas",
+      "titulo": "Lawn Care Service Areas",
+      "condados": [
+        {
+          "id": "chester-county-pa",
+          "titulo": "Chester County, Pennsylvania",
+          "texto": "We provide lawn care in {comunidades}, and other communities within our service area.",
+          "comunidades": [
+            "oxford-pa",
+            "west-grove-pa",
+            "avondale-pa",
+            "kennett-square-pa",
+            "landenberg-pa"
+          ]
+        },
+        {
+          "id": "new-castle-county-de",
+          "titulo": "New Castle County, Delaware",
+          "texto": "We provide lawn care in {comunidades}, and surrounding communities.",
+          "comunidades": [
+            "newark-de",
+            "bear-de",
+            "wilmington-de",
+            "new-castle-de",
+            "hockessin-de",
+            "claymont-de",
+            "newport-de",
+            "middletown-de"
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Ready for a Better Lawn?",
+      "ga": "lawn_care_general",
+      "texto": "Tell us about your property and we will help you choose the right service."
+    }
+  ],
+  "orden": 0
+}
