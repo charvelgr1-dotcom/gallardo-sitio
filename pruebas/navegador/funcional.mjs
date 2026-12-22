@@ -114,6 +114,15 @@ async function nuevaPagina(ruta, { conCallback = false } = {}) {
   await p.close();
 }
 
+// Espera a que el navegador baje al ancla de la URL (puede tardar un instante después de 'load'). Si nunca baja, la prueba falla igual.
+async function enAncla(p, id) {
+  for (let i = 0; i < 50; i++) {
+    const top = await p.evaluate((x) => document.getElementById(x).getBoundingClientRect().top, id);
+    if (top > 0 && top < 140) return;
+    await esperar(100);
+  }
+}
+
 // --- 4b. Estimado por división (Fase 3.5.0): el lead cuenta al llegar lo exprés; a gracias se va solo al terminar ---
 for (const [ruta, conCallback] of [['/get-an-estimate/fencing/', true], ['/get-an-estimate/landscaping/', false]]) {
   const { p, eventos, navegaciones } = await nuevaPagina(ruta, { conCallback });
@@ -621,6 +630,7 @@ for (const ancho of [1280, 390]) {
   await nj.setRequestInterception(true);
   nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
   await nj.goto(url + '/property-cleanup/#fall-cleanup', { waitUntil: 'load', timeout: 60000 });
+  await enAncla(nj, 'fall-cleanup');
   const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
     top: Math.round(document.getElementById('fall-cleanup').getBoundingClientRect().top) }));
   comprobar('Property Cleanup sin JavaScript: 13 secciones, 12 respuestas y el ancla #fall-cleanup funciona', sj.h2 === 13 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
@@ -718,6 +728,7 @@ for (const ancho of [1280, 390]) {
   await nj.setRequestInterception(true);
   nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
   await nj.goto(url + '/landscaping/#grading-drainage', { waitUntil: 'load', timeout: 60000 });
+  await enAncla(nj, 'grading-drainage');
   const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
     top: Math.round(document.getElementById('grading-drainage').getBoundingClientRect().top) }));
   comprobar('Landscaping sin JavaScript: 16 secciones, 12 respuestas y el ancla #grading-drainage funciona', sj.h2 === 16 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
@@ -816,6 +827,7 @@ for (const ancho of [1280, 390]) {
   await nj.setRequestInterception(true);
   nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
   await nj.goto(url + '/fence-solution/#mailbox-installation', { waitUntil: 'load', timeout: 60000 });
+  await enAncla(nj, 'mailbox-installation');
   const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
     top: Math.round(document.getElementById('mailbox-installation').getBoundingClientRect().top) }));
   comprobar('Fence Solutions sin JavaScript: 18 secciones, 15 respuestas y el ancla #mailbox-installation funciona', sj.h2 === 18 && sj.faqs === 15 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));

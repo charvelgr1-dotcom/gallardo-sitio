@@ -272,3 +272,6 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:640px){.est-h{padding-top:24px}.est-h .wrap{gap:8px}.est-h .wrap>div{padding-bottom:24px}.est-h img{width:140px;margin-right:-8px}.est-h h1{font-size:26px}.est-h p{font-size:16px}}
 @media (max-width:360px){.est-h img{width:112px}.est-h h1{font-size:23px}}
 @media (min-width:1160px){.top:not(.dv-top) .casita{width:36px;height:36px}.top:not(.dv-top) .casita~nav.m{gap:11px}.top:not(.dv-top) .casita~.btn{padding:10px 12px}}
+/* Fase 3.5.1: gracias con mascota. En el celular va debajo del texto, apoyada en el borde. */
+.gra-h img{width:300px}
+@media (max-width:640px){.gra-h .wrap{flex-direction:column;align-items:center;gap:0}.gra-h .wrap>div{width:100%;padding-bottom:18px}.gra-h img{width:230px;margin:0}.gra-h h1{font-size:30px}.gra-h p{font-size:18px}}
