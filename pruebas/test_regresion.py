@@ -49,7 +49,8 @@ class Regresion(unittest.TestCase):
             antes = _git("show", f"{self.base}:{c}")
             with open(os.path.join(RAIZ, c), encoding="utf-8") as f:
                 ahora = f.read()
-            limpio = lambda t: re.sub(r"<script>.*?</script>", "", t, flags=re.S).replace(' id="services"', "", 1)
+            limpio = lambda t: re.sub(r"<script>.*?</script>", "", t, flags=re.S).replace(' id="services"', "", 1).replace(
+                '<li><a href="/hardscaping/">Hardscaping</a></li>', "", 1).replace('<a href="/hardscaping/">Hardscaping</a>', "", 1)  # menú y pie, Fase 3.4.6
             self.assertEqual(limpio(antes), limpio(ahora), f"{c}: solo puede cambiar la medición")
         extra = {c for c in extra if not c.endswith(".html")}
         self.assertEqual(extra, set(), "archivos modificados sin autorización")

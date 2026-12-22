@@ -54,13 +54,17 @@ NUEVOS_HARDSCAPING = {"hardscaping/index.html", "img/mascota-hardscaping-400.web
 TARJETA_HS = '<a class="card serv" href="/hardscaping/"><h3>Hardscaping</h3><p>Patios, walkways and retaining walls.</p></a>'
 
 
+MENU_HS = '<a href="/hardscaping/">Hardscaping</a>'  # menú principal
+PIE_HS = '<li><a href="/hardscaping/">Hardscaping</a></li>'  # lista Links del pie
+
+
 def sin_hardscaping(nombre, datos):
     """Normaliza un archivo quitando solo los cambios autorizados de Hardscaping (Fase 3.4.6):
     el enlace de la tarjeta de la portada, las tarjetas "More services" que aparecen solas al publicarse,
     la URL del sitemap y la lista de servicios de los scripts de medición."""
     if nombre.endswith(".html"):
         t = re.sub(r"<script.*?</script>", "", datos.decode("utf-8"), flags=re.S)
-        t = t.replace(TARJETA_HS, "")
+        t = t.replace(TARJETA_HS, "").replace(PIE_HS, "", 1).replace(MENU_HS, "", 1)
         if nombre == "index.html":
             t = t.replace('<a class="card serv" href="/hardscaping/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"',
                           '<a class="card serv" href="/get-an-estimate/"><img class="serv-ic" src="/img/icono-hardscaping-150.webp"')
@@ -79,6 +83,9 @@ def comparar_sin_hardscaping(test, a_dir, b_dir):
         if a[k] == b[k]:
             continue
         with open(os.path.join(a_dir, k), "rb") as fa, open(os.path.join(b_dir, k), "rb") as fb:
+            if k == "estilo.css":  # solo puede crecer: reglas del menú de siete opciones al final
+                test.assertTrue(fa.read().startswith(fb.read().rstrip(b"\n")), "se modificó una regla existente de estilo.css")
+                continue
             test.assertEqual(sin_hardscaping(k, fa.read()), sin_hardscaping(k, fb.read()), f"{k}: cambio no autorizado")
 
 
@@ -138,6 +145,12 @@ class DivisionesApagadas(unittest.TestCase):
             d = por_id[i]
             self.assertTrue(d["activa"])
             self.assertTrue(all(d["registro_nombre_comercial"].values()) or d["excepcion_propietario"]["fecha"])
+
+    def test_menu_principal_enlaza_hardscaping(self):
+        for pagina in ("index.html", "landscaping/index.html", "about-us/index.html", "get-an-estimate/index.html"):
+            with open(os.path.join(DOCS, pagina), encoding="utf-8") as f:
+                nav = f.read().split('id="menu"')[1].split("</nav>")[0]
+            self.assertIn('href="/hardscaping/"', nav, pagina)
 
     def test_hardscaping_publicado_sin_material_conceptual(self):
         """Fase 3.4.6: /hardscaping/ está publicada con su tarjeta social definitiva, sin la imagen conceptual."""

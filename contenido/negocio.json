@@ -53,6 +53,10 @@
       "ruta": "/fence-solution"
     },
     {
+      "etiqueta": "Hardscaping",
+      "ruta": "/hardscaping"
+    },
+    {
       "etiqueta": "About Us",
       "ruta": "/about-us"
     },
