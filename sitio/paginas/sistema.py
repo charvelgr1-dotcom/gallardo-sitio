@@ -51,10 +51,12 @@ for _x in ESTIMADOS:
         _estimado(e(_x["h1"]), "Start with your contact information and what you need. Extra details and photos are optional.",
                   _x["formulario"], ' Need a different service? <a href="/get-an-estimate/" data-general>Use our general form</a>.', _MASCOTA), "")
 
+_MASCOTA_GRACIAS = (f'<img src="{IMG}mascota-gracias-480.webp" srcset="{IMG}mascota-gracias-400.webp 400w, {IMG}mascota-gracias-480.webp 480w, {IMG}mascota-gracias.webp 640w" '
+                    f'sizes="(max-width:640px) 230px, 300px" width="300" height="{round(300 * MASCOTA_DIM["gracias"][1] / 640)}" alt="Gallardo mascot giving a thumbs up and holding an envelope with a check mark" fetchpriority="high">')
 PAGINAS["/thank-you"] = ("Thank you | Gallardo Landscaping, LLC", "We received your request. Gallardo Landscaping will contact you soon.",
-    f"""<section class="page-h"><div class="wrap"><h1>Thanks for reaching out!</h1>
+    f"""<section class="page-h est-h gra-h"><div class="wrap"><div><h1>Thanks for reaching out!</h1>
   <p>We received your request. Gallardo Landscaping will contact you shortly. In the meantime, explore our services and recent projects.</p>
-  <p><a class="btn" href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">See our work</a></p></div></section>""" + resenas(), "")
+  <p><a class="btn" href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">See our work</a></p></div>{_MASCOTA_GRACIAS}</div></section>""" + resenas(), "")
 
 # Página 404: no forma parte del sitemap. Se escribe aparte, sin relativos (igual que antes).
 PAGINA_404 = ("Page not found | Gallardo Landscaping, LLC", "Page not found",

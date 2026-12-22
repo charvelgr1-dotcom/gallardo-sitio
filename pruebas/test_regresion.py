@@ -24,10 +24,11 @@ PAGINAS_AUTORIZADAS = {
 }
 PAGINAS_AUTORIZADAS.update({f"docs/get-an-estimate/{x}index.html": "Fase 3.5.0 (estimado por división)" for x in ("", "landscaping/", "lawn-care/", "hardscaping/", "fencing/")})
 PAGINAS_AUTORIZADAS["docs/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/index.html"] = "Fase 3.5.0 (el botón lleva a la forma de Lawn Care)"
+PAGINAS_AUTORIZADAS["docs/thank-you/index.html"] = "Fase 3.5.1 (mascota en la página de gracias)"
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 # Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
 # En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
-PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming", "docs/img/mascota-estimate")  # Fase 3.4.6: tamaños de la mascota
+PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming", "docs/img/mascota-estimate", "docs/img/mascota-gracias")  # Fase 3.4.6: tamaños de la mascota
 
 
 def _git(*args):
