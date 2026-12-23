@@ -100,8 +100,8 @@
     },
     {
       "tipo": "proyectos_zona",
-      "titulo": "Fence and hardscape projects in Oxford, PA",
-      "intro": "Two Oxford jobs, with photos from while we worked.",
+      "titulo": "Fence, deck and hardscape projects in Oxford, PA",
+      "intro": "Three Oxford jobs, with photos from while we worked.",
       "proyectos": [
         {
           "titulo": "Double driveway gate with wire mesh",
@@ -140,6 +140,46 @@
           "enlace": {
             "texto": "Fences and driveway gates",
             "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Low deck with wide steps to the back door",
+          "texto": [
+            "We framed new steps up to this sliding door and built a low deck around them. Gray boards, white trim and railings with black balusters give the back of the house a clean, finished look.",
+            "We also build decks. Ask us about yours."
+          ],
+          "lugar": "This project was done in Oxford, PA.",
+          "fotos": [
+            {
+              "id": "gl-217",
+              "alt": "Wood frame for new steps with gray deck boards set in place in Oxford, PA.",
+              "md": [
+                1000,
+                750
+              ],
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "Building the steps"
+            },
+            {
+              "id": "gl-123",
+              "alt": "Finished low gray deck with white trim, steps and railings behind an Oxford home.",
+              "md": [
+                1000,
+                750
+              ],
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "Finished"
+            }
+          ],
+          "enlace": {
+            "texto": "Ask about a deck",
+            "href": "/get-an-estimate/"
           }
         },
         {
