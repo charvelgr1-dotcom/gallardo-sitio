@@ -276,49 +276,69 @@
       ]
     },
     {
-      "tipo": "local",
-      "titulo": "Borough or township?",
-      "intro": "West Chester mailing addresses, including ZIP codes 19380 and 19382, reach well past the Borough line. That affects where your leaves and branches can go.",
-      "items": [
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a landscaping estimate in West Chester",
+      "pasos": [
         {
-          "titulo": "In the Borough",
-          "texto": [
-            "West Chester Borough picks up yard waste every week on trash day. Leaves go in biodegradable paper bags and branches in tied bundles up to 4 feet long.",
-            "Loose piles stay behind, and so do branches more than 4 inches thick. Fall leaf collection has its own schedule."
-          ],
-          "fuentes": [
-            {
-              "texto": "West Chester Borough",
-              "url": "https://www.west-chester.com/179/Yard-Waste-Collection"
-            }
-          ]
+          "titulo": "Send your request",
+          "texto": "Tell us your West Chester address and which services you want. Photos help."
         },
         {
-          "titulo": "In a nearby township",
-          "texto": [
-            "Your township sets its own yard waste rules. Check with them before asking us to leave anything at the curb.",
-            "You can also ask us to include hauling in the cleanup estimate."
-          ]
+          "titulo": "We look at the property",
+          "texto": "For landscaping, patio and fence work, we visit to check the space, access and materials."
+        },
+        {
+          "titulo": "Review your estimate",
+          "texto": "You see the work and what it costs before you approve anything."
+        },
+        {
+          "titulo": "We schedule the job",
+          "texto": "Once you approve, we set up the work and keep you posted until it’s done."
         }
-      ],
-      "fondo": true
+      ]
     },
     {
       "tipo": "faqs",
-      "titulo": "West Chester landscaping questions",
+      "titulo": "West Chester landscaping and lawn care FAQs",
       "items": [
         {
-          "pregunta": "Do you cover my West Chester address?",
-          "respuesta": "Send the full street address with your request. We’ll check it and confirm before scheduling an estimate."
+          "pregunta": "How much does landscaping cost in West Chester, PA?",
+          "respuesta": "It depends on the work. Mowing is priced by the size, layout and condition of your lawn and how often we visit. Patios and walkways are priced per square foot. Fences depend on length, height, material and gates. Your estimate gives you a price for your own property."
         },
         {
-          "pregunta": "Do I need to be home for the cleanup?",
-          "respuesta": "No. Once you approve the estimate, our team can do the work while you’re out."
+          "pregunta": "Are landscaping estimates free?",
+          "respuesta": "Yes, our standard estimates are free. There’s a fee only when the estimate is for a third party, such as an insurance claim."
         },
         {
-          "pregunta": "Can I choose the mulch?",
-          "respuesta": "Yes. The price depends in part on the type you choose, so tell us if you have one in mind."
+          "pregunta": "Which parts of West Chester do you serve?",
+          "respuesta": "We take requests from West Chester Borough and the townships around it, including addresses in ZIP codes 19380 and 19382. Send us your street address and we’ll confirm that we can get to you."
+        },
+        {
+          "pregunta": "Do you build patios and walkways in West Chester?",
+          "respuesta": "Yes. We build paver and natural stone patios, walkways, steps and retaining walls. The stepping stone walkway on this page is one of our West Chester projects."
+        },
+        {
+          "pregunta": "When does lawn mowing start in West Chester?",
+          "respuesta": "Our mowing season runs from April 1 through November 15. You can choose weekly, biweekly or one-time mowing, and there’s no contract."
+        },
+        {
+          "pregunta": "Can you haul away leaves, branches and old mulch?",
+          "respuesta": "Yes. Tell us what you want removed when you request your estimate, and we’ll add hauling to it."
+        },
+        {
+          "pregunta": "Do you work with businesses too?",
+          "respuesta": "Yes. We mow, clean up and landscape commercial properties as well as homes."
         }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
       ]
     },
     {
