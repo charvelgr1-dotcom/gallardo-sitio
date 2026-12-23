@@ -100,6 +100,6 @@ for (const r of R.slice(1)) { // Proyectos: las fotos abren el visor y los enlac
     await Promise.all([x.p.waitForNavigation({ timeout: 5000 }).catch(() => 0), a.click()]); const u = new URL(x.p.url()); ok(`${r}: enlace ${textos[i]}`, u.pathname + u.hash === textos[i], u.href); await x.p.close(); }
   ok(`${r}: visor sin errores`, !err.length, err.join());
 }
-ok('nada externo salvo la etiqueta de medición (bloqueada)', externas.every((u) => u.startsWith('https://www.googletagmanager.com/')), [...new Set(externas)].join());
+ok('nada externo salvo la medición y el formulario de estimado (bloqueados)', externas.every((u) => u.startsWith('https://www.googletagmanager.com/') || u.startsWith('https://gallardo-crewday.netlify.app/solicitud/')), [...new Set(externas)].join());
 await nav.close(); cerrar();
 console.log(`${n - mal} de ${n} comprobaciones correctas`); process.exit(mal ? 1 : 0);
