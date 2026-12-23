@@ -64,6 +64,12 @@ def b_hero_zona(s, ctx=None):
         m = s["mascota"]
         img = (f'<img class="masc" src="{IMG}mascota-{m}-480.webp" srcset="{IMG}mascota-{m}-400.webp 400w, {IMG}mascota-{m}-480.webp 480w, '
                f'{IMG}mascota-{m}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(m, 420)} fetchpriority="high">')
+    f = s.get("foto")
+    if f:  # foto de un trabajo de la ciudad como imagen principal; el dibujo se conserva delante
+        img = img.replace(' fetchpriority="high"', "").replace("(max-width:860px) 220px, 420px", "(max-width:860px) 130px, 190px")
+        img = (f'<div class="h-foto"><img class="h-foto-i" src="{IMG}trabajos/{f["id"]}-md.webp" srcset="{IMG}trabajos/{f["id"]}-sm.webp {f["sm"][0]}w, '
+               f'{IMG}trabajos/{f["id"]}-md.webp {f["md"][0]}w" sizes="(max-width:860px) calc(100vw - 40px), 460px" alt="{e(f["alt"])}" '
+               f'width="{f["md"][0]}" height="{f["md"][1]}" fetchpriority="high">{img}</div>')
     chip = (f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>'
             if s.get("chip") and calificacion_visible() else "")
     clase = "hero zona-h con-cam" if s["mascota"] == "camioneta" else "hero zona-h"
@@ -112,6 +118,11 @@ r.querySelectorAll('[data-ciudad="'+a.getAttribute('data-ciudad')+'"]').forEach(
 [['mouseover',1],['mouseout',0],['focusin',1],['focusout',0]].forEach(function(p){r.addEventListener(p[0],function(e){m(e,!!p[1]);});});})();</script>"""
 
 
+def _mini(s, cid):
+    f = (s.get("fotos") or {}).get(cid)
+    return (f'<img src="{IMG}trabajos/{f["id"]}-sm.webp" alt="" width="{f["sm"][0]}" height="{f["sm"][1]}" loading="lazy">') if f else ""
+
+
 def b_mapa(s, ctx=None):
     """Mapa y lista equivalente por estado. Las ciudades con página enlazan; las demás solo se nombran."""
     zonas = ((ctx or {}).get("_sitio") or {}).get("zonas") or {"condados": {}, "comunidades": {}}
@@ -126,7 +137,7 @@ def b_mapa(s, ctx=None):
         cond = condados[cid]
         propias = [c for c in ciudades if c["condado"] == cid]
         otras = [c["nombre"] for c in todas if c["condado"] == cid and c["id"] not in con]
-        tarjetas = "".join(f'<li><a class="ciudad" data-ciudad="{e(c["id"])}" href="/{e(c["pagina"])}/"><b>{t(c["nombre"])}, {e(c["estado"])}</b>'
+        tarjetas = "".join(f'<li><a class="ciudad" data-ciudad="{e(c["id"])}" href="/{e(c["pagina"])}/">{_mini(s, c["id"])}<b>{t(c["nombre"])}, {e(c["estado"])}</b>'
                            f'<span>{t(s["textos"][c["id"]])}</span></a></li>' for c in propias)
         tambien = f'<p class="tambien">We also take requests from {t(", ".join(otras[:-1]) + " and " + otras[-1])}.</p>' if len(otras) > 1 else ""
         grupos.append(f'<div class="edo-g"><h3>{t(cond["estado_nombre"])}</h3><ul>{tarjetas}</ul>{tambien}</div>')
@@ -169,6 +180,23 @@ def b_cta_zona(s, ctx=None):
             + (f'<p class="center volver-z"><a href="{RUTA}/">See all service areas</a></p>' if s.get("volver") else "") + "</div></section>")
 
 
-BLOQUES = {"hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
-CAMPOS = {"hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
+_LUZ = """<dialog class="luz" aria-label="Photo"><img alt=""><p></p><button type="button">Close</button></dialog><script>(function(){var d=document.querySelector('.luz');if(!d||!d.showModal)return;
+var i=d.querySelector('img'),p=d.querySelector('p');document.querySelector('.gal').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var m=a.querySelector('img');i.src=a.getAttribute('href');i.alt=m.alt;p.textContent=a.getAttribute('data-t');d.showModal();});
+d.addEventListener('click',function(e){if(e.target!==i&&e.target!==p)d.close();});d.addEventListener('close',function(){i.removeAttribute('src');});})();</script>"""
+
+
+def b_galeria(s, ctx=None):
+    """Trabajos de la ciudad. Un grupo con dos fotos muestra el mismo trabajo en dos momentos. Sin JavaScript, cada foto abre su archivo."""
+    def foto(f, titulo):
+        et = f'<span class="gal-et">{t(f["etiqueta"])}</span>' if f.get("etiqueta") else ""
+        return (f'<a href="{IMG}trabajos/{f["id"]}-lg.webp" data-t="{e(titulo + (": " + f["etiqueta"].lower() if f.get("etiqueta") else ""))}">'
+                f'<img src="{IMG}trabajos/{f["id"]}-sm.webp" alt="{e(f["alt"])}" width="{f["sm"][0]}" height="{f["sm"][1]}" loading="lazy">{et}</a>')
+    figs = "".join(f'<figure class="{"par" if len(g["fotos"]) == 2 else "una"}"><div>{"".join(foto(f, g["titulo"]) for f in g["fotos"])}</div><figcaption>{t(g["titulo"])}</figcaption></figure>' for g in s["grupos"])
+    en = " · ".join(f'<a href="{e(i["href"])}">{t(i["texto"])}</a>' for i in s.get("enlaces", []))
+    pie = f'<p class="cierre center">{t(s["pie"])} {en}</p>' if en else ""
+    return f'<section class="s alt"><div class="wrap">{_enc(s)}<div class="gal g-{s.get("columnas", 4)}">{figs}</div>{pie}</div></section>{_LUZ}'
+
+
+BLOQUES = {"galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
+CAMPOS = {"galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
           "necesidades": ["titulo", "items"], "local": ["titulo", "items"], "cta_zona": ["titulo", "texto", "boton"]}

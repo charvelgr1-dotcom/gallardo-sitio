@@ -40,6 +40,18 @@
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-204",
+        "alt": "A curved mulch bed follows the lawn beside a deck.",
+        "sm": [
+          540,
+          720
+        ],
+        "md": [
+          900,
+          1200
+        ]
       }
     },
     {
@@ -98,8 +110,160 @@
       ]
     },
     {
+      "tipo": "galeria_zona",
+      "titulo": "Our work in Newark",
+      "columnas": 5,
+      "grupos": [
+        {
+          "titulo": "Stone patio",
+          "fotos": [
+            {
+              "id": "gl-003",
+              "alt": "Multicolored flagstones surround a round fire pit beside a brick house.",
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Stone-edged planting bed",
+          "fotos": [
+            {
+              "id": "gl-078",
+              "alt": "Small stones outline a dark mulch bed beneath a red-leaf tree.",
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "White privacy fence",
+          "fotos": [
+            {
+              "id": "gl-247",
+              "alt": "White vinyl panels follow the corner of a green lawn.",
+              "sm": [
+                485,
+                476
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Privacy gate",
+          "fotos": [
+            {
+              "id": "gl-163",
+              "alt": "Black hinges stand out against a solid wood gate.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Tree bed flowers",
+          "fotos": [
+            {
+              "id": "gl-121",
+              "alt": "Tulips and hyacinths surround a tree inside a low stone border.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Fitting sod along a hedge",
+          "fotos": [
+            {
+              "id": "gl-055",
+              "alt": "A crew member fits strips of sod beside a hedge.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Poolside sod",
+          "fotos": [
+            {
+              "id": "gl-087",
+              "alt": "New strips of grass wrap around an above-ground pool.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Picket fence",
+          "fotos": [
+            {
+              "id": "gl-192",
+              "alt": "Spaced wooden pickets run between a white fence and a house.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Fence rails",
+          "fotos": [
+            {
+              "id": "gl-127",
+              "alt": "Horizontal support rails run along the inside of a wood fence.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Bed edging",
+          "fotos": [
+            {
+              "id": "gl-038",
+              "alt": "A worker cuts a clean edge between turf and soil.",
+              "sm": [
+                720,
+                786
+              ]
+            }
+          ]
+        }
+      ],
+      "pie": "See more about",
+      "enlaces": [
+        {
+          "texto": "landscaping",
+          "href": "/landscaping/"
+        },
+        {
+          "texto": "fences",
+          "href": "/fence-solution/"
+        },
+        {
+          "texto": "stone patios",
+          "href": "/hardscaping/"
+        }
+      ]
+    },
+    {
       "tipo": "local",
-      "fondo": true,
+      "fondo": false,
       "titulo": "Clippings, leaves and Newark’s yard waste pickup",
       "items": [
         {

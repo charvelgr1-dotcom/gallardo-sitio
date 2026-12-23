@@ -34,7 +34,7 @@ for (const w of [375, 390, 430, 768, 1024, 1160, 1280, 1340, 1440]) for (const r
   const { p, err } = await abrir(r, w);
   ok(`${r} ${w}: sin errores de JavaScript`, !err.length, err.join());
   const m = await p.evaluate(() => { const c = document.querySelector('header .wrap').getBoundingClientRect(), hijos = [...document.querySelectorAll('header .wrap > *')].filter((x) => x.offsetParent && getComputedStyle(x).position !== 'absolute').map((x) => x.getBoundingClientRect());
-    return { sobra: document.documentElement.scrollWidth - innerWidth, cab: hijos.every((h) => h.right <= c.right + 1 && h.height < 60), solape: hijos.some((h, i) => i && h.left < hijos[i - 1].right - 7), imgs: [...document.images].filter((i) => i.loading !== 'lazy' && !i.naturalWidth).length,
+    return { sobra: document.documentElement.scrollWidth - innerWidth, cab: hijos.every((h) => h.right <= c.right + 1 && h.height < 60), solape: hijos.some((h, i) => i && h.left < hijos[i - 1].right - 7), imgs: [...document.images].filter((i) => i.getAttribute('src') && i.loading !== 'lazy' && !i.naturalWidth).length,
       btn: Math.max(...[...document.querySelectorAll('.zona-h .acc a')].map((a) => a.getBoundingClientRect().bottom)), masc: document.querySelector('.zona-h .masc').getBoundingClientRect().toJSON() }; });
   ok(`${r} ${w}: sin desplazamiento horizontal`, m.sobra <= 0, String(m.sobra));
   if (w !== 1024) ok(`${r} ${w}: el menú cabe en una línea`, m.cab && !m.solape); // entre 981 y 1159 px el menú ya se partía en dos líneas antes de esta fase

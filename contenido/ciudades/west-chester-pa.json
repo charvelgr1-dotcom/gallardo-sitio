@@ -40,6 +40,18 @@
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/landscaping/"
+      },
+      "foto": {
+        "id": "gl-149",
+        "alt": "Rectangular stepping stones trace a curve through light gravel.",
+        "sm": [
+          720,
+          540
+        ],
+        "md": [
+          1000,
+          750
+        ]
       }
     },
     {
@@ -98,8 +110,74 @@
       ]
     },
     {
+      "tipo": "galeria_zona",
+      "titulo": "Our work in West Chester",
+      "grupos": [
+        {
+          "titulo": "New sod in a backyard",
+          "fotos": [
+            {
+              "id": "gl-160",
+              "alt": "Workers lay parallel strips of sod across a prepared backyard.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "In progress"
+            },
+            {
+              "id": "gl-136",
+              "alt": "Rows of sod extend toward a shed inside a white fence.",
+              "sm": [
+                542,
+                720
+              ],
+              "etiqueta": "After"
+            }
+          ]
+        },
+        {
+          "titulo": "Seasonal flowers",
+          "fotos": [
+            {
+              "id": "gl-054",
+              "alt": "A crew member plants pink flowers in a wooden barrel planter.",
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Circular gravel base",
+          "fotos": [
+            {
+              "id": "gl-221",
+              "alt": "A low ring of blocks surrounds a level bed of gravel.",
+              "sm": [
+                720,
+                405
+              ]
+            }
+          ]
+        }
+      ],
+      "pie": "See more about",
+      "enlaces": [
+        {
+          "texto": "landscaping",
+          "href": "/landscaping/"
+        },
+        {
+          "texto": "walkways and patios",
+          "href": "/hardscaping/"
+        }
+      ]
+    },
+    {
       "tipo": "local",
-      "fondo": true,
+      "fondo": false,
       "titulo": "When to ask for two prices",
       "intro": "Cleanup and mulch are often done together, but you don’t have to buy them together.",
       "items": [
