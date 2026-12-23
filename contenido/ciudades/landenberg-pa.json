@@ -100,7 +100,7 @@
     },
     {
       "tipo": "proyectos_zona",
-      "titulo": "Mowing and leveling, step by step",
+      "titulo": "Mowing, drainage and leveling for larger yards",
       "intro": "Photos from other jobs in our service area that show the kind of work we do in Landenberg.",
       "proyectos": [
         {
@@ -164,6 +164,54 @@
           "enlace": {
             "texto": "Grading and drainage",
             "href": "/landscaping/#grading-drainage"
+          }
+        },
+        {
+          "titulo": "Buried drain pipe for a wet yard",
+          "texto": [
+            "Here we’re joining smaller pipes to one main line in an open trench. Once it’s covered, water moves away from the yard underground instead of sitting on the grass."
+          ],
+          "fotos": [
+            {
+              "id": "gl-033",
+              "alt": "Black drain pipes joined together in a trench across a lawn.",
+              "md": [
+                576,
+                1200
+              ],
+              "sm": [
+                345,
+                720
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Drainage work",
+            "href": "/landscaping/#grading-drainage"
+          }
+        },
+        {
+          "titulo": "Mulch rings under mature trees",
+          "texto": [
+            "Mulch around a tree means no mowing against the trunk. We cut a round edge and connect nearby trees into one bed, which looks better and saves time every week."
+          ],
+          "fotos": [
+            {
+              "id": "gl-045",
+              "alt": "Dark mulch rings around large trees on a green lawn.",
+              "md": [
+                1000,
+                750
+              ],
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Mulch for trees and beds",
+            "href": "/landscaping/#mulch"
           }
         }
       ]

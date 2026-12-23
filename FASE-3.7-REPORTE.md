@@ -48,3 +48,5 @@ Mismo orden que West Chester, con textos, proyectos, calendario y preguntas prop
 - Fotos sin metadatos; se taparon rostros y modelos de máquina, y se recortaron una placa y una matrícula.
 - Pruebas: 329 unitarias, 1137 de cobertura, 99 funcionales y 83 de divisiones, todas correctas.
 - Oxford muestra también un deck, con una frase corta. Los decks no son un servicio principal: no llevan icono, página ni lugar en el menú (decisión del propietario).
+
+- Refuerzo con fotos del Lote 1: West Grove, Landenberg, Kennett Square y Greenville pasan a cuatro trabajos, Hockessin y Elsmere a tres. Son 13 fotos nuevas, sin ciudad atribuida, con rostros y números de casa tapados o recortados.

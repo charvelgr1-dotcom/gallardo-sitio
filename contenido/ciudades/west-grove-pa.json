@@ -151,6 +151,68 @@
             "texto": "Paver patios",
             "href": "/hardscaping/#patios"
           }
+        },
+        {
+          "titulo": "Front lawn redone with sod",
+          "texto": [
+            "We covered this whole front yard, right up to the walks and around the tree. The first photo shows us partway through. In the second, the lawn is complete and the tree has a neat ring of mulch."
+          ],
+          "fotos": [
+            {
+              "id": "gl-020",
+              "alt": "Crew member laying sod around a tree in a townhome front yard.",
+              "md": [
+                768,
+                1024
+              ],
+              "sm": [
+                540,
+                720
+              ],
+              "etiqueta": "In progress"
+            },
+            {
+              "id": "gl-025",
+              "alt": "The same front yard covered in new grass with mulch around the tree.",
+              "md": [
+                768,
+                1024
+              ],
+              "sm": [
+                540,
+                720
+              ],
+              "etiqueta": "Finished"
+            }
+          ],
+          "enlace": {
+            "texto": "More about sod",
+            "href": "/landscaping/#sod-installation"
+          }
+        },
+        {
+          "titulo": "Getting a big backyard ready for grass",
+          "texto": [
+            "On a yard this size, we set the rolls out in rows before we unroll any of them. That keeps the work moving and helps us see how much is left to cover."
+          ],
+          "fotos": [
+            {
+              "id": "gl-021",
+              "alt": "Rolls of sod spread in rows over graded soil behind a large house.",
+              "md": [
+                1000,
+                750
+              ],
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Grading and lawn preparation",
+            "href": "/landscaping/#grading-drainage"
+          }
         }
       ]
     },

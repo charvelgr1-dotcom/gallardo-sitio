@@ -150,6 +150,54 @@
             "texto": "Garden bed installation",
             "href": "/landscaping/#garden-beds"
           }
+        },
+        {
+          "titulo": "Hand weeding an island bed",
+          "texto": [
+            "A bed in the middle of a lawn is seen from every side. We weed it by hand, drop everything on a tarp and carry it out, so nothing is left on the grass."
+          ],
+          "fotos": [
+            {
+              "id": "gl-006",
+              "alt": "Crew member weeding a stone-edged island bed with a tarp on the lawn.",
+              "md": [
+                900,
+                1200
+              ],
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Seasonal garden cleanup",
+            "href": "/property-cleanup/"
+          }
+        },
+        {
+          "titulo": "Paver walk below a block wall",
+          "texto": [
+            "We’re laying large gray pavers over a leveled base, checking each row as we go. The low wall behind holds back the slope, so the walk has a flat place to sit."
+          ],
+          "fotos": [
+            {
+              "id": "gl-018",
+              "alt": "Gray pavers being laid on a stone base next to a low retaining wall.",
+              "md": [
+                768,
+                1024
+              ],
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Walkways and steps",
+            "href": "/hardscaping/#walkways-steps"
+          }
         }
       ]
     },

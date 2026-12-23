@@ -120,18 +120,18 @@ class Cobertura(unittest.TestCase):
             self.assertGreaterEqual(principal(self.p[c]).count('href="/service-areas/"'), 2)
 
     def test_fotos_autorizadas_por_ciudad(self):
-        """Cada foto en una sola ciudad: 24 aprobadas el 23/12/2026 y 27 de las nueve ciudades nuevas."""
+        """Cada foto en una sola ciudad: 24 aprobadas el 23/12/2026 y 40 de las nueve ciudades nuevas."""
         permitidas = {"newark-de/": "204 003 078 247 163 121 055 087 192 127 038", "wilmington-de/": "117 094 024 212 034 035 080 198",
                       "west-chester-pa/": "149 160 136 054 221",
                       "oxford-pa/": "187 118 196 159 217 123",
                       "chadds-ford-pa/": "246 245 108 177 166",
-                      "west-grove-pa/": "133 130",
-                      "landenberg-pa/": "057 202 134",
-                      "kennett-square-pa/": "248 222",
-                      "hockessin-de/": "225 249 164",
-                      "greenville-de/": "131 135",
+                      "west-grove-pa/": "133 130 020 025 021",
+                      "landenberg-pa/": "057 202 134 033 045",
+                      "kennett-square-pa/": "248 222 026 023",
+                      "hockessin-de/": "225 249 164 019 002",
+                      "greenville-de/": "131 135 006 018",
                       "bear-de/": "215 122 154",
-                      "elsmere-de/": "243"}
+                      "elsmere-de/": "243 027 037"}
         self.assertEqual(len(set(" ".join(permitidas.values()).split())), len(" ".join(permitidas.values()).split()))
         for c, ids in permitidas.items():
             h = principal(self.p[c])
@@ -140,7 +140,7 @@ class Cobertura(unittest.TestCase):
             for alt in re.findall(r'<img[^>]+trabajos/[^>]+alt="([^"]*)"', h):
                 self.assertGreater(len(alt), 15)
         archivos = os.listdir(os.path.join(RAIZ, "docs", "img", "trabajos"))
-        self.assertEqual(len({a[:6] for a in archivos}), 51)
+        self.assertEqual(len({a[:6] for a in archivos}), 64)
         self.assertFalse([a for a in archivos if a[:6] in ("gl-105", "gl-031", "gl-128")])  # apartadas
         for a in archivos:  # sin metadatos (ubicación, cámara)
             with open(os.path.join(RAIZ, "docs", "img", "trabajos", a), "rb") as f:
@@ -150,9 +150,9 @@ class Cobertura(unittest.TestCase):
     def test_cada_ciudad_muestra_servicios_y_proyectos(self):
         # (proyectos, hechos en la ciudad, hechos cerca). Sin ubicación confirmada no se dice que fue en la ciudad.
         for c, lugar, n, en, cerca in (("newark-de/", "Newark, DE", 5, 5, 0), ("wilmington-de/", "Wilmington, DE", 5, 5, 0), ("west-chester-pa/", "West Chester, PA", 4, 4, 0),
-                                       ("oxford-pa/", "Oxford, PA", 3, 3, 0), ("chadds-ford-pa/", "Chadds Ford, PA", 4, 4, 0), ("bear-de/", "Bear, DE", 2, 1, 1), ("elsmere-de/", "Elsmere, DE", 1, 0, 1),
-                                       ("west-grove-pa/", "West Grove, PA", 2, 0, 0), ("landenberg-pa/", "Landenberg, PA", 2, 0, 0), ("kennett-square-pa/", "Kennett Square, PA", 2, 0, 0),
-                                       ("hockessin-de/", "Hockessin, DE", 2, 0, 0), ("greenville-de/", "Greenville, DE", 2, 0, 0)):
+                                       ("oxford-pa/", "Oxford, PA", 3, 3, 0), ("chadds-ford-pa/", "Chadds Ford, PA", 4, 4, 0), ("bear-de/", "Bear, DE", 2, 1, 1), ("elsmere-de/", "Elsmere, DE", 3, 0, 1),
+                                       ("west-grove-pa/", "West Grove, PA", 4, 0, 0), ("landenberg-pa/", "Landenberg, PA", 4, 0, 0), ("kennett-square-pa/", "Kennett Square, PA", 4, 0, 0),
+                                       ("hockessin-de/", "Hockessin, DE", 3, 0, 0), ("greenville-de/", "Greenville, DE", 4, 0, 0)):
             h = principal(self.p[c])
             self.assertEqual(re.findall(r'<a class="card serv" href="([^"]+)"', h),
                              ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"], c)

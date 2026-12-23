@@ -100,8 +100,8 @@
     },
     {
       "tipo": "proyectos_zona",
-      "titulo": "A paver project near Elsmere, DE",
-      "intro": "How we turned the side of a house into usable space.",
+      "titulo": "Patios, lawns and beds for small yards",
+      "intro": "The patio is near Elsmere. The other two photos come from other jobs in our service area.",
       "proyectos": [
         {
           "titulo": "Side yard paver patio with a border",
@@ -127,6 +127,54 @@
           "enlace": {
             "texto": "Paver patios",
             "href": "/hardscaping/#patios"
+          }
+        },
+        {
+          "titulo": "Trimming around the front steps",
+          "texto": [
+            "Small lawns have more edges than open space. We trim along the steps, the flower bed and the sidewalk after we mow, so the whole front looks finished."
+          ],
+          "fotos": [
+            {
+              "id": "gl-027",
+              "alt": "Crew member trimming grass beside front steps and flowers.",
+              "md": [
+                900,
+                1200
+              ],
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "What each mowing visit includes",
+            "href": "/lawn-mowing/"
+          }
+        },
+        {
+          "titulo": "Red stone in a narrow side bed",
+          "texto": [
+            "Between the wall and the walk there’s only room for a slim bed. Red stone and a few shrubs fill it, with a row of small blocks along the edge to hold the stone in."
+          ],
+          "fotos": [
+            {
+              "id": "gl-037",
+              "alt": "Narrow bed of red stone and shrubs between a brick wall and a concrete walk.",
+              "md": [
+                960,
+                743
+              ],
+              "sm": [
+                720,
+                557
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Stone for garden beds",
+            "href": "/landscaping/#decorative-stone"
           }
         }
       ]

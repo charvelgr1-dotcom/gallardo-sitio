@@ -100,7 +100,7 @@
     },
     {
       "tipo": "proyectos_zona",
-      "titulo": "Garden bed work: before and after",
+      "titulo": "Garden beds before, during and after",
       "intro": "These examples are from other jobs in our service area, so you can see the kind of change to expect in Hockessin.",
       "proyectos": [
         {
@@ -163,6 +163,44 @@
           "enlace": {
             "texto": "Mulch installation",
             "href": "/landscaping/#mulch"
+          }
+        },
+        {
+          "titulo": "Rotten border out, new timbers in",
+          "texto": [
+            "The old wood around this bed had fallen apart. We removed it, set new landscape timbers and filled the bed with red stone, so it stays neat without new mulch every year."
+          ],
+          "fotos": [
+            {
+              "id": "gl-019",
+              "alt": "Old rotten bed border being replaced beside brick steps.",
+              "md": [
+                900,
+                1200
+              ],
+              "sm": [
+                540,
+                720
+              ],
+              "etiqueta": "During"
+            },
+            {
+              "id": "gl-002",
+              "alt": "New landscape timbers around a bed filled with red stone.",
+              "md": [
+                900,
+                1200
+              ],
+              "sm": [
+                540,
+                720
+              ],
+              "etiqueta": "Finished"
+            }
+          ],
+          "enlace": {
+            "texto": "Decorative stone beds",
+            "href": "/landscaping/#decorative-stone"
           }
         }
       ]
