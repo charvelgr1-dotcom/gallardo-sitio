@@ -1,7 +1,7 @@
 {
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-22",
+  "fecha_modificacion": "2026-12-23",
   "id": "ciu-wilmington-de",
   "tipo": "ciudad",
   "slug": "wilmington-de",
@@ -16,12 +16,12 @@
   },
   "seo": {
     "title": "Lawn Care & Fence Services in Wilmington, DE | Gallardo",
-    "description": "Gate adjustments, fence repairs, new fences and lawn care for Wilmington, DE addresses. See which photos and measurements help us prepare your estimate."
+    "description": "See our Wilmington, DE projects: paver patios, garden bed cleanup and lawns. We also install and repair fences and gates. Request an estimate today."
   },
   "secciones": [
     {
       "tipo": "hero_zona",
-      "mascota": "fence-solutions",
+      "mascota": "home",
       "migas": [
         {
           "texto": "Home",
@@ -36,14 +36,14 @@
         }
       ],
       "titulo": "Lawn Care & Fence Services in Wilmington, DE",
-      "subtitulo": "Does your gate need an adjustment, or are you planning a new fence? Tell us what needs attention and include your Wilmington-area address. A photo of the gate or fence line can help us understand the work.",
+      "subtitulo": "Fences and gates, paver patios, mowing, garden beds and cleanups in the Wilmington area. Send a photo of the space and tell us what you have in mind.",
       "boton": {
-        "texto": "Get a Fence Estimate",
-        "href": "/get-an-estimate/fencing/"
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
       },
       "foto": {
         "id": "gl-117",
-        "alt": "A red brick patio leads to a garden shed, with mulch beds on both sides.",
+        "alt": "Red brick paver patio with mulch beds behind a home in Wilmington, DE.",
         "sm": [
           540,
           720
@@ -51,109 +51,68 @@
         "md": [
           900,
           1200
-        ]
+        ],
+        "cuadrada": true
       }
     },
     {
-      "tipo": "necesidades",
-      "titulo": "Gate, repair, new fence or lawn?",
-      "intro": "A sticking gate and a full fence are different jobs. Tell us which one you have.",
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Wilmington",
+      "intro": "Pick the work you have in mind to learn how we do it.",
       "items": [
         {
-          "icono": "equipo",
-          "titulo": "Gate adjustment",
-          "texto": [
-            "For a gate that sags, drags or won’t latch.",
-            "Send a photo of the closed gate and a close-up of the hinges and latch."
-          ],
-          "boton": {
-            "texto": "Gate estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Regular or one-time mowing for city lots and larger yards.",
+          "href": "/lawn-mowing/"
         },
         {
-          "icono": "cerca",
-          "titulo": "Fence repair",
-          "texto": [
-            "For leaning posts, broken boards or one damaged section.",
-            "Send a photo of the damage and count the posts or panels involved."
-          ],
-          "boton": {
-            "texto": "Repair estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "New beds, fresh mulch, plants, sod and shrub trimming.",
+          "href": "/landscaping/"
         },
         {
-          "icono": "pala",
-          "titulo": "New fence",
-          "texto": [
-            "For a full run in wood, split rail, vinyl, chain link or aluminum.",
-            "Send the approximate length in feet, the height and how many gates you want."
-          ],
-          "enlaces": [
-            {
-              "texto": "Compare fence types",
-              "href": "/fence-solution/"
-            }
-          ],
-          "boton": {
-            "texto": "New fence estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Brick and paver patios, walkways, steps and repairs.",
+          "href": "/hardscaping/"
         },
         {
-          "icono": "pasto",
-          "titulo": "Lawn care",
-          "texto": [
-            "Weekly, biweekly or one-time mowing, plus fall aeration and overseeding.",
-            "Tell us how often you’d like visits."
-          ],
-          "enlaces": [
-            {
-              "texto": "Lawn care services",
-              "href": "/lawn-care/"
-            }
-          ],
-          "boton": {
-            "texto": "Lawn care estimate",
-            "href": "/get-an-estimate/lawn-care/"
-          }
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Helps thin or compacted lawns recover before winter.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "New fences, gate adjustments and repairs, even a single post.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Overgrown beds and leaf piles cleared and hauled away on request.",
+          "href": "/property-cleanup/"
         }
       ]
     },
     {
-      "tipo": "galeria_zona",
-      "titulo": "Our work in Wilmington",
-      "grupos": [
+      "tipo": "proyectos_zona",
+      "titulo": "Patio, lawn and cleanup projects in Wilmington, DE",
+      "intro": "Real Wilmington jobs, some shown while the work was still going on.",
+      "proyectos": [
         {
-          "titulo": "Patio under a deck",
-          "fotos": [
-            {
-              "id": "gl-094",
-              "alt": "Exposed ground and a wheelbarrow sit under a raised deck.",
-              "sm": [
-                720,
-                540
-              ],
-              "etiqueta": "Before"
-            },
-            {
-              "id": "gl-024",
-              "alt": "Gray pavers fill the space between wooden deck posts.",
-              "sm": [
-                720,
-                540
-              ],
-              "etiqueta": "After"
-            }
-          ]
-        },
-        {
-          "titulo": "Brick patio with garden beds",
+          "titulo": "Brick paver patio with garden beds",
+          "texto": [
+            "In the first photo, we’re setting the outside row of pavers. That edge holds the rest of the patio in place. In the second, the finished patio runs back to the shed, with a mulch bed on each side."
+          ],
+          "lugar": "This project was done in Wilmington, DE.",
           "fotos": [
             {
               "id": "gl-212",
-              "alt": "A worker aligns the outside row of red pavers beside a garden bed.",
+              "alt": "Crew member setting the edge row of a red brick paver patio in Wilmington, DE.",
               "sm": [
                 720,
                 540
@@ -162,25 +121,60 @@
             },
             {
               "id": "gl-117",
-              "alt": "A red brick patio leads to a garden shed, with mulch beds on both sides.",
+              "alt": "Finished red brick paver patio with mulch beds and a shed in Wilmington, DE.",
               "sm": [
                 540,
                 720
               ],
-              "md": [
-                900,
-                1200
-              ],
               "etiqueta": "Finished"
             }
-          ]
+          ],
+          "enlace": {
+            "texto": "Paver and brick patios",
+            "href": "/hardscaping/#patios"
+          }
         },
         {
-          "titulo": "Front bed cleanup",
+          "titulo": "Paver patio under a deck",
+          "texto": [
+            "The space below this deck was bare dirt. We leveled and prepared the ground, then laid gray pavers around the deck posts. Now there’s a solid surface right outside the sliding door."
+          ],
+          "lugar": "This project was done in Wilmington, DE.",
+          "fotos": [
+            {
+              "id": "gl-094",
+              "alt": "Bare ground being prepared for a patio under a deck in Wilmington.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "Before"
+            },
+            {
+              "id": "gl-024",
+              "alt": "Gray paver patio under the same deck, outside a sliding door.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "After"
+            }
+          ],
+          "enlace": {
+            "texto": "How we build a patio",
+            "href": "/hardscaping/#how-we-build"
+          }
+        },
+        {
+          "titulo": "Front garden bed cleanup",
+          "texto": [
+            "We cleared dead growth and old leaves from around the shrubs along this front walk. Then we spread fresh mulch and left a clean line against the concrete."
+          ],
+          "lugar": "This project was done in Wilmington, DE.",
           "fotos": [
             {
               "id": "gl-034",
-              "alt": "Crew members clear growth around shrubs along a front walk.",
+              "alt": "Crew clearing dead growth from a front garden bed in Wilmington, DE.",
               "sm": [
                 720,
                 540
@@ -189,131 +183,204 @@
             },
             {
               "id": "gl-035",
-              "alt": "A cleared and mulched planting bed runs along a concrete walk.",
+              "alt": "The same front bed with fresh dark mulch along the walkway.",
               "sm": [
                 720,
                 540
               ],
               "etiqueta": "After"
             }
-          ]
+          ],
+          "enlace": {
+            "texto": "Spring and fall cleanups",
+            "href": "/property-cleanup/"
+          }
         },
         {
-          "titulo": "Washing pavers",
+          "titulo": "Washing dirt off old pavers",
+          "texto": [
+            "Here we’re using a pressure washer to lift years of dirt off these pavers. Once they’re clean, it’s easier to see which ones are loose or need repair."
+          ],
+          "lugar": "This project was done in Wilmington, DE.",
           "fotos": [
             {
               "id": "gl-080",
-              "alt": "A pressure washer lifts dirt from a paved surface.",
+              "alt": "Pressure washing dirt off old brick pavers in a Wilmington backyard.",
               "sm": [
                 720,
                 540
+              ],
+              "md": [
+                1000,
+                750
               ]
             }
-          ]
+          ],
+          "enlace": {
+            "texto": "Paver repair and care",
+            "href": "/hardscaping/#repairs-maintenance"
+          }
         },
         {
-          "titulo": "Backyard lawn",
+          "titulo": "Green lawn for a narrow backyard",
+          "texto": [
+            "This lawn fills the space between a wood fence and the walkway to the deck stairs. A straight edge along the concrete keeps a small city yard looking neat."
+          ],
+          "lugar": "This project was done in Wilmington, DE.",
           "fotos": [
             {
               "id": "gl-198",
-              "alt": "A narrow lawn runs beside a walkway leading to deck stairs.",
+              "alt": "Narrow green lawn between a fence and a walkway behind a Wilmington home.",
               "sm": [
                 720,
                 540
+              ],
+              "md": [
+                1000,
+                750
               ]
             }
-          ]
-        }
-      ],
-      "pie": "See more about",
-      "enlaces": [
-        {
-          "texto": "patios and walkways",
-          "href": "/hardscaping/"
-        },
-        {
-          "texto": "property cleanup",
-          "href": "/property-cleanup/"
-        },
-        {
-          "texto": "landscaping",
-          "href": "/landscaping/"
+          ],
+          "enlace": {
+            "texto": "Lawn care services",
+            "href": "/lawn-care/"
+          }
         }
       ]
     },
     {
       "tipo": "local",
-      "fondo": false,
-      "titulo": "Is your address inside the city?",
-      "intro": "“Wilmington, DE” on an envelope doesn’t always mean city limits. ZIP codes 19808 and 19805 both include homes outside the city.",
+      "titulo": "The best time for each job in Wilmington",
+      "intro": "Some work can happen most of the year. Lawns and leaves are pickier.",
       "items": [
         {
-          "titulo": "Inside Wilmington",
+          "titulo": "Fences and gates",
           "texto": [
-            "The city’s building permit application tells owners to get a permit before any work starts. Ask Licenses and Inspections what your fence needs."
+            "Start early if you need a permit or HOA approval, since both have to be in place before we install."
           ],
-          "fuentes": [
+          "enlaces": [
             {
-              "texto": "City of Wilmington permit application",
-              "url": "https://www.wilmingtonde.gov/home/showpublisheddocument/1262/638817882664400000"
+              "texto": "Fence installation and repair",
+              "href": "/fence-solution/"
             }
           ]
         },
         {
-          "titulo": "Outside the city",
+          "titulo": "Patios and walkways",
           "texto": [
-            "New Castle County exempts fences from permits, except pool barriers. A fence in a floodplain needs a floodplain permit. Some towns have their own rules, so check which office covers your address."
+            "We build all year when the weather and the ground allow it. Frozen or soaked soil can push a date back."
           ],
-          "fuentes": [
+          "enlaces": [
             {
-              "texto": "County fence FAQ",
-              "url": "https://newcastlede.gov/DocumentCenter/View/3352/What-About-Fences"
+              "texto": "Hardscaping services",
+              "href": "/hardscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Lawns",
+          "texto": [
+            "We mow from April 1 through November 15. Aerate and overseed between mid-August and the end of September."
+          ],
+          "enlaces": [
+            {
+              "texto": "Mowing plans",
+              "href": "/lawn-mowing/"
             },
             {
-              "texto": "County fence fact sheet",
-              "url": "https://www.newcastlede.gov/DocumentCenter/View/57022/Fencing-Fact-Sheet-"
+              "texto": "Aeration",
+              "href": "/aeration-overseeding/"
             }
           ]
         },
         {
-          "titulo": "Before we install",
+          "titulo": "Beds and leaves",
           "texto": [
-            "Permits and HOA approval are up to the property owner. Deed restrictions can also limit height or material, so check them before you choose a fence.",
-            "We confirm our own coverage by address, not by ZIP code."
+            "Spring cleanups begin in March. Fall cleanups go from late November through December, when most trees are bare."
+          ],
+          "enlaces": [
+            {
+              "texto": "Cleanup services",
+              "href": "/property-cleanup/"
+            }
           ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a fence, patio or lawn estimate in Wilmington",
+      "pasos": [
+        {
+          "titulo": "Send photos and your address",
+          "texto": "For a fence, include the length in feet and how many gates you want."
+        },
+        {
+          "titulo": "We visit if it’s needed",
+          "texto": "Fences, patios and planting need an on-site look before we can price them."
+        },
+        {
+          "titulo": "Go over the options",
+          "texto": "We explain the materials and what each choice does to the price."
+        },
+        {
+          "titulo": "Approve and get a date",
+          "texto": "We put your job on the calendar and tell you when to expect the crew."
         }
       ]
     },
     {
       "tipo": "faqs",
-      "titulo": "Wilmington fence and lawn questions",
+      "titulo": "Wilmington fence, patio and lawn care FAQs",
       "items": [
         {
-          "pregunta": "Is a fence estimate free?",
-          "respuesta": "Yes, standard installation and repair estimates are free. Estimates prepared for a third party, such as an insurance company, have a fee."
+          "pregunta": "How much does a new fence cost in Wilmington, DE?",
+          "respuesta": "It depends on the length, height, material and number of gates. The slope of the yard and removing an old fence also change the price. Send us photos and rough measurements to get started."
         },
         {
-          "pregunta": "Do I have to be there for the estimate?",
-          "respuesta": "For an on-site fence estimate, you can be there, show proof of residency or give us written permission to enter the property."
+          "pregunta": "Do I need a permit for a fence in Wilmington?",
+          "respuesta": "Inside city limits, Wilmington asks for a permit before any work starts. Outside them, New Castle County exempts fences, except pool barriers, but a fence in a floodplain needs a floodplain permit. Check with the office that covers your address. Permits and HOA approval are up to the property owner."
         },
         {
-          "pregunta": "Will you replace just one post?",
-          "respuesta": "Yes. We replace individual posts and handle other small fence repairs."
+          "pregunta": "Can you fix a gate that sags or won’t close?",
+          "respuesta": "Yes. We adjust and repair gates, and we replace damaged posts. Send a photo of the closed gate and one of the hinges."
         },
         {
-          "pregunta": "Can you take down the old fence first?",
-          "respuesta": "Yes. We quote removal, hauling and disposal separately from the new fence."
+          "pregunta": "Can you build a patio under my deck?",
+          "respuesta": "Yes. The under-deck patio on this page is one of our Wilmington projects. We look at the posts, the drainage and the height before we price it."
+        },
+        {
+          "pregunta": "Do you repair old brick or paver patios?",
+          "respuesta": "Yes. We look at the loose, sunken or uneven areas first, then explain which repairs make sense."
+        },
+        {
+          "pregunta": "Do you mow small city yards?",
+          "respuesta": "Yes. We mow small lots as well as larger lawns, on a regular schedule or just once."
+        },
+        {
+          "pregunta": "Do you cover Wilmington addresses outside the city?",
+          "respuesta": "Many do fall in our area, including homes in ZIP codes 19805 and 19808. Give us the street address and we’ll let you know."
         }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
       ]
     },
     {
       "tipo": "cta_zona",
       "volver": true,
-      "titulo": "Show us the gate or fence line",
-      "texto": "Send your Wilmington-area address, a photo and any measurements you have.",
+      "titulo": "Have a fence, patio or lawn project in Wilmington?",
+      "texto": "Show us the space with a couple of photos and we’ll take it from there.",
       "boton": {
-        "texto": "Get a Fence Estimate",
-        "href": "/get-an-estimate/fencing/"
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
       }
     }
   ]

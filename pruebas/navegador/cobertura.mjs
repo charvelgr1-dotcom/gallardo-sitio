@@ -84,6 +84,17 @@ for (const r of R) { // Destino de cada botón y medición simulada
   const nombres = ev.map((x) => x[0]); ok(`${r}: medición simulada`, nombres.filter((x) => x === 'estimate_click').length === 1 && nombres.filter((x) => x === 'click_to_call').length === 1, JSON.stringify(ev));
   await p.close();
 }
+for (const r of R.slice(1)) { // Proyectos: las fotos abren el visor y los enlaces de texto llevan a su servicio
+  const { p, err } = await abrir(r, 1440);
+  const fotos = await p.$$('[data-luz] a:has(img)'); let abren = 0;
+  for (const f of fotos) { await f.click(); await p.waitForFunction(() => { const d = document.querySelector('.luz'); return d.open && d.querySelector('img').naturalWidth > 0; }, { timeout: 5000 }).then(() => abren++).catch(() => 0); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.luz').open); }
+  ok(`${r}: cada foto abre el visor`, abren === fotos.length && abren > 0, `${abren}/${fotos.length}`);
+  const textos = await p.$$eval('[data-luz] a:not(:has(img))', (x) => x.map((a) => a.getAttribute('href')));
+  await p.close();
+  for (let i = 0; i < textos.length; i++) { const x = await abrir(r, 1440); const a = (await x.p.$$('[data-luz] a:not(:has(img))'))[i];
+    await Promise.all([x.p.waitForNavigation({ timeout: 5000 }).catch(() => 0), a.click()]); const u = new URL(x.p.url()); ok(`${r}: enlace ${textos[i]}`, u.pathname + u.hash === textos[i], u.href); await x.p.close(); }
+  ok(`${r}: visor sin errores`, !err.length, err.join());
+}
 ok('nada externo salvo la etiqueta de medición (bloqueada)', externas.every((u) => u.startsWith('https://www.googletagmanager.com/')), [...new Set(externas)].join());
 await nav.close(); cerrar();
 console.log(`${n - mal} de ${n} comprobaciones correctas`); process.exit(mal ? 1 : 0);

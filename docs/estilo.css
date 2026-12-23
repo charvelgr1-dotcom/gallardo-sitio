@@ -323,3 +323,5 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:860px){.proys-z{gap:40px}.proy-z{grid-template-columns:1fr;gap:18px}.proy-z:nth-child(even) .proy-f{order:0}}
 .temas.t4{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
 @media (max-width:1000px){.temas.t4{grid-template-columns:1fr 1fr}}@media (max-width:600px){.temas.t4{grid-template-columns:1fr;gap:20px}}
+.gal.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.g-3 img{aspect-ratio:4/3}
+@media (max-width:860px){.gal.g-3{grid-template-columns:1fr 1fr}}

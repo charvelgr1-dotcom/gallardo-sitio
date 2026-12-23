@@ -1,7 +1,7 @@
 {
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-22",
+  "fecha_modificacion": "2026-12-23",
   "id": "ciu-newark-de",
   "tipo": "ciudad",
   "slug": "newark-de",
@@ -16,12 +16,12 @@
   },
   "seo": {
     "title": "Lawn Mowing & Landscaping in Newark, DE | Gallardo",
-    "description": "Request weekly mowing, seasonal cleanups and fence repairs in Newark, DE. Tell us about your lawn, beds and gate, and we'll confirm availability by address."
+    "description": "See our Newark, DE projects: a flagstone patio, new sod, wood gates and garden beds. We also mow, clean up yards and build fences. Request an estimate."
   },
   "secciones": [
     {
       "tipo": "hero_zona",
-      "mascota": "lawn-mowing",
+      "mascota": "home",
       "migas": [
         {
           "texto": "Home",
@@ -36,14 +36,14 @@
         }
       ],
       "titulo": "Lawn Mowing & Landscaping in Newark, DE",
-      "subtitulo": "Need weekly mowing and a spring cleanup in Newark? Tell us which areas need regular care and which beds need attention. We’ll check your address and confirm availability.",
+      "subtitulo": "Weekly mowing, garden beds, new sod, patios, fences and seasonal cleanups for Newark homes and businesses. Tell us what you’d like done and we’ll take a look.",
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/"
       },
       "foto": {
         "id": "gl-204",
-        "alt": "A curved mulch bed follows the lawn beside a deck.",
+        "alt": "Curved garden bed with fresh mulch and daffodils beside a deck in Newark, DE.",
         "sm": [
           540,
           720
@@ -51,101 +51,197 @@
         "md": [
           900,
           1200
-        ]
+        ],
+        "cuadrada": true
       }
     },
     {
-      "tipo": "necesidades",
-      "titulo": "What you can request in Newark",
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Newark",
+      "intro": "Tap any service for details, options and photos.",
       "items": [
         {
-          "icono": "pasto",
-          "titulo": "Regular mowing",
-          "texto": "Weekly, biweekly or one-time visits from April 1 through November 15. Trimming and edging are included, and there’s no contract to sign.",
-          "enlaces": [
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Mowing every week, every two weeks or just once, trimmed and edged.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Garden beds, mulch, sod, shrubs and stump grinding.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Flagstone and paver patios, paths, steps and low walls.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Opens up hard soil and thickens a patchy lawn.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Wood, vinyl, picket and chain link fences, plus gates.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Leaves, branches and tired beds cleared in spring or fall.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Landscaping projects in Newark, DE",
+      "intro": "A few of our Newark jobs and what went into them.",
+      "proyectos": [
+        {
+          "titulo": "Flagstone patio around a fire pit",
+          "texto": [
+            "We covered this backyard with irregular flagstone in rust, gold and gray. Each piece is a different shape, so we fit them together by hand and keep the joints even. The patio wraps around a round fire pit, with room left for chairs."
+          ],
+          "lugar": "This project was done in Newark, DE.",
+          "fotos": [
             {
-              "texto": "How our mowing works",
-              "href": "/lawn-mowing/"
+              "id": "gl-003",
+              "alt": "Multicolored flagstone patio with a round fire pit behind a brick house in Newark, DE.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                768,
+                1024
+              ]
             }
           ],
-          "boton": {
-            "texto": "Lawn care estimate",
-            "href": "/get-an-estimate/lawn-care/"
+          "enlace": {
+            "texto": "Patio options",
+            "href": "/hardscaping/#patios"
           }
         },
         {
-          "icono": "hoja",
-          "titulo": "Mowing and a cleanup together",
-          "texto": "One request is enough. Check both services on the general form and tell us which beds need attention.",
-          "enlaces": [
+          "titulo": "Fresh mulch in a curved garden bed",
+          "texto": [
+            "We refreshed this long bed beside the deck. Dark mulch goes around the shrubs and spring bulbs, and a clean curved edge keeps the grass out of the bed."
+          ],
+          "lugar": "This project was done in Newark, DE.",
+          "fotos": [
             {
-              "texto": "Spring and fall cleanup",
-              "href": "/property-cleanup/"
-            },
-            {
-              "texto": "Landscaping",
-              "href": "/landscaping/"
+              "id": "gl-204",
+              "alt": "Long curved mulch bed with shrubs and daffodils next to a Newark lawn.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ]
             }
           ],
-          "boton": {
-            "texto": "Request both",
-            "href": "/get-an-estimate/"
+          "enlace": {
+            "texto": "Mulch installation",
+            "href": "/landscaping/#mulch"
           }
         },
         {
-          "icono": "cerca",
-          "titulo": "Fences and gates",
-          "texto": "Loose posts, broken boards, a gate that drags, or a new fence around the yard.",
-          "enlaces": [
+          "titulo": "Sod installation along an evergreen hedge",
+          "texto": [
+            "Here we’re fitting strips of sod beside a tall hedge. We stagger the pieces like bricks so the seams don’t line up, then trim the last ones to follow the edge of the bed."
+          ],
+          "lugar": "This project was done in Newark, DE.",
+          "fotos": [
             {
-              "texto": "Fence solutions",
-              "href": "/fence-solution/"
+              "id": "gl-055",
+              "alt": "Crew member fitting strips of sod beside an evergreen hedge in a Newark backyard.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ]
             }
           ],
-          "boton": {
-            "texto": "Fence estimate",
-            "href": "/get-an-estimate/fencing/"
+          "enlace": {
+            "texto": "Sod for bare or damaged lawns",
+            "href": "/landscaping/#sod-installation"
+          }
+        },
+        {
+          "titulo": "Wood privacy gate that matches the fence",
+          "texto": [
+            "We built this gate from the same boards as the fence, so it blends in when it’s closed. Black hinges and a latch on the outside carry the weight and keep it shut."
+          ],
+          "lugar": "This project was done in Newark, DE.",
+          "fotos": [
+            {
+              "id": "gl-163",
+              "alt": "Solid wood privacy gate with black hinges in a matching fence in Newark, DE.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                800,
+                600
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Fences and custom gates",
+            "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Stone-ringed flower bed around a tree",
+          "texto": [
+            "Stacked natural stone forms a low ring around this tree. Inside, tulips and hyacinths come up through fresh black mulch. It turns the bare ground under a tree into a spot you notice in spring."
+          ],
+          "lugar": "This project was done in Newark, DE.",
+          "fotos": [
+            {
+              "id": "gl-121",
+              "alt": "Tulips and hyacinths around a tree inside a stacked stone border in Newark, DE.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Garden bed installation",
+            "href": "/landscaping/#garden-beds"
           }
         }
       ]
     },
     {
       "tipo": "galeria_zona",
-      "titulo": "Our work in Newark",
-      "columnas": 5,
+      "sin_visor": true,
+      "titulo": "More of our work in Newark",
+      "columnas": 3,
       "grupos": [
         {
-          "titulo": "Stone patio",
-          "fotos": [
-            {
-              "id": "gl-003",
-              "alt": "Multicolored flagstones surround a round fire pit beside a brick house.",
-              "sm": [
-                540,
-                720
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Stone-edged planting bed",
-          "fotos": [
-            {
-              "id": "gl-078",
-              "alt": "Small stones outline a dark mulch bed beneath a red-leaf tree.",
-              "sm": [
-                540,
-                720
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "White privacy fence",
+          "titulo": "White vinyl privacy fence",
           "fotos": [
             {
               "id": "gl-247",
-              "alt": "White vinyl panels follow the corner of a green lawn.",
+              "alt": "White vinyl privacy fence at the corner of a green Newark lawn.",
               "sm": [
                 485,
                 476
@@ -154,63 +250,11 @@
           ]
         },
         {
-          "titulo": "Privacy gate",
-          "fotos": [
-            {
-              "id": "gl-163",
-              "alt": "Black hinges stand out against a solid wood gate.",
-              "sm": [
-                720,
-                540
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Tree bed flowers",
-          "fotos": [
-            {
-              "id": "gl-121",
-              "alt": "Tulips and hyacinths surround a tree inside a low stone border.",
-              "sm": [
-                720,
-                540
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Fitting sod along a hedge",
-          "fotos": [
-            {
-              "id": "gl-055",
-              "alt": "A crew member fits strips of sod beside a hedge.",
-              "sm": [
-                720,
-                540
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Poolside sod",
-          "fotos": [
-            {
-              "id": "gl-087",
-              "alt": "New strips of grass wrap around an above-ground pool.",
-              "sm": [
-                720,
-                540
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Picket fence",
+          "titulo": "Wood picket fence",
           "fotos": [
             {
               "id": "gl-192",
-              "alt": "Spaced wooden pickets run between a white fence and a house.",
+              "alt": "New wood picket fence between two yards in Newark.",
               "sm": [
                 720,
                 540
@@ -219,11 +263,11 @@
           ]
         },
         {
-          "titulo": "Fence rails",
+          "titulo": "Wood privacy fence",
           "fotos": [
             {
               "id": "gl-127",
-              "alt": "Horizontal support rails run along the inside of a wood fence.",
+              "alt": "Long wood privacy fence seen from the side with the rails.",
               "sm": [
                 720,
                 540
@@ -232,11 +276,37 @@
           ]
         },
         {
-          "titulo": "Bed edging",
+          "titulo": "New sod around a pool",
+          "fotos": [
+            {
+              "id": "gl-087",
+              "alt": "Strips of new sod around an above-ground pool in Newark.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Mulch bed with a stone edge",
+          "fotos": [
+            {
+              "id": "gl-078",
+              "alt": "Black mulch bed with a river stone edge under a red-leaf tree.",
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Bed edging by hand",
           "fotos": [
             {
               "id": "gl-038",
-              "alt": "A worker cuts a clean edge between turf and soil.",
+              "alt": "Worker cutting a clean edge between the lawn and a garden bed.",
               "sm": [
                 720,
                 786
@@ -244,114 +314,134 @@
             }
           ]
         }
-      ],
-      "pie": "See more about",
-      "enlaces": [
-        {
-          "texto": "landscaping",
-          "href": "/landscaping/"
-        },
-        {
-          "texto": "fences",
-          "href": "/fence-solution/"
-        },
-        {
-          "texto": "stone patios",
-          "href": "/hardscaping/"
-        }
       ]
     },
     {
       "tipo": "local",
-      "fondo": false,
-      "titulo": "Clippings, leaves and Newark’s yard waste pickup",
+      "titulo": "A year of lawn care in Newark",
+      "intro": "Most Newark yards follow the same calendar. This is ours.",
       "items": [
         {
-          "titulo": "On regular mowing visits",
+          "titulo": "March",
           "texto": [
-            "Grass clippings stay on the lawn. We don’t bag them. Before we leave, we clear them off the driveway, walkways and other hard surfaces."
-          ]
-        },
-        {
-          "titulo": "After a cleanup",
-          "texto": [
-            "Delaware keeps yard waste out of household trash statewide, so leaves, clippings and brush need another place to go.",
-            "Inside city limits, Newark empties yard waste carts on “Green Wednesday,” from March into early December. It has to be in the city’s own cart. When you request a cleanup, tell us if you want the debris hauled away instead."
+            "We start spring cleanups: old leaves out, beds edged and shrubs pruned. It’s also a good time to order mulch."
           ],
-          "fuentes": [
+          "enlaces": [
             {
-              "texto": "Delaware DNREC",
-              "url": "https://dnrec.delaware.gov/waste-hazardous/yard-waste/"
-            },
-            {
-              "texto": "City of Newark",
-              "url": "https://newarkde.gov/1221"
+              "texto": "Yard cleanup",
+              "href": "/property-cleanup/"
             }
           ]
         },
         {
-          "titulo": "Newark address, outside the city?",
+          "titulo": "April to mid-November",
           "texto": [
-            "Newark mailing addresses include ZIP codes 19702, 19711 and 19713, and some of those homes are outside city limits. City pickup may not apply to you there.",
-            "For our service, the address matters more than the ZIP code. Send it with your request and we’ll confirm."
+            "Mowing season runs from April 1 through November 15. If it rains on your day, we usually come the next day."
+          ],
+          "enlaces": [
+            {
+              "texto": "How mowing works",
+              "href": "/lawn-mowing/"
+            }
+          ]
+        },
+        {
+          "titulo": "Mid-August to September",
+          "texto": [
+            "This is the window for aeration and overseeding. New seed gets time to fill in before cold weather."
+          ],
+          "enlaces": [
+            {
+              "texto": "Aeration and seed",
+              "href": "/aeration-overseeding/"
+            }
+          ]
+        },
+        {
+          "titulo": "Late November and December",
+          "texto": [
+            "Fall cleanups begin once most of the leaves are down. Properties with a lot of trees may need more than one visit."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fall leaf cleanup",
+              "href": "/property-cleanup/"
+            }
           ]
         }
       ]
     },
     {
-      "tipo": "local",
-      "titulo": "Have a fenced yard? Include these details",
-      "intro": "They help us work out how to reach the back lawn before we price it.",
-      "items": [
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a yard work estimate in Newark",
+      "pasos": [
         {
-          "titulo": "The gate",
-          "lista": [
-            "Width of the opening at its narrowest point",
-            "Whether it’s locked, and how we’d get in",
-            "A photo, if you have one"
-          ]
+          "titulo": "Tell us what you need",
+          "texto": "List the services and your Newark address. If the yard is fenced, add the gate width."
         },
         {
-          "titulo": "The way to the backyard",
-          "lista": [
-            "Steps between the street and the lawn",
-            "Slopes or tight turns beside the house",
-            "Anything stored along the path"
-          ]
+          "titulo": "We check the details",
+          "texto": "We go over your photos and visit when the job calls for measurements."
         },
         {
-          "titulo": "The lawn itself",
-          "lista": [
-            "Which areas need regular mowing",
-            "Beds you’d like cleaned up separately",
-            "How tall the grass is now"
-          ]
+          "titulo": "You get a clear price",
+          "texto": "Pick the parts you want done now and leave the rest for later."
+        },
+        {
+          "titulo": "We get to work",
+          "texto": "We set a date with you and let you know if the weather changes it."
         }
       ]
     },
     {
       "tipo": "faqs",
-      "titulo": "Newark lawn and cleanup questions",
+      "titulo": "Newark lawn mowing and landscaping FAQs",
       "items": [
         {
-          "pregunta": "Does a narrow gate matter for mowing?",
-          "respuesta": "Yes. The gate and any steps affect which mower can reach the backyard, so include the gate width in your request."
+          "pregunta": "How much does lawn mowing cost in Newark, DE?",
+          "respuesta": "The price depends on the size and layout of your lawn, how tall the grass is, how easy it is to reach and how often you want us to come. Send us your address and we’ll price your yard."
         },
         {
-          "pregunta": "Is weeding the beds part of a mowing visit?",
-          "respuesta": "No. A mowing visit covers cutting, trimming, edging and clearing clippings off hard surfaces. Request bed work as a cleanup or landscaping service."
+          "pregunta": "Do you offer weekly lawn mowing in Newark?",
+          "respuesta": "Yes. You can have us come weekly, every two weeks or one time. Each visit includes trimming, edging and blowing clippings off driveways and walkways."
         },
         {
-          "pregunta": "What happens if it rains on my mowing day?",
-          "respuesta": "We typically move the visit to the next day and let you know if the schedule changes."
+          "pregunta": "Can you mow a fenced backyard?",
+          "respuesta": "Yes, as long as our mower can get through. Tell us how wide the gate is and whether there are steps, so we bring the right equipment."
+        },
+        {
+          "pregunta": "What kinds of fences do you install in Newark?",
+          "respuesta": "We install wood privacy, picket, split rail, vinyl, chain link and aluminum fences. We also build gates and repair posts, boards and sections."
+        },
+        {
+          "pregunta": "Do you build flagstone patios?",
+          "respuesta": "Yes. The flagstone patio on this page is one of our Newark projects. We also build patios with pavers, brick and porcelain."
+        },
+        {
+          "pregunta": "When should I aerate and overseed my lawn in Newark?",
+          "respuesta": "Mid-August through the end of September works best for the grass most Newark lawns have. The soil is still warm and the seed has time to grow before winter."
+        },
+        {
+          "pregunta": "Do you take requests from all of Newark?",
+          "respuesta": "We take requests from the city and nearby areas, including ZIP codes 19702, 19711 and 19713. We confirm each one by street address."
         }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
       ]
     },
     {
       "tipo": "cta_zona",
       "volver": true,
-      "titulo": "Tell us about your Newark yard",
-      "texto": "Send the address, the services you want and the width of your gate if the yard is fenced.",
+      "titulo": "Ready to start on your Newark yard?",
+      "texto": "Send us your address and a short list of what you’d like done.",
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/"

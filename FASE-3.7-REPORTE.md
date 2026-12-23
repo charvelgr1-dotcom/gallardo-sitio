@@ -34,3 +34,6 @@ El propietario clasificó las fotos por ciudad y autorizó publicar 24: foto pri
 
 ## West Chester rehecha (23 de diciembre de 2026)
 Encabezado general, seis servicios con los iconos de la portada, cuatro proyectos explicados, calendario por temporada, pasos del estimado, siete preguntas y tres reseñas verificadas (sin decir que son de West Chester). Landscaping, Lawn Mowing y Property Cleanup ahora también mencionan y enlazan West Chester. La foto principal usa recortes ligeros.
+
+## Newark y Wilmington rehechas (23 de diciembre de 2026)
+Mismo orden que West Chester, con textos, proyectos, calendario y preguntas propios. Newark: cinco proyectos y una galería de seis fotos. Wilmington: cinco proyectos, tres con dos momentos de la obra. El dato de permisos de Wilmington y New Castle County viene de las fuentes oficiales citadas arriba.
