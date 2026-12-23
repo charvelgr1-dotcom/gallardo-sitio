@@ -117,7 +117,7 @@ class Cobertura(unittest.TestCase):
         for c, ids in permitidas.items():
             h = principal(self.p[c])
             self.assertEqual(set(re.findall(r"trabajos/gl-(\d+)-", h)), set(ids.split()), c)
-            self.assertIn(f"trabajos/gl-{ids[:3]}-md.webp", h)
+            self.assertRegex(h, rf'class="h-foto-i" src="/img/trabajos/gl-{ids[:3]}-')
             for alt in re.findall(r'<img[^>]+trabajos/[^>]+alt="([^"]*)"', h):
                 self.assertGreater(len(alt), 15)
         archivos = os.listdir(os.path.join(RAIZ, "docs", "img", "trabajos"))

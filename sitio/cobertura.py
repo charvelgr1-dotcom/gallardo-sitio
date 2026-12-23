@@ -68,10 +68,16 @@ def b_hero_zona(s, ctx=None):
                f'{IMG}mascota-{m}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(m, 420)} fetchpriority="high">')
     f = s.get("foto")
     if f:  # foto de un trabajo de la ciudad como imagen principal; el dibujo se conserva delante
-        img = img.replace(' fetchpriority="high"', "").replace("(max-width:860px) 220px, 420px", "(max-width:860px) 130px, 190px")
-        img = (f'<div class="h-foto{" saluda" if s["mascota"] == "home" else ""}"><img class="h-foto-i" src="{IMG}trabajos/{f["id"]}-md.webp" srcset="{IMG}trabajos/{f["id"]}-sm.webp {f["sm"][0]}w, '
-               f'{IMG}trabajos/{f["id"]}-md.webp {f["md"][0]}w" sizes="(max-width:860px) calc(100vw - 40px), 460px" alt="{e(f["alt"])}" '
-               f'width="{f["md"][0]}" height="{f["md"][1]}" fetchpriority="high">{img}</div>')
+        img = img.replace(' fetchpriority="high"', ' fetchpriority="low"').replace("(max-width:860px) 220px, 420px", "(max-width:860px) 130px, 190px")
+        base = f"{IMG}trabajos/{f['id']}"
+        if f.get("cuadrada"):  # recortes cuadrados y ligeros: la foto principal es lo primero que carga en el celular
+            fuente = f'src="{base}-c660.webp" srcset="{base}-c480.webp 480w, {base}-c660.webp 660w, {base}-c920.webp 920w"'
+            medidas = 'width="660" height="660"'
+        else:
+            fuente = f'src="{base}-md.webp" srcset="{base}-sm.webp {f["sm"][0]}w, {base}-md.webp {f["md"][0]}w"'
+            medidas = f'width="{f["md"][0]}" height="{f["md"][1]}"'
+        img = (f'<div class="h-foto{" saluda" if s["mascota"] == "home" else ""}"><img class="h-foto-i" {fuente} '
+               f'sizes="(max-width:860px) calc(100vw - 40px), 460px" alt="{e(f["alt"])}" {medidas} fetchpriority="high">{img}</div>')
     chip = (f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>'
             if s.get("chip") and calificacion_visible() else "")
     clase = "hero zona-h con-cam" if s["mascota"] == "camioneta" else "hero zona-h"

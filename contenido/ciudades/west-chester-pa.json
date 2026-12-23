@@ -43,7 +43,7 @@
       },
       "foto": {
         "id": "gl-149",
-        "alt": "Rectangular stepping stones trace a curve through light gravel.",
+        "alt": "Stepping stone walkway curving past a garden bed at a home in West Chester, PA.",
         "sm": [
           720,
           540
@@ -51,7 +51,8 @@
         "md": [
           1000,
           750
-        ]
+        ],
+        "cuadrada": true
       }
     },
     {

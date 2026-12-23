@@ -155,7 +155,7 @@ class PropertyCleanup(unittest.TestCase):
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
         self.assertEqual(enlaces, {"#spring-cleanup", "#fall-cleanup", "/get-an-estimate/landscaping/", "tel:+14847536742",
-                                   "/lawn-mowing/", "/landscaping/"} | ZONAS_37 - {"/service-areas/west-chester-pa/"})
+                                   "/lawn-mowing/", "/landscaping/"} | ZONAS_37)
 
     def test_botones_de_temporada_con_medicion(self):
         self.assertIn('href="/get-an-estimate/landscaping/" data-ga-ubicacion="spring_cleanup">Request a Spring Cleanup Estimate</a>', self.seccion("spring-cleanup"))
@@ -178,7 +178,7 @@ class PropertyCleanup(unittest.TestCase):
 
     def test_zonas(self):
         t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sin_cobertura(self.main)))
-        self.assertIn("We serve communities including Oxford, West Grove, Avondale, Kennett Square, and Landenberg.", t)
+        self.assertIn("We serve communities including Oxford, West Grove, Avondale, Kennett Square, Landenberg, and West Chester.", t)
         self.assertIn("including Newark, Bear, Wilmington, Hockessin, Middletown, Claymont, and nearby communities.", t)
 
     def test_ancla_inexistente_bloquea_el_build(self):
