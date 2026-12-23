@@ -1,7 +1,10 @@
 """Páginas de sistema: solicitud de estimado y gracias."""
+import glob
+import json
+import os
 from html import escape as e
 
-from ..config import IMG
+from ..config import IMG, RAIZ
 from ..negocio import *
 from ..componentes import *
 from ..componentes import MASCOTA_DIM
@@ -28,6 +31,27 @@ window.addEventListener("message",function(ev){
 </script>"""
 
 
+def _script_origen():
+    """Solo la forma general (Fase 3.9): le dice a la forma de qué página del sitio llegó el cliente y de qué ciudad, si venía de
+    una página de ciudad. Sale de document.referrer del mismo sitio; sin él no manda nada. Va solo a CrewDay, no a la medición."""
+    ciudades = {}
+    for a in sorted(glob.glob(os.path.join(RAIZ, "contenido", "ciudades", "*.json"))):
+        with open(a, encoding="utf-8") as f:
+            c = json.load(f)
+        if c.get("estado") == "published":
+            ciudades[c["slug"]] = f'{c["nombre"]}, {c["region"]}'
+    return """<script>
+(function(){var C=""" + json.dumps(ciudades, separators=(",", ":")) + r""",f=document.getElementById("forma"),r=document.referrer,p="",listo=false;
+  if(r.indexOf(location.origin+"/")!==0)return;
+  p=r.slice(location.origin.length).split(/[?#]/)[0].replace(/index\.html$/,"");
+  var m=/^\/service-areas\/([a-z-]+)\/?$/.exec(p),o={crewday:"origen",pagina:p,ciudad:(m&&C[m[1]])||""};
+  var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
+  f.addEventListener("load",manda);
+  window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda()}});
+})();
+</script>"""
+
+
 def _estimado(h1, texto, forma, nota="", mascota=""):
     return f"""<section class="page-h{" est-h" if mascota else ""}"><div class="wrap">{"<div>" if mascota else ""}<h1>{h1}</h1>
   <p>{texto} Prefer to talk? Call <a href="tel:{TEL}" style="color:#fff;white-space:nowrap">{TEL_TXT}</a>.</p>{"</div>" if mascota else ""}{mascota}</div></section>
@@ -43,7 +67,7 @@ _MASCOTA = (f'<img src="{IMG}mascota-estimate-480.webp" srcset="{IMG}mascota-est
 
 PAGINAS["/get-an-estimate"] = ("Get an Estimate | Gallardo Landscaping, LLC",
     "Request a free estimate from Gallardo Landscaping, LLC for lawn mowing, landscaping, hardscaping, fences or snow removal.",
-    _estimado("Request an estimate", "Tell us about your property and what you need. We'll get back to you with next steps, usually within one business day.", FORMA, mascota=_MASCOTA), "")
+    _estimado("Request an estimate", "Start with your contact information and the services you need. Extra details and photos are optional.", FORMA, mascota=_MASCOTA) + "\n" + _script_origen(), "")
 
 # Una por división (Fase 3.5.0, contenido/estimados.json): misma plantilla con la forma de CrewDay de esa división.
 for _x in ESTIMADOS:
