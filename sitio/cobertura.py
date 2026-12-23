@@ -200,7 +200,7 @@ def b_cta_zona(s, ctx=None):
 
 
 _LUZ = """<dialog class="luz" aria-label="Photo"><img alt=""><p></p><button type="button">Close</button></dialog><script>(function(){var d=document.querySelector('.luz');if(!d||!d.showModal)return;
-var i=d.querySelector('img'),p=d.querySelector('p');document.querySelectorAll('[data-luz]').forEach(function(z){z.addEventListener('click',function(e){var a=e.target.closest('a'),m=a&&a.querySelector('img');if(!m)return;e.preventDefault();i.src=a.getAttribute('href');i.alt=m.alt;p.textContent=a.getAttribute('data-t');d.showModal();});});
+var i=d.querySelector('img'),p=d.querySelector('p');document.addEventListener('click',function(e){var a=e.target.closest('[data-luz] a'),m=a&&a.querySelector('img');if(!m)return;e.preventDefault();i.src=a.getAttribute('href');i.alt=m.alt;p.textContent=a.getAttribute('data-t');d.showModal();});
 d.addEventListener('click',function(e){if(e.target!==i&&e.target!==p)d.close();});d.addEventListener('close',function(){i.removeAttribute('src');});})();</script>"""
 
 
