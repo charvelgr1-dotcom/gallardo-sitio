@@ -1,0 +1,359 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-chadds-ford-pa",
+  "tipo": "ciudad",
+  "slug": "chadds-ford-pa",
+  "nombre": "Chadds Ford",
+  "condado": "Delaware County",
+  "region": "PA",
+  "orden": 5,
+  "migas": "Chadds Ford, PA",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Landscaping & Garden Beds in Chadds Ford, PA | Gallardo",
+    "description": "Mulch beds, raised garden beds and a split rail garden fence: see our Chadds Ford, PA projects. We also mow, build patios and clean up. Get an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Chadds Ford, PA"
+        }
+      ],
+      "titulo": "Landscaping & Garden Beds in Chadds Ford, PA",
+      "subtitulo": "Garden beds, mulch, split rail fence, mowing, patios and cleanups for Chadds Ford homes. Send us your address and a photo of the area.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-246",
+        "alt": "Front garden bed with fresh black mulch beside a curved paver walk in Chadds Ford, PA.",
+        "sm": [
+          720,
+          540
+        ],
+        "md": [
+          1000,
+          750
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Chadds Ford",
+      "intro": "Choose what your property needs and see how we handle it.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Steady mowing with crisp edges along beds and walks.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Fresh mulch, new beds, plants and careful pruning.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Paver walks, patios, steps and low garden walls.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "A fall treatment that opens the soil and adds new grass.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Rail, board, picket and vinyl fences, including garden enclosures.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Beds cut back and leaves removed when the season turns.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Garden and mulch projects in Chadds Ford, PA",
+      "intro": "Front beds, a vegetable garden and the fence around it.",
+      "proyectos": [
+        {
+          "titulo": "Front bed mulch along a paver walk",
+          "texto": [
+            "We spread fresh black mulch around the shrubs and hostas in this front bed. Then we blow every loose piece off the paver walk, so the entrance is clean when we leave."
+          ],
+          "lugar": "This project was done in Chadds Ford, PA.",
+          "fotos": [
+            {
+              "id": "gl-245",
+              "alt": "Crew member blowing off a paver walk next to a freshly mulched bed in Chadds Ford, PA.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "Cleaning up"
+            },
+            {
+              "id": "gl-246",
+              "alt": "The finished front bed with black mulch, shrubs and hostas.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "Finished"
+            }
+          ],
+          "enlace": {
+            "texto": "Mulch delivery and installation",
+            "href": "/landscaping/#mulch"
+          }
+        },
+        {
+          "titulo": "Split rail fence around a vegetable garden",
+          "texto": [
+            "This three-rail fence frames a garden in the middle of an open lawn. We left an opening for a gate and lined up the posts so every side runs straight."
+          ],
+          "lugar": "This project was done in Chadds Ford, PA.",
+          "fotos": [
+            {
+              "id": "gl-108",
+              "alt": "Square split rail fence around a garden on an open lawn in Chadds Ford, PA.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Split rail and garden fences",
+            "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Raised garden beds with mulched paths",
+          "texto": [
+            "Inside the same fence, we’re filling raised wood beds with soil and covering the paths with mulch. Wire mesh on the rails helps keep rabbits and other animals out of the vegetables."
+          ],
+          "lugar": "This project was done in Chadds Ford, PA.",
+          "fotos": [
+            {
+              "id": "gl-177",
+              "alt": "Raised wood garden beds with soil and mulched paths inside a wire mesh fence.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Garden bed installation",
+            "href": "/landscaping/#garden-beds"
+          }
+        },
+        {
+          "titulo": "Mulch around a bench and birdbath",
+          "texto": [
+            "A bed with a bench, a light and a birdbath takes some care. We work the mulch in by hand around each piece and keep it off the plants and the stone edge."
+          ],
+          "lugar": "This project was done in Chadds Ford, PA.",
+          "fotos": [
+            {
+              "id": "gl-166",
+              "alt": "Black mulch bed with a wood bench and birdbath beside a paver path.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Garden bed care",
+            "href": "/landscaping/#garden-beds"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "What makes a garden bed last",
+      "intro": "Good beds start before the mulch goes in. This is what we look at in Chadds Ford yards.",
+      "items": [
+        {
+          "titulo": "A clear edge",
+          "texto": [
+            "Cutting an edge keeps grass from creeping into the bed and holds the mulch where it belongs."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "The right depth",
+          "texto": [
+            "Too much mulch around a trunk can hurt a tree. We spread an even layer and leave space around the stems."
+          ],
+          "enlaces": [
+            {
+              "texto": "Mulch",
+              "href": "/landscaping/#mulch"
+            }
+          ]
+        },
+        {
+          "titulo": "Protection from animals",
+          "texto": [
+            "If something is eating your plants, a rail fence with mesh is one way to protect a small garden."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        },
+        {
+          "titulo": "A yearly refresh",
+          "texto": [
+            "Mulch fades and breaks down. Most beds look better with a light top-up each spring, when our cleanups begin."
+          ],
+          "enlaces": [
+            {
+              "texto": "Property cleanup",
+              "href": "/property-cleanup/"
+            },
+            {
+              "texto": "Mulch",
+              "href": "/landscaping/#mulch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a landscaping estimate in Chadds Ford",
+      "pasos": [
+        {
+          "titulo": "Pick your projects",
+          "texto": "List the beds, fence or lawn work you have in mind."
+        },
+        {
+          "titulo": "Send a few photos",
+          "texto": "Take one wide shot and one close-up of each area."
+        },
+        {
+          "titulo": "Walk the yard with us",
+          "texto": "We look at the soil, shade, slope and access on site."
+        },
+        {
+          "titulo": "Approve what you like",
+          "texto": "You can start with one bed and add the rest later."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Chadds Ford landscaping FAQs",
+      "items": [
+        {
+          "pregunta": "How much does mulch installation cost in Chadds Ford, PA?",
+          "respuesta": "It depends on the size of the beds and how much mulch they need. Our price covers the mulch, delivery, spreading and edging. Removing old mulch is extra."
+        },
+        {
+          "pregunta": "Can you build a fenced vegetable garden?",
+          "respuesta": "Yes. The rail fence and raised beds on this page are part of one Chadds Ford garden. We can plan the size, the gate and the paths with you."
+        },
+        {
+          "pregunta": "Do you weed garden beds?",
+          "respuesta": "Yes. We charge for weeding by the hour, since every bed is different."
+        },
+        {
+          "pregunta": "Do you plant shrubs and perennials?",
+          "respuesta": "Yes. Tell us how much sun the area gets and whether deer visit your yard, and we’ll go over options."
+        },
+        {
+          "pregunta": "Is Chadds Ford part of your service area?",
+          "respuesta": "Yes. Chadds Ford sits where Chester and Delaware counties meet, and we take requests from addresses in ZIP code 19317. We check each one before we schedule."
+        },
+        {
+          "pregunta": "When is the best time to mulch?",
+          "respuesta": "Spring is the busiest time, but mulch can go down through most of the year as long as the ground isn’t frozen."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Just outside Chadds Ford?",
+      "texto": "We also take landscaping requests from Birmingham Township, Pennsbury Township and Pocopson. Garden beds, mulch and fences are easy to plan together when we’re already close by."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Ready to refresh your garden beds in Chadds Ford?",
+      "texto": "Show us what you have now and tell us how you’d like it to look.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

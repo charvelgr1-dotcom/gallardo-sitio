@@ -1,0 +1,307 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-hockessin-de",
+  "tipo": "ciudad",
+  "slug": "hockessin-de",
+  "nombre": "Hockessin",
+  "condado": "New Castle County",
+  "region": "DE",
+  "orden": 9,
+  "migas": "Hockessin, DE",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Landscaping & Lawn Care in Hockessin, DE | Gallardo",
+    "description": "Shrub trimming, mulch, mowing, patios, fences and cleanups for Hockessin, DE homes. See before and after photos and request an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Hockessin, DE"
+        }
+      ],
+      "titulo": "Landscaping & Lawn Care in Hockessin, DE",
+      "subtitulo": "Overgrown beds brought back, lawns mowed on schedule, plus patios, fences and cleanups for homes in and around Hockessin.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-225",
+        "alt": "Neatly trimmed round shrubs in a clean bed along a driveway.",
+        "sm": [
+          542,
+          720
+        ],
+        "md": [
+          903,
+          1200
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Hockessin",
+      "intro": "Six ways we can help around a Hockessin home.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Regular visits through the season, with edges kept sharp.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Shrub trimming, bed care, mulch and new plants.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Patios, walks and steps, plus repairs to settled pavers.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Best done as summer ends, before the leaves come down.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Privacy, rail and aluminum fences for backyards and pools.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Weeds, vines and leaves out of the beds and off the lawn.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Garden bed work: before and after",
+      "intro": "These examples are from other jobs in our service area, so you can see the kind of change to expect in Hockessin.",
+      "proyectos": [
+        {
+          "titulo": "Bringing back an overgrown driveway bed",
+          "texto": [
+            "In the first photo, tall weeds hide half of this bed. We pulled them, trimmed the shrubs into rounded shapes and cut a clean line along the driveway. In the second, you can see every plant again."
+          ],
+          "fotos": [
+            {
+              "id": "gl-249",
+              "alt": "Overgrown bed along a driveway with weeds covering the shrubs.",
+              "sm": [
+                542,
+                720
+              ],
+              "md": [
+                904,
+                1200
+              ],
+              "etiqueta": "Before"
+            },
+            {
+              "id": "gl-225",
+              "alt": "The same bed with the weeds gone and the shrubs trimmed.",
+              "sm": [
+                542,
+                720
+              ],
+              "md": [
+                903,
+                1200
+              ],
+              "etiqueta": "After"
+            }
+          ],
+          "enlace": {
+            "texto": "Shrub trimming",
+            "href": "/landscaping/#shrub-trimming"
+          }
+        },
+        {
+          "titulo": "New mulch by a stone house wall",
+          "texto": [
+            "We shaped this bed in one smooth curve and covered it with dark brown mulch. A few low plants already have room to grow, and the lawn stops right at the edge."
+          ],
+          "fotos": [
+            {
+              "id": "gl-164",
+              "alt": "Curved bed with dark brown mulch beside a stone wall and a bay window.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Mulch installation",
+            "href": "/landscaping/#mulch"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Signs your Hockessin garden beds need attention",
+      "intro": "You don’t have to know the names of the plants. Look for these four things.",
+      "items": [
+        {
+          "titulo": "You can’t see the edge",
+          "texto": [
+            "Grass has moved into the bed, or mulch has washed out onto the lawn. A fresh cut edge fixes both."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Shrubs touch the house",
+          "texto": [
+            "Branches against siding or windows trap moisture. Most shrubs can be cut back, some a little at a time."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Weeds come back in a week",
+          "texto": [
+            "They’ve gone to seed. A full cleanup followed by mulch slows them down much more than pulling a few."
+          ],
+          "enlaces": [
+            {
+              "texto": "Property cleanup",
+              "href": "/property-cleanup/"
+            },
+            {
+              "texto": "Mulch",
+              "href": "/landscaping/#mulch"
+            }
+          ]
+        },
+        {
+          "titulo": "Bare soil shows through",
+          "texto": [
+            "Old mulch has broken down. A new layer holds moisture through the summer."
+          ],
+          "enlaces": [
+            {
+              "texto": "Mulch",
+              "href": "/landscaping/#mulch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a landscaping estimate in Hockessin",
+      "pasos": [
+        {
+          "titulo": "Take a before photo",
+          "texto": "Stand where you see the bed most often. That’s the view we want to improve."
+        },
+        {
+          "titulo": "Tell us what stays",
+          "texto": "Mark any plants you want to keep, move or remove."
+        },
+        {
+          "titulo": "We look it over",
+          "texto": "We check the size of the shrubs and how much there is to haul."
+        },
+        {
+          "titulo": "Enjoy the result",
+          "texto": "We clean up behind us, so the last thing you see is the garden."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Hockessin landscaping and lawn care FAQs",
+      "items": [
+        {
+          "pregunta": "How much does a garden bed cleanup cost in Hockessin, DE?",
+          "respuesta": "It depends on how overgrown the bed is, its size and how much we haul away. Weeding on its own is charged by the hour."
+        },
+        {
+          "pregunta": "Can you trim shrubs that haven’t been cut in years?",
+          "respuesta": "Often, yes. Some can take a hard cut and others need two or three seasons. We’ll tell you if replacing one makes more sense."
+        },
+        {
+          "pregunta": "Do you offer regular lawn mowing in Hockessin?",
+          "respuesta": "Yes, from April 1 to November 15, every week or every two weeks. Trimming and edging are part of each visit."
+        },
+        {
+          "pregunta": "Do you do fall leaf cleanup?",
+          "respuesta": "Yes. We start in late November, once most of the leaves are down, and continue through December."
+        },
+        {
+          "pregunta": "Who handles fence permits in Hockessin?",
+          "respuesta": "Hockessin has no city government, so New Castle County is the office to ask. Your HOA may have its own rules too."
+        },
+        {
+          "pregunta": "What part of Hockessin do you cover?",
+          "respuesta": "We take requests from ZIP code 19707 and the surrounding area. We’ll confirm once we have your address."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Neighborhoods near Hockessin",
+      "texto": "If your garden needs help in Pike Creek, North Star or Yorklyn, ask us. A photo and an address are enough to find out if we can come by."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Let’s bring your Hockessin garden beds back",
+      "texto": "Send a photo of the bed that bothers you most and we’ll start there.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

@@ -438,6 +438,11 @@
       ]
     },
     {
+      "tipo": "vecinas",
+      "titulo": "Yard work near Newark",
+      "texto": "Our service area reaches past the city to Glasgow, Christiana and Brookside. Mowing, fences and garden beds are the same there as they are in Newark."
+    },
+    {
       "tipo": "cta_zona",
       "volver": true,
       "titulo": "Ready to start on your Newark yard?",

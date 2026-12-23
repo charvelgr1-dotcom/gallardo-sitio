@@ -1,0 +1,267 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-elsmere-de",
+  "tipo": "ciudad",
+  "slug": "elsmere-de",
+  "nombre": "Elsmere",
+  "condado": "New Castle County",
+  "region": "DE",
+  "orden": 12,
+  "migas": "Elsmere, DE",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Patios, Lawn Care & Fences in Elsmere, DE | Gallardo",
+    "description": "See a paver patio we built near Elsmere, DE. We also mow small yards, repair fences, refresh garden beds and handle cleanups. Request an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Elsmere, DE"
+        }
+      ],
+      "titulo": "Patios, Lawn Care & Fences in Elsmere, DE",
+      "subtitulo": "Paver patios and walkways, mowing, fence repairs, garden beds and cleanups for Elsmere homes. Tell us what the yard needs first.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-243",
+        "alt": "New paver patio with a tan border along the side of a house near Elsmere, DE.",
+        "sm": [
+          720,
+          720
+        ],
+        "md": [
+          1200,
+          1200
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Elsmere",
+      "intro": "Good options for compact yards and older homes.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Quick, regular cuts for small front and back lawns.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "A new bed, fresh mulch or a tree stump gone.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Turn a side yard into a patio, or fix uneven walks.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Useful where the soil is packed and grass is sparse.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Replace a leaning post, a gate or the whole run.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Side yards, alleys and beds cleared of leaves and brush.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "A paver project near Elsmere, DE",
+      "intro": "How we turned the side of a house into usable space.",
+      "proyectos": [
+        {
+          "titulo": "Side yard paver patio with a border",
+          "texto": [
+            "We laid multicolored pavers along the side of this house and finished them with a tan border. The edge follows the slope down to the driveway, so the patio sits flat enough to use while the ground around it drops.",
+            "The strip of soil next to it is graded and ready for grass."
+          ],
+          "lugar": "This project was done near Elsmere, DE.",
+          "fotos": [
+            {
+              "id": "gl-243",
+              "alt": "Multicolored paver patio with a raised tan edge running beside a house.",
+              "sm": [
+                720,
+                720
+              ],
+              "md": [
+                1200,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Paver patios",
+            "href": "/hardscaping/#patios"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Getting more from a small Elsmere yard",
+      "intro": "Compact lots reward good planning. Some ideas that work well:",
+      "items": [
+        {
+          "titulo": "Use the side yard",
+          "texto": [
+            "A strip that’s too narrow for grass can become a patio, a walkway or a place for bikes and bins."
+          ],
+          "enlaces": [
+            {
+              "texto": "Patios",
+              "href": "/hardscaping/#patios"
+            }
+          ]
+        },
+        {
+          "titulo": "Send water away from the house",
+          "texto": [
+            "Hard surfaces need a slight pitch. We plan where the rain will go before we lay the first paver."
+          ],
+          "enlaces": [
+            {
+              "texto": "Hardscaping",
+              "href": "/hardscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Keep one simple bed",
+          "texto": [
+            "A single mulched bed with a few shrubs is easier to look after than several small ones."
+          ],
+          "enlaces": [
+            {
+              "texto": "Mulch",
+              "href": "/landscaping/#mulch"
+            }
+          ]
+        },
+        {
+          "titulo": "Repair before you replace",
+          "texto": [
+            "A fence with solid rails may only need a couple of posts. We’ll tell you what can stay."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a patio estimate in Elsmere",
+      "pasos": [
+        {
+          "titulo": "Measure the space",
+          "texto": "Length and width are enough. Include doors, steps and meters."
+        },
+        {
+          "titulo": "Pick a look",
+          "texto": "Send a picture of pavers you like, or ask us for ideas."
+        },
+        {
+          "titulo": "We check the site",
+          "texto": "We look at the slope, the drainage and how materials will get in."
+        },
+        {
+          "titulo": "Build day",
+          "texto": "We dig, pack the base, lay the pavers and sweep up."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Elsmere patio, fence and lawn FAQs",
+      "items": [
+        {
+          "pregunta": "How much does a paver patio cost in Elsmere, DE?",
+          "respuesta": "We price patios per square foot. The paver, the depth we have to dig, the slope and access to the yard all count."
+        },
+        {
+          "pregunta": "Can you build a patio on a slope?",
+          "respuesta": "Yes. We raise the low side with an edge or a small wall, like the project on this page, and keep the surface draining the right way."
+        },
+        {
+          "pregunta": "Do I need a permit in Elsmere?",
+          "respuesta": "Elsmere is its own town, so ask the town office about patios and fences before the work begins. Permits are the owner’s responsibility."
+        },
+        {
+          "pregunta": "Do you mow very small lawns?",
+          "respuesta": "Yes. Small yards are welcome, weekly, every other week or one time."
+        },
+        {
+          "pregunta": "Can you fix sunken pavers?",
+          "respuesta": "Yes. We lift them, correct the base and set them back. If some are broken, we look for a close match."
+        },
+        {
+          "pregunta": "Do you also cover the neighborhoods around Elsmere?",
+          "respuesta": "Yes. We take requests from ZIP codes 19804 and 19805. Send your address and we’ll let you know."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Patios and yards near Elsmere",
+      "texto": "Not in town? We also look at patio, fence and lawn projects in Newport, Stanton and Marshallton, where many yards have the same tight spaces."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Have a side yard or patio project in Elsmere?",
+      "texto": "Give us the measurements and a photo, and we’ll tell you what’s possible.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

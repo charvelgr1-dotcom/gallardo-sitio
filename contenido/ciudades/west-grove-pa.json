@@ -1,0 +1,290 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-west-grove-pa",
+  "tipo": "ciudad",
+  "slug": "west-grove-pa",
+  "nombre": "West Grove",
+  "condado": "Chester County",
+  "region": "PA",
+  "orden": 6,
+  "migas": "West Grove, PA",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Lawn Care & Landscaping in West Grove, PA | Gallardo",
+    "description": "Mowing, sod, mulch, patios, fences and cleanups for West Grove, PA homes and businesses. See examples of our work and request an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "West Grove, PA"
+        }
+      ],
+      "titulo": "Lawn Care & Landscaping in West Grove, PA",
+      "subtitulo": "New lawns, regular mowing, patios, fences and yard cleanups for West Grove homes and businesses. Tell us the address and we’ll go from there.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-133",
+        "alt": "Rolls of sod stacked on bare soil while a crew lays a new backyard lawn.",
+        "sm": [
+          542,
+          720
+        ],
+        "md": [
+          903,
+          1200
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in West Grove",
+      "intro": "These are the jobs we take on in the West Grove area.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "One-time cuts or a set schedule, with clippings blown off the pavement.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Sod, grading, beds and planting for new or worn-out yards.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Patios and walks for new homes and older ones.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "For lawns that feel hard underfoot or show bare spots.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "New runs of fence, gates and repairs to what’s there.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "One visit or a full spring and fall reset.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "What a new lawn or patio looks like in progress",
+      "intro": "These photos come from other jobs in our service area. They show how we work and what to expect at your West Grove property.",
+      "proyectos": [
+        {
+          "titulo": "Rolling out sod over a bare backyard",
+          "texto": [
+            "We grade and rake the soil first, then roll out the sod from the far fence back toward the house. The crew presses each seam together so the roots stay in contact with the soil.",
+            "New sod needs steady water for the first few weeks."
+          ],
+          "fotos": [
+            {
+              "id": "gl-133",
+              "alt": "Stacked rolls of sod with a crew laying new grass along a white fence.",
+              "sm": [
+                542,
+                720
+              ],
+              "md": [
+                903,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Sod installation",
+            "href": "/landscaping/#sod-installation"
+          }
+        },
+        {
+          "titulo": "Setting the base for a paver patio",
+          "texto": [
+            "This is the part of a patio you never see. We’re leveling fine stone over a packed base, using a string line to keep the height right at the sliding door."
+          ],
+          "fotos": [
+            {
+              "id": "gl-130",
+              "alt": "Two crew members leveling the stone base for a patio outside a sliding door.",
+              "sm": [
+                405,
+                720
+              ],
+              "md": [
+                675,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Paver patios",
+            "href": "/hardscaping/#patios"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Sod or seed? How to choose for a West Grove yard",
+      "intro": "Both give you grass. The better choice depends on the yard and the time of year.",
+      "items": [
+        {
+          "titulo": "Choose sod if you need grass now",
+          "texto": [
+            "Sod covers mud right away. It’s a good fit for new homes, small yards and places where kids or dogs can’t wait."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Choose seed for a thin lawn",
+          "texto": [
+            "If most of your grass is healthy, aerate and overseed in late August or September and let it fill in."
+          ],
+          "enlaces": [
+            {
+              "texto": "Aeration and overseeding",
+              "href": "/aeration-overseeding/"
+            }
+          ]
+        },
+        {
+          "titulo": "Fix the ground first",
+          "texto": [
+            "Low spots and hard soil cause trouble with either one. We check the grade before we suggest a plan."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Plan for the first mowing",
+          "texto": [
+            "New grass has to root before it’s cut. Once it’s ready, we can add you to a mowing schedule."
+          ],
+          "enlaces": [
+            {
+              "texto": "Lawn mowing",
+              "href": "/lawn-mowing/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a lawn or patio estimate in West Grove",
+      "pasos": [
+        {
+          "titulo": "Start with the address",
+          "texto": "Tell us whether it’s a new build, a rental or your own home."
+        },
+        {
+          "titulo": "Tell us about the ground",
+          "texto": "Mention mud, slopes, shade and where the water goes when it rains."
+        },
+        {
+          "titulo": "We measure",
+          "texto": "Sod and patios are priced by area, so the size matters."
+        },
+        {
+          "titulo": "Set the date",
+          "texto": "We plan around the weather and the delivery of materials."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "West Grove lawn and landscaping FAQs",
+      "items": [
+        {
+          "pregunta": "How much does sod cost in West Grove, PA?",
+          "respuesta": "The area, the condition of the soil and how we get to the yard decide the price. We measure it, then send your estimate."
+        },
+        {
+          "pregunta": "Can you grade a yard before installing sod?",
+          "respuesta": "Yes. We can level bumps, fill low areas and prepare the soil as part of the job."
+        },
+        {
+          "pregunta": "Do you offer mowing without a contract?",
+          "respuesta": "Yes. You choose weekly, every other week or a single visit, and you’re not locked in."
+        },
+        {
+          "pregunta": "What happens to my mowing if it rains?",
+          "respuesta": "We move your visit to the next day we can work, usually the day after."
+        },
+        {
+          "pregunta": "Do you build patios for new homes?",
+          "respuesta": "Yes. We build paver, stone and brick patios, with the base prepared for your soil and slope."
+        },
+        {
+          "pregunta": "Do you serve all of West Grove?",
+          "respuesta": "We take requests from West Grove Borough and nearby townships, including ZIP code 19390. Send the street address so we can confirm."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Lawn care around West Grove",
+      "texto": "You don’t have to live in the borough. We also take requests from Avondale, Jennersville and Kelton for new grass, a patio or a mowing schedule."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Let’s talk about your West Grove yard",
+      "texto": "A new lawn, a patio or just regular mowing: tell us where you’d like to begin.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-greenville-de",
+  "tipo": "ciudad",
+  "slug": "greenville-de",
+  "nombre": "Greenville",
+  "condado": "New Castle County",
+  "region": "DE",
+  "orden": 10,
+  "migas": "Greenville, DE",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Landscaping & Property Care in Greenville, DE | Gallardo",
+    "description": "Garden beds, mulch, mowing, patio care, fences and seasonal cleanups for Greenville, DE homes. See examples of our work and request an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Greenville, DE"
+        }
+      ],
+      "titulo": "Landscaping & Property Care in Greenville, DE",
+      "subtitulo": "Garden beds, lawns, patios and seasonal care for Greenville homes, handled by one team that keeps an eye on the details.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-131",
+        "alt": "Stone and paver patio with a white gazebo and freshly mulched garden beds.",
+        "sm": [
+          540,
+          720
+        ],
+        "md": [
+          900,
+          1200
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Greenville",
+      "intro": "Use one service or put together a plan for the whole property.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "A set mowing day, clean stripes and tidy borders.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Beds, seasonal color, mulch, trees and careful pruning.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Natural stone, brick and paver patios, walks and walls.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Thicker grass for lawns that get a lot of use.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Aluminum, wood and vinyl fences that suit the house.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Spring openings and fall closings for beds and lawns.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Garden beds that frame the property",
+      "intro": "Photos from other jobs in our service area, showing the finish we aim for in Greenville.",
+      "proyectos": [
+        {
+          "titulo": "Fresh mulch around a stone patio",
+          "texto": [
+            "We refreshed the beds that surround this patio and gazebo. Black mulch makes the flagstone border and the red maple stand out, and it stays off the paving so the patio is ready to use."
+          ],
+          "fotos": [
+            {
+              "id": "gl-131",
+              "alt": "Black mulch beds around a paver patio with a flagstone border and a gazebo.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Mulch and bed care",
+            "href": "/landscaping/#mulch"
+          }
+        },
+        {
+          "titulo": "A curved bed at the front of the house",
+          "texto": [
+            "The beds by the street are the first thing visitors see. We cut a long, smooth curve, spread the mulch evenly and left space around the grasses and spring bulbs."
+          ],
+          "fotos": [
+            {
+              "id": "gl-135",
+              "alt": "Curved front bed with black mulch, ornamental grasses and shrubs next to a green lawn.",
+              "sm": [
+                643,
+                720
+              ],
+              "md": [
+                1071,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Garden bed installation",
+            "href": "/landscaping/#garden-beds"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "A property care plan for Greenville homes",
+      "intro": "Instead of calling for each job, you can plan the year at once. This is a common order.",
+      "items": [
+        {
+          "titulo": "Open the season",
+          "texto": [
+            "In March we clear the beds, prune, cut new edges and spread mulch before the first mowing."
+          ],
+          "enlaces": [
+            {
+              "texto": "Property cleanup",
+              "href": "/property-cleanup/"
+            },
+            {
+              "texto": "Mulch",
+              "href": "/landscaping/#mulch"
+            }
+          ]
+        },
+        {
+          "titulo": "Keep it steady",
+          "texto": [
+            "From April on, the lawn gets a regular visit. We can weed the beds on the same trip."
+          ],
+          "enlaces": [
+            {
+              "texto": "Lawn mowing",
+              "href": "/lawn-mowing/"
+            }
+          ]
+        },
+        {
+          "titulo": "Strengthen the lawn",
+          "texto": [
+            "Late August and September are for core aeration and new seed, while the soil is warm."
+          ],
+          "enlaces": [
+            {
+              "texto": "Aeration and overseeding",
+              "href": "/aeration-overseeding/"
+            }
+          ]
+        },
+        {
+          "titulo": "Build in the quiet months",
+          "texto": [
+            "Patios, walks and walls can be planned for winter and built when the ground allows."
+          ],
+          "enlaces": [
+            {
+              "texto": "Hardscaping",
+              "href": "/hardscaping/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a property care estimate in Greenville",
+      "pasos": [
+        {
+          "titulo": "Tell us your priorities",
+          "texto": "What bothers you today, and what would you like to see next year?"
+        },
+        {
+          "titulo": "Walk through it together",
+          "texto": "We visit, take measurements and listen."
+        },
+        {
+          "titulo": "See it broken down",
+          "texto": "Each service has its own price, so you can choose."
+        },
+        {
+          "titulo": "One schedule",
+          "texto": "We coordinate the visits so you don’t have to chase them."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Greenville landscaping FAQs",
+      "items": [
+        {
+          "pregunta": "How much does landscape maintenance cost in Greenville, DE?",
+          "respuesta": "It depends on the size of the property, the number of beds and how often you want us there. We list each service separately in your estimate."
+        },
+        {
+          "pregunta": "Can one team handle the lawn, the beds and the patio?",
+          "respuesta": "Yes. We mow, plant, mulch, build and repair hardscapes, and install fences, so you have one place to call."
+        },
+        {
+          "pregunta": "Do you plant seasonal flowers?",
+          "respuesta": "Yes. We plant beds, pots and planters. Tell us the colors you like and how much sun they’ll get."
+        },
+        {
+          "pregunta": "Can you repair a flagstone or paver patio?",
+          "respuesta": "Yes. We look at loose stones, open joints and sunken areas, then explain what needs to be reset."
+        },
+        {
+          "pregunta": "Do I need approval for a new patio or fence?",
+          "respuesta": "You may. Greenville is outside city limits, so check with New Castle County, and with your HOA if you have one."
+        },
+        {
+          "pregunta": "Do you serve the whole Greenville area?",
+          "respuesta": "We take requests from ZIP code 19807 and nearby neighborhoods. Give us your address and we’ll confirm."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Property care near Greenville",
+      "texto": "Homes in Centreville, Montchanin and Westover Hills can ask for the same yearly plan: beds in spring, mowing through the season and lawn care in early fall."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Plan the year for your Greenville property",
+      "texto": "Tell us what you’d like to improve and we’ll suggest where to start.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

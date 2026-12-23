@@ -46,6 +46,42 @@
   "west-chester-pa": [
    399.9,
    235.2
+  ],
+  "oxford-pa": [
+   186.6,
+   366.9
+  ],
+  "west-grove-pa": [
+   273.7,
+   339.4
+  ],
+  "landenberg-pa": [
+   305.8,
+   373.5
+  ],
+  "kennett-square-pa": [
+   340.3,
+   320.9
+  ],
+  "chadds-ford-pa": [
+   409.6,
+   302.1
+  ],
+  "hockessin-de": [
+   349,
+   365.2
+  ],
+  "greenville-de": [
+   405.6,
+   371.7
+  ],
+  "bear-de": [
+   371,
+   483.7
+  ],
+  "elsmere-de": [
+   405.7,
+   401.4
   ]
  }
 }

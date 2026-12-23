@@ -1,7 +1,7 @@
 {
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-22",
+  "fecha_modificacion": "2026-12-23",
   "id": "pag-service-areas",
   "tipo": "pagina",
   "slug": "service-areas",
@@ -29,7 +29,16 @@
       "textos": {
         "newark-de": "Weekly mowing, cleanups and fenced yards",
         "wilmington-de": "Gate repairs, new fences and lawn care",
-        "west-chester-pa": "Spring cleanup, mulch and lawn care"
+        "bear-de": "Wood fences and neighborhood lawns",
+        "elsmere-de": "Paver patios and small yards",
+        "greenville-de": "Garden beds, lawns and patio care",
+        "hockessin-de": "Overgrown beds, shrubs and mowing",
+        "west-chester-pa": "Spring cleanup, mulch and lawn care",
+        "kennett-square-pa": "Split rail fences and garden beds",
+        "chadds-ford-pa": "Mulch, raised beds and garden fences",
+        "oxford-pa": "Driveway gates, fences and patios",
+        "west-grove-pa": "New sod, patios and mowing",
+        "landenberg-pa": "Mowing and leveling for larger lots"
       },
       "nota": "County lines are for reference. They don't mark the limits of our service, and city markers are approximate.",
       "credito": {
@@ -77,9 +86,117 @@
             1200
           ]
         },
+        "bear-de": {
+          "id": "gl-215",
+          "alt": "",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        "elsmere-de": {
+          "id": "gl-243",
+          "alt": "",
+          "sm": [
+            720,
+            720
+          ],
+          "md": [
+            1200,
+            1200
+          ]
+        },
+        "greenville-de": {
+          "id": "gl-131",
+          "alt": "",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        "hockessin-de": {
+          "id": "gl-225",
+          "alt": "",
+          "sm": [
+            542,
+            720
+          ],
+          "md": [
+            903,
+            1200
+          ]
+        },
         "west-chester-pa": {
           "id": "gl-149",
           "alt": "Rectangular stepping stones trace a curve through light gravel.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        "kennett-square-pa": {
+          "id": "gl-248",
+          "alt": "",
+          "sm": [
+            720,
+            405
+          ],
+          "md": [
+            1000,
+            563
+          ]
+        },
+        "chadds-ford-pa": {
+          "id": "gl-246",
+          "alt": "",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        "oxford-pa": {
+          "id": "gl-187",
+          "alt": "",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        "west-grove-pa": {
+          "id": "gl-133",
+          "alt": "",
+          "sm": [
+            542,
+            720
+          ],
+          "md": [
+            903,
+            1200
+          ]
+        },
+        "landenberg-pa": {
+          "id": "gl-057",
+          "alt": "",
           "sm": [
             720,
             540

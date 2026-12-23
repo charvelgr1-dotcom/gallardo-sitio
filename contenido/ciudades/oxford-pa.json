@@ -1,0 +1,319 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-oxford-pa",
+  "tipo": "ciudad",
+  "slug": "oxford-pa",
+  "nombre": "Oxford",
+  "condado": "Chester County",
+  "region": "PA",
+  "orden": 4,
+  "migas": "Oxford, PA",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Fencing, Landscaping & Lawn Care in Oxford, PA | Gallardo",
+    "description": "See a double driveway gate and a compacted stone base we built in Oxford, PA. We also mow, mulch, plant and clean up yards. Request an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Oxford, PA"
+        }
+      ],
+      "titulo": "Fencing, Landscaping & Lawn Care in Oxford, PA",
+      "subtitulo": "Driveway gates, split rail fence, patios, mowing, mulch and cleanups in and around Oxford. Tell us about the property and what you’d like done.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-187",
+        "alt": "New double wood driveway gate with wire mesh between split rail fences in Oxford, PA.",
+        "sm": [
+          720,
+          540
+        ],
+        "md": [
+          1000,
+          750
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Oxford",
+      "intro": "Open any card to read about the work and see photos.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Mowing for borough yards and bigger open lots, weekly or as needed.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Mulch, stone, planting, grading, sod and shrub care.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Patios, walks, steps and walls set on a compacted base.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Core aeration and new seed for tired, packed-down grass.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Split rail, board and vinyl fences, plus driveway gates.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Brush, leaves and overgrown beds cleared so you can use the yard.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Fence and hardscape projects in Oxford, PA",
+      "intro": "Two Oxford jobs, with photos from while we worked.",
+      "proyectos": [
+        {
+          "titulo": "Double driveway gate with wire mesh",
+          "texto": [
+            "We’re closing off a driveway with two wood gates that swing from heavy posts. Each one has a diagonal brace so it holds its shape. Wire mesh on the back matches the split rail fence and helps keep dogs inside."
+          ],
+          "lugar": "This project was done in Oxford, PA.",
+          "fotos": [
+            {
+              "id": "gl-118",
+              "alt": "Crew member adjusting the bottom of a new double driveway gate in Oxford, PA.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "In progress"
+            },
+            {
+              "id": "gl-187",
+              "alt": "The finished double gate closed across the driveway, joined to split rail fence.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "Finished"
+            }
+          ],
+          "enlace": {
+            "texto": "Fences and driveway gates",
+            "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Compacted stone base beside new steps",
+          "texto": [
+            "Before any pavers go down, we build what’s underneath. Here we’re spreading stone, packing it in and leveling it with long pipes and a straight edge. A solid base helps keep the surface from sinking later."
+          ],
+          "lugar": "This project was done in Oxford, PA.",
+          "fotos": [
+            {
+              "id": "gl-196",
+              "alt": "Leveling a stone base with screed pipes next to white steps in Oxford, PA.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "Leveling"
+            },
+            {
+              "id": "gl-159",
+              "alt": "The same stone base spread and packed across the work area.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "Packed"
+            }
+          ],
+          "enlace": {
+            "texto": "How we build a patio",
+            "href": "/hardscaping/#how-we-build"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Planning a gate or fence in Oxford",
+      "intro": "A gate has to fit the driveway, the ground and the way you use it. These are the things we ask about.",
+      "items": [
+        {
+          "titulo": "Width of the opening",
+          "texto": [
+            "Measure from post to post, and tell us the widest vehicle that comes through. One wide opening often works better with two gates than with one."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        },
+        {
+          "titulo": "What you want to keep in",
+          "texto": [
+            "Split rail looks open, but a small dog walks right through it. Adding wire mesh solves that without hiding the view."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        },
+        {
+          "titulo": "Slope and drainage",
+          "texto": [
+            "A gate needs room to swing over the high spots. If water crosses the driveway, we look at that before we set posts."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Borough or township rules",
+          "texto": [
+            "Oxford Borough and the townships around it each have their own rules. Check permits and HOA approval with yours before we install."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a fence or landscaping estimate in Oxford",
+      "pasos": [
+        {
+          "titulo": "Describe the job",
+          "texto": "Give us the address, the services and rough measurements if you have them."
+        },
+        {
+          "titulo": "Show us the spot",
+          "texto": "A photo from the road and one from the house tell us a lot."
+        },
+        {
+          "titulo": "We come take a look",
+          "texto": "Gates, fences and patios get measured on site before we price them."
+        },
+        {
+          "titulo": "Choose a start date",
+          "texto": "Say yes to the estimate and we’ll reserve time for your job."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Oxford fencing and lawn care FAQs",
+      "items": [
+        {
+          "pregunta": "How much does a driveway gate cost in Oxford, PA?",
+          "respuesta": "The width, the material, the posts and the hardware set the price. Whether you need one gate or two matters too. We measure the opening and give you a written estimate."
+        },
+        {
+          "pregunta": "Can you match my existing split rail fence?",
+          "respuesta": "Usually. Send a close-up of a post and the rails so we can check the style. New wood looks lighter at first and fades with time."
+        },
+        {
+          "pregunta": "Do you add wire mesh to a rail fence?",
+          "respuesta": "Yes. We can fasten wire mesh to a new fence or to one that’s already standing and in good shape."
+        },
+        {
+          "pregunta": "Do you mow large lawns around Oxford?",
+          "respuesta": "Yes. Tell us the lot size and mention hills, ponds or wet spots. Mowing season runs April 1 to November 15."
+        },
+        {
+          "pregunta": "Do you work outside Oxford Borough?",
+          "respuesta": "Yes, we take requests from the surrounding townships as well as the borough, including ZIP code 19363. We confirm by address."
+        },
+        {
+          "pregunta": "Are your estimates free?",
+          "respuesta": "Standard estimates are free. We only charge for estimates prepared for a third party, like an insurer."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Working near Oxford, too",
+      "texto": "We also take requests from Nottingham, Lincoln University and Cochranville. If you live out that way and need a gate, a fence or regular mowing, send us the address and we’ll tell you if we can fit you in."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Need a gate, a fence or a hand with the yard in Oxford?",
+      "texto": "Tell us what you’re working with and add a photo if you can.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

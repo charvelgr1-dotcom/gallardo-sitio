@@ -325,3 +325,6 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:1000px){.temas.t4{grid-template-columns:1fr 1fr}}@media (max-width:600px){.temas.t4{grid-template-columns:1fr;gap:20px}}
 .gal.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.g-3 img{aspect-ratio:4/3}
 @media (max-width:860px){.gal.g-3{grid-template-columns:1fr 1fr}}
+/* Doce ciudades: etiquetas más chicas, líneas guía y el mapa acompaña a la lista */
+@media (min-width:861px){.mapa{position:sticky;top:96px}}.pin .guia{stroke:var(--g2);stroke-width:2.5;fill:none}.pin text.et-t{font-size:20px}
+.vecinas{padding-bottom:0}

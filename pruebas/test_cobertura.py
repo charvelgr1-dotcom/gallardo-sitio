@@ -10,7 +10,16 @@ sys.path.insert(0, RAIZ)
 from sitio.privacidad import revisar_texto  # noqa: E402
 
 H1 = {"": "Where We Work in Pennsylvania and Delaware", "newark-de/": "Lawn Mowing &amp; Landscaping in Newark, DE",
-      "wilmington-de/": "Lawn Care &amp; Fence Services in Wilmington, DE", "west-chester-pa/": "Landscaping &amp; Lawn Care in West Chester, PA"}
+      "wilmington-de/": "Lawn Care &amp; Fence Services in Wilmington, DE", "west-chester-pa/": "Landscaping &amp; Lawn Care in West Chester, PA",
+      "oxford-pa/": "Fencing, Landscaping &amp; Lawn Care in Oxford, PA",
+      "chadds-ford-pa/": "Landscaping &amp; Garden Beds in Chadds Ford, PA",
+      "west-grove-pa/": "Lawn Care &amp; Landscaping in West Grove, PA",
+      "landenberg-pa/": "Lawn Mowing &amp; Yard Work in Landenberg, PA",
+      "kennett-square-pa/": "Landscaping &amp; Fence Services in Kennett Square, PA",
+      "hockessin-de/": "Landscaping &amp; Lawn Care in Hockessin, DE",
+      "greenville-de/": "Landscaping &amp; Property Care in Greenville, DE",
+      "bear-de/": "Fence Installation &amp; Lawn Care in Bear, DE",
+      "elsmere-de/": "Patios, Lawn Care &amp; Fences in Elsmere, DE"}
 CIUDADES = [k for k in H1 if k]
 SITIO = "https://www.gallardolandscape.com"
 
@@ -34,7 +43,7 @@ class Cobertura(unittest.TestCase):
             self.assertEqual(re.findall(r"<h1>(.*?)</h1>", self.p[k]), [h1])
         for patron in (r"<title>(.*?)</title>", r'<meta name="description" content="(.*?)"'):
             valores = [re.search(patron, h).group(1) for h in self.p.values()]
-            self.assertEqual(len(set(valores)), 4)
+            self.assertEqual(len(set(valores)), len(H1))
         for h in self.p.values():
             self.assertLessEqual(len(re.search(r'<meta name="description" content="(.*?)"', h).group(1).replace("&#x27;", "'")), 165)
 
@@ -79,7 +88,7 @@ class Cobertura(unittest.TestCase):
                 for servicio, f in forma.items():
                     if servicio in enlaces and enlaces[-1] != "/get-an-estimate/":
                         self.assertEqual(enlaces[-1], f"/get-an-estimate/{f}/", k)
-        # Las tres ciudades hablan de todos los servicios: su botón va a la forma general.
+        # Las ciudades hablan de todos los servicios: su botón va a la forma general.
         for c in CIUDADES:
             self.assertEqual(set(re.findall(r'href="(/get-an-estimate/[^"]*)"', principal(self.p[c]))), {"/get-an-estimate/"})
 
@@ -111,9 +120,19 @@ class Cobertura(unittest.TestCase):
             self.assertGreaterEqual(principal(self.p[c]).count('href="/service-areas/"'), 2)
 
     def test_fotos_autorizadas_por_ciudad(self):
-        """24 fotos aprobadas por el propietario (23/12/2026), cada una solo en su ciudad."""
+        """Cada foto en una sola ciudad: 24 aprobadas el 23/12/2026 y 25 de las nueve ciudades nuevas."""
         permitidas = {"newark-de/": "204 003 078 247 163 121 055 087 192 127 038", "wilmington-de/": "117 094 024 212 034 035 080 198",
-                      "west-chester-pa/": "149 160 136 054 221"}
+                      "west-chester-pa/": "149 160 136 054 221",
+                      "oxford-pa/": "187 118 196 159",
+                      "chadds-ford-pa/": "246 245 108 177 166",
+                      "west-grove-pa/": "133 130",
+                      "landenberg-pa/": "057 202 134",
+                      "kennett-square-pa/": "248 222",
+                      "hockessin-de/": "225 249 164",
+                      "greenville-de/": "131 135",
+                      "bear-de/": "215 122 154",
+                      "elsmere-de/": "243"}
+        self.assertEqual(len(set(" ".join(permitidas.values()).split())), len(" ".join(permitidas.values()).split()))
         for c, ids in permitidas.items():
             h = principal(self.p[c])
             self.assertEqual(set(re.findall(r"trabajos/gl-(\d+)-", h)), set(ids.split()), c)
@@ -121,23 +140,47 @@ class Cobertura(unittest.TestCase):
             for alt in re.findall(r'<img[^>]+trabajos/[^>]+alt="([^"]*)"', h):
                 self.assertGreater(len(alt), 15)
         archivos = os.listdir(os.path.join(RAIZ, "docs", "img", "trabajos"))
-        self.assertEqual(len({a[:6] for a in archivos}), 24)
-        self.assertFalse([a for a in archivos if a[:6] in ("gl-105", "gl-031")])  # apartadas
+        self.assertEqual(len({a[:6] for a in archivos}), 49)
+        self.assertFalse([a for a in archivos if a[:6] in ("gl-105", "gl-031", "gl-128")])  # apartadas
         for a in archivos:  # sin metadatos (ubicación, cámara)
             with open(os.path.join(RAIZ, "docs", "img", "trabajos", a), "rb") as f:
                 b = f.read()
             self.assertFalse(b"EXIF" in b[:64] or b"XMP " in b[-4096:], a)
 
     def test_cada_ciudad_muestra_servicios_y_proyectos(self):
-        for c, lugar, n in (("newark-de/", "Newark, DE", 5), ("wilmington-de/", "Wilmington, DE", 5), ("west-chester-pa/", "West Chester, PA", 4)):
+        # (proyectos, hechos en la ciudad, hechos cerca). Sin ubicación confirmada no se dice que fue en la ciudad.
+        for c, lugar, n, en, cerca in (("newark-de/", "Newark, DE", 5, 5, 0), ("wilmington-de/", "Wilmington, DE", 5, 5, 0), ("west-chester-pa/", "West Chester, PA", 4, 4, 0),
+                                       ("oxford-pa/", "Oxford, PA", 2, 2, 0), ("chadds-ford-pa/", "Chadds Ford, PA", 4, 4, 0), ("bear-de/", "Bear, DE", 2, 1, 1), ("elsmere-de/", "Elsmere, DE", 1, 0, 1),
+                                       ("west-grove-pa/", "West Grove, PA", 2, 0, 0), ("landenberg-pa/", "Landenberg, PA", 2, 0, 0), ("kennett-square-pa/", "Kennett Square, PA", 2, 0, 0),
+                                       ("hockessin-de/", "Hockessin, DE", 2, 0, 0), ("greenville-de/", "Greenville, DE", 2, 0, 0)):
             h = principal(self.p[c])
             self.assertEqual(re.findall(r'<a class="card serv" href="([^"]+)"', h),
                              ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"], c)
             self.assertNotIn("snow", h.lower())  # nieve: solo clientes comerciales y recurrentes
             self.assertIn("mascota-home-480.webp", h)
             self.assertEqual(h.count('<article class="proy-z">'), n)
-            self.assertEqual(h.count(f"This project was done in {lugar}."), n)
+            self.assertEqual(h.count(f"This project was done in {lugar}."), en)
+            self.assertEqual(h.count(f"This project was done near {lugar}."), cerca)
+            self.assertEqual(h.count("This project was done"), en + cerca)
+            if not en + cerca:
+                self.assertRegex(h, r"other jobs in our service area|another job in our service area")
             self.assertEqual(h.count('<dialog class="luz"'), 1)
+
+    def test_pueblos_vecinos(self):
+        """Cada ciudad nombra 3 o 4 vecinos sin página propia, en una frase; ningún vecino se repite en otra ciudad."""
+        with open(os.path.join(RAIZ, "contenido", "zonas.json"), encoding="utf-8") as f:
+            con_pagina = {c["nombre"] for c in json.load(f)["comunidades"] if c.get("pagina")}
+        vecinos = {"newark-de": "Glasgow|Christiana|Brookside", "wilmington-de": "Claymont|Talleyville|Edgemoor", "west-chester-pa": "Exton|Downingtown|Malvern|West Goshen",
+                   "oxford-pa": "Nottingham|Lincoln University|Cochranville", "chadds-ford-pa": "Birmingham Township|Pennsbury Township|Pocopson", "west-grove-pa": "Avondale|Jennersville|Kelton",
+                   "landenberg-pa": "Kemblesville|Strickersville|New London", "kennett-square-pa": "Toughkenamon|Unionville|Longwood", "hockessin-de": "Pike Creek|North Star|Yorklyn",
+                   "greenville-de": "Centreville|Montchanin|Westover Hills", "bear-de": "New Castle|Delaware City|Middletown", "elsmere-de": "Newport|Stanton|Marshallton"}
+        todos = [v for x in vecinos.values() for v in x.split("|")]
+        self.assertEqual(len(todos), len(set(todos)))
+        self.assertEqual(set(todos) & con_pagina, set())
+        for c, x in vecinos.items():
+            sec = re.search(r'<section class="s vecinas">.*?</section>', self.p[c + "/"], re.S).group(0)
+            for v in x.split("|"):
+                self.assertIn(v, sec)
 
     def test_imagen_de_la_camioneta(self):
         h = self.p[""]

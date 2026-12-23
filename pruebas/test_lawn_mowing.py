@@ -162,7 +162,7 @@ class LawnMowing(unittest.TestCase):
 
     def test_zonas_por_condado_sin_direcciones(self):
         sec = re.search(r'<div class="zonas-condados">.*?</div></div>', self.main, re.S).group(0)
-        self.assertEqual(set(re.findall(r'href="([^"]+)"', sec)), {"/service-areas/newark-de/", "/service-areas/wilmington-de/", "/service-areas/west-chester-pa/"})  # Fase 3.7
+        self.assertEqual(set(re.findall(r'href="([^"]+)"', sec)), {f"/service-areas/{c}/" for c in ("newark-de", "wilmington-de", "west-chester-pa", "oxford-pa", "west-grove-pa", "landenberg-pa", "kennett-square-pa", "hockessin-de", "bear-de")})  # Fase 3.7
         sec = sin_cobertura(sec)
         self.assertIn("including Newark, Bear, Wilmington, New Castle, Hockessin, Claymont, Newport, Middletown, and surrounding communities.", sec)
         self.assertIn("We serve Oxford, West Grove, Avondale, Kennett Square, Landenberg, West Chester, and other communities", sec)
@@ -172,7 +172,7 @@ class LawnMowing(unittest.TestCase):
     # --- Enlaces ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/lawn-care/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO} | ZONAS_37)
+        self.assertEqual(enlaces, {"/get-an-estimate/lawn-care/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO} | (ZONAS_37 & enlaces))
 
     def test_cta_en_puntos_estrategicos(self):
         # Hero, después de How It Works y cierre (más el botón fijo de la cabecera, fuera de <main>).

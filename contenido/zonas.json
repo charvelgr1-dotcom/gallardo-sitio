@@ -21,7 +21,7 @@
       "condado": "chester-county-pa",
       "autorizada": true,
       "fuente": "FAQ de la portada; reconfirmada en el brief de la Fase 3.4.3-A",
-      "pagina": null
+      "pagina": "service-areas/oxford-pa"
     },
     {
       "id": "kennett-square-pa",
@@ -29,7 +29,7 @@
       "condado": "chester-county-pa",
       "autorizada": true,
       "fuente": "FAQ de la portada; reconfirmada en el brief de la Fase 3.4.3-A",
-      "pagina": null
+      "pagina": "service-areas/kennett-square-pa"
     },
     {
       "id": "avondale-pa",
@@ -45,7 +45,7 @@
       "condado": "chester-county-pa",
       "autorizada": true,
       "fuente": "FAQ de la portada y proyecto publicado; reconfirmada en el brief de la Fase 3.4.3-A",
-      "pagina": null
+      "pagina": "service-areas/landenberg-pa"
     },
     {
       "id": "wilmington-de",
@@ -69,7 +69,7 @@
       "condado": "new-castle-county-de",
       "autorizada": true,
       "fuente": "FAQ de la portada y de Lawn Mowing; reconfirmada en el brief de la Fase 3.4.3-A",
-      "pagina": null
+      "pagina": "service-areas/bear-de"
     },
     {
       "id": "newport-de",
@@ -93,7 +93,7 @@
       "condado": "new-castle-county-de",
       "autorizada": true,
       "fuente": "Confirmada por el propietario en el brief de la Fase 3.4.3-A (Lawn Mowing, Service Areas)",
-      "pagina": null
+      "pagina": "service-areas/hockessin-de"
     },
     {
       "id": "claymont-de",
@@ -117,7 +117,7 @@
       "condado": "chester-county-pa",
       "autorizada": true,
       "fuente": "Confirmada por el propietario en el brief de la Fase 3.4.3-A (Lawn Mowing, Service Areas)",
-      "pagina": null
+      "pagina": "service-areas/west-grove-pa"
     },
     {
       "id": "west-chester-pa",
@@ -126,6 +126,30 @@
       "autorizada": true,
       "fuente": "Brief de la Fase 3.4.3-D (cobertura de Fence Solutions), confirmada por el propietario",
       "pagina": "service-areas/west-chester-pa"
+    },
+    {
+      "id": "chadds-ford-pa",
+      "nombre": "Chadds Ford",
+      "condado": "chester-county-pa",
+      "autorizada": true,
+      "fuente": "Pedida por el propietario (23/12/2026). El municipio está en Delaware County, PA; el código postal abarca parte de Chester County. Se agrupa aquí solo para la lista por estado: no se promete el resto de Delaware County.",
+      "pagina": "service-areas/chadds-ford-pa"
+    },
+    {
+      "id": "greenville-de",
+      "nombre": "Greenville",
+      "condado": "new-castle-county-de",
+      "autorizada": true,
+      "fuente": "Aprobada por el propietario (23/12/2026)",
+      "pagina": "service-areas/greenville-de"
+    },
+    {
+      "id": "elsmere-de",
+      "nombre": "Elsmere",
+      "condado": "new-castle-county-de",
+      "autorizada": true,
+      "fuente": "Pedida por el propietario (23/12/2026)",
+      "pagina": "service-areas/elsmere-de"
     }
   ]
 }

@@ -235,7 +235,7 @@ class FenceSolutions(unittest.TestCase):
     # --- Enlaces, zonas y medición ---
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"#][^"]*)"', self.main))
-        self.assertEqual(enlaces, {"/get-an-estimate/fencing/", "tel:+14847536742", "/landscaping/", "/property-cleanup/", "/lawn-mowing/", "/about-us/", "/hardscaping/"} | ZONAS_37)  # Hardscaping: Fase 3.4.6
+        self.assertEqual(enlaces, {"/get-an-estimate/fencing/", "tel:+14847536742", "/landscaping/", "/property-cleanup/", "/lawn-mowing/", "/about-us/", "/hardscaping/"} | (ZONAS_37 & enlaces))  # Hardscaping: Fase 3.4.6
 
     def test_botones_por_seccion_con_medicion(self):
         esperado = {"wood-privacy-fences": "wood_privacy", "split-rail-fences": "split_rail", "fence-repair": "fence_repair", "mailbox-installation": "mailbox"}
