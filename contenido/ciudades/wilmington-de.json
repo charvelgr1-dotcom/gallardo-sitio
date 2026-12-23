@@ -40,6 +40,18 @@
       "boton": {
         "texto": "Get a Fence Estimate",
         "href": "/get-an-estimate/fencing/"
+      },
+      "foto": {
+        "id": "gl-117",
+        "alt": "A red brick patio leads to a garden shed, with mulch beds on both sides.",
+        "sm": [
+          540,
+          720
+        ],
+        "md": [
+          900,
+          1200
+        ]
       }
     },
     {
@@ -110,8 +122,128 @@
       ]
     },
     {
+      "tipo": "galeria_zona",
+      "titulo": "Our work in Wilmington",
+      "grupos": [
+        {
+          "titulo": "Patio under a deck",
+          "fotos": [
+            {
+              "id": "gl-094",
+              "alt": "Exposed ground and a wheelbarrow sit under a raised deck.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "Before"
+            },
+            {
+              "id": "gl-024",
+              "alt": "Gray pavers fill the space between wooden deck posts.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "After"
+            }
+          ]
+        },
+        {
+          "titulo": "Brick patio with garden beds",
+          "fotos": [
+            {
+              "id": "gl-212",
+              "alt": "A worker aligns the outside row of red pavers beside a garden bed.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "Setting the edge"
+            },
+            {
+              "id": "gl-117",
+              "alt": "A red brick patio leads to a garden shed, with mulch beds on both sides.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ],
+              "etiqueta": "Finished"
+            }
+          ]
+        },
+        {
+          "titulo": "Front bed cleanup",
+          "fotos": [
+            {
+              "id": "gl-034",
+              "alt": "Crew members clear growth around shrubs along a front walk.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "In progress"
+            },
+            {
+              "id": "gl-035",
+              "alt": "A cleared and mulched planting bed runs along a concrete walk.",
+              "sm": [
+                720,
+                540
+              ],
+              "etiqueta": "After"
+            }
+          ]
+        },
+        {
+          "titulo": "Washing pavers",
+          "fotos": [
+            {
+              "id": "gl-080",
+              "alt": "A pressure washer lifts dirt from a paved surface.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        },
+        {
+          "titulo": "Backyard lawn",
+          "fotos": [
+            {
+              "id": "gl-198",
+              "alt": "A narrow lawn runs beside a walkway leading to deck stairs.",
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ]
+        }
+      ],
+      "pie": "See more about",
+      "enlaces": [
+        {
+          "texto": "patios and walkways",
+          "href": "/hardscaping/"
+        },
+        {
+          "texto": "property cleanup",
+          "href": "/property-cleanup/"
+        },
+        {
+          "texto": "landscaping",
+          "href": "/landscaping/"
+        }
+      ]
+    },
+    {
       "tipo": "local",
-      "fondo": true,
+      "fondo": false,
       "titulo": "Is your address inside the city?",
       "intro": "“Wilmington, DE” on an envelope doesn’t always mean city limits. ZIP codes 19808 and 19805 both include homes outside the city.",
       "items": [

@@ -51,6 +51,44 @@
         "pregunta": "Don’t see your town?",
         "enlace": "Send us your address",
         "texto": "and we’ll check availability."
+      },
+      "fotos": {
+        "newark-de": {
+          "id": "gl-204",
+          "alt": "A curved mulch bed follows the lawn beside a deck.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        "wilmington-de": {
+          "id": "gl-117",
+          "alt": "A red brick patio leads to a garden shed, with mulch beds on both sides.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        "west-chester-pa": {
+          "id": "gl-149",
+          "alt": "Rectangular stepping stones trace a curve through light gravel.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        }
       }
     },
     {
