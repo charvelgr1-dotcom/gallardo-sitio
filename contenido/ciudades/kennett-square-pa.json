@@ -100,8 +100,8 @@
     },
     {
       "tipo": "proyectos_zona",
-      "titulo": "Split rail fencing up close",
-      "intro": "This fence is from another job in our service area. It’s a style we also install around Kennett Square.",
+      "titulo": "Fences and garden beds up close",
+      "intro": "These photos come from other jobs in our service area. We do the same kind of work around Kennett Square.",
       "proyectos": [
         {
           "titulo": "Three-rail fence along the trees",
@@ -149,6 +149,54 @@
           "enlace": {
             "texto": "Gates and fence repair",
             "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Solid wood fence for more privacy",
+          "texto": [
+            "Split rail isn’t the only choice. This tall fence uses boards set side by side to block the view. We’re fitting the last section at the corner, where the ground starts to drop."
+          ],
+          "fotos": [
+            {
+              "id": "gl-026",
+              "alt": "Two crew members in Gallardo shirts setting a section of tall wood fence.",
+              "md": [
+                1000,
+                750
+              ],
+              "sm": [
+                720,
+                540
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Wood privacy fences",
+            "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Mulch along a curved front walk",
+          "texto": [
+            "The walk curves between two beds of dark mulch. We kept the shrubs low and round so they don’t hide the windows or crowd the path."
+          ],
+          "fotos": [
+            {
+              "id": "gl-023",
+              "alt": "Curved front walk between mulched beds with rounded shrubs.",
+              "md": [
+                900,
+                1200
+              ],
+              "sm": [
+                540,
+                720
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Garden bed care",
+            "href": "/landscaping/#garden-beds"
           }
         }
       ]
