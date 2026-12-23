@@ -15,5 +15,7 @@ fs.writeFileSync(path.join(process.argv[2], "contenido/mapa-cobertura.json"), JS
   _nota: "Generado por herramientas/generar_mapa.mjs. Posiciones del dibujo, no coordenadas. Condados: U.S. Census Bureau (dominio público). Ciudades: GeoNames (CC BY 4.0).",
   ancho: W, alto: H, condados: Object.fromEntries(Object.entries(ID).map(([i, n]) => [n, { d: D(de(i)), centro: D.centroid(de(i)).map(Math.round) }])),
   vecinos: VEC.map((i) => D(de(i))).filter(Boolean), estados: D(estado),
-  ciudades: { "newark-de": xy([-75.74966, 39.68372]), "wilmington-de": xy([-75.54659, 39.74595]), "west-chester-pa": xy([-75.60804, 39.96097]) },
+  ciudades: { "newark-de": xy([-75.74966, 39.68372]), "wilmington-de": xy([-75.54659, 39.74595]), "west-chester-pa": xy([-75.60804, 39.96097]),
+    "oxford-pa": xy([-75.97883, 39.78539]), "west-grove-pa": xy([-75.82744, 39.82205]), "landenberg-pa": xy([-75.7716, 39.7765]), "kennett-square-pa": xy([-75.7116, 39.84678]), "chadds-ford-pa": xy([-75.59131, 39.87178]),
+    "hockessin-de": xy([-75.6966, 39.78761]), "greenville-de": xy([-75.59826, 39.779]), "bear-de": xy([-75.65826, 39.62928]), "elsmere-de": xy([-75.59798, 39.73928]) },
 }, null, 1));

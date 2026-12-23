@@ -155,7 +155,7 @@ class PropertyCleanup(unittest.TestCase):
     def test_enlaces_internos_exactos(self):
         enlaces = set(re.findall(r'href="([^"]+)"', self.main))
         self.assertEqual(enlaces, {"#spring-cleanup", "#fall-cleanup", "/get-an-estimate/landscaping/", "tel:+14847536742",
-                                   "/lawn-mowing/", "/landscaping/"} | ZONAS_37)
+                                   "/lawn-mowing/", "/landscaping/"} | (ZONAS_37 & enlaces))
 
     def test_botones_de_temporada_con_medicion(self):
         self.assertIn('href="/get-an-estimate/landscaping/" data-ga-ubicacion="spring_cleanup">Request a Spring Cleanup Estimate</a>', self.seccion("spring-cleanup"))

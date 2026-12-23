@@ -1,0 +1,304 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-landenberg-pa",
+  "tipo": "ciudad",
+  "slug": "landenberg-pa",
+  "nombre": "Landenberg",
+  "condado": "Chester County",
+  "region": "PA",
+  "orden": 7,
+  "migas": "Landenberg, PA",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Lawn Mowing & Yard Work in Landenberg, PA | Gallardo",
+    "description": "Weekly mowing, leveling, mulch, fences and cleanups in Landenberg, PA. Read about a Landenberg lawn we mow and request an estimate for yours."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Landenberg, PA"
+        }
+      ],
+      "titulo": "Lawn Mowing & Yard Work in Landenberg, PA",
+      "subtitulo": "Mowing for open lawns, plus leveling, garden beds, fences and seasonal cleanups in Landenberg. Tell us about your lot and how often you’d like us there.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-057",
+        "alt": "Crew member on a riding mower cutting the front lawn of a ranch home.",
+        "sm": [
+          720,
+          540
+        ],
+        "md": [
+          1000,
+          750
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Landenberg",
+      "intro": "Start with the service you need most. You can combine several.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Riding mowers for open ground and trimmers for the tight spots.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Leveling, drainage, mulch, trees and garden beds.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Stone and paver patios, steps, walls and level pads.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Pulls plugs of soil so air, water and seed get in.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Rail fences for open land and privacy fences near the house.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Fallen branches, leaves and brush collected and hauled if you ask.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Mowing and leveling, step by step",
+      "intro": "Photos from other jobs in our service area that show the kind of work we do in Landenberg.",
+      "proyectos": [
+        {
+          "titulo": "Mowing an open front lawn",
+          "texto": [
+            "On open lawns we use a riding mower and overlap each pass so no strips are left behind. After that we trim around the porch, pots and posts, and blow the clippings off the walks.",
+            "We also mow in Landenberg every week. You can read about that lawn in our project pages."
+          ],
+          "fotos": [
+            {
+              "id": "gl-057",
+              "alt": "Riding mower cutting thick green grass in front of a house with planters.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "See our Landenberg mowing project",
+            "href": "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/"
+          }
+        },
+        {
+          "titulo": "Leveling the ground for a backyard pool",
+          "texto": [
+            "An above-ground pool needs flat ground. We cut into the high side, set a timber frame and check the level across the whole area. In the second photo, the pool stands inside the finished frame."
+          ],
+          "fotos": [
+            {
+              "id": "gl-202",
+              "alt": "Leveled soil inside a timber frame with a long level laid across it.",
+              "sm": [
+                720,
+                405
+              ],
+              "md": [
+                1000,
+                563
+              ],
+              "etiqueta": "Leveling"
+            },
+            {
+              "id": "gl-134",
+              "alt": "Above-ground pool set up inside the finished timber frame.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ],
+              "etiqueta": "Finished"
+            }
+          ],
+          "enlace": {
+            "texto": "Grading and drainage",
+            "href": "/landscaping/#grading-drainage"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Taking care of a larger lot in Landenberg",
+      "intro": "More ground means more choices. A few ways to keep the work and the cost under control:",
+      "items": [
+        {
+          "titulo": "Mow in zones",
+          "texto": [
+            "Keep the grass around the house on a weekly schedule and have the back area cut less often."
+          ],
+          "enlaces": [
+            {
+              "texto": "Lawn mowing",
+              "href": "/lawn-mowing/"
+            }
+          ]
+        },
+        {
+          "titulo": "Deal with wet spots",
+          "texto": [
+            "Ruts come back every year if the water has nowhere to go. Grading or a drain can fix the cause."
+          ],
+          "enlaces": [
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        },
+        {
+          "titulo": "Watch the tree line",
+          "texto": [
+            "Branches and brush creep in from the edge. Cutting them back once a year saves a bigger job later."
+          ],
+          "enlaces": [
+            {
+              "texto": "Property cleanup",
+              "href": "/property-cleanup/"
+            }
+          ]
+        },
+        {
+          "titulo": "Loosen the soil in early fall",
+          "texto": [
+            "Riding mowers and foot traffic pack the ground. Core aeration from mid-August through September gives the roots some room."
+          ],
+          "enlaces": [
+            {
+              "texto": "Aeration and overseeding",
+              "href": "/aeration-overseeding/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a mowing estimate in Landenberg",
+      "pasos": [
+        {
+          "titulo": "Give us the lot size",
+          "texto": "An estimate is fine. We check the property too."
+        },
+        {
+          "titulo": "Point out the obstacles",
+          "texto": "Tell us about gates, hills, septic covers and invisible fence wires."
+        },
+        {
+          "titulo": "Pick a schedule",
+          "texto": "Weekly in spring, every other week in a dry summer, or just once."
+        },
+        {
+          "titulo": "Get your price",
+          "texto": "You’ll know the cost per visit before the first cut."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Landenberg lawn mowing FAQs",
+      "items": [
+        {
+          "pregunta": "How much does lawn mowing cost in Landenberg, PA?",
+          "respuesta": "We price it by the area we mow, the slope, the obstacles and how often we come. Send your address and tell us which parts you want cut."
+        },
+        {
+          "pregunta": "Can you mow only part of my property?",
+          "respuesta": "Yes. Many owners have us mow around the house and leave a field or woods alone. Just mark what’s included."
+        },
+        {
+          "pregunta": "Can you level the ground for a pool or shed?",
+          "respuesta": "Yes. We cut, fill and compact the area, and we can add a timber frame and stone. Permits are up to the homeowner."
+        },
+        {
+          "pregunta": "Do you mow tall or overgrown grass?",
+          "respuesta": "Yes. The first visit takes longer and costs more than regular mowing. After that, a schedule keeps it easy."
+        },
+        {
+          "pregunta": "Do you pick up the clippings?",
+          "respuesta": "We don’t bag them. We blow clippings off driveways and walks, and the rest feeds the lawn as it breaks down."
+        },
+        {
+          "pregunta": "What areas around Landenberg do you serve?",
+          "respuesta": "Landenberg isn’t a borough. Its addresses fall in several townships, and we take requests from ZIP code 19350. Send yours and we’ll check it."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Mowing beyond Landenberg",
+      "texto": "Need someone to mow in Kemblesville, Strickersville or New London? Tell us the lot size and how often you’d like it cut. We’ll check whether your street works with our schedule."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Want your weekends back from the mower?",
+      "texto": "Tell us how big your Landenberg lawn is and when you’d like us to start.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

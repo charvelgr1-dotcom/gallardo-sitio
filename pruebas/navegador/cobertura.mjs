@@ -6,7 +6,9 @@ const { url, cerrar } = await servir(process.argv[2] || '../../docs');
 const nav = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox', '--disable-gpu'] });
 let mal = 0, n = 0;
 const ok = (t, c, d = '') => { n++; if (!c) mal++; if (!c || process.env.TODO) console.log(`${c ? 'OK   ' : 'FALLA'} ${t}${d ? ' · ' + d : ''}`); };
-const R = ['/service-areas/', '/service-areas/newark-de/', '/service-areas/wilmington-de/', '/service-areas/west-chester-pa/'];
+const R = ['/service-areas/', '/service-areas/newark-de/', '/service-areas/wilmington-de/', '/service-areas/west-chester-pa/',
+  '/service-areas/oxford-pa/', '/service-areas/chadds-ford-pa/', '/service-areas/west-grove-pa/', '/service-areas/landenberg-pa/', '/service-areas/kennett-square-pa/', '/service-areas/hockessin-de/', '/service-areas/greenville-de/', '/service-areas/bear-de/', '/service-areas/elsmere-de/'];
+const IDS = R.slice(1).map((r) => r.split('/')[2]);
 const externas = [];
 async function abrir(ruta, w, js = true) {
   const p = await nav.newPage(), ev = [], err = [];
@@ -43,30 +45,33 @@ for (const w of [375, 390, 430, 768, 1024, 1160, 1211, 1280, 1340, 1440]) for (c
   if (r === R[0]) ok(`${w}: camioneta completa y sin deformar`, m.masc.left >= 0 && m.masc.right <= w && Math.abs(m.masc.width / m.masc.height - 800 / 406) < .03, JSON.stringify(m.masc));
   ok(`${r} ${w}: la mascota no tapa el texto`, await p.evaluate(() => { const m = document.querySelector('.zona-h .masc').getBoundingClientRect(); return [...document.querySelectorAll('.zona-h h1,.zona-h .sub,.zona-h .acc a')].every((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].every((t) => t.right <= m.left || t.left >= m.right || t.bottom <= m.top || t.top >= m.bottom); }); }));
   if (w === 390 || w === 1440) { const c = await p.evaluate(contraste); ok(`${r} ${w}: contraste`, !c.length, c.join(' | ')); }
-  if (w === 390) { const t = await p.$$eval('main .btn, main .ciudad, main .pin .toque, main .mapa-z button, main summary', (x) => x.map((e) => [e.textContent.slice(0, 20), e.getBoundingClientRect().height]).filter((e) => e[1] < 43)); ok(`${r}: zonas táctiles`, !t.length, JSON.stringify(t)); }
+  if (w === 390) { const t = await p.$$eval('main .btn, main .ciudad, main .mapa-z button, main summary', (x) => x.map((e) => [e.textContent.slice(0, 20), e.getBoundingClientRect().height]).filter((e) => e[1] < 43)); ok(`${r}: zonas táctiles`, !t.length, JSON.stringify(t)); }
+  if (r === R[0]) { const s = await p.evaluate(() => { const c = (q) => [...document.querySelectorAll(q)].map((e) => e.getBoundingClientRect()), m = document.querySelector('.mapa-m').getBoundingClientRect(), e = c('.pin .et'), t = c('.pin .toque'), o = c('.pin .ojo'), x = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    return { et: e.some((a, i) => e.some((b, j) => j > i && x(a, b)) || o.some((b) => x(a, b))), dentro: e.every((a) => a.left >= m.left && a.right <= m.right), alto: Math.min(...t.map((a) => a.height)) }; });
+    ok(`${w}: los nombres del mapa no se enciman ni se salen`, !s.et && s.dentro, JSON.stringify(s)); ok(`${w}: zona táctil del mapa (la lista de abajo es la opción grande)`, s.alto >= 22, String(s.alto)); }
   await p.close();
 }
 { // Mapa: clic en cada marcador, teclado, resaltado y acercamiento
-  for (const [id, destino] of [['newark-de', R[1]], ['wilmington-de', R[2]], ['west-chester-pa', R[3]]]) {
+  for (const [id, destino] of IDS.map((id, i) => [id, R[i + 1]])) {
     const { p } = await abrir(R[0], 390);
     await Promise.all([p.waitForNavigation(), p.click(`.pin[data-ciudad=${id}] .et`)]);
     ok(`marcador ${id}`, new URL(p.url()).pathname === destino, p.url()); await p.close();
   }
   const { p } = await abrir(R[0], 1440), orden = [];
   await p.focus('.con-cam .acc a:last-child');
-  for (let i = 0; i < 10; i++) { await p.keyboard.press('Tab'); orden.push(await p.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a), et = a.querySelector && a.querySelector('.et'); return [a.getAttribute('data-ciudad') || a.getAttribute('aria-label') || a.textContent, s.outlineStyle !== 'none' || (et && getComputedStyle(et).strokeWidth === '6px'), a.getAttribute('data-ciudad') ? document.querySelectorAll('.activa').length : 2]; })); }
-  ok('teclado: marcadores y lista alcanzables', ['newark-de', 'wilmington-de', 'west-chester-pa'].every((c) => orden.filter((o) => o[0] === c).length === 2), JSON.stringify(orden));
+  for (let i = 0; i < 28; i++) { await p.keyboard.press('Tab'); orden.push(await p.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a), et = a.querySelector && a.querySelector('.et'); return [a.getAttribute('data-ciudad') || a.getAttribute('aria-label') || a.textContent, s.outlineStyle !== 'none' || (et && getComputedStyle(et).strokeWidth === '6px'), a.getAttribute('data-ciudad') ? document.querySelectorAll('.activa').length : 2]; })); }
+  ok('teclado: marcadores y lista alcanzables', IDS.every((c) => orden.filter((o) => o[0] === c).length === 2), JSON.stringify(orden));
   ok('teclado: foco visible', orden.every((o) => o[1]), JSON.stringify(orden.filter((o) => !o[1])));
   ok('mapa y lista se resaltan juntos', orden.every((o) => o[2] === 2));
   await p.click('.mapa-z button'); const v1 = await p.$eval('.mapa svg', (s) => s.getAttribute('viewBox'));
-  await p.click('.mapa-z button'); const dentro = await p.$$eval('.pin .et', (x) => { const m = document.querySelector('.mapa-m').getBoundingClientRect(); return x.every((e) => { const r = e.getBoundingClientRect(); return r.left >= m.left && r.right <= m.right && r.top >= m.top && r.bottom <= m.bottom; }); });
-  ok('acercar cambia el mapa y conserva las tres ciudades', v1 !== '0 0 640 760' && dentro, v1);
+  await p.click('.mapa-z button'); const dentro = await p.$$eval('[data-ciudad=wilmington-de] .et,[data-ciudad=elsmere-de] .et,[data-ciudad=greenville-de] .et,[data-ciudad=hockessin-de] .et,[data-ciudad=newark-de] .et', (x) => { const m = document.querySelector('.mapa-m').getBoundingClientRect(); return x.every((e) => { const r = e.getBoundingClientRect(); return r.left >= m.left && r.right <= m.right && r.top >= m.top && r.bottom <= m.bottom; }); });
+  ok('acercar cambia el mapa y conserva las ciudades del norte de Delaware', v1 !== '0 0 640 760' && dentro, v1);
   await p.click('.mapa-z button:last-child'); await p.click('.mapa-z button:last-child');
   ok('alejar vuelve al inicio', await p.$eval('.mapa svg', (s) => s.getAttribute('viewBox')) === '0 0 640 760'); await p.close();
 }
 { // Sin JavaScript: mapa, lista y botones siguen ahí
   const { p } = await abrir(R[0], 390, false);
-  ok('sin JavaScript: marcadores y lista', (await p.$$('.pin')).length === 3 && (await p.$$('.ciudad')).length === 3);
+  ok('sin JavaScript: marcadores y lista', (await p.$$('.pin')).length === 12 && (await p.$$('.ciudad')).length === 12);
   ok('sin JavaScript: sin botones de acercar inútiles', await p.$('.mapa-z[hidden]') !== null); await p.close();
 }
 { // Menú: celular y computadora
@@ -95,6 +100,6 @@ for (const r of R.slice(1)) { // Proyectos: las fotos abren el visor y los enlac
     await Promise.all([x.p.waitForNavigation({ timeout: 5000 }).catch(() => 0), a.click()]); const u = new URL(x.p.url()); ok(`${r}: enlace ${textos[i]}`, u.pathname + u.hash === textos[i], u.href); await x.p.close(); }
   ok(`${r}: visor sin errores`, !err.length, err.join());
 }
-ok('nada externo salvo la etiqueta de medición (bloqueada)', externas.every((u) => u.startsWith('https://www.googletagmanager.com/')), [...new Set(externas)].join());
+ok('nada externo salvo la medición y el formulario de estimado (bloqueados)', externas.every((u) => u.startsWith('https://www.googletagmanager.com/') || u.startsWith('https://gallardo-crewday.netlify.app/solicitud/')), [...new Set(externas)].join());
 await nav.close(); cerrar();
 console.log(`${n - mal} de ${n} comprobaciones correctas`); process.exit(mal ? 1 : 0);

@@ -37,3 +37,14 @@ Encabezado general, seis servicios con los iconos de la portada, cuatro proyecto
 
 ## Newark y Wilmington rehechas (23 de diciembre de 2026)
 Mismo orden que West Chester, con textos, proyectos, calendario y preguntas propios. Newark: cinco proyectos y una galería de seis fotos. Wilmington: cinco proyectos, tres con dos momentos de la obra. El dato de permisos de Wilmington y New Castle County viene de las fuentes oficiales citadas arriba.
+
+## Nueve ciudades nuevas (23/12/2026)
+
+- Páginas nuevas: Oxford, Chadds Ford, West Grove, Landenberg, Kennett Square (PA); Hockessin, Greenville, Bear y Elsmere (DE). Total: 12 ciudades.
+- Cada página tiene texto, preguntas y fotos propias. Ninguna foto se repite entre ciudades.
+- Donde no hay fotos con ubicación confirmada (West Grove, Landenberg, Kennett Square, Hockessin y Greenville) la página dice que las fotos son de otros trabajos de la zona de servicio. Nunca se afirma que se hicieron en esa ciudad.
+- Las 12 páginas nombran tres o cuatro pueblos vecinos sin página propia, en una frase y sin repetirlos.
+- El mapa muestra 12 ciudades con etiquetas y líneas que no se enciman.
+- Fotos sin metadatos; se taparon rostros y modelos de máquina, y se recortaron una placa y una matrícula.
+- Pruebas: 329 unitarias, 1137 de cobertura, 99 funcionales y 83 de divisiones, todas correctas.
+- Oxford muestra también un deck, con una frase corta. Los decks no son un servicio principal: no llevan icono, página ni lugar en el menú (decisión del propietario).

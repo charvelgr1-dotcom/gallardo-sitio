@@ -374,6 +374,11 @@
       ]
     },
     {
+      "tipo": "vecinas",
+      "titulo": "North of Wilmington",
+      "texto": "We also take fence, patio and lawn requests from Claymont, Talleyville and Edgemoor. Add your neighborhood to the form so we can check the route."
+    },
+    {
       "tipo": "cta_zona",
       "volver": true,
       "titulo": "Have a fence, patio or lawn project in Wilmington?",

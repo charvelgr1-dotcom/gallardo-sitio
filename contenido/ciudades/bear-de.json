@@ -1,0 +1,309 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "ciu-bear-de",
+  "tipo": "ciudad",
+  "slug": "bear-de",
+  "nombre": "Bear",
+  "condado": "New Castle County",
+  "region": "DE",
+  "orden": 11,
+  "migas": "Bear, DE",
+  "padre": {
+    "nombre": "Service Areas",
+    "ruta": "/service-areas/"
+  },
+  "seo": {
+    "title": "Fence Installation & Lawn Care in Bear, DE | Gallardo",
+    "description": "See two wood fences we built in the Bear, DE area: split rail and shadowbox. We also mow, mulch, build patios and clean up yards. Get an estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Service Areas",
+          "href": "/service-areas/"
+        },
+        {
+          "texto": "Bear, DE"
+        }
+      ],
+      "titulo": "Fence Installation & Lawn Care in Bear, DE",
+      "subtitulo": "Wood and vinyl fences, mowing, patios, garden beds and cleanups for Bear neighborhoods. Send us a photo and the length you need.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-215",
+        "alt": "New three-rail wood fence around a corner yard in the Bear, DE area.",
+        "sm": [
+          720,
+          540
+        ],
+        "md": [
+          1000,
+          750
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "servicios_zona",
+      "titulo": "Our services in Bear",
+      "intro": "See what’s included in each one and send us your list.",
+      "items": [
+        {
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Townhome yards, corner lots and larger lawns on a set route.",
+          "href": "/lawn-mowing/"
+        },
+        {
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Beds, mulch, sod and stump grinding to finish a yard.",
+          "href": "/landscaping/"
+        },
+        {
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "A paver patio or walk in place of mud and worn grass.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Helps grass come back where kids and dogs run.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "Shadowbox, split rail, vinyl, picket and privacy fences.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Fence lines, corners and side yards cleared out.",
+          "href": "/property-cleanup/"
+        }
+      ]
+    },
+    {
+      "tipo": "proyectos_zona",
+      "titulo": "Fence projects in the Bear, DE area",
+      "intro": "Two wood fences, one open and one with more privacy.",
+      "proyectos": [
+        {
+          "titulo": "Split rail fence for a corner yard",
+          "texto": [
+            "A yard next to the sidewalk needs a clear border. We set the posts at each corner and ran three rails between them, so the yard feels defined but stays open and friendly."
+          ],
+          "lugar": "This project was done near Bear, DE.",
+          "fotos": [
+            {
+              "id": "gl-122",
+              "alt": "Close view of three new wood rails and a post beside a townhome in the Bear area.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ],
+              "etiqueta": "Post and rails"
+            },
+            {
+              "id": "gl-215",
+              "alt": "The finished corner fence along the sidewalk.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ],
+              "etiqueta": "Corner"
+            }
+          ],
+          "enlace": {
+            "texto": "Split rail fences",
+            "href": "/fence-solution/"
+          }
+        },
+        {
+          "titulo": "Shadowbox wood fence along the back",
+          "texto": [
+            "On a shadowbox fence, the boards alternate from one side of the rails to the other. Both neighbors get a finished side, and air still moves through. This one runs the whole length of the backyard."
+          ],
+          "lugar": "This project was done in Bear, DE.",
+          "fotos": [
+            {
+              "id": "gl-154",
+              "alt": "Long shadowbox wood fence with alternating boards under tall trees in Bear, DE.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Wood fence installation",
+            "href": "/fence-solution/"
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "local",
+      "titulo": "Before you put up a fence in Bear",
+      "intro": "Many Bear homes are in planned communities, so a little homework saves time.",
+      "items": [
+        {
+          "titulo": "Read the HOA rules",
+          "texto": [
+            "They may limit the height, color or style. Send us a copy and we’ll quote a fence that fits."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        },
+        {
+          "titulo": "Ask the county",
+          "texto": [
+            "Bear isn’t a city, so New Castle County answers permit questions. Pools and floodplains have extra rules."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        },
+        {
+          "titulo": "Talk to your neighbor",
+          "texto": [
+            "A shadowbox fence looks the same from both sides, which can make that conversation easier."
+          ],
+          "enlaces": [
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
+        },
+        {
+          "titulo": "Clear the line",
+          "texto": [
+            "We need room to dig. Vines, stumps and an old fence can be removed first."
+          ],
+          "enlaces": [
+            {
+              "texto": "Property cleanup",
+              "href": "/property-cleanup/"
+            },
+            {
+              "texto": "Landscaping",
+              "href": "/landscaping/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "clase": "s alt",
+      "titulo": "How to get a fence estimate in Bear",
+      "pasos": [
+        {
+          "titulo": "Pace it off",
+          "texto": "Count the feet along each side. Close is good enough to start."
+        },
+        {
+          "titulo": "Choose a style",
+          "texto": "Not sure? Tell us if you want privacy, a border or a safe place for a dog."
+        },
+        {
+          "titulo": "We verify on site",
+          "texto": "We measure, look at the slope and check access for posts and panels."
+        },
+        {
+          "titulo": "We install",
+          "texto": "With approvals ready, we set the posts, hang the gates and clean up."
+        }
+      ]
+    },
+    {
+      "tipo": "faqs",
+      "titulo": "Bear fence and lawn care FAQs",
+      "items": [
+        {
+          "pregunta": "How much does a wood fence cost in Bear, DE?",
+          "respuesta": "Count the feet, the height, the style and the gates. Shadowbox uses more boards than a one-sided fence, so it costs more. We’ll price the options you’re considering."
+        },
+        {
+          "pregunta": "What is a shadowbox fence?",
+          "respuesta": "It’s a wood fence with boards on both sides of the rails, spaced so they overlap. You get privacy from straight on and a finished look on each side."
+        },
+        {
+          "pregunta": "Can you remove my old fence?",
+          "respuesta": "Yes. Tell us the length and material so we can include removal and hauling in the estimate."
+        },
+        {
+          "pregunta": "Do you install vinyl fences?",
+          "respuesta": "Yes, along with wood, chain link, aluminum, picket and split rail."
+        },
+        {
+          "pregunta": "Can you mow a small townhome yard?",
+          "respuesta": "Yes. Let us know about any gate and its width, so we bring the right mower."
+        },
+        {
+          "pregunta": "Do you cover all of Bear?",
+          "respuesta": "We take requests from ZIP code 19701 and the area around it. We’ll check your street when you write."
+        }
+      ]
+    },
+    {
+      "tipo": "resenas",
+      "titulo": "What our customers say",
+      "ids": [
+        "tst-cindy-m-lawn-mowing",
+        "tst-l-s-aeration-overseeding",
+        "tst-uk-guru-aeration"
+      ]
+    },
+    {
+      "tipo": "vecinas",
+      "titulo": "Fence work near Bear",
+      "texto": "We also build and repair fences for homes in New Castle, Delaware City and Middletown. Tell us the length and style, and we’ll confirm that we can get there."
+    },
+    {
+      "tipo": "cta_zona",
+      "volver": true,
+      "titulo": "Ready for a new fence in Bear?",
+      "texto": "Send the length, the style you like and a photo of the yard.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

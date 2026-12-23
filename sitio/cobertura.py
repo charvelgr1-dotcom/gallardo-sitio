@@ -86,8 +86,12 @@ def b_hero_zona(s, ctx=None):
             f'  {img}\n</div></section>')
 
 
-# Lado de la etiqueta de cada marcador, para que ningún nombre tape a otro.
-_LADO = {"newark-de": "izq", "wilmington-de": "der", "west-chester-pa": "der"}
+# Lugar de la etiqueta de cada marcador: borde izquierdo ("x") o derecho ("fin") y altura del centro, en el dibujo.
+# Doce ciudades en poco espacio: las del norte de Delaware van en una columna a la derecha, unidas con una línea.
+_ETIQ = {"newark-de": {"fin": 296, "y": 445}, "wilmington-de": {"x": 494, "y": 392}, "west-chester-pa": {"x": 418, "y": 214},
+         "oxford-pa": {"fin": 166, "y": 350}, "west-grove-pa": {"fin": 250, "y": 304}, "landenberg-pa": {"fin": 284, "y": 398},
+         "kennett-square-pa": {"fin": 366, "y": 258}, "chadds-ford-pa": {"x": 428, "y": 276}, "hockessin-de": {"x": 368, "y": 317},
+         "greenville-de": {"x": 494, "y": 348}, "elsmere-de": {"x": 494, "y": 436}, "bear-de": {"x": 390, "y": 482}}
 
 
 def _svg(ciudades):
@@ -97,16 +101,18 @@ def _svg(ciudades):
     pines = []
     for x in ciudades:
         px, py = m["ciudades"][x["id"]]
-        ancho = 26 + 13.5 * len(x["nombre"])
-        izq = _LADO.get(x["id"]) == "izq"
-        tx = px - 26 - ancho if izq else px + 26
-        ax = tx if izq else px - 24
+        ancho = 22 + 11.4 * len(x["nombre"])
+        et = _ETIQ[x["id"]]
+        tx = et["fin"] - ancho if "fin" in et else et["x"]
+        cy = et["y"]
+        cerca = min(max(px, tx), tx + ancho)  # punto de la etiqueta más próximo al marcador
+        linea = f'<path class="guia" d="M{px} {py - 18:.0f}L{cerca:.0f} {cy}"/>' if abs(cerca - px) > 30 or abs(cy - py) > 34 else ""
         pines.append(
-            f'<a class="pin" href="/{e(x["pagina"])}/" data-ciudad="{e(x["id"])}" aria-label="{e(x["nombre"])}, {e(x["estado"])}: see services">'
-            f'<rect class="toque" x="{ax:.0f}" y="{py - 50:.0f}" width="{ancho + 50:.0f}" height="88" fill="transparent"/>'
-            f'<path class="gota" d="M{px} {py}c-6-14-19-22-19-37a19 19 0 0 1 38 0c0 15-13 23-19 37z"/><circle class="ojo" cx="{px}" cy="{py - 37:.1f}" r="7"/>'
-            f'<rect class="et" x="{tx:.0f}" y="{py - 40:.0f}" width="{ancho:.0f}" height="44" rx="22"/>'
-            f'<text class="et-t" x="{tx + ancho / 2:.0f}" y="{py - 10:.0f}">{t(x["nombre"])}</text></a>')
+            f'<a class="pin" href="/{e(x["pagina"])}/" data-ciudad="{e(x["id"])}" aria-label="{e(x["nombre"])}, {e(x["estado"])}: see services">{linea}'
+            f'<rect class="toque" x="{tx:.0f}" y="{cy - 22:.0f}" width="{ancho:.0f}" height="44" fill="transparent"/>'
+            f'<path class="gota" d="M{px} {py}c-4-10-13-15-13-26a13 13 0 0 1 26 0c0 11-9 16-13 26z"/><circle class="ojo" cx="{px}" cy="{py - 26:.1f}" r="5"/>'
+            f'<rect class="et" x="{tx:.0f}" y="{cy - 18:.0f}" width="{ancho:.0f}" height="36" rx="18"/>'
+            f'<text class="et-t" x="{tx + ancho / 2:.0f}" y="{cy + 7:.0f}">{t(x["nombre"])}</text></a>')
     che, ncc = c["chester"]["centro"], c["newcastle"]["centro"]
     return (f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="group" aria-label="Map of Chester County, Pennsylvania and New Castle County, Delaware">'
             f'<rect class="fondo" x="-220" y="-220" width="{w + 440}" height="{h + 440}"/><g aria-hidden="true">'
@@ -147,7 +153,7 @@ def b_mapa(s, ctx=None):
         otras = [c["nombre"] for c in todas if c["condado"] == cid and c["id"] not in con]
         tarjetas = "".join(f'<li><a class="ciudad" data-ciudad="{e(c["id"])}" href="/{e(c["pagina"])}/">{_mini(s, c["id"])}<b>{t(c["nombre"])}, {e(c["estado"])}</b>'
                            f'<span>{t(s["textos"][c["id"]])}</span></a></li>' for c in propias)
-        tambien = f'<p class="tambien">We also take requests from {t(", ".join(otras[:-1]) + " and " + otras[-1])}.</p>' if len(otras) > 1 else ""
+        tambien = f'<p class="tambien">We also take requests from {t(", ".join(otras[:-1]) + " and " + otras[-1] if len(otras) > 1 else otras[0])}.</p>' if otras else ""
         grupos.append(f'<div class="edo-g"><h3>{t(cond["estado_nombre"])}</h3><ul>{tarjetas}</ul>{tambien}</div>')
     return (f'<section class="s mapa-sec" id="map"><div class="wrap">{_enc(s)}<div class="mapa-g"><div class="mapa"><div class="mapa-m">{_svg(ciudades)}'
             '<div class="mapa-z" hidden><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button></div></div>'
@@ -192,6 +198,11 @@ def b_local(s, ctx=None):
     return f'<section class="{clase}"><div class="wrap">{_enc(s)}<div class="temas t{len(s["items"])}">{temas}</div></div></section>'
 
 
+def b_vecinas(s, ctx=None):
+    """Pueblos vecinos sin página propia, en texto normal (nunca una lista larga: Google la toma como relleno de palabras)."""
+    return f'<section class="s vecinas"><div class="wrap"><div class="center"><h2>{t(s["titulo"])}</h2><p class="lead">{t(s["texto"])}</p></div></div></section>'
+
+
 def b_cta_zona(s, ctx=None):
     b = s["boton"]
     return (f'<section class="s"><div class="wrap"><div class="cta"><h2>{t(s["titulo"])}</h2><p>{t(s["texto"])}</p>\n'
@@ -224,11 +235,12 @@ def b_proyectos_zona(s, ctx=None):
         grande = f' srcset="{b}-sm.webp {f["sm"][0]}w, {b}-md.webp {f["md"][0]}w" sizes="(max-width:860px) calc(100vw - 40px), 540px"' if sola and f.get("md") else ""
         return (f'<a href="{b}-lg.webp" data-t="{e(titulo)}"><img src="{b}-sm.webp"{grande} alt="{e(f["alt"])}" width="{f["sm"][0]}" height="{f["sm"][1]}" loading="lazy">{et}</a>')
     arts = "".join(f'<article class="proy-z"><div class="proy-f{" dos" if len(p["fotos"]) == 2 else ""}">{"".join(foto(f, p["titulo"], len(p["fotos"]) == 1) for f in p["fotos"])}</div>'
-                   f'<div><h3>{t(p["titulo"])}</h3>{"".join(f"<p>{t(x)}</p>" for x in _ps(p["texto"]))}<p class="lugar">{t(p["lugar"])}</p>'
-                   f'<p><a href="{e(p["enlace"]["href"])}">{t(p["enlace"]["texto"])}</a></p></div></article>' for p in s["proyectos"])
+                   f'<div><h3>{t(p["titulo"])}</h3>{"".join(f"<p>{t(x)}</p>" for x in _ps(p["texto"]))}'
+                   + (f'<p class="lugar">{t(p["lugar"])}</p>'  if p.get("lugar") else "")
+                   +                    f'<p><a href="{e(p["enlace"]["href"])}">{t(p["enlace"]["texto"])}</a></p></div></article>' for p in s["proyectos"])
     return f'<section class="s alt"><div class="wrap">{_enc(s)}<div class="proys-z" data-luz>{arts}</div></div></section>{_LUZ}'
 
 
-BLOQUES = {"proyectos_zona": b_proyectos_zona, "servicios_zona": b_servicios_zona, "galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
-CAMPOS = {"proyectos_zona": ["titulo", "proyectos"], "servicios_zona": ["titulo", "items"], "galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
+BLOQUES = {"vecinas": b_vecinas, "proyectos_zona": b_proyectos_zona, "servicios_zona": b_servicios_zona, "galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
+CAMPOS = {"vecinas": ["titulo", "texto"], "proyectos_zona": ["titulo", "proyectos"], "servicios_zona": ["titulo", "items"], "galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
           "necesidades": ["titulo", "items"], "local": ["titulo", "items"], "cta_zona": ["titulo", "texto", "boton"]}
