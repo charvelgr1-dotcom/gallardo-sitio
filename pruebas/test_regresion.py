@@ -28,7 +28,7 @@ PAGINAS_AUTORIZADAS["docs/project-showcases/weekly-mowing-keeps-landenberg-lawn-
 PAGINAS_AUTORIZADAS["docs/thank-you/index.html"] = "Fase 3.5.1 (mascota en la página de gracias)"
 PAGINAS_AUTORIZADAS.update({f"docs/service-areas/{x}index.html": "Fase 3.7 (páginas nuevas)" for x in ("", "newark-de/", "wilmington-de/", "west-chester-pa/", "oxford-pa/", "chadds-ford-pa/", "west-grove-pa/", "landenberg-pa/", "kennett-square-pa/", "hockessin-de/", "greenville-de/", "bear-de/", "elsmere-de/")})
 PAGINAS_AUTORIZADAS["docs/our-work/index.html"] = "Fase 3.8 (galería de trabajos)"
-SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
+SIEMPRE_PERMITIDOS = {"docs/img/podadora-equipo-galeria.webp", "docs/img/podadora-equipo.webp", "docs/img/podadora-equipo-800.webp", "docs/estilo.css", "docs/sitemap.xml"}
 # Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
 # En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
 PREFIJOS_PERMITIDOS = ("docs/img/div/", "docs/img/mascota-hardscaping-", "docs/img/mascota-snow-removal-", "docs/img/mascota-lawn-care-", "docs/img/mascota-lawn-trimming", "docs/img/mascota-estimate", "docs/img/mascota-gracias", "docs/img/camioneta-gallardo", "docs/img/trabajos/")  # Fase 3.4.6: tamaños de la mascota
