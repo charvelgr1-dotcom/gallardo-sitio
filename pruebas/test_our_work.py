@@ -43,7 +43,7 @@ class OurWork(unittest.TestCase):
     def test_ciudad_solo_si_esta_confirmada(self):
         """La ciudad de la galería coincide con la página de esa ciudad; las demás fotos van sin lugar."""
         lugar = {}
-        for c in os.listdir(os.path.join(RAIZ, "contenido", "ciudades")):
+        for c in (x for x in os.listdir(os.path.join(RAIZ, "contenido", "ciudades")) if x.endswith(".json")):
             for s in (x for x in json.loads(leer("contenido", "ciudades", c))["secciones"] if x["tipo"] in ("proyectos_zona", "galeria_zona")):
                 for p in s.get("proyectos", []):
                     for f in p["fotos"]:
