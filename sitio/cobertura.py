@@ -181,7 +181,7 @@ def b_local(s, ctx=None):
     temas = "".join(
         f'<div class="tema"><h3>{t(i["titulo"])}</h3>' + "".join(f"<p>{t(p)}</p>" for p in _ps(i.get("texto")))
         + ('<ul class="chk">' + "".join(f"<li>{t(x)}</li>" for x in i["lista"]) + "</ul>" if i.get("lista") else "")
-        + _fuentes(i.get("fuentes")) + "</div>" for i in s["items"])
+        + _enlaces(i.get("enlaces"), "nec-e") + _fuentes(i.get("fuentes")) + "</div>" for i in s["items"])
     clase = "s alt" if s.get("fondo") else "s"
     return f'<section class="{clase}"><div class="wrap">{_enc(s)}<div class="temas t{len(s["items"])}">{temas}</div></div></section>'
 
@@ -194,7 +194,7 @@ def b_cta_zona(s, ctx=None):
 
 
 _LUZ = """<dialog class="luz" aria-label="Photo"><img alt=""><p></p><button type="button">Close</button></dialog><script>(function(){var d=document.querySelector('.luz');if(!d||!d.showModal)return;
-var i=d.querySelector('img'),p=d.querySelector('p');document.querySelector('.gal').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var m=a.querySelector('img');i.src=a.getAttribute('href');i.alt=m.alt;p.textContent=a.getAttribute('data-t');d.showModal();});
+var i=d.querySelector('img'),p=d.querySelector('p');document.querySelector('[data-luz]').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var m=a.querySelector('img');i.src=a.getAttribute('href');i.alt=m.alt;p.textContent=a.getAttribute('data-t');d.showModal();});
 d.addEventListener('click',function(e){if(e.target!==i&&e.target!==p)d.close();});d.addEventListener('close',function(){i.removeAttribute('src');});})();</script>"""
 
 
@@ -207,9 +207,22 @@ def b_galeria(s, ctx=None):
     figs = "".join(f'<figure class="{"par" if len(g["fotos"]) == 2 else "una"}"><div>{"".join(foto(f, g["titulo"]) for f in g["fotos"])}</div><figcaption>{t(g["titulo"])}</figcaption></figure>' for g in s["grupos"])
     en = " · ".join(f'<a href="{e(i["href"])}">{t(i["texto"])}</a>' for i in s.get("enlaces", []))
     pie = f'<p class="cierre center">{t(s["pie"])} {en}</p>' if en else ""
-    return f'<section class="s alt"><div class="wrap">{_enc(s)}<div class="gal g-{s.get("columnas", 4)}">{figs}</div>{pie}</div></section>{_LUZ}'
+    return f'<section class="s alt"><div class="wrap">{_enc(s)}<div class="gal g-{s.get("columnas", 4)}" data-luz>{figs}</div>{pie}</div></section>{_LUZ}'
 
 
-BLOQUES = {"servicios_zona": b_servicios_zona, "galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
-CAMPOS = {"servicios_zona": ["titulo", "items"], "galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
+def b_proyectos_zona(s, ctx=None):
+    """Trabajos de la ciudad explicados: foto (o dos momentos del mismo trabajo), qué se está haciendo, dónde y enlace al servicio."""
+    def foto(f, titulo, sola):
+        et = f'<span class="gal-et">{t(f["etiqueta"])}</span>' if f.get("etiqueta") else ""
+        b = f"{IMG}trabajos/{f['id']}"
+        grande = f' srcset="{b}-sm.webp {f["sm"][0]}w, {b}-md.webp {f["md"][0]}w" sizes="(max-width:860px) calc(100vw - 40px), 540px"' if sola and f.get("md") else ""
+        return (f'<a href="{b}-lg.webp" data-t="{e(titulo)}"><img src="{b}-sm.webp"{grande} alt="{e(f["alt"])}" width="{f["sm"][0]}" height="{f["sm"][1]}" loading="lazy">{et}</a>')
+    arts = "".join(f'<article class="proy-z"><div class="proy-f{" dos" if len(p["fotos"]) == 2 else ""}">{"".join(foto(f, p["titulo"], len(p["fotos"]) == 1) for f in p["fotos"])}</div>'
+                   f'<div><h3>{t(p["titulo"])}</h3>{"".join(f"<p>{t(x)}</p>" for x in _ps(p["texto"]))}<p class="lugar">{t(p["lugar"])}</p>'
+                   f'<p><a href="{e(p["enlace"]["href"])}">{t(p["enlace"]["texto"])}</a></p></div></article>' for p in s["proyectos"])
+    return f'<section class="s alt"><div class="wrap">{_enc(s)}<div class="proys-z" data-luz>{arts}</div></div></section>{_LUZ}'
+
+
+BLOQUES = {"proyectos_zona": b_proyectos_zona, "servicios_zona": b_servicios_zona, "galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
+CAMPOS = {"proyectos_zona": ["titulo", "proyectos"], "servicios_zona": ["titulo", "items"], "galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
           "necesidades": ["titulo", "items"], "local": ["titulo", "items"], "cta_zona": ["titulo", "texto", "boton"]}

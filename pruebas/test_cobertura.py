@@ -134,6 +134,8 @@ class Cobertura(unittest.TestCase):
                          ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"])
         self.assertNotIn("snow", h.lower())  # nieve: solo clientes comerciales y recurrentes
         self.assertIn("mascota-home-480.webp", h)
+        self.assertEqual(h.count('<article class="proy-z">'), 4)
+        self.assertEqual(h.count("This project was done in West Chester, PA."), 4)
 
     def test_imagen_de_la_camioneta(self):
         h = self.p[""]

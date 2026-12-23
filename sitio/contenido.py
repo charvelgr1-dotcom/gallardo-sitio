@@ -351,6 +351,9 @@ def _textos_de(rec):
     for sec in rec.get("secciones", []):
         if sec.get("tipo") in ("texto_imagen", "texto"):
             textos += [p["texto"] if isinstance(p, dict) else p for p in sec.get("parrafos", [])]
+        if sec.get("tipo") == "proyectos_zona":
+            for i in sec.get("proyectos", []):
+                textos += [i["texto"]] if isinstance(i.get("texto"), str) else list(i.get("texto") or [])
         if sec.get("tipo") in ("local", "necesidades", "servicios_zona"):  # Fase 3.7: el texto propio de cada ciudad también cuenta
             for i in sec.get("items", []):
                 textos += [i["texto"]] if isinstance(i.get("texto"), str) else list(i.get("texto") or [])

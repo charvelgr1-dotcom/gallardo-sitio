@@ -16,7 +16,7 @@
   },
   "seo": {
     "title": "Landscaping & Lawn Care in West Chester, PA | Gallardo",
-    "description": "Plan a spring cleanup, fresh mulch or regular mowing in West Chester, PA. Ask for separate cleanup and mulch prices and choose what works for your yard."
+    "description": "See our West Chester, PA projects: sod, a stepping stone walkway, planting and more. We also handle mowing, mulch, fences and cleanups. Request an estimate."
   },
   "secciones": [
     {
@@ -98,15 +98,46 @@
       ]
     },
     {
-      "tipo": "galeria_zona",
-      "titulo": "Our work in West Chester",
-      "grupos": [
+      "tipo": "proyectos_zona",
+      "titulo": "Landscaping projects in West Chester, PA",
+      "intro": "Photos from our own jobs, with a quick look at what we did at each one.",
+      "proyectos": [
         {
-          "titulo": "New sod in a backyard",
+          "titulo": "Stepping stone walkway from the driveway to the porch",
+          "texto": [
+            "We built this curved walkway so there’s a clear path from the driveway to the front of the house. Rectangular stepping stones sit in light gravel, and a paver border on both sides keeps the gravel in place."
+          ],
+          "lugar": "This project was done in West Chester, PA.",
+          "fotos": [
+            {
+              "id": "gl-149",
+              "alt": "Curved stepping stone walkway with gravel and a paver border at a West Chester, PA home.",
+              "sm": [
+                720,
+                540
+              ],
+              "md": [
+                1000,
+                750
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Walkways and steps",
+            "href": "/hardscaping/#walkways-steps"
+          }
+        },
+        {
+          "titulo": "Backyard sod installation in West Chester",
+          "texto": [
+            "In the first photo, we’re laying sod over bare, prepared soil, one strip at a time, with the seams pressed close together. The second photo shows the same backyard covered in grass.",
+            "Sod gives you a green lawn right away, without waiting for seed to grow in."
+          ],
+          "lugar": "This project was done in West Chester, PA.",
           "fotos": [
             {
               "id": "gl-160",
-              "alt": "Workers lay parallel strips of sod across a prepared backyard.",
+              "alt": "Crew laying strips of sod over bare soil in a fenced West Chester backyard.",
               "sm": [
                 720,
                 540
@@ -115,71 +146,132 @@
             },
             {
               "id": "gl-136",
-              "alt": "Rows of sod extend toward a shed inside a white fence.",
+              "alt": "The same fenced backyard covered with new sod.",
               "sm": [
                 542,
                 720
               ],
               "etiqueta": "After"
             }
-          ]
+          ],
+          "enlace": {
+            "texto": "Sod installation",
+            "href": "/landscaping/#sod-installation"
+          }
         },
         {
-          "titulo": "Seasonal flowers",
-          "fotos": [
-            {
-              "id": "gl-054",
-              "alt": "A crew member plants pink flowers in a wooden barrel planter.",
-              "sm": [
-                540,
-                720
-              ]
-            }
-          ]
-        },
-        {
-          "titulo": "Circular gravel base",
+          "titulo": "Round gravel base with a block border",
+          "texto": [
+            "Here we’re building a round, level base in a backyard. We set a low block wall around the edge, then filled the center with gravel. The wall stands taller at the back, where the ground is higher.",
+            "We also prepare bases for gazebos, sheds, hot tubs and pergolas."
+          ],
+          "lugar": "This project was done in West Chester, PA.",
           "fotos": [
             {
               "id": "gl-221",
-              "alt": "A low ring of blocks surrounds a level bed of gravel.",
+              "alt": "Round gravel base with a low block wall in a West Chester backyard.",
               "sm": [
                 720,
                 405
+              ],
+              "md": [
+                1000,
+                562
               ]
             }
-          ]
-        }
-      ],
-      "pie": "See more about",
-      "enlaces": [
-        {
-          "texto": "landscaping",
-          "href": "/landscaping/"
+          ],
+          "enlace": {
+            "texto": "More hardscaping work",
+            "href": "/hardscaping/#more-hardscaping"
+          }
         },
         {
-          "texto": "walkways and patios",
-          "href": "/hardscaping/"
+          "titulo": "Seasonal flowers in a barrel planter",
+          "texto": [
+            "We’re planting pink and red flowers in a wooden barrel and filling in with fresh soil around the roots. A planter like this adds color where there’s no garden bed."
+          ],
+          "lugar": "This project was done in West Chester, PA.",
+          "fotos": [
+            {
+              "id": "gl-054",
+              "alt": "Gallardo crew member planting pink and red flowers in a wooden barrel planter.",
+              "sm": [
+                540,
+                720
+              ],
+              "md": [
+                900,
+                1200
+              ]
+            }
+          ],
+          "enlace": {
+            "texto": "Planting services",
+            "href": "/landscaping/#planting"
+          }
         }
       ]
     },
     {
       "tipo": "local",
-      "fondo": false,
-      "titulo": "When to ask for two prices",
-      "intro": "Cleanup and mulch are often done together, but you don’t have to buy them together.",
+      "titulo": "When to schedule yard work in West Chester",
+      "intro": "Each job has its season. Here’s how we plan the year for West Chester homes and businesses.",
       "items": [
         {
-          "titulo": "Cleanup only",
-          "texto": "Choose this if last year’s mulch still covers the soil and the beds mainly need debris removed, weeds pulled or shrubs pruned."
+          "titulo": "Spring",
+          "texto": [
+            "Cleanups start in March. We clear out winter debris, edge the beds and add fresh mulch if you want it. Regular mowing begins April 1."
+          ],
+          "enlaces": [
+            {
+              "texto": "Spring cleanup",
+              "href": "/property-cleanup/"
+            },
+            {
+              "texto": "Mulch and planting",
+              "href": "/landscaping/"
+            }
+          ]
         },
         {
-          "titulo": "Cleanup and mulch, priced apart",
-          "texto": "Choose this if you’re deciding on a budget. You’ll see what the cleanup costs by itself and what fresh mulch adds."
+          "titulo": "Summer",
+          "texto": [
+            "Weekly and biweekly mowing continues, with trimming and edging included. We can also weed your garden beds, billed by the hour."
+          ],
+          "enlaces": [
+            {
+              "texto": "Lawn mowing",
+              "href": "/lawn-mowing/"
+            }
+          ]
         },
         {
-          "titulo": "What the mulch price covers",
-          "texto": "The mulch you pick, delivery, installation and a refined bed edge. Removing old mulch is extra, so tell us if you want it gone."
+          "titulo": "Fall",
+          "texto": [
+            "This is when we aerate and overseed lawns with compacted soil or thin grass. Mowing runs through November 15, and leaf cleanups follow from late November through December."
+          ],
+          "enlaces": [
+            {
+              "texto": "Aeration and overseeding",
+              "href": "/aeration-overseeding/"
+            }
+          ]
+        },
+        {
+          "titulo": "Winter",
+          "texto": [
+            "Use the quiet months to plan a patio, walkway or fence. Send us photos and rough measurements so we can talk through your ideas before spring."
+          ],
+          "enlaces": [
+            {
+              "texto": "Patios and walkways",
+              "href": "/hardscaping/"
+            },
+            {
+              "texto": "Fences and gates",
+              "href": "/fence-solution/"
+            }
+          ]
         }
       ]
     },
@@ -208,7 +300,8 @@
             "You can also ask us to include hauling in the cleanup estimate."
           ]
         }
-      ]
+      ],
+      "fondo": true
     },
     {
       "tipo": "faqs",
@@ -231,11 +324,11 @@
     {
       "tipo": "cta_zona",
       "volver": true,
-      "titulo": "Tell us which beds need work",
-      "texto": "Send your West Chester address and note whether you want cleanup, mulch or a price for each.",
+      "titulo": "Tell us about your West Chester property",
+      "texto": "Send your address, the services you need and a few photos if you have them.",
       "boton": {
-        "texto": "Get a Landscaping Estimate",
-        "href": "/get-an-estimate/landscaping/"
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
       }
     }
   ]
