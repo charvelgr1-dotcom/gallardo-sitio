@@ -11,6 +11,7 @@ import os
 from .componentes import e, ic, mascota_attrs, calificacion_visible, CALIFICACION
 from .config import IMG, RAIZ
 from .negocio import TEL, TEL_TXT
+from . import locales
 
 RUTA = "/service-areas"
 GENERAL = "/get-an-estimate/"
@@ -60,13 +61,15 @@ def b_hero_zona(s, ctx=None):
                f'{IMG}camioneta-gallardo-800.webp 800w, {IMG}camioneta-gallardo-1200.webp 1200w" '
                'sizes="(max-width:860px) calc(100vw - 40px), 600px" alt="Gallardo Landscaping dog mascot waving from the company truck" '
                'width="800" height="406" fetchpriority="high">')
+    elif s.get("ciudad") and locales.foto_portada(s["ciudad"]):
+        img = locales.foto_portada(s["ciudad"])  # Fase 3.7: foto real de un trabajo en la ciudad
     else:
         m = s["mascota"]
         img = (f'<img class="masc" src="{IMG}mascota-{m}-480.webp" srcset="{IMG}mascota-{m}-400.webp 400w, {IMG}mascota-{m}-480.webp 480w, '
                f'{IMG}mascota-{m}.webp 640w" sizes="(max-width:860px) 220px, 420px" alt="Gallardo Landscaping mascot" {mascota_attrs(m, 420)} fetchpriority="high">')
     chip = (f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>'
             if s.get("chip") and calificacion_visible() else "")
-    clase = "hero zona-h con-cam" if s["mascota"] == "camioneta" else "hero zona-h"
+    clase = "hero zona-h con-cam" if s["mascota"] == "camioneta" else "hero zona-h con-foto" if 'class="foto-h"' in img else "hero zona-h"
     return (f'<section class="{clase}"><div class="wrap"><div>{ruta}{chip}\n  <h1>{t(s["titulo"])}</h1><p class="sub">{t(s["subtitulo"])}</p>\n'
             f'  <div class="acc"><a class="btn" href="{e(b["href"])}">{t(b["texto"])}</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>\n'
             f'  {img}\n</div></section>')
@@ -130,7 +133,7 @@ def b_mapa(s, ctx=None):
                            f'<span>{t(s["textos"][c["id"]])}</span></a></li>' for c in propias)
         tambien = f'<p class="tambien">We also take requests from {t(", ".join(otras[:-1]) + " and " + otras[-1])}.</p>' if len(otras) > 1 else ""
         grupos.append(f'<div class="edo-g"><h3>{t(cond["estado_nombre"])}</h3><ul>{tarjetas}</ul>{tambien}</div>')
-    return (f'<section class="s mapa-sec" id="map"><div class="wrap">{_enc(s)}<div class="mapa-g"><div class="mapa"><div class="mapa-m">{_svg(ciudades)}'
+    return (f'<section class="s mapa-sec" id="map"><div class="wrap">{_enc(s)}{locales.tarjetas_ciudades(ciudades)}<div class="mapa-g"><div class="mapa"><div class="mapa-m">{_svg(ciudades)}'
             '<div class="mapa-z" hidden><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button></div></div>'
             f'<p class="mapa-n">{t(s["nota"])} {t(s["credito"]["antes"])} '
             + " ".join(f'<a href="{e(f["url"])}" rel="noopener">{t(f["texto"])}</a>{f.get("despues", "")}' for f in s["credito"]["fuentes"])
@@ -145,7 +148,7 @@ def b_necesidades(s, ctx=None):
     tarjetas = "".join(
         f'<div class="card nec"><div class="ic" aria-hidden="true">{ic(i["icono"])}</div><h3>{t(i["titulo"])}</h3>'
         + "".join(f"<p>{t(p)}</p>" for p in _ps(i["texto"])) + _enlaces(i.get("enlaces"), "nec-e")
-        + f'<a class="btn v" href="{e(i["boton"]["href"])}">{t(i["boton"]["texto"])}</a></div>' for i in s["items"])
+        + (f'<a class="btn v" href="{e(i["boton"]["href"])}">{t(i["boton"]["texto"])}</a>' if i.get("boton") else "") + "</div>" for i in s["items"])
     pie = s.get("pie")
     pie_html = f'<p class="cierre center">{t(pie["texto"])} <a href="{e(pie["href"])}">{t(pie["enlace"])}</a></p>' if pie else ""
     clase = "s alt" if s.get("fondo") else "s"
@@ -164,11 +167,16 @@ def b_local(s, ctx=None):
 
 def b_cta_zona(s, ctx=None):
     b = s["boton"]
-    return (f'<section class="s"><div class="wrap"><div class="cta"><h2>{t(s["titulo"])}</h2><p>{t(s["texto"])}</p>\n'
+    # Fase 3.7: el perrito estimador acompaña la llamada final a pedir estimado (punto estratégico).
+    masc = (f'<img class="cta-masc" src="{IMG}mascota-estimate-400.webp" srcset="{IMG}mascota-estimate-400.webp 400w, {IMG}mascota-estimate-480.webp 480w" '
+            f'sizes="160px" {mascota_attrs("estimate", 160)} alt="" loading="lazy" decoding="async">') if s.get("mascota") else ""
+    return (f'<section class="s"><div class="wrap"><div class="cta{" con-masc" if masc else ""}">{masc}<h2>{t(s["titulo"])}</h2><p>{t(s["texto"])}</p>\n'
             f'  <div class="cta-b"><a class="btn" href="{e(b["href"])}">{t(b["texto"])}</a><a class="btn o" href="tel:{TEL}">Call {TEL_TXT}</a></div></div>'
             + (f'<p class="center volver-z"><a href="{RUTA}/">See all service areas</a></p>' if s.get("volver") else "") + "</div></section>")
 
 
-BLOQUES = {"hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
-CAMPOS = {"hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
+BLOQUES = {"trabajos_locales": locales.b_trabajos_locales, "divisiones_zona": locales.b_divisiones_zona, "por_que": locales.b_por_que,
+           "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
+CAMPOS = {"trabajos_locales": ["ciudad", "nombre"], "divisiones_zona": ["titulo", "textos"], "por_que": ["titulo", "items"],
+          "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
           "necesidades": ["titulo", "items"], "local": ["titulo", "items"], "cta_zona": ["titulo", "texto", "boton"]}

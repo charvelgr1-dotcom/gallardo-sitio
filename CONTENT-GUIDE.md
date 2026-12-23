@@ -82,6 +82,8 @@ Copia un registro de `contenido/ciudades/` (si ya hay uno) o usa la estructura d
 - `region` es `PA` o `DE`.
 - Regla de contenido: cada ciudad necesita texto propio, escrito para esa zona. El build avisa si hay párrafos repetidos entre páginas o si una página tiene menos de dos textos propios. No publiques decenas de ciudades con el mismo texto cambiando solo el nombre: `SEO-RULES.md` lo prohíbe.
 - No agregues zonas donde el negocio no trabaja. Las ciudades se generan en `/service-areas/<slug>/`.
+- Plantilla de página local (Fase 3.7, navegación local), en este orden: `hero_zona` (con `"ciudad": "<slug>"` para usar la foto de portada), `trabajos_locales`, `divisiones_zona` (un texto propio por cada una de las cuatro divisiones), `necesidades`, `local`, `por_que`, `faqs` y `cta_zona` (`"mascota": true` para el perrito estimador). Las tarjetas de división siempre enlazan a la página de la división; los botones de estimado van solo en el encabezado y en la llamada final.
+- Fotos locales: `contenido/trabajos-locales.json` (solo datos). Una foto sale en `docs/` únicamente con `"aprobada": true` y su archivo en `fotos/locales/`. Las fotos sin autorización viven en `privado/` (fuera de git) y solo aparecen en `python3 build.py vista`. Para una ciudad nueva agrega su entrada en `ciudades` (portada y destacados).
 
 ## Agregar un proyecto (vitrina de trabajo)
 

@@ -37,6 +37,7 @@ def entradas(publicables, sitio=None):
         meta = {"indexable": rec["indexable"], "nombre": rec.get("migas") or rec["h1"],
                 "lastmod": rec["fecha_modificacion"], "tipo": rec["tipo"], "padre": rec.get("padre"), "schema": rec.get("schema"),
                 "servicio_schema": rec.get("servicio_schema"),
-                "imagen": _primera_imagen(rec["secciones"])}
+                "imagen": _primera_imagen(rec["secciones"]),
+                "ciudad": [rec["nombre"], rec["region"], rec["slug"]] if rec["tipo"] == "ciudad" else None}
         salida.append((rec["ruta"], valor, meta))
     return salida

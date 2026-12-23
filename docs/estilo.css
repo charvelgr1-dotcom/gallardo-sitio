@@ -303,3 +303,36 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:860px){.con-cam .wrap{grid-template-columns:1fr}.hero.con-cam .masc{max-width:560px;margin:22px auto -36px}.mapa-g{grid-template-columns:1fr;gap:28px}.temas.t3,.temas.t2{grid-template-columns:1fr;gap:26px}}
 .cta-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.zona-h~section.s{padding:64px 0}.zona-h~section.s:not(.alt)+section.s:not(.alt){padding-top:0}
 @media (max-width:640px){.zona-h{padding-top:36px}.zona-h p.sub{font-size:18px}.zona-h~section.s{padding:48px 0}.zona-h~section .cta{padding:40px 22px}}
+/* Fase 3.7 (navegación local): foto del encabezado, trabajos locales, cuatro divisiones, por qué Gallardo y tarjetas de ciudad */
+.zona-h.con-foto .wrap{grid-template-columns:1fr 1fr;align-items:center}.foto-h{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.tl-sec h2,.dz-sec h2,.porque h2{margin-bottom:10px}.tl-aviso{display:inline-block;background:#fff4d6;color:#6b4b00;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.tl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.tl-card{margin:0;background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.tl-card[hidden]{display:none}
+.tl-card figcaption{padding:12px 16px 16px;display:flex;flex-direction:column;gap:2px}.tl-card figcaption b{color:var(--g2);font-size:17px}.tl-card figcaption span{color:var(--s);font-size:14px}
+.tl-card small{color:var(--s);font-size:14px;margin-top:4px}.tl-mas{font-weight:600;color:var(--g);font-size:14px;margin-top:4px}
+.tl-f{position:relative;display:block;width:100%;padding:0;border:0;background:#e9eee8;cursor:zoom-in}.tl-f img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.tl-f:focus-visible{outline:3px solid var(--g2);outline-offset:-3px}.tl-et{position:absolute;left:10px;top:10px;background:rgba(18,52,9,.88);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.tl-par{display:grid;gap:2px}.tl-mini{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px}.tl-par.n2{grid-template-columns:1fr 1fr}.tl-par.n2 .tl-f img{aspect-ratio:2/3}
+.tl-todas{margin-top:22px}.tl-todas>summary{display:inline-block;cursor:pointer;font-weight:700;color:var(--g2);text-decoration:underline;list-style:none}.tl-todas>summary::-webkit-details-marker{display:none}
+.tl-todas>summary:after{content:" ›"}.tl-todas[open]>summary:after{content:" ˅"}.tl-todas>summary:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.tl-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tl-filtros button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--b);background:#fff;color:var(--t);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.tl-filtros button[aria-pressed=true]{background:var(--g2);border-color:var(--g2);color:#fff}.tl-filtros button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.tl-dl{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:92vh}.tl-dl::backdrop{background:rgba(0,0,0,.82)}.tl-dl img{max-width:min(96vw,1200px);max-height:88vh;width:auto;height:auto;border-radius:10px}
+.tl-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#123409;font-size:26px;line-height:1;cursor:pointer}.tl-x:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.dz-grid{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dz{display:flex;flex-direction:column;gap:10px;height:100%;padding:18px;border-radius:16px;color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s;outline-offset:3px}
+.dz img{width:88px;height:88px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}.dz-t{display:flex;flex-direction:column;gap:6px;flex:1}.dz-t b{font-family:"Poppins","Poppins Fallback",system-ui,sans-serif;font-size:20px}
+.dz-d{font-size:15px;line-height:1.45;opacity:.92;flex:1}.dz-e{font-weight:700;font-size:15px;margin-top:4px}
+.dz:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.22)}.dz:hover .dz-e{text-decoration:underline}.dz:active{transform:translateY(0);box-shadow:none}.dz:focus-visible{outline:3px solid var(--t)}
+.dz-lawn-care{background:#014627}.dz-lawn-care .dz-e{color:#86df04}.dz-landscaping{background:#2f6b1f}.dz-landscaping .dz-e{color:#c6f06a}
+.dz-fencing{background:#0a2f55}.dz-fencing .dz-e{color:#ffb134}.dz-hardscaping{background:#333}.dz-hardscaping .dz-e{color:#9bd32a}
+.pq{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pq li{background:var(--g3);border-radius:14px;padding:16px 18px;color:var(--s)}.pq b{display:block;color:var(--g2);margin-bottom:4px}
+.cz-grid{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cz{display:block;background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--t)}.cz img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.cz>span{display:flex;flex-direction:column;padding:12px 16px}.cz b{color:var(--g2);font-size:18px}.cz small{color:var(--s)}.cz:hover{border-color:var(--g)}.cz:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.cta.con-masc{position:relative;padding-right:220px;text-align:left}.cta.con-masc .cta-b{justify-content:flex-start}.cta-masc{position:absolute;right:28px;bottom:0;width:160px;height:auto}
+@media (max-width:1024px){.dz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.zona-h.con-foto .wrap{grid-template-columns:1fr}.foto-h{margin-top:22px}.pq{grid-template-columns:1fr}.cz-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.tl-grid{grid-template-columns:1fr}.dz-grid{gap:10px}.dz{padding:14px 12px}.dz img{width:64px;height:64px}.dz-t b{font-size:17px}.dz-d{font-size:14px}
+.zona-h~section .cta.con-masc,.cta.con-masc{padding:40px 22px 160px;text-align:center}.cta.con-masc .cta-b{justify-content:center}.cta-masc{right:50%;transform:translateX(50%);width:120px}}
+@media (prefers-reduced-motion:reduce){.dz,.dz:hover{transition:none;transform:none}}

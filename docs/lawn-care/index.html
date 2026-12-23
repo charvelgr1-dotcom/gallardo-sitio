@@ -41,7 +41,7 @@ var pref=null;try{pref=localStorage.getItem(K);}catch(e){}
 if(A.gpc||pref==='denied'){window['ga-disable-'+ID]=true;if(pref==='denied')borrar();}else A.cargar();
 return A;})();</script>
 </head>
-<body class="dv dv-lawn-care dv-int-b" data-ga-division="lawn-care" data-ga-vista="service_view" data-ga-valor="lawn-care">
+<body class="dv dv-lawn-care dv-int-b" data-ga-division="lawn-care" data-gl-ruta="/lawn-care/" data-ga-vista="service_view" data-ga-valor="lawn-care">
 <header class="top dv-top"><div class="wrap">
   <a class="dv-logo" href="/lawn-care/" aria-label="Gallardo Lawn Care home"><img class="dv-logo-img" src="/img/div/gallardo-lawn-care-320.webp" srcset="/img/div/gallardo-lawn-care-320.webp 320w, /img/div/gallardo-lawn-care-480.webp 480w, /img/div/gallardo-lawn-care-640.webp 640w" sizes="183px" width="183" height="70" alt="Gallardo Lawn Care logo"></a>
   <a class="casita" href="/" data-dv-destino="gallardo-landscaping" aria-label="Gallardo Landscaping home page" title="Gallardo Landscaping home page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></a>
@@ -87,7 +87,7 @@ return A;})();</script>
 var c=document.getElementById('gl-cookies-a'),ok=d.querySelector('.gl-ok');b.hidden=false;
 b.addEventListener('click',function(){c.checked=A.activa;c.disabled=A.gpc;d.querySelector('.gl-gpc').hidden=!A.gpc;ok.textContent='';d.showModal();});
 document.getElementById('gl-cookies-g').addEventListener('click',function(){if(A.gpc){ok.textContent='Analytics stay off because of your Global Privacy Control signal.';return;}
-if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. Analytics are on.':'Saved. Analytics are off and analytics cookies were removed.';});})();</script><script>
+if(c.checked)A.activar();else A.desactivar();ok.textContent=c.checked?'Saved. Analytics are on.':'Saved. Analytics are off and analytics cookies were removed.';});})();</script><script>(function(){var K='gl-origen',M={"d":{"/lawn-care/":"Lawn Care","/lawn-mowing/":"Lawn Care","/aeration-overseeding/":"Lawn Care","/landscaping/":"Landscaping","/property-cleanup/":"Landscaping","/fence-solution/":"Fencing","/hardscaping/":"Hardscaping"},"s":{"/aeration-overseeding/":"Aeration & Overseeding","/lawn-mowing/":"Lawn Mowing","/property-cleanup/":"Property Cleanup","/snow-removal/":"Snow Removal"}},p=location.pathname.replace(/index\.html$/,'');p=document.body.getAttribute('data-gl-ruta')||p;function L(){try{return JSON.parse(sessionStorage.getItem(K)||'{}')||{};}catch(x){return {};}}function G(o){try{sessionStorage.setItem(K,JSON.stringify(o));}catch(x){}}var o=L(),b=document.body,c=b.getAttribute('data-gl-ciudad');if(c){var x=c.split('|');o.origin_city=x[0];o.origin_state=x[1];o.landing_page=p;}if(M.d[p])o.origin_division=M.d[p];if(M.s[p])o.selected_service=M.s[p];if(/^\/get-an-estimate\//.test(p))o.conversion_page=p;if(o.origin_city||o.origin_division||o.selected_service)G(o);window.glOrigen=function(){return L();};})();</script><script>
 // Eventos de GA4 sin datos personales. Solo se envían si gtag existe (no existe con Global Privacy Control).
 (function(){var S=["/aeration-overseeding/", "/fence-solution/", "/hardscaping/", "/landscaping/", "/lawn-care/", "/lawn-mowing/", "/property-cleanup/", "/snow-removal/"];
 var DV=document.body.getAttribute("data-ga-division")||"gallardo-landscaping";function g(n,p){var A=window.glAnalitica;if(A&&!A.activa)return;p=p||{};p.division_name=DV;if(typeof window.gtag==="function")window.gtag("event",n,p||{});}
@@ -97,9 +97,13 @@ var b=document.body,v=b.getAttribute("data-ga-vista");if(!/^\/(get-an-estimate|t
 if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
 else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
 else if(v==="about_us_view")g("about_us_view");
+else if(v==="service_area_view")g("service_area_view",{service_area:b.getAttribute("data-ga-valor")});
+function O(){var o=window.glOrigen?window.glOrigen():{};return o.origin_city?{origin_city:o.origin_city,origin_state:o.origin_state}:{};}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);var dd=a.getAttribute("data-dv-destino");if(dd){g("division_switch",{source_division:DV,destination_division:dd,link_location:a.closest(".dv-sel")?"all_services":a.closest("header")?"home_icon":a.closest(".dv-barra")?"top_bar":"footer"});return;}
-if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
-else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
+var dc=a.getAttribute("data-division-click");
+if(dc){g("division_click",Object.assign({destination_division:dc,link_location:"service_area_cards"},O()));return;}
+if(h.indexOf("tel:")===0)g("click_to_call",Object.assign({link_location:l},O()));
+else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",Object.assign({link_location:l},O()));
 else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});
 else{var pf=plataforma(h);if(pf)g("review_platform_click",{platform:pf,link_location:l});}});})();
 </script>

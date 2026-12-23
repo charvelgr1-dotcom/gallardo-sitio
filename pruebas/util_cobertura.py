@@ -5,6 +5,7 @@ RUTAS = {"/service-areas/", "/service-areas/newark-de/", "/service-areas/wilming
 
 
 def sin_cobertura(h):
+    h = re.sub(r' data-gl-(?:ruta|ciudad)="[^"]*"', "", h)                                        # Fase 3.7: ciudad de origen
     h = re.sub(r'<a class="za[^"]*" href="[^"]*service-areas/">Service Areas</a>', "", h)       # menú
     h = h.replace('<li><a href="/service-areas/">Service Areas</a></li>', "")                    # pie principal
     h = h.replace('<p class="dv-volver"><a href="/service-areas/">Service Areas</a></p>', "")    # pie de divisiones

@@ -16,13 +16,17 @@ _SCRIPT_FORMA = """<script>
 // terminar. A la página de gracias se va solo al terminar, para no cortar los detalles opcionales.
 var enviada=false,fin=false,yaFue=false,forma=document.getElementById("forma");
 var ir=function(){if(!fin||yaFue)return;yaFue=true;location.href="/thank-you/";};
+// Fase 3.7: ciudad de origen y recorrido de la sesión (sin datos personales). Va en generate_lead y se ofrece a la forma
+// de CrewDay por postMessage; CrewDay todavía no lo guarda (ver ATRIBUCION-CREWDAY.md).
+var att=function(){var o=window.glOrigen?window.glOrigen():{},r={};["origin_city","origin_state","landing_page","origin_division","selected_service","conversion_page"].forEach(function(k){if(o[k])r[k]=String(o[k]).slice(0,80);});return r;};
+forma.addEventListener("load",function(){try{forma.contentWindow.postMessage({crewday:"atribucion",datos:att()},"https://gallardo-crewday.netlify.app");}catch(x){}});
 window.addEventListener("message",function(ev){
   if(ev.origin!=="https://gallardo-crewday.netlify.app"||ev.source!==forma.contentWindow)return;
   if(!ev.data||ev.data.crewday!=="solicitud")return;
   if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000){forma.style.minHeight="0";forma.style.height=(ev.data.alto+20)+"px";}
   if(ev.data.paso===true&&forma.getBoundingClientRect().top<90)forma.scrollIntoView();
   var termino=ev.data.enviada===true;if(termino)fin=true;
-  if((termino||ev.data.expres===true)&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",{form_name:"crewday_estimate",event_callback:ir});if(termino)setTimeout(ir,1000);}else ir();}
+  if((termino||ev.data.expres===true)&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",Object.assign({form_name:"crewday_estimate",event_callback:ir},att()));if(termino)setTimeout(ir,1000);}else ir();}
   else if(termino)ir();
 });
 </script>"""

@@ -72,16 +72,23 @@ class Cobertura(unittest.TestCase):
         self.assertTrue(de < h.index("Newark, DE</b>") < h.index("Wilmington, DE</b>") < pa < h.index("West Chester, PA</b>"))
 
     def test_destinos(self):
-        forma = {"/lawn-care/": "lawn-care", "/landscaping/": "landscaping", "/fence-solution/": "fencing", "/hardscaping/": "hardscaping"}
-        for k, h in self.p.items():
-            for tarjeta in re.findall(r'<div class="card nec">.*?</a></div>', h, re.S):
-                enlaces = re.findall(r'href="([^"]+)"', tarjeta)
-                for servicio, f in forma.items():
-                    if servicio in enlaces and enlaces[-1] != "/get-an-estimate/":
-                        self.assertEqual(enlaces[-1], f"/get-an-estimate/{f}/", k)
-        # Wilmington: la general no ofrece cercas; el botón principal va a la forma de Fencing.
+        """Fase 3.7 (navegación local): las tarjetas de servicio llevan a las divisiones; los botones de estimado, a la forma."""
+        divisiones = ["/lawn-care/", "/landscaping/", "/fence-solution/", "/hardscaping/"]
+        for k in CIUDADES:
+            h = principal(self.p[k])
+            tarjetas = re.findall(r'<a class="dz dz-[a-z-]+" href="([^"]+)" data-division-click="[a-z-]+">(.*?)</a></li>', h, re.S)
+            self.assertEqual([x[0] for x in tarjetas], divisiones, k)          # siempre las cuatro y en el mismo orden
+            for _, dentro in tarjetas:
+                self.assertIn("Explore Services", dentro)
+                self.assertNotIn("<a ", dentro)                                   # toda la tarjeta es un solo enlace
+            self.assertNotIn('target="_blank"', h)
+            self.assertNotIn("mascota", h.split('dz-sec"')[1].split("</section>")[0])  # sin mascotas en las tarjetas
+            for tarjeta in re.findall(r'<div class="card nec">.*?</div>', h, re.S):  # sin botones de forma dentro de las tarjetas
+                self.assertNotIn("/get-an-estimate/", tarjeta)
+        # Botón independiente de estimado. Wilmington: la general no ofrece cercas; el botón principal va a la forma de Fencing.
         self.assertIn('href="/get-an-estimate/fencing/">Get a Fence Estimate', self.p["wilmington-de/"])
-        self.assertIn('href="/get-an-estimate/">Request both', self.p["newark-de/"])
+        for k in ("newark-de/", "west-chester-pa/"):
+            self.assertIn('<a class="btn" href="/get-an-estimate/">Get an Estimate</a>', self.p[k])
 
     def test_texto_propio_por_ciudad(self):
         t = {k: set(x for x in re.findall(r"<(?:p|li|h2|h3|summary)>([^<]{40,})</", principal(self.p[k]))) for k in CIUDADES}
@@ -99,7 +106,9 @@ class Cobertura(unittest.TestCase):
                 else:
                     self.assertNotIn(x, m, k)
             self.assertNotRegex(m, r"\b(?:de|pa)\s+\d{5}\b")
-        self.assertNotIn("/hardscaping/", principal(self.p["west-chester-pa/"]))  # sin material local verificable
+        # West Chester: Hardscaping solo aparece como tarjeta de división, sin afirmar proyectos locales en el texto.
+        wc = principal(self.p["west-chester-pa/"])
+        self.assertEqual(wc.count('href="/hardscaping/"'), 1)
 
     def test_navegacion(self):
         self.assertIn('<a class="za" href="/service-areas/">Service Areas</a>', leer("index.html"))

@@ -1,0 +1,699 @@
+{
+ "_nota": "Fase 3.7 (navegación local). Catálogo central de fotos locales: solo datos, nunca las fotos. Fuente: paquete privado v14 del propietario (catalog.json y projects.json). Las fotos viven fuera de git en privado/fotos-v14/ (ignorada) y solo se muestran en la vista previa local (python3 build.py vista). Ninguna tiene autorización final: 'aprobada' es false en todas. Para publicar una foto: el propietario la autoriza, se revisa a tamaño completo (rostros, placas, números de casa, metadatos), se copia a fotos/locales/ y se cambia 'aprobada' a true. El build de docs/ nunca usa la carpeta privada. 'ciudad' null = sin ubicación confirmada (solo galería general).",
+ "carpeta_privada": "privado/fotos-v14",
+ "fotos": [
+  {
+   "id": "GL-246",
+   "titulo": "Front entry mulch",
+   "alt": "A curved paver walk borders a mulched bed with low shrubs.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "chadds-ford-pa",
+   "sm": {
+    "archivo": "front-entry-mulch-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "front-entry-mulch-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-187",
+   "titulo": "Double driveway gate",
+   "alt": "Two braced wood gates meet over a gravel driveway at sunset.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "oxford-pa",
+   "sm": {
+    "archivo": "wood-driveway-gate-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "wood-driveway-gate-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-149",
+   "titulo": "Curved garden walkway",
+   "alt": "Rectangular stepping stones trace a curve through light gravel.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "west-chester-pa",
+   "sm": {
+    "archivo": "stepping-stone-walkway-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "stepping-stone-walkway-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-035",
+   "titulo": "Front bed cleanup",
+   "alt": "A cleared and mulched planting bed runs along a concrete walk.",
+   "servicio": "Property Cleanup",
+   "division": "landscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "cleared-planting-bed-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "cleared-planting-bed-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-192",
+   "titulo": "Picket fence",
+   "alt": "Spaced wooden pickets run between a white fence and a house.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "wood-picket-fence-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "wood-picket-fence-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-105",
+   "titulo": "Stump grinding",
+   "alt": "A red stump grinder cuts into a tree stump.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "stump-grinding-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "stump-grinding-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-117",
+   "titulo": "Paver patio",
+   "alt": "Red and tan pavers cover a seating area near a garden shed.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "paver-patio-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "paver-patio-lg.webp",
+    "ancho": 1200,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-212",
+   "titulo": "Setting the patio edge",
+   "alt": "A worker aligns the outside row of red pavers beside a garden bed.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "patio-paver-edging-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "patio-paver-edging-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-121",
+   "titulo": "Tree bed flowers",
+   "alt": "Pink flowers surround a tree inside a low stone border.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "tree-bed-flowers-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "tree-bed-flowers-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-108",
+   "titulo": "Wood rail enclosure",
+   "alt": "Three horizontal rails enclose a sunny patch of grass near the woods.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "chadds-ford-pa",
+   "sm": {
+    "archivo": "wood-rail-enclosure-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "wood-rail-enclosure-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-154",
+   "titulo": "Picket line",
+   "alt": "Sunlight falls across a long row of wooden pickets.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "bear-de",
+   "sm": {
+    "archivo": "picket-line-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "picket-line-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-247",
+   "titulo": "White privacy fence",
+   "alt": "White vinyl panels follow the corner of a green lawn.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "white-vinyl-privacy-fence-sm.webp",
+    "ancho": 485,
+    "alto": 476
+   },
+   "lg": {
+    "archivo": "white-vinyl-privacy-fence-lg.webp",
+    "ancho": 485,
+    "alto": 476
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-163",
+   "titulo": "Privacy gate",
+   "alt": "Black hinges stand out against a solid wood gate.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "wooden-privacy-gate-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "wooden-privacy-gate-lg.webp",
+    "ancho": 800,
+    "alto": 600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-127",
+   "titulo": "Fence rails",
+   "alt": "Horizontal support rails run along the inside of a wood fence.",
+   "servicio": "Fencing",
+   "division": "fencing",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "fence-rails-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "fence-rails-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-078",
+   "titulo": "Stone-edged planting bed",
+   "alt": "Small stones outline a dark mulch bed beneath a red-leaf tree.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "stone-edged-mulch-bed-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "stone-edged-mulch-bed-lg.webp",
+    "ancho": 1200,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-204",
+   "titulo": "Backyard planting bed",
+   "alt": "A curved mulch bed follows the lawn beside a deck.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "curved-garden-bed-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "curved-garden-bed-lg.webp",
+    "ancho": 1200,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-003",
+   "titulo": "Stone patio",
+   "alt": "Multicolored flagstones surround a round fire pit beside a brick house.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "flagstone-patio-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "flagstone-patio-lg.webp",
+    "ancho": 768,
+    "alto": 1024
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-024",
+   "titulo": "Under-deck patio",
+   "alt": "Gray pavers fill the space between wooden deck posts.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "under-deck-pavers-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "under-deck-pavers-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-094",
+   "titulo": "Preparing the patio base",
+   "alt": "Exposed ground and a wheelbarrow sit under a raised deck.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "under-deck-ground-preparation-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "under-deck-ground-preparation-lg.webp",
+    "ancho": 1024,
+    "alto": 768
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-221",
+   "titulo": "Circular gravel base",
+   "alt": "A low ring of blocks surrounds a level bed of gravel.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "west-chester-pa",
+   "sm": {
+    "archivo": "round-gravel-base-sm.webp",
+    "ancho": 720,
+    "alto": 405
+   },
+   "lg": {
+    "archivo": "round-gravel-base-lg.webp",
+    "ancho": 1600,
+    "alto": 900
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-080",
+   "titulo": "Washing pavers",
+   "alt": "A pressure washer lifts dirt from a paved surface.",
+   "servicio": "Hardscaping",
+   "division": "hardscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "washing-pavers-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "washing-pavers-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-136",
+   "titulo": "Backyard sod",
+   "alt": "Rows of sod extend toward a shed inside a white fence.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "west-chester-pa",
+   "sm": {
+    "archivo": "backyard-sod-sm.webp",
+    "ancho": 542,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "backyard-sod-lg.webp",
+    "ancho": 1204,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-087",
+   "titulo": "Poolside sod",
+   "alt": "New strips of grass wrap around an above-ground pool.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "poolside-sod-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "poolside-sod-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-038",
+   "titulo": "Bed edging",
+   "alt": "A worker cuts a clean edge between turf and soil.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "bed-edging-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "bed-edging-lg.webp",
+    "ancho": 1200,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-034",
+   "titulo": "Cleanup in progress",
+   "alt": "Two workers clear growth around shrubs along a front walk.",
+   "servicio": "Property Cleanup",
+   "division": "landscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "garden-bed-cleanup-sm-private.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "garden-bed-cleanup-lg-private.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-160",
+   "titulo": "Laying sod",
+   "alt": "Workers lay parallel strips of sod across a prepared backyard.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "west-chester-pa",
+   "sm": {
+    "archivo": "sod-installation-sm-private.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "sod-installation-lg-private.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-031",
+   "titulo": "Lawn Aeration",
+   "alt": "A crew member operates a lawn aerator beside a wooden rail fence.",
+   "servicio": "Lawn Aeration",
+   "division": "lawn-care",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "lawn-aeration-newark-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "lawn-aeration-newark-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-054",
+   "titulo": "Seasonal flowers",
+   "alt": "A crew member plants pink flowers in a wooden barrel planter.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "west-chester-pa",
+   "sm": {
+    "archivo": "planter-v10-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "planter-v10-lg.webp",
+    "ancho": 1200,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-166",
+   "titulo": "Garden bed along a paver walk",
+   "alt": "Dark mulch surrounds shrubs and a bench beside a curved path.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "chadds-ford-pa",
+   "sm": {
+    "archivo": "garden-bench-v10-sm.webp",
+    "ancho": 540,
+    "alto": 720
+   },
+   "lg": {
+    "archivo": "garden-bench-v10-lg.webp",
+    "ancho": 1200,
+    "alto": 1600
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-055",
+   "titulo": "Fitting sod along a hedge",
+   "alt": "A crew member fits strips of sod beside a hedge.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "newark-de",
+   "sm": {
+    "archivo": "sod-installation-v10-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "sod-installation-v10-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  },
+  {
+   "id": "GL-198",
+   "titulo": "Backyard lawn",
+   "alt": "A narrow lawn runs beside a walkway leading to deck stairs.",
+   "servicio": "Landscaping",
+   "division": "landscaping",
+   "ciudad": "wilmington-de",
+   "sm": {
+    "archivo": "backyard-lawn-v10-sm.webp",
+    "ancho": 720,
+    "alto": 540
+   },
+   "lg": {
+    "archivo": "backyard-lawn-v10-lg.webp",
+    "ancho": 1600,
+    "alto": 1200
+   },
+   "aprobada": false
+  }
+ ],
+ "proyectos": [
+  {
+   "id": "under-deck-patio",
+   "ciudad": "wilmington-de",
+   "titulo": "Under-deck patio",
+   "texto": "This patio brings together a paved space under the deck and a seating area by the shed.",
+   "comparacion": {
+    "fotos": [
+     "GL-094",
+     "GL-024"
+    ],
+    "etiquetas": [
+     "Before",
+     "After"
+    ]
+   },
+   "mas": [
+    "GL-212",
+    "GL-117"
+   ]
+  },
+  {
+   "id": "garden-cleanup",
+   "ciudad": "wilmington-de",
+   "titulo": "Front bed cleanup",
+   "texto": "Overgrown shrubs and beds along a front walk, cleared and finished with fresh mulch.",
+   "comparacion": {
+    "fotos": [
+     "GL-034",
+     "GL-035"
+    ],
+    "etiquetas": [
+     "In progress",
+     "Finished"
+    ]
+   },
+   "mas": []
+  },
+  {
+   "id": "backyard-sod",
+   "ciudad": "west-chester-pa",
+   "titulo": "Backyard sod",
+   "texto": "New sod laid across a prepared backyard inside a white fence.",
+   "comparacion": {
+    "fotos": [
+     "GL-160",
+     "GL-136"
+    ],
+    "etiquetas": [
+     "In progress",
+     "Finished"
+    ]
+   },
+   "mas": []
+  },
+  {
+   "id": "newark-fence-gate",
+   "ciudad": "newark-de",
+   "titulo": "Privacy fence and gate",
+   "texto": "Two views of the same property: a white vinyl privacy fence and a solid wood gate.",
+   "comparacion": null,
+   "mas": [
+    "GL-247",
+    "GL-163"
+   ]
+  },
+  {
+   "id": "newark-gardens",
+   "ciudad": "newark-de",
+   "titulo": "Garden beds",
+   "texto": "Two views of the same property: a stone-edged bed under a red-leaf tree and a curved bed beside the deck.",
+   "comparacion": null,
+   "mas": [
+    "GL-078",
+    "GL-204"
+   ]
+  }
+ ],
+ "ciudades": {
+  "newark-de": {
+   "portada": "GL-204",
+   "destacados": [
+    "GL-031",
+    "newark-fence-gate",
+    "GL-003"
+   ]
+  },
+  "wilmington-de": {
+   "portada": "GL-117",
+   "destacados": [
+    "under-deck-patio",
+    "garden-cleanup",
+    "GL-198"
+   ]
+  },
+  "west-chester-pa": {
+   "portada": "GL-149",
+   "destacados": [
+    "backyard-sod",
+    "GL-054",
+    "GL-221"
+   ]
+  }
+ }
+}

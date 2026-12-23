@@ -40,6 +40,22 @@
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/"
+      },
+      "ciudad": "newark-de"
+    },
+    {
+      "tipo": "trabajos_locales",
+      "ciudad": "newark-de",
+      "nombre": "Newark"
+    },
+    {
+      "tipo": "divisiones_zona",
+      "titulo": "Services in Newark",
+      "textos": {
+        "lawn-care": "Weekly or biweekly mowing in Newark, plus core aeration and overseeding for thin lawns.",
+        "landscaping": "Spring and fall cleanups, fresh mulch and new sod for Newark yards and beds.",
+        "fencing": "Fixes for loose posts and dragging gates, or a new privacy fence around the yard.",
+        "hardscaping": "Stone and paver patios, walkways and steps for Newark backyards."
       }
     },
     {
@@ -55,11 +71,7 @@
               "texto": "How our mowing works",
               "href": "/lawn-mowing/"
             }
-          ],
-          "boton": {
-            "texto": "Lawn care estimate",
-            "href": "/get-an-estimate/lawn-care/"
-          }
+          ]
         },
         {
           "icono": "hoja",
@@ -74,11 +86,7 @@
               "texto": "Landscaping",
               "href": "/landscaping/"
             }
-          ],
-          "boton": {
-            "texto": "Request both",
-            "href": "/get-an-estimate/"
-          }
+          ]
         },
         {
           "icono": "cerca",
@@ -89,11 +97,7 @@
               "texto": "Fence solutions",
               "href": "/fence-solution/"
             }
-          ],
-          "boton": {
-            "texto": "Fence estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          ]
         }
       ]
     },
@@ -166,6 +170,24 @@
       ]
     },
     {
+      "tipo": "por_que",
+      "titulo": "Why work with Gallardo",
+      "items": [
+        {
+          "titulo": "One request, several services.",
+          "texto": "Lawn care, landscaping, fences and hardscaping all come from Gallardo, so one estimate request can cover the whole yard."
+        },
+        {
+          "titulo": "No contract for regular mowing.",
+          "texto": "Choose weekly, biweekly or one-time visits."
+        },
+        {
+          "titulo": "A reply within one business day.",
+          "texto": "We usually get back to you with next steps within one business day."
+        }
+      ]
+    },
+    {
       "tipo": "faqs",
       "titulo": "Newark lawn and cleanup questions",
       "items": [
@@ -191,7 +213,8 @@
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/"
-      }
+      },
+      "mascota": true
     }
   ]
 }

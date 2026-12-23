@@ -40,6 +40,22 @@
       "boton": {
         "texto": "Get a Fence Estimate",
         "href": "/get-an-estimate/fencing/"
+      },
+      "ciudad": "wilmington-de"
+    },
+    {
+      "tipo": "trabajos_locales",
+      "ciudad": "wilmington-de",
+      "nombre": "Wilmington"
+    },
+    {
+      "tipo": "divisiones_zona",
+      "titulo": "Services in Wilmington",
+      "textos": {
+        "lawn-care": "Mowing on a weekly or biweekly schedule, with fall aeration and overseeding.",
+        "landscaping": "Overgrown front beds cleared, edged and refreshed with mulch.",
+        "fencing": "Gate adjustments, fence repairs and full new runs in wood, vinyl or aluminum.",
+        "hardscaping": "Paver patios, including the space under a deck, plus repairs to existing pavers."
       }
     },
     {
@@ -53,11 +69,7 @@
           "texto": [
             "For a gate that sags, drags or won’t latch.",
             "Send a photo of the closed gate and a close-up of the hinges and latch."
-          ],
-          "boton": {
-            "texto": "Gate estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          ]
         },
         {
           "icono": "cerca",
@@ -65,11 +77,7 @@
           "texto": [
             "For leaning posts, broken boards or one damaged section.",
             "Send a photo of the damage and count the posts or panels involved."
-          ],
-          "boton": {
-            "texto": "Repair estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          ]
         },
         {
           "icono": "pala",
@@ -83,11 +91,7 @@
               "texto": "Compare fence types",
               "href": "/fence-solution/"
             }
-          ],
-          "boton": {
-            "texto": "New fence estimate",
-            "href": "/get-an-estimate/fencing/"
-          }
+          ]
         },
         {
           "icono": "pasto",
@@ -101,11 +105,7 @@
               "texto": "Lawn care services",
               "href": "/lawn-care/"
             }
-          ],
-          "boton": {
-            "texto": "Lawn care estimate",
-            "href": "/get-an-estimate/lawn-care/"
-          }
+          ]
         }
       ]
     },
@@ -153,6 +153,24 @@
       ]
     },
     {
+      "tipo": "por_que",
+      "titulo": "Why work with Gallardo",
+      "items": [
+        {
+          "titulo": "One request, several services.",
+          "texto": "Lawn care, landscaping, fences and hardscaping all come from Gallardo, so one estimate request can cover the whole yard."
+        },
+        {
+          "titulo": "No contract for regular mowing.",
+          "texto": "Choose weekly, biweekly or one-time visits."
+        },
+        {
+          "titulo": "A reply within one business day.",
+          "texto": "We usually get back to you with next steps within one business day."
+        }
+      ]
+    },
+    {
       "tipo": "faqs",
       "titulo": "Wilmington fence and lawn questions",
       "items": [
@@ -182,7 +200,8 @@
       "boton": {
         "texto": "Get a Fence Estimate",
         "href": "/get-an-estimate/fencing/"
-      }
+      },
+      "mascota": true
     }
   ]
 }

@@ -46,6 +46,10 @@ def main(argv=None):
     from sitio import divisiones
     divisiones.configurar(forzar_prototipo=a.divisiones, barra_superior=True if a.barra_superior else None, integracion=a.integracion, apagar=a.sin_divisiones)
 
+    # Fase 3.7: las fotos locales sin autorización solo pueden aparecer en la vista previa local.
+    from sitio import locales
+    locales.configurar(vista=a.modo == "vista" and not os.path.abspath(salida).startswith(os.path.abspath(os.path.join(RAIZ, "docs"))))
+
     fict = _ficticios(a.contenido)
     if fict and destino_publico:
         print("ERROR: hay datos ficticios; no se pueden generar en docs/ ni en vista-previa/:", ", ".join(fict))

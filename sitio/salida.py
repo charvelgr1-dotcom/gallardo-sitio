@@ -47,7 +47,17 @@ def _escribir(salida, registro, pagina_404, meta, vista=False):
         for a in divisiones.recursos_publicos():
             shutil.copy(os.path.join(divisiones.RECURSOS, a), os.path.join(salida, "img", "div", a))
 
+    # Fase 3.7: fotos locales. Las aprobadas salen de fotos/locales/ (ya copiadas arriba); las privadas solo en la vista previa.
+    from . import locales
+    if locales.archivos_privados_usados() and not vista:
+        raise RuntimeError("fotos locales sin autorización fuera de la vista previa")
+    if locales.usadas():
+        # Solo los tamaños generados; los originales (aprobados o privados) no se copian.
+        if os.path.isdir(os.path.join(salida, "img", "locales")):
+            shutil.rmtree(os.path.join(salida, "img", "locales"))
+        locales.generar_variantes(os.path.join(salida, "img", "locales"))
     # Rutas de servicio para el evento service_click de GA4.
+    plantilla.RUTAS_PUBLICADAS = set(registro)
     plantilla.RUTAS_SERVICIO = sorted(r for r in registro if (meta.get(r) or {}).get("tipo") == "servicio")
     for ruta, (titulo, desc, cuerpo, activa) in registro.items():
         carpeta = salida if ruta == "/" else os.path.join(salida, ruta.strip("/"))

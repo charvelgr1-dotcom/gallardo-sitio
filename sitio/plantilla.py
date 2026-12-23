@@ -7,6 +7,24 @@ from .seo import *
 from . import esquema
 from . import divisiones
 from . import estimados
+from . import locales
+from .config import RAIZ as _RAIZ
+import os as _os
+
+# Fase 3.7: nombre público (migas) de cada página de servicio, para selected_service (sin datos personales).
+_SERV = {}
+for _a in sorted(_os.listdir(_os.path.join(_RAIZ, "contenido", "servicios"))):
+    with open(_os.path.join(_RAIZ, "contenido", "servicios", _a), encoding="utf-8") as _f:
+        _x = json.load(_f)
+    _SERV["/" + _x["slug"] + "/"] = _x.get("migas") or _x["slug"]
+# Las páginas principales de división no son un "servicio elegido": esas cuentan como origin_division.
+# Solo rutas publicadas: salida.escribir_sitio fija RUTAS_PUBLICADAS antes de generar.
+RUTAS_PUBLICADAS = set()
+
+
+def _script_origen():
+    pub = {r.rstrip("/") + "/" for r in RUTAS_PUBLICADAS}
+    return locales.script_origen({r: n for r, n in _SERV.items() if r in pub and r not in {d["href"] for d in locales.DIVISIONES}}, pub)
 
 # Snippet de GA4 (Fase 3.2). Una sola etiqueta por página, carga asíncrona.
 # - Respeta Global Privacy Control: si el navegador lo envía, GA4 no se carga.
@@ -89,9 +107,13 @@ var b=document.body,v=b.getAttribute("data-ga-vista");
 if(v==="service_view")g("service_view",{service_name:b.getAttribute("data-ga-valor")});
 else if(v==="project_view")g("project_view",{project_slug:b.getAttribute("data-ga-valor")});
 else if(v==="about_us_view")g("about_us_view");
+else if(v==="service_area_view")g("service_area_view",{service_area:b.getAttribute("data-ga-valor")});
+function O(){var o=window.glOrigen?window.glOrigen():{};return o.origin_city?{origin_city:o.origin_city,origin_state:o.origin_state}:{};}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"",l=donde(a);
-if(h.indexOf("tel:")===0)g("click_to_call",{link_location:l});
-else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",{link_location:l});
+var dc=a.getAttribute("data-division-click");
+if(dc){g("division_click",Object.assign({destination_division:dc,link_location:"service_area_cards"},O()));return;}
+if(h.indexOf("tel:")===0)g("click_to_call",Object.assign({link_location:l},O()));
+else if(h.indexOf("/get-an-estimate")===0)g("estimate_click",Object.assign({link_location:l},O()));
 else if(S.indexOf(h.replace(/\/?$/,"/"))!==-1)g("service_click",{service_name:h.replace(/\//g,""),link_location:l});
 else{var pf=plataforma(h);if(pf)g("review_platform_click",{platform:pf,link_location:l});}});})();
 </script>"""
@@ -103,6 +125,8 @@ def _vista_ga(ruta, meta):
         return ("service_view", ruta.strip("/"))
     if tipo == "proyecto":
         return ("project_view", ruta.strip("/").split("/")[-1])
+    if tipo == "ciudad":  # Fase 3.7: visita a una página local
+        return ("service_area_view", ruta.strip("/").split("/")[-1])
     if ruta.rstrip("/") == "/about-us":
         return ("about_us_view", "")
     return ("", "")
@@ -154,6 +178,11 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     ld_html = esquema.html(esquema.bloques(ruta, titulo, desc, canon, meta))
     vista_ga, valor_ga = _vista_ga(ruta, meta)
     cuerpo_attrs = (f' data-ga-vista="{vista_ga}"' + (f' data-ga-valor="{e(valor_ga)}"' if valor_ga else "")) if vista_ga else ""
+    # Fase 3.7: ruta pública (la vista previa usa rutas de disco) y ciudad de la página local, para la ciudad de origen.
+    gl = f' data-gl-ruta="{"/" if ruta == "/" else ruta + "/"}"'
+    if (meta or {}).get("ciudad"):
+        gl += f' data-gl-ciudad="{e(meta["ciudad"][0])}|{e(meta["ciudad"][1])}"'
+    cuerpo_attrs = gl + cuerpo_attrs
     con_ga = bool(GA4_ID) and con_analitica
     boton_cookies = ' · <button type="button" class="link-btn" id="gl-cookies-b" hidden>Cookie Preferences</button>' if con_ga else ""
     dialogo_cookies = _PREFERENCIAS_HTML if con_ga else ""
@@ -229,7 +258,7 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
 {cuerpo}
 </main>
 {pie_html}
-{dialogo_cookies}{eventos}{script_div}
+{dialogo_cookies}{_script_origen()}{eventos}{script_div}{locales.SCRIPT_GALERIA if 'class="s alt tl-sec"' in cuerpo else ""}
 </body>
 </html>
 """)

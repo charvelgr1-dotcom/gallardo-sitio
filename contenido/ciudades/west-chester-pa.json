@@ -40,6 +40,22 @@
       "boton": {
         "texto": "Get an Estimate",
         "href": "/get-an-estimate/landscaping/"
+      },
+      "ciudad": "west-chester-pa"
+    },
+    {
+      "tipo": "trabajos_locales",
+      "ciudad": "west-chester-pa",
+      "nombre": "West Chester"
+    },
+    {
+      "tipo": "divisiones_zona",
+      "titulo": "Services in West Chester",
+      "textos": {
+        "lawn-care": "Regular mowing from April through mid-November, priced apart from any bed work.",
+        "landscaping": "One-time cleanups, recurring bed care, seasonal flowers and new sod.",
+        "fencing": "Split rail, picket, privacy and chain link fences, plus gate and post repairs.",
+        "hardscaping": "Garden walkways, patios, steps and retaining walls in stone or pavers."
       }
     },
     {
@@ -55,11 +71,7 @@
               "texto": "What a cleanup can include",
               "href": "/property-cleanup/"
             }
-          ],
-          "boton": {
-            "texto": "Cleanup estimate",
-            "href": "/get-an-estimate/landscaping/"
-          }
+          ]
         },
         {
           "icono": "cal",
@@ -70,11 +82,7 @@
               "texto": "Bed maintenance and mulch",
               "href": "/landscaping/"
             }
-          ],
-          "boton": {
-            "texto": "Bed care estimate",
-            "href": "/get-an-estimate/landscaping/"
-          }
+          ]
         },
         {
           "icono": "pasto",
@@ -89,11 +97,7 @@
               "texto": "All lawn care",
               "href": "/lawn-care/"
             }
-          ],
-          "boton": {
-            "texto": "Lawn care estimate",
-            "href": "/get-an-estimate/lawn-care/"
-          }
+          ]
         }
       ]
     },
@@ -145,6 +149,24 @@
       ]
     },
     {
+      "tipo": "por_que",
+      "titulo": "Why work with Gallardo",
+      "items": [
+        {
+          "titulo": "One request, several services.",
+          "texto": "Lawn care, landscaping, fences and hardscaping all come from Gallardo, so one estimate request can cover the whole yard."
+        },
+        {
+          "titulo": "No contract for regular mowing.",
+          "texto": "Choose weekly, biweekly or one-time visits."
+        },
+        {
+          "titulo": "A reply within one business day.",
+          "texto": "We usually get back to you with next steps within one business day."
+        }
+      ]
+    },
+    {
       "tipo": "faqs",
       "titulo": "West Chester landscaping questions",
       "items": [
@@ -170,7 +192,8 @@
       "boton": {
         "texto": "Get a Landscaping Estimate",
         "href": "/get-an-estimate/landscaping/"
-      }
+      },
+      "mascota": true
     }
   ]
 }
