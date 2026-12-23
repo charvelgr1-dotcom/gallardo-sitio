@@ -29,35 +29,26 @@
   ],
   "proyectos": [
     {
-      "id": "property-cleanup-01",
-      "servicio": "property-cleanup",
-      "titulo": "Overgrown house cleared out",
-      "texto": "Vines and brush had taken over the front of this house. We cut everything back and hauled it away until you could reach the door again.",
+      "id": "hardscaping-01",
+      "servicio": "hardscaping",
+      "titulo": "Flagstone patio with a fire pit",
+      "texto": "Irregular flagstone in rust, gold and gray, fitted by hand around a round fire pit.",
       "enlace": {
-        "texto": "Property cleanup",
-        "href": "/property-cleanup/"
+        "texto": "Patios",
+        "href": "/hardscaping/#patios"
       },
       "fotos": [
         {
-          "id": "gl-061",
-          "alt": "House front hidden behind tall brush and vines.",
+          "id": "gl-003",
+          "alt": "Multicolored flagstone patio with a round fire pit behind a brick house.",
           "sm": [
-            720,
-            448
-          ],
-          "etiqueta": "Before"
-        },
-        {
-          "id": "gl-068",
-          "alt": "The same house with the front yard cleared to the ground.",
-          "sm": [
-            720,
-            540
-          ],
-          "etiqueta": "After"
+            540,
+            720
+          ]
         }
       ],
-      "aprobada": true
+      "aprobada": true,
+      "ciudad": "newark-de"
     },
     {
       "id": "fencing-01",
@@ -76,7 +67,7 @@
             720,
             540
           ],
-          "etiqueta": "In progress"
+          "etiqueta": "In Progress"
         },
         {
           "id": "gl-187",
@@ -112,6 +103,113 @@
       ],
       "aprobada": true,
       "ciudad": "chadds-ford-pa"
+    },
+    {
+      "id": "landscaping-02",
+      "servicio": "landscaping",
+      "titulo": "New backyard sod",
+      "texto": "From bare soil to a full green lawn, with every seam pressed tight.",
+      "enlace": {
+        "texto": "Sod installation",
+        "href": "/landscaping/#sod-installation"
+      },
+      "fotos": [
+        {
+          "id": "gl-160",
+          "alt": "Crew laying strips of sod over bare soil in a fenced yard.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "In Progress"
+        },
+        {
+          "id": "gl-136",
+          "alt": "The same yard covered with new grass.",
+          "sm": [
+            542,
+            720
+          ],
+          "etiqueta": "Finished"
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "west-chester-pa"
+    },
+    {
+      "id": "fencing-03",
+      "servicio": "fencing",
+      "titulo": "White vinyl privacy fence",
+      "texto": "Solid vinyl panels that wrap the corner of the yard and never need paint.",
+      "enlace": {
+        "texto": "Vinyl fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-247",
+          "alt": "White vinyl privacy fence at the corner of a green lawn.",
+          "sm": [
+            485,
+            476
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "newark-de"
+    },
+    {
+      "id": "hardscaping-04",
+      "servicio": "hardscaping",
+      "titulo": "Stepping stone walkway",
+      "texto": "Rectangular stones in light gravel, with a paver border from the driveway to the porch.",
+      "enlace": {
+        "texto": "Walkways and steps",
+        "href": "/hardscaping/#walkways-steps"
+      },
+      "fotos": [
+        {
+          "id": "gl-149",
+          "alt": "Curved stepping stone walkway through gravel with a paver border.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "west-chester-pa"
+    },
+    {
+      "id": "property-cleanup-01",
+      "servicio": "property-cleanup",
+      "titulo": "Overgrown house cleared out",
+      "texto": "Vines and brush had taken over the front of this house. We cut everything back and hauled it away until you could reach the door again.",
+      "enlace": {
+        "texto": "Property cleanup",
+        "href": "/property-cleanup/"
+      },
+      "fotos": [
+        {
+          "id": "gl-061",
+          "alt": "House front hidden behind tall brush and vines.",
+          "sm": [
+            720,
+            448
+          ],
+          "etiqueta": "Before"
+        },
+        {
+          "id": "gl-068",
+          "alt": "The same house with the front yard cleared to the ground.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "After"
+        }
+      ],
+      "aprobada": true
     },
     {
       "id": "lawn-care-01",
@@ -151,41 +249,19 @@
             720,
             540
           ],
-          "etiqueta": "In progress"
+          "etiqueta": "In Progress"
         },
         {
           "id": "gl-048",
           "alt": "Two finished timber walls with level soil between them.",
           "sm": [
             720,
-            540
+            594
           ],
           "etiqueta": "Finished"
         }
       ],
       "aprobada": true
-    },
-    {
-      "id": "hardscaping-01",
-      "servicio": "hardscaping",
-      "titulo": "Flagstone patio with a fire pit",
-      "texto": "Irregular flagstone in rust, gold and gray, fitted by hand around a round fire pit.",
-      "enlace": {
-        "texto": "Patios",
-        "href": "/hardscaping/#patios"
-      },
-      "fotos": [
-        {
-          "id": "gl-003",
-          "alt": "Multicolored flagstone patio with a round fire pit behind a brick house.",
-          "sm": [
-            540,
-            720
-          ]
-        }
-      ],
-      "aprobada": true,
-      "ciudad": "newark-de"
     },
     {
       "id": "fencing-02",
@@ -208,38 +284,6 @@
       ],
       "aprobada": true,
       "ciudad": "bear-de"
-    },
-    {
-      "id": "landscaping-02",
-      "servicio": "landscaping",
-      "titulo": "New backyard sod",
-      "texto": "From bare soil to a full green lawn, with every seam pressed tight.",
-      "enlace": {
-        "texto": "Sod installation",
-        "href": "/landscaping/#sod-installation"
-      },
-      "fotos": [
-        {
-          "id": "gl-160",
-          "alt": "Crew laying strips of sod over bare soil in a fenced yard.",
-          "sm": [
-            720,
-            540
-          ],
-          "etiqueta": "In progress"
-        },
-        {
-          "id": "gl-136",
-          "alt": "The same yard covered with new grass.",
-          "sm": [
-            542,
-            720
-          ],
-          "etiqueta": "After"
-        }
-      ],
-      "aprobada": true,
-      "ciudad": "west-chester-pa"
     },
     {
       "id": "property-cleanup-02",
@@ -289,7 +333,7 @@
             720,
             540
           ],
-          "etiqueta": "Setting the edge"
+          "etiqueta": "In Progress"
         },
         {
           "id": "gl-117",
@@ -348,50 +392,6 @@
       "aprobada": true
     },
     {
-      "id": "fencing-03",
-      "servicio": "fencing",
-      "titulo": "White vinyl privacy fence",
-      "texto": "Solid vinyl panels that wrap the corner of the yard and never need paint.",
-      "enlace": {
-        "texto": "Vinyl fences",
-        "href": "/fence-solution/"
-      },
-      "fotos": [
-        {
-          "id": "gl-247",
-          "alt": "White vinyl privacy fence at the corner of a green lawn.",
-          "sm": [
-            485,
-            476
-          ]
-        }
-      ],
-      "aprobada": true,
-      "ciudad": "newark-de"
-    },
-    {
-      "id": "hardscaping-04",
-      "servicio": "hardscaping",
-      "titulo": "Stepping stone walkway",
-      "texto": "Rectangular stones in light gravel, with a paver border from the driveway to the porch.",
-      "enlace": {
-        "texto": "Walkways and steps",
-        "href": "/hardscaping/#walkways-steps"
-      },
-      "fotos": [
-        {
-          "id": "gl-149",
-          "alt": "Curved stepping stone walkway through gravel with a paver border.",
-          "sm": [
-            720,
-            540
-          ]
-        }
-      ],
-      "aprobada": true,
-      "ciudad": "west-chester-pa"
-    },
-    {
       "id": "landscaping-04",
       "servicio": "landscaping",
       "titulo": "Big evergreen, moved into place",
@@ -429,7 +429,7 @@
             720,
             540
           ],
-          "etiqueta": "In progress"
+          "etiqueta": "In Progress"
         },
         {
           "id": "gl-035",
@@ -438,7 +438,7 @@
             720,
             540
           ],
-          "etiqueta": "After"
+          "etiqueta": "Finished"
         }
       ],
       "aprobada": true,
@@ -531,16 +531,18 @@
       },
       "fotos": [
         {
-          "id": "podadora-equipo-800.webp",
+          "id": "podadora-equipo-galeria.webp",
           "alt": "Gallardo crew member mowing with a zero-turn mower.",
           "sm": [
             800,
             800
-          ]
+          ],
+          "arriba": true
         }
       ],
       "aprobada": true,
-      "ciudad": "landenberg-pa"
+      "ciudad": "landenberg-pa",
+      "nota": "Photo shows our crew at work, not this property."
     },
     {
       "id": "property-cleanup-04",
@@ -688,7 +690,7 @@
             540,
             720
           ],
-          "etiqueta": "During"
+          "etiqueta": "In Progress"
         },
         {
           "id": "gl-002",

@@ -21,7 +21,7 @@ class OurWork(unittest.TestCase):
         cls.h = leer("docs", "our-work", "index.html")
         cls.g = json.loads(leer("contenido", "galeria.json"))
         cls.zonas = {c["id"]: c for c in json.loads(leer("contenido", "zonas.json"))["comunidades"]}
-        cls.tarjetas = re.findall(r'<article class="ow-c" data-s="([a-z-]+)">(.*?)</article>', cls.h, re.S)
+        cls.tarjetas = re.findall(r'<article class="ow-c" data-s="([a-z-]+)"(?: data-t)?>(.*?)</article>', cls.h, re.S)
 
     def test_todos_los_trabajos_en_el_html(self):
         self.assertEqual(len(self.tarjetas), len([p for p in self.g["proyectos"] if p["aprobada"]]))
@@ -31,9 +31,27 @@ class OurWork(unittest.TestCase):
 
     def test_filtros_del_plan_y_sin_categorias_vacias(self):
         self.assertEqual(re.findall(r'<button type="button" value="[a-z-]+" aria-pressed="\w+">([^<]+)</button>', self.h),
-                         ["All Projects", "Lawn Care", "Landscaping", "Fencing", "Hardscaping", "Property Cleanup"])
+                         ["All Projects", "Lawn Care", "Landscaping", "Fencing", "Hardscaping", "Property Cleanup", "Transformations"])
         for s in self.g["servicios"]:
             self.assertGreaterEqual(sum(1 for x, _ in self.tarjetas if x == s["id"]), 4, s["id"])
+
+    def test_primeros_seis_y_portada(self):
+        self.assertEqual([p["titulo"] for p in self.g["proyectos"]][:6], ["Flagstone patio with a fire pit", "Double driveway gate", "Front bed with fresh mulch",
+                                                                             "New backyard sod", "White vinyl privacy fence", "Stepping stone walkway"])
+        portada = re.search(r'class="h-foto-i" src="/img/trabajos/(gl-\d+)-', self.h).group(1)
+        self.assertNotIn(portada, [f["id"] for p in self.g["proyectos"][:12] for f in p["fotos"]])
+
+    def test_transformaciones(self):
+        dobles = [p for p in self.g["proyectos"] if len(p["fotos"]) == 2]
+        self.assertEqual(len(dobles), 9)
+        self.assertEqual(len(re.findall(r'<article class="ow-c" data-s="[a-z-]+" data-t>', self.h)), 9)
+        for p in dobles:
+            self.assertIn(tuple(f["etiqueta"] for f in p["fotos"]), {("Before", "After"), ("In Progress", "Finished")}, p["titulo"])
+
+    def test_foto_representativa_aclarada(self):
+        t = next(t for _, t in self.tarjetas if "Weekly mowing in Landenberg" in t)
+        self.assertIn("Photo shows our crew at work, not this property.", t)
+        self.assertIn('class="arriba"', t)
 
     def test_formulario_por_servicio(self):
         destino = {s["id"]: s["estimado"] for s in self.g["servicios"]}

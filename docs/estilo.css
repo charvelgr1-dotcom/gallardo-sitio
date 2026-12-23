@@ -336,4 +336,5 @@ section[id]{scroll-margin-top:84px}
 .ow-i img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.ow-i.dos img{aspect-ratio:2/3}.ow-t{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}.ow-s{font-size:14px;font-weight:600;color:var(--g2)}.ow-t h3{font-size:21px;margin:4px 0 6px}.ow-t p{margin:0 0 12px;color:var(--s)}.ow-t .ow-l{font-weight:600;color:var(--t)}
 .ow-e{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto!important;margin-bottom:0!important}.ow-m{border:0;cursor:pointer;font-size:17px}
 @media (max-width:1000px){.ow-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.ow-g{grid-template-columns:1fr}.ow-f{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-right:-20px;padding:4px 20px 8px 4px}.ow-f button{flex:none}.ow-i.dos img{aspect-ratio:3/4}}
+@media (max-width:640px){.ow-g{grid-template-columns:1fr}.ow-f{gap:8px}.ow-f button{padding:0 15px;font-size:15px}.ow-i.dos img{aspect-ratio:3/4}}
+@media (min-width:1001px){.ow-c.sola{grid-column:2}}.ow-i img.arriba{object-position:top}.ow-t .ow-nota{font-size:14px;font-style:italic}
