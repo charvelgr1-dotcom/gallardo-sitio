@@ -328,3 +328,12 @@ section[id]{scroll-margin-top:84px}
 /* Doce ciudades: etiquetas más chicas, líneas guía y el mapa acompaña a la lista */
 @media (min-width:861px){.mapa{position:sticky;top:96px}}.pin .guia{stroke:var(--g2);stroke-width:2.5;fill:none}.pin text.et-t{font-size:20px}
 .vecinas{padding-bottom:0}
+/* Fase 3.8: Our Work */
+.ow{scroll-margin-top:80px}.ow-f{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}.ow-f[hidden],.ow-c[hidden],.ow-m[hidden]{display:none}
+.ow-f button{min-height:46px;padding:0 20px;border:2px solid var(--g2);border-radius:99px;background:#fff;color:var(--g2);font:600 16px "Inter","Inter Fallback",sans-serif;cursor:pointer}.ow-f button[aria-pressed=true]{background:var(--g2);color:#fff}.ow-f button:focus-visible,.ow-m:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.ow-n{text-align:center;color:var(--s);margin:18px 0 0;min-height:26px}.ow-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:22px 0 36px}
+.ow-c{display:flex;flex-direction:column;border:1px solid var(--b);border-radius:18px;overflow:hidden;background:#fff}.ow-i{display:grid;gap:3px}.ow-i.dos{grid-template-columns:1fr 1fr}.ow-i a{position:relative;display:block}.ow-i a:focus-visible{outline:3px solid var(--g2);outline-offset:-4px}
+.ow-i img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.ow-i.dos img{aspect-ratio:2/3}.ow-t{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}.ow-s{font-size:14px;font-weight:600;color:var(--g2)}.ow-t h3{font-size:21px;margin:4px 0 6px}.ow-t p{margin:0 0 12px;color:var(--s)}.ow-t .ow-l{font-weight:600;color:var(--t)}
+.ow-e{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto!important;margin-bottom:0!important}.ow-m{border:0;cursor:pointer;font-size:17px}
+@media (max-width:1000px){.ow-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ow-g{grid-template-columns:1fr}.ow-f{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-right:-20px;padding:4px 20px 8px 4px}.ow-f button{flex:none}.ow-i.dos img{aspect-ratio:3/4}}

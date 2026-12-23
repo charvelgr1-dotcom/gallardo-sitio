@@ -1,0 +1,793 @@
+{
+  "_nota": "Fase 3.8. Catálogo de Our Work. 'ciudad' solo cuando está confirmada; 'cerca': true si fue cerca y no dentro. 'aprobada' false la oculta. Las fotos que llegan en solicitudes privadas nunca pasan aquí solas.",
+  "servicios": [
+    {
+      "id": "lawn-care",
+      "nombre": "Lawn Care",
+      "estimado": "/get-an-estimate/lawn-care/"
+    },
+    {
+      "id": "landscaping",
+      "nombre": "Landscaping",
+      "estimado": "/get-an-estimate/landscaping/"
+    },
+    {
+      "id": "fencing",
+      "nombre": "Fencing",
+      "estimado": "/get-an-estimate/fencing/"
+    },
+    {
+      "id": "hardscaping",
+      "nombre": "Hardscaping",
+      "estimado": "/get-an-estimate/hardscaping/"
+    },
+    {
+      "id": "property-cleanup",
+      "nombre": "Property Cleanup",
+      "estimado": "/get-an-estimate/landscaping/"
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "property-cleanup-01",
+      "servicio": "property-cleanup",
+      "titulo": "Overgrown house cleared out",
+      "texto": "Vines and brush had taken over the front of this house. We cut everything back and hauled it away until you could reach the door again.",
+      "enlace": {
+        "texto": "Property cleanup",
+        "href": "/property-cleanup/"
+      },
+      "fotos": [
+        {
+          "id": "gl-061",
+          "alt": "House front hidden behind tall brush and vines.",
+          "sm": [
+            720,
+            448
+          ],
+          "etiqueta": "Before"
+        },
+        {
+          "id": "gl-068",
+          "alt": "The same house with the front yard cleared to the ground.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "After"
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "fencing-01",
+      "servicio": "fencing",
+      "titulo": "Double driveway gate",
+      "texto": "Two braced wood gates with wire mesh, matched to the split rail fence on both sides.",
+      "enlace": {
+        "texto": "Fences and gates",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-118",
+          "alt": "Crew member adjusting the bottom of a new wood driveway gate.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "In progress"
+        },
+        {
+          "id": "gl-187",
+          "alt": "Finished double wood gate across a driveway.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "Finished"
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "oxford-pa"
+    },
+    {
+      "id": "landscaping-01",
+      "servicio": "landscaping",
+      "titulo": "Front bed with fresh mulch",
+      "texto": "Black mulch around the shrubs and hostas, with the paver walk blown clean at the end.",
+      "enlace": {
+        "texto": "Mulch",
+        "href": "/landscaping/#mulch"
+      },
+      "fotos": [
+        {
+          "id": "gl-246",
+          "alt": "Curved front bed with black mulch beside a paver walk and a red door.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "chadds-ford-pa"
+    },
+    {
+      "id": "lawn-care-01",
+      "servicio": "lawn-care",
+      "titulo": "Mowing a front lawn",
+      "texto": "Straight, overlapping passes with a riding mower, then trimming around the porch and pots.",
+      "enlace": {
+        "texto": "Lawn mowing",
+        "href": "/lawn-mowing/"
+      },
+      "fotos": [
+        {
+          "id": "gl-057",
+          "alt": "Crew member on a riding mower cutting a front lawn.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "hardscaping-02",
+      "servicio": "hardscaping",
+      "titulo": "Timber walls on a slope by the pool",
+      "texto": "We stepped two timber walls into the hillside to hold the soil and make level ground above the pool.",
+      "enlace": {
+        "texto": "Retaining walls",
+        "href": "/hardscaping/#retaining-walls"
+      },
+      "fotos": [
+        {
+          "id": "gl-047",
+          "alt": "Crew building a timber retaining wall on a slope beside a covered pool.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "In progress"
+        },
+        {
+          "id": "gl-048",
+          "alt": "Two finished timber walls with level soil between them.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "Finished"
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "hardscaping-01",
+      "servicio": "hardscaping",
+      "titulo": "Flagstone patio with a fire pit",
+      "texto": "Irregular flagstone in rust, gold and gray, fitted by hand around a round fire pit.",
+      "enlace": {
+        "texto": "Patios",
+        "href": "/hardscaping/#patios"
+      },
+      "fotos": [
+        {
+          "id": "gl-003",
+          "alt": "Multicolored flagstone patio with a round fire pit behind a brick house.",
+          "sm": [
+            540,
+            720
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "newark-de"
+    },
+    {
+      "id": "fencing-02",
+      "servicio": "fencing",
+      "titulo": "Shadowbox wood fence",
+      "texto": "Boards alternate from side to side, so both neighbors get a finished view.",
+      "enlace": {
+        "texto": "Wood fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-154",
+          "alt": "Long shadowbox wood fence under tall trees.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "bear-de"
+    },
+    {
+      "id": "landscaping-02",
+      "servicio": "landscaping",
+      "titulo": "New backyard sod",
+      "texto": "From bare soil to a full green lawn, with every seam pressed tight.",
+      "enlace": {
+        "texto": "Sod installation",
+        "href": "/landscaping/#sod-installation"
+      },
+      "fotos": [
+        {
+          "id": "gl-160",
+          "alt": "Crew laying strips of sod over bare soil in a fenced yard.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "In progress"
+        },
+        {
+          "id": "gl-136",
+          "alt": "The same yard covered with new grass.",
+          "sm": [
+            542,
+            720
+          ],
+          "etiqueta": "After"
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "west-chester-pa"
+    },
+    {
+      "id": "property-cleanup-02",
+      "servicio": "property-cleanup",
+      "titulo": "Driveway bed brought back",
+      "texto": "Weeds pulled, shrubs rounded and a clean line cut along the driveway.",
+      "enlace": {
+        "texto": "Shrub trimming",
+        "href": "/landscaping/#shrub-trimming"
+      },
+      "fotos": [
+        {
+          "id": "gl-249",
+          "alt": "Driveway bed full of tall weeds.",
+          "sm": [
+            542,
+            720
+          ],
+          "etiqueta": "Before"
+        },
+        {
+          "id": "gl-225",
+          "alt": "The same bed with trimmed shrubs and no weeds.",
+          "sm": [
+            542,
+            720
+          ],
+          "etiqueta": "After"
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "hardscaping-03",
+      "servicio": "hardscaping",
+      "titulo": "Brick paver patio",
+      "texto": "Red pavers with a set edge, running back to the shed between two mulch beds.",
+      "enlace": {
+        "texto": "Paver patios",
+        "href": "/hardscaping/#patios"
+      },
+      "fotos": [
+        {
+          "id": "gl-212",
+          "alt": "Crew member setting the edge row of a brick patio.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "Setting the edge"
+        },
+        {
+          "id": "gl-117",
+          "alt": "Finished red brick patio with mulch beds and a shed.",
+          "sm": [
+            540,
+            720
+          ],
+          "etiqueta": "Finished"
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "wilmington-de"
+    },
+    {
+      "id": "landscaping-03",
+      "servicio": "landscaping",
+      "titulo": "Raised garden beds",
+      "texto": "Wood beds filled with soil, mulched paths and wire mesh on the fence to keep animals out.",
+      "enlace": {
+        "texto": "Garden beds",
+        "href": "/landscaping/#garden-beds"
+      },
+      "fotos": [
+        {
+          "id": "gl-177",
+          "alt": "Raised wood beds and mulched paths inside a rail fence.",
+          "sm": [
+            540,
+            720
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "chadds-ford-pa"
+    },
+    {
+      "id": "lawn-care-02",
+      "servicio": "lawn-care",
+      "titulo": "Keeping a large lawn even",
+      "texto": "On bigger lots, we change direction as we go so the grass stands up and the cut stays level.",
+      "enlace": {
+        "texto": "Mowing services",
+        "href": "/lawn-mowing/"
+      },
+      "fotos": [
+        {
+          "id": "gl-039",
+          "alt": "Wide green lawn with mowing lines in front of a house with a crew at work.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "fencing-03",
+      "servicio": "fencing",
+      "titulo": "White vinyl privacy fence",
+      "texto": "Solid vinyl panels that wrap the corner of the yard and never need paint.",
+      "enlace": {
+        "texto": "Vinyl fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-247",
+          "alt": "White vinyl privacy fence at the corner of a green lawn.",
+          "sm": [
+            485,
+            476
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "newark-de"
+    },
+    {
+      "id": "hardscaping-04",
+      "servicio": "hardscaping",
+      "titulo": "Stepping stone walkway",
+      "texto": "Rectangular stones in light gravel, with a paver border from the driveway to the porch.",
+      "enlace": {
+        "texto": "Walkways and steps",
+        "href": "/hardscaping/#walkways-steps"
+      },
+      "fotos": [
+        {
+          "id": "gl-149",
+          "alt": "Curved stepping stone walkway through gravel with a paver border.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "west-chester-pa"
+    },
+    {
+      "id": "landscaping-04",
+      "servicio": "landscaping",
+      "titulo": "Big evergreen, moved into place",
+      "texto": "We dug the hole, set a tall evergreen beside the play area and checked that it stood straight before we filled in the soil.",
+      "enlace": {
+        "texto": "Tree and shrub planting",
+        "href": "/landscaping/#planting"
+      },
+      "fotos": [
+        {
+          "id": "gl-070",
+          "alt": "Tall evergreen being set into a new planting hole next to a playset.",
+          "sm": [
+            672,
+            720
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "property-cleanup-03",
+      "servicio": "property-cleanup",
+      "titulo": "Front bed cleanup and mulch",
+      "texto": "Dead growth out, fresh mulch in and a clean line against the walk.",
+      "enlace": {
+        "texto": "Seasonal cleanup",
+        "href": "/property-cleanup/"
+      },
+      "fotos": [
+        {
+          "id": "gl-034",
+          "alt": "Crew clearing dead growth from a front bed.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "In progress"
+        },
+        {
+          "id": "gl-035",
+          "alt": "The same bed with fresh dark mulch.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "After"
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "wilmington-de"
+    },
+    {
+      "id": "fencing-04",
+      "servicio": "fencing",
+      "titulo": "Split rail fence with wire mesh",
+      "texto": "Three open rails with mesh on the inside, so the view stays and the dog does too.",
+      "enlace": {
+        "texto": "Split rail fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-194",
+          "alt": "Long split rail fence with wire mesh beside a white deck.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "middletown-de"
+    },
+    {
+      "id": "landscaping-05",
+      "servicio": "landscaping",
+      "titulo": "Stone ring around a tree",
+      "texto": "Stacked stone holds the soil around the trunk, with tulips and hyacinths for spring.",
+      "enlace": {
+        "texto": "Garden beds",
+        "href": "/landscaping/#garden-beds"
+      },
+      "fotos": [
+        {
+          "id": "gl-121",
+          "alt": "Tulips and hyacinths inside a stacked stone ring around a tree.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "newark-de"
+    },
+    {
+      "id": "hardscaping-05",
+      "servicio": "hardscaping",
+      "titulo": "Patio under a deck",
+      "texto": "Bare dirt turned into a level paver patio, laid around the deck posts.",
+      "enlace": {
+        "texto": "How we build a patio",
+        "href": "/hardscaping/#how-we-build"
+      },
+      "fotos": [
+        {
+          "id": "gl-094",
+          "alt": "Bare ground under a deck being prepared for a patio.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "Before"
+        },
+        {
+          "id": "gl-024",
+          "alt": "Gray paver patio under the same deck.",
+          "sm": [
+            720,
+            540
+          ],
+          "etiqueta": "After"
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "wilmington-de"
+    },
+    {
+      "id": "lawn-care-03",
+      "servicio": "lawn-care",
+      "titulo": "Weekly mowing in Landenberg",
+      "texto": "A steady weekly schedule keeps this lawn neat from spring to fall. Read the full project.",
+      "enlace": {
+        "texto": "Read the project",
+        "href": "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/"
+      },
+      "fotos": [
+        {
+          "id": "podadora-equipo-800.webp",
+          "alt": "Gallardo crew member mowing with a zero-turn mower.",
+          "sm": [
+            800,
+            800
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "landenberg-pa"
+    },
+    {
+      "id": "property-cleanup-04",
+      "servicio": "property-cleanup",
+      "titulo": "Dumped tires and trash removed",
+      "texto": "Not every cleanup is leaves. Here we’re picking up tires and bags left along the edge of the woods.",
+      "enlace": {
+        "texto": "Debris removal",
+        "href": "/property-cleanup/"
+      },
+      "fotos": [
+        {
+          "id": "gl-030",
+          "alt": "Crew member carrying old tires away from the edge of the woods.",
+          "sm": [
+            700,
+            720
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "fencing-05",
+      "servicio": "fencing",
+      "titulo": "Garden fence on an open lawn",
+      "texto": "A square of three-rail fence with straight sides and an opening for the gate.",
+      "enlace": {
+        "texto": "Garden fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-108",
+          "alt": "Square split rail fence around a garden on an open lawn.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "chadds-ford-pa"
+    },
+    {
+      "id": "landscaping-06",
+      "servicio": "landscaping",
+      "titulo": "Large island bed with dark mulch",
+      "texto": "Dozens of shrubs, one smooth curve and a river stone edge along the drive.",
+      "enlace": {
+        "texto": "Mulch",
+        "href": "/landscaping/#mulch"
+      },
+      "fotos": [
+        {
+          "id": "gl-084",
+          "alt": "Two crew members finishing a large mulched bed with rounded shrubs.",
+          "sm": [
+            720,
+            405
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "hardscaping-06",
+      "servicio": "hardscaping",
+      "titulo": "Side yard paver patio",
+      "texto": "Multicolored pavers with a tan border, raised at the low end so the patio sits flat.",
+      "enlace": {
+        "texto": "Patios",
+        "href": "/hardscaping/#patios"
+      },
+      "fotos": [
+        {
+          "id": "gl-243",
+          "alt": "Paver patio with a tan border along the side of a house.",
+          "sm": [
+            720,
+            720
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "elsmere-de",
+      "cerca": true
+    },
+    {
+      "id": "lawn-care-04",
+      "servicio": "lawn-care",
+      "titulo": "Trimming around the front steps",
+      "texto": "After mowing, we trim along steps, beds and walks where a mower can’t reach.",
+      "enlace": {
+        "texto": "What each visit includes",
+        "href": "/lawn-mowing/"
+      },
+      "fotos": [
+        {
+          "id": "gl-027",
+          "alt": "Crew member trimming grass beside front steps and flowers.",
+          "sm": [
+            540,
+            720
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "fencing-06",
+      "servicio": "fencing",
+      "titulo": "Privacy fence between two buildings",
+      "texto": "A solid wood fence closes this gap, and the gate at the front keeps it easy to get through.",
+      "enlace": {
+        "texto": "Privacy fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-066",
+          "alt": "New wood privacy fence with a gate between two buildings.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "landscaping-07",
+      "servicio": "landscaping",
+      "titulo": "Landscape timbers and red stone",
+      "texto": "Rotten wood out, new timbers in and stone that doesn’t need replacing every spring.",
+      "enlace": {
+        "texto": "Decorative stone",
+        "href": "/landscaping/#decorative-stone"
+      },
+      "fotos": [
+        {
+          "id": "gl-019",
+          "alt": "Old rotten border being replaced beside brick steps.",
+          "sm": [
+            540,
+            720
+          ],
+          "etiqueta": "During"
+        },
+        {
+          "id": "gl-002",
+          "alt": "New timbers around a bed of red stone.",
+          "sm": [
+            540,
+            720
+          ],
+          "etiqueta": "Finished"
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "property-cleanup-05",
+      "servicio": "property-cleanup",
+      "titulo": "Shrub and root removal",
+      "texto": "We lift the roots out with the shrub, so the ground is ready for whatever comes next.",
+      "enlace": {
+        "texto": "Property cleanup",
+        "href": "/property-cleanup/"
+      },
+      "fotos": [
+        {
+          "id": "gl-016",
+          "alt": "Machine grapple lifting a shrub root ball out of the soil beside a house.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true
+    },
+    {
+      "id": "fencing-07",
+      "servicio": "fencing",
+      "titulo": "Wood picket fence",
+      "texto": "Evenly spaced pickets mark the line between two yards.",
+      "enlace": {
+        "texto": "Picket fences",
+        "href": "/fence-solution/"
+      },
+      "fotos": [
+        {
+          "id": "gl-192",
+          "alt": "New wood picket fence between two yards.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "newark-de"
+    },
+    {
+      "id": "hardscaping-07",
+      "servicio": "hardscaping",
+      "titulo": "Round gravel base",
+      "texto": "A level circle of gravel held by a low block wall, ready for what goes on top.",
+      "enlace": {
+        "texto": "More hardscaping",
+        "href": "/hardscaping/#more-hardscaping"
+      },
+      "fotos": [
+        {
+          "id": "gl-221",
+          "alt": "Round gravel base with a low block wall in a backyard.",
+          "sm": [
+            720,
+            405
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "west-chester-pa"
+    },
+    {
+      "id": "landscaping-08",
+      "servicio": "landscaping",
+      "titulo": "Flowers in a barrel planter",
+      "texto": "Pink and red flowers in fresh soil, for color where there’s no garden bed.",
+      "enlace": {
+        "texto": "Planting",
+        "href": "/landscaping/#planting"
+      },
+      "fotos": [
+        {
+          "id": "gl-054",
+          "alt": "Crew member planting pink and red flowers in a wooden barrel.",
+          "sm": [
+            540,
+            720
+          ]
+        }
+      ],
+      "aprobada": true,
+      "ciudad": "west-chester-pa"
+    }
+  ]
+}

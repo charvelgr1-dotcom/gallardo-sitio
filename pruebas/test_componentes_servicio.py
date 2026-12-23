@@ -315,7 +315,7 @@ class SitioReal(unittest.TestCase):
     def test_sin_enlaces_a_paginas_futuras(self):
         for ruta, valor in self.registro.items():
             cuerpo = valor[2] if isinstance(valor, tuple) else str(valor)
-            for futura in ("/fertilization", "/weed-control", "/areas/", "/our-work"):
+            for futura in ("/fertilization", "/weed-control", "/areas/"):
                 self.assertNotIn(f'href="{futura}', cuerpo, f"{ruta} enlaza {futura}")
 
     def test_portada_sin_bloques_nuevos(self):

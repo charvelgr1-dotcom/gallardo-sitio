@@ -27,6 +27,7 @@ PAGINAS_AUTORIZADAS.update({f"docs/get-an-estimate/{x}index.html": "Fase 3.5.0 (
 PAGINAS_AUTORIZADAS["docs/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/index.html"] = "Fase 3.5.0 (el botón lleva a la forma de Lawn Care)"
 PAGINAS_AUTORIZADAS["docs/thank-you/index.html"] = "Fase 3.5.1 (mascota en la página de gracias)"
 PAGINAS_AUTORIZADAS.update({f"docs/service-areas/{x}index.html": "Fase 3.7 (páginas nuevas)" for x in ("", "newark-de/", "wilmington-de/", "west-chester-pa/", "oxford-pa/", "chadds-ford-pa/", "west-grove-pa/", "landenberg-pa/", "kennett-square-pa/", "hockessin-de/", "greenville-de/", "bear-de/", "elsmere-de/")})
+PAGINAS_AUTORIZADAS["docs/our-work/index.html"] = "Fase 3.8 (galería de trabajos)"
 SIEMPRE_PERMITIDOS = {"docs/estilo.css", "docs/sitemap.xml"}
 # Fase 3.4.5: divisiones Fencing y Lawn Care (sus páginas ya están autorizadas arriba) y sus recursos en docs/img/div/.
 # En las demás páginas solo puede cambiar la medición (scripts) y el ancla id="services" de la portada.
