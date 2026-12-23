@@ -28,3 +28,6 @@ DNREC (residuos de jardín), City of Newark (Green Wednesday), City of Wilmingto
 
 ## Cómo revertir
 Antes de publicar: cerrar el PR y borrar la rama. Después de publicar: revertir el commit de fusión y volver a generar con `python3 build.py`.
+
+## Fotos por ciudad (23 de diciembre de 2026)
+El propietario clasificó las fotos por ciudad y autorizó publicar 24: foto principal en cada ciudad, miniatura en Service Areas y galería local (`galeria_zona` en `sitio/cobertura.py`, archivos en `fotos/trabajos/`). Dos quedaron fuera: GL-105 (se lee el nombre y teléfono de otra empresa) y GL-031 (la máquina no coincide con el servicio indicado). Los mosaicos de privacidad se conservaron, GL-038 se recortó y ningún archivo lleva metadatos.

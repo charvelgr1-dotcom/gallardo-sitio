@@ -99,7 +99,6 @@ class Cobertura(unittest.TestCase):
                 else:
                     self.assertNotIn(x, m, k)
             self.assertNotRegex(m, r"\b(?:de|pa)\s+\d{5}\b")
-        self.assertNotIn("/hardscaping/", principal(self.p["west-chester-pa/"]))  # sin material local verificable
 
     def test_navegacion(self):
         self.assertIn('<a class="za" href="/service-areas/">Service Areas</a>', leer("index.html"))
@@ -110,6 +109,24 @@ class Cobertura(unittest.TestCase):
             self.assertIn('href="/service-areas/wilmington-de/"', h)
         for c in CIUDADES:
             self.assertGreaterEqual(principal(self.p[c]).count('href="/service-areas/"'), 2)
+
+    def test_fotos_autorizadas_por_ciudad(self):
+        """24 fotos aprobadas por el propietario (23/12/2026), cada una solo en su ciudad."""
+        permitidas = {"newark-de/": "204 003 078 247 163 121 055 087 192 127 038", "wilmington-de/": "117 094 024 212 034 035 080 198",
+                      "west-chester-pa/": "149 160 136 054 221"}
+        for c, ids in permitidas.items():
+            h = principal(self.p[c])
+            self.assertEqual(set(re.findall(r"trabajos/gl-(\d+)-", h)), set(ids.split()), c)
+            self.assertIn(f"trabajos/gl-{ids[:3]}-md.webp", h)
+            for alt in re.findall(r'<img[^>]+trabajos/[^>]+alt="([^"]*)"', h):
+                self.assertGreater(len(alt), 15)
+        archivos = os.listdir(os.path.join(RAIZ, "docs", "img", "trabajos"))
+        self.assertEqual(len({a[:6] for a in archivos}), 24)
+        self.assertFalse([a for a in archivos if a[:6] in ("gl-105", "gl-031")])  # apartadas
+        for a in archivos:  # sin metadatos (ubicación, cámara)
+            with open(os.path.join(RAIZ, "docs", "img", "trabajos", a), "rb") as f:
+                b = f.read()
+            self.assertFalse(b"EXIF" in b[:64] or b"XMP " in b[-4096:], a)
 
     def test_imagen_de_la_camioneta(self):
         h = self.p[""]
