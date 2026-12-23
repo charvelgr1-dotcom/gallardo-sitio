@@ -17,6 +17,8 @@ GENERAL = "/get-an-estimate/"
 
 with open(os.path.join(RAIZ, "contenido", "mapa-cobertura.json"), encoding="utf-8") as _f:
     MAPA = json.load(_f)
+with open(os.path.join(RAIZ, "contenido", "portada-servicios.json"), encoding="utf-8") as _f:
+    PORTADA = json.load(_f)
 
 
 def t(x):
@@ -67,7 +69,7 @@ def b_hero_zona(s, ctx=None):
     f = s.get("foto")
     if f:  # foto de un trabajo de la ciudad como imagen principal; el dibujo se conserva delante
         img = img.replace(' fetchpriority="high"', "").replace("(max-width:860px) 220px, 420px", "(max-width:860px) 130px, 190px")
-        img = (f'<div class="h-foto"><img class="h-foto-i" src="{IMG}trabajos/{f["id"]}-md.webp" srcset="{IMG}trabajos/{f["id"]}-sm.webp {f["sm"][0]}w, '
+        img = (f'<div class="h-foto{" saluda" if s["mascota"] == "home" else ""}"><img class="h-foto-i" src="{IMG}trabajos/{f["id"]}-md.webp" srcset="{IMG}trabajos/{f["id"]}-sm.webp {f["sm"][0]}w, '
                f'{IMG}trabajos/{f["id"]}-md.webp {f["md"][0]}w" sizes="(max-width:860px) calc(100vw - 40px), 460px" alt="{e(f["alt"])}" '
                f'width="{f["md"][0]}" height="{f["md"][1]}" fetchpriority="high">{img}</div>')
     chip = (f'<span class="chip"><b>★ {e(str(CALIFICACION["valor"]))}</b> {CALIFICACION["total"]} Google reviews</span>'
@@ -163,6 +165,17 @@ def b_necesidades(s, ctx=None):
     return (f'<section class="{clase}"><div class="wrap">{_enc(s)}<div class="grid {"g3" if n == 3 else "g2" if n == 2 else "g4"} necs">{tarjetas}</div>{pie_html}</div></section>')
 
 
+def b_servicios_zona(s, ctx=None):
+    """Todos los servicios con los mismos iconos y tarjetas de la portada (contenido/portada-servicios.json)."""
+    iconos = {x["id"]: x["home_icon"] for x in PORTADA["tarjetas"]}
+    iconos.update(PORTADA["iconos_disponibles"])
+    def tarjeta(i):
+        ico = iconos[i["icono"]]
+        return (f'<a class="card serv" href="{e(i["href"])}"><img class="serv-ic" src="{IMG}{ico["archivo_1x"]}" srcset="{IMG}{ico["archivo_1x"]} {ico["ancho"] // 2}w, {IMG}{ico["archivo"]} {ico["ancho"]}w" '
+                f'sizes="150px" width="150" height="150" alt="" loading="lazy"><h3>{t(i["titulo"])}</h3><p>{t(i["texto"])}</p></a>')
+    return f'<section class="s"><div class="wrap">{_enc(s)}<div class="grid g3 servs-z">{"".join(tarjeta(i) for i in s["items"])}</div></div></section>'
+
+
 def b_local(s, ctx=None):
     """Contenido propio de la ciudad: temas con párrafos o lista y su fuente oficial cuando el dato no es del negocio."""
     temas = "".join(
@@ -197,6 +210,6 @@ def b_galeria(s, ctx=None):
     return f'<section class="s alt"><div class="wrap">{_enc(s)}<div class="gal g-{s.get("columnas", 4)}">{figs}</div>{pie}</div></section>{_LUZ}'
 
 
-BLOQUES = {"galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
-CAMPOS = {"galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
+BLOQUES = {"servicios_zona": b_servicios_zona, "galeria_zona": b_galeria, "hero_zona": b_hero_zona, "mapa": b_mapa, "necesidades": b_necesidades, "local": b_local, "cta_zona": b_cta_zona}
+CAMPOS = {"servicios_zona": ["titulo", "items"], "galeria_zona": ["titulo", "grupos"], "hero_zona": ["mascota", "titulo", "subtitulo"], "mapa": ["titulo", "textos", "orden_condados", "nota", "credito", "falta"],
           "necesidades": ["titulo", "items"], "local": ["titulo", "items"], "cta_zona": ["titulo", "texto", "boton"]}

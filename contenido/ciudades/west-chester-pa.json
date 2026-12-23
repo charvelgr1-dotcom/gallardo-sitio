@@ -21,7 +21,7 @@
   "secciones": [
     {
       "tipo": "hero_zona",
-      "mascota": "property-cleanup",
+      "mascota": "home",
       "migas": [
         {
           "texto": "Home",
@@ -36,10 +36,10 @@
         }
       ],
       "titulo": "Landscaping & Lawn Care in West Chester, PA",
-      "subtitulo": "Planning a spring cleanup in West Chester? Tell us which beds need weeding, edging or fresh mulch. We can price the cleanup and mulch separately so you can choose what works for your yard.",
+      "subtitulo": "Mowing, planting, mulch, patios, walkways, fences and cleanups from one family-owned team. Send us your West Chester address and tell us what your property needs.",
       "boton": {
         "texto": "Get an Estimate",
-        "href": "/get-an-estimate/landscaping/"
+        "href": "/get-an-estimate/"
       },
       "foto": {
         "id": "gl-149",
@@ -55,57 +55,45 @@
       }
     },
     {
-      "tipo": "necesidades",
-      "titulo": "One cleanup, or care all season?",
+      "tipo": "servicios_zona",
+      "titulo": "Our services in West Chester",
+      "intro": "Choose a service to see what it includes.",
       "items": [
         {
-          "icono": "hoja",
-          "titulo": "One-time cleanup",
-          "texto": "For beds full of leaves and winter debris. Spring cleanups start in March, and regular fall cleanups run from late November through December.",
-          "enlaces": [
-            {
-              "texto": "What a cleanup can include",
-              "href": "/property-cleanup/"
-            }
-          ],
-          "boton": {
-            "texto": "Cleanup estimate",
-            "href": "/get-an-estimate/landscaping/"
-          }
+          "icono": "lawn-maintenance",
+          "titulo": "Lawn Maintenance",
+          "texto": "Weekly, biweekly or one-time mowing with trimming and edging.",
+          "href": "/lawn-mowing/"
         },
         {
-          "icono": "cal",
-          "titulo": "Recurring bed care",
-          "texto": "For beds that need weeding and touch-ups through the season. We bill this work by the hour.",
-          "enlaces": [
-            {
-              "texto": "Bed maintenance and mulch",
-              "href": "/landscaping/"
-            }
-          ],
-          "boton": {
-            "texto": "Bed care estimate",
-            "href": "/get-an-estimate/landscaping/"
-          }
+          "icono": "landscaping",
+          "titulo": "Landscaping",
+          "texto": "Mulch, planting, new sod, shrub trimming and bed care.",
+          "href": "/landscaping/"
         },
         {
-          "icono": "pasto",
-          "titulo": "Regular mowing",
-          "texto": "For the lawn itself, weekly or biweekly from April 1 through November 15. Bed work is priced apart from mowing.",
-          "enlaces": [
-            {
-              "texto": "Lawn mowing",
-              "href": "/lawn-mowing/"
-            },
-            {
-              "texto": "All lawn care",
-              "href": "/lawn-care/"
-            }
-          ],
-          "boton": {
-            "texto": "Lawn care estimate",
-            "href": "/get-an-estimate/lawn-care/"
-          }
+          "icono": "hardscaping",
+          "titulo": "Hardscaping",
+          "texto": "Patios, walkways, steps and retaining walls.",
+          "href": "/hardscaping/"
+        },
+        {
+          "icono": "lawn-care",
+          "titulo": "Aeration & Overseeding",
+          "texto": "Fall service that loosens compacted soil and fills in thin grass.",
+          "href": "/aeration-overseeding/"
+        },
+        {
+          "icono": "fencing-solutions",
+          "titulo": "Fencing Solutions",
+          "texto": "New fences, gates and repairs in wood, vinyl, chain link and more.",
+          "href": "/fence-solution/"
+        },
+        {
+          "icono": "property-cleanup",
+          "titulo": "Property Cleanup",
+          "texto": "Spring and fall cleanups for lawns and garden beds.",
+          "href": "/property-cleanup/"
         }
       ]
     },

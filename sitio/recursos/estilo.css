@@ -312,3 +312,7 @@ section[id]{scroll-margin-top:84px}
 .gal img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}.gal figcaption{margin-top:8px;font-weight:600;font-size:16px}.gal-et{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--g2);font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px}
 .luz{border:0;padding:0;background:none;max-width:min(96vw,1100px);text-align:center}.luz::backdrop{background:rgba(10,20,8,.88)}.luz img{max-width:100%;max-height:76vh;border-radius:12px;display:block;margin:auto}.luz p{color:#fff;margin:12px 0}.luz button{min-height:44px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:var(--g2);font:600 16px inherit;cursor:pointer}
 @media (max-width:860px){.gal,.gal.g-5{grid-template-columns:1fr 1fr;gap:20px 12px}.h-foto{justify-self:center;margin-top:10px}.hero .h-foto .masc{left:-8px;bottom:-40px;width:130px;margin:0}}
+@media (min-width:861px) and (max-width:1300px){.hero .h-foto .masc{left:-14px;width:160px}}
+.servs-z{margin-top:34px}.serv:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.hero .h-foto.saluda .masc{width:240px;left:-72px}
+@media (min-width:861px) and (max-width:1300px){.hero .h-foto.saluda .masc{width:200px;left:-14px}}@media (max-width:860px){.hero .h-foto.saluda .masc{width:165px;left:-10px}}

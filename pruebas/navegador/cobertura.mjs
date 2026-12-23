@@ -30,7 +30,7 @@ const contraste = () => { const L = (c) => { const f = c.map((v) => { v /= 255; 
     let b = el, f = null; while (b) { const s = getComputedStyle(b), c = num(s.backgroundColor); if (s.backgroundImage.includes('gradient')) { f = [47, 122, 31]; break; } if (c[3] === undefined || c[3] > .9) { f = c; break; } b = b.parentElement; }
     f = f || [255, 255, 255]; const s = getComputedStyle(el), a = L(num(s.color)), z = L(f), r = (Math.max(a, z) + .05) / (Math.min(a, z) + .05), g = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.6 && s.fontWeight >= 700);
     if (r < (g ? 3 : 4.5)) malos.push(el.textContent.trim().slice(0, 30) + ' ' + r.toFixed(2)); } return malos; };
-for (const w of [375, 390, 430, 768, 1024, 1160, 1280, 1340, 1440]) for (const r of R) {
+for (const w of [375, 390, 430, 768, 1024, 1160, 1211, 1280, 1340, 1440]) for (const r of R) {
   const { p, err } = await abrir(r, w);
   ok(`${r} ${w}: sin errores de JavaScript`, !err.length, err.join());
   const m = await p.evaluate(() => { const c = document.querySelector('header .wrap').getBoundingClientRect(), hijos = [...document.querySelectorAll('header .wrap > *')].filter((x) => x.offsetParent && getComputedStyle(x).position !== 'absolute').map((x) => x.getBoundingClientRect());
@@ -41,6 +41,7 @@ for (const w of [375, 390, 430, 768, 1024, 1160, 1280, 1340, 1440]) for (const r
   ok(`${r} ${w}: imágenes cargadas`, m.imgs === 0);
   if (w < 700) { ok(`${r} ${w}: botones antes de la mascota`, m.btn <= m.masc.top + 1); ok(`${r} ${w}: botones en la primera pantalla`, m.btn < 844, String(m.btn)); }
   if (r === R[0]) ok(`${w}: camioneta completa y sin deformar`, m.masc.left >= 0 && m.masc.right <= w && Math.abs(m.masc.width / m.masc.height - 800 / 406) < .03, JSON.stringify(m.masc));
+  ok(`${r} ${w}: la mascota no tapa el texto`, await p.evaluate(() => { const m = document.querySelector('.zona-h .masc').getBoundingClientRect(); return [...document.querySelectorAll('.zona-h h1,.zona-h .sub,.zona-h .acc a')].every((e) => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].every((t) => t.right <= m.left || t.left >= m.right || t.bottom <= m.top || t.top >= m.bottom); }); }));
   if (w === 390 || w === 1440) { const c = await p.evaluate(contraste); ok(`${r} ${w}: contraste`, !c.length, c.join(' | ')); }
   if (w === 390) { const t = await p.$$eval('main .btn, main .ciudad, main .pin .toque, main .mapa-z button, main summary', (x) => x.map((e) => [e.textContent.slice(0, 20), e.getBoundingClientRect().height]).filter((e) => e[1] < 43)); ok(`${r}: zonas táctiles`, !t.length, JSON.stringify(t)); }
   await p.close();

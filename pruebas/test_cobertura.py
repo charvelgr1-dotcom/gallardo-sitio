@@ -128,6 +128,13 @@ class Cobertura(unittest.TestCase):
                 b = f.read()
             self.assertFalse(b"EXIF" in b[:64] or b"XMP " in b[-4096:], a)
 
+    def test_west_chester_muestra_todos_los_servicios(self):
+        h = principal(self.p["west-chester-pa/"])
+        self.assertEqual(re.findall(r'<a class="card serv" href="([^"]+)"', h),
+                         ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"])
+        self.assertNotIn("snow", h.lower())  # nieve: solo clientes comerciales y recurrentes
+        self.assertIn("mascota-home-480.webp", h)
+
     def test_imagen_de_la_camioneta(self):
         h = self.p[""]
         self.assertRegex(h, r'class="masc cam"[^>]+width="800" height="406" fetchpriority="high"')
