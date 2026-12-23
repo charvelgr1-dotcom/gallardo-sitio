@@ -1,0 +1,62 @@
+{
+  "estado": "published",
+  "indexable": true,
+  "fecha_modificacion": "2026-12-23",
+  "id": "pag-our-work",
+  "tipo": "pagina",
+  "slug": "our-work",
+  "orden": 3,
+  "migas": "Our Work",
+  "seo": {
+    "title": "Our Work: Landscaping, Fence & Patio Projects | Gallardo",
+    "description": "Browse photos of our lawn care, landscaping, fence, patio and cleanup projects in Chester County, PA and New Castle County, DE. Get a similar estimate."
+  },
+  "secciones": [
+    {
+      "tipo": "hero_zona",
+      "mascota": "home",
+      "migas": [
+        {
+          "texto": "Home",
+          "href": "/"
+        },
+        {
+          "texto": "Our Work"
+        }
+      ],
+      "titulo": "Our Landscaping, Fence and Patio Projects",
+      "subtitulo": "See what we’ve done for homes and businesses in Pennsylvania and Delaware. Find a project like yours and ask us for an estimate.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      },
+      "foto": {
+        "id": "gl-121",
+        "alt": "Tulips and hyacinths in a mulched bed inside a stacked stone ring around a tree.",
+        "sm": [
+          720,
+          540
+        ],
+        "md": [
+          1000,
+          750
+        ],
+        "cuadrada": true
+      }
+    },
+    {
+      "tipo": "our_work",
+      "titulo": "Browse projects by service",
+      "intro": "Tap a photo to see it larger."
+    },
+    {
+      "tipo": "cta_zona",
+      "titulo": "Want something like this at your place?",
+      "texto": "Send us a photo of your space and tell us which project caught your eye.",
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
+    }
+  ]
+}

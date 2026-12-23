@@ -140,7 +140,7 @@ class Cobertura(unittest.TestCase):
             for alt in re.findall(r'<img[^>]+trabajos/[^>]+alt="([^"]*)"', h):
                 self.assertGreater(len(alt), 15)
         archivos = os.listdir(os.path.join(RAIZ, "docs", "img", "trabajos"))
-        self.assertEqual(len({a[:6] for a in archivos}), 64)
+        self.assertEqual(len({a[:6] for a in archivos}), 75)
         self.assertFalse([a for a in archivos if a[:6] in ("gl-105", "gl-031", "gl-128")])  # apartadas
         for a in archivos:  # sin metadatos (ubicación, cámara)
             with open(os.path.join(RAIZ, "docs", "img", "trabajos", a), "rb") as f:

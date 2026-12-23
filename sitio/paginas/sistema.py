@@ -56,7 +56,7 @@ _MASCOTA_GRACIAS = (f'<img src="{IMG}mascota-gracias-480.webp" srcset="{IMG}masc
 PAGINAS["/thank-you"] = ("Thank you | Gallardo Landscaping, LLC", "We received your request. Gallardo Landscaping will contact you soon.",
     f"""<section class="page-h est-h gra-h"><div class="wrap"><div><h1>Thanks for reaching out!</h1>
   <p>We received your request. Gallardo Landscaping will contact you shortly. In the meantime, explore our services and recent projects.</p>
-  <p><a class="btn" href="/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/">See our work</a></p></div>{_MASCOTA_GRACIAS}</div></section>""" + resenas(), "")
+  <p><a class="btn" href="/our-work/">See our work</a></p></div>{_MASCOTA_GRACIAS}</div></section>""" + resenas(), "")
 
 # Página 404: no forma parte del sitemap. Se escribe aparte, sin relativos (igual que antes).
 PAGINA_404 = ("Page not found | Gallardo Landscaping, LLC", "Page not found",

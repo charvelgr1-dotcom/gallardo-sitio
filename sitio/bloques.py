@@ -6,7 +6,7 @@ su función y regístrala en BLOQUES.
 """
 import html
 
-from . import cobertura
+from . import cobertura, galeria
 from .config import IMG
 from .estadisticas import html_indicadores
 from .reputacion import html_reputacion, html_reconocimientos
@@ -655,6 +655,8 @@ BLOQUES = {
     "detalle": b_detalle, "comparativa": b_comparativa,
     # Fase 3.7: zonas de servicio
     **cobertura.BLOQUES,
+    # Fase 3.8: Our Work
+    **galeria.BLOQUES,
 }
 
 # Campos obligatorios por tipo de sección (los valida contenido.py antes de construir).
@@ -672,6 +674,7 @@ CAMPOS_SECCION = {
     "servicios_relacionados": ["titulo", "servicios"], "zonas": [], "accesos": ["items"],
     "detalle": ["titulo"], "comparativa": ["titulo", "columnas", "filas"],
     **cobertura.CAMPOS,
+    **galeria.CAMPOS,
 }
 
 

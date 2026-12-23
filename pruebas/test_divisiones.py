@@ -173,7 +173,7 @@ class DivisionesPrototipo(unittest.TestCase):
 
     def test_seo_igual_que_publicado(self):
         for ruta, h in self.paginas.items():
-            if ruta in NUEVAS or ruta.startswith("/service-areas"):
+            if ruta in NUEVAS or ruta.startswith(("/service-areas", "/our-work")):
                 continue  # páginas nuevas: no existen en el sitio de referencia
             pub = leer(publicado_o_docs(), ruta)
             for patron in (r"<title>.*?</title>", r'<link rel="canonical"[^>]*>', r'<meta name="description"[^>]*>', r'<meta name="robots"[^>]*>'):
@@ -184,7 +184,7 @@ class DivisionesPrototipo(unittest.TestCase):
         for a in ("sitemap.xml", "robots.txt"):
             with open(os.path.join(self.out, a), "rb") as x, open(os.path.join(publicado_o_docs(), a), "rb") as y:
                 # Se quita de ambos lados: sin historial de git (CI) la referencia es el propio docs/.
-                quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding|service-areas(?:/[a-z-]+)?)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
+                quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding|our-work|service-areas(?:/[a-z-]+)?)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
                 self.assertEqual(quitar(x.read()), quitar(y.read()))
 
     def test_una_sola_entidad(self):

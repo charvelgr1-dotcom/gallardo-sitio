@@ -6,6 +6,8 @@ RUTAS = {"/service-areas/", "/service-areas/newark-de/", "/service-areas/wilming
 
 
 def sin_cobertura(h):
+    # Fase 3.8: los enlaces a los trabajos pasan de la página de Landenberg a la galería /our-work/
+    h = re.sub(r'<a([^>]*) href="[^"]*(?:project-showcases/[a-z-]+|our-work)/(?:index.html)?"([^>]*)>(?:Our Work|See our work|See a recent project|See all our projects)</a>', r"<a\1\2>Our Work</a>", h)
     h = re.sub(r'<a class="za[^"]*" href="[^"]*service-areas/">Service Areas</a>', "", h)       # menú
     h = h.replace('<li><a href="/service-areas/">Service Areas</a></li>', "")                    # pie principal
     h = h.replace('<p class="dv-volver"><a href="/service-areas/">Service Areas</a></p>', "")    # pie de divisiones

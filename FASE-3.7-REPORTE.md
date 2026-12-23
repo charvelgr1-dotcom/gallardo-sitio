@@ -50,3 +50,13 @@ Mismo orden que West Chester, con textos, proyectos, calendario y preguntas prop
 - Oxford muestra también un deck, con una frase corta. Los decks no son un servicio principal: no llevan icono, página ni lugar en el menú (decisión del propietario).
 
 - Refuerzo con fotos del Lote 1: West Grove, Landenberg, Kennett Square y Greenville pasan a cuatro trabajos, Hockessin y Elsmere a tres. Son 13 fotos nuevas, sin ciudad atribuida, con rostros y números de casa tapados o recortados.
+
+## Fase 3.8: Our Work (23/12/2026)
+
+- Página `/our-work/` con 31 trabajos de `contenido/galeria.json` y filtros All Projects, Lawn Care, Landscaping, Fencing, Hardscaping y Property Cleanup. Sin JavaScript se ven todos. `/our-work/#fencing` abre un servicio directo.
+- "Our Work" (menú), el enlace de la portada y "See our work" (página de gracias) llevan a la galería. La página de Landenberg conserva su URL y se enlaza desde ahí.
+- La ciudad solo aparece cuando está confirmada, y enlaza a su página. Cada trabajo lleva al formulario de su división.
+- Se taparon o recortaron números de casa, una placa, un modelo de máquina y rostros. Quedaron fuera las fotos con datos de otras empresas.
+- Ajustes del propietario (23/12/2026): nuevo orden de los primeros seis trabajos y otra foto de portada; filtros en varias filas en el celular; filtro Transformations con los nueve trabajos de dos fotos; foto del equipo con la cabeza completa y nota de que no es la propiedad; última tarjeta centrada cuando queda sola.
+- Pendiente para la siguiente fase (requiere cambiar el formulario, fuera de este repositorio): "Get a Similar Estimate" abre el formulario de la división correcta, pero no transmite qué trabajo eligió el cliente. Propuesta: el botón agrega el identificador del trabajo (por ejemplo `?project=fencing-01`), la página de estimado lo pasa al formulario solo si está en `contenido/galeria.json`, y el formulario lo guarda con la solicitud y lo muestra a la oficina con su título y enlace. Nunca lleva datos personales.
+- La foto del equipo en Lawn Care, Lawn Mowing y Landenberg usa la misma versión con el modelo de la máquina tapado.
