@@ -31,3 +31,6 @@ Antes de publicar: cerrar el PR y borrar la rama. Después de publicar: revertir
 
 ## Fotos por ciudad (23 de diciembre de 2026)
 El propietario clasificó las fotos por ciudad y autorizó publicar 24: foto principal en cada ciudad, miniatura en Service Areas y galería local (`galeria_zona` en `sitio/cobertura.py`, archivos en `fotos/trabajos/`). Dos quedaron fuera: GL-105 (se lee el nombre y teléfono de otra empresa) y GL-031 (la máquina no coincide con el servicio indicado). Los mosaicos de privacidad se conservaron, GL-038 se recortó y ningún archivo lleva metadatos.
+
+## West Chester rehecha (23 de diciembre de 2026)
+Encabezado general, seis servicios con los iconos de la portada, cuatro proyectos explicados, calendario por temporada, pasos del estimado, siete preguntas y tres reseñas verificadas (sin decir que son de West Chester). Landscaping, Lawn Mowing y Property Cleanup ahora también mencionan y enlazan West Chester. La foto principal usa recortes ligeros.

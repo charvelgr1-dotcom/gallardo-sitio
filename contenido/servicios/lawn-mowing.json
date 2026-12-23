@@ -228,7 +228,7 @@
           "id": "chester-county-pa",
           "titulo": "Chester County, Pennsylvania",
           "texto": "We serve {comunidades}, and other communities within our service area.",
-          "comunidades": ["oxford-pa", "west-grove-pa", "avondale-pa", "kennett-square-pa", "landenberg-pa"]
+          "comunidades": ["oxford-pa", "west-grove-pa", "avondale-pa", "kennett-square-pa", "landenberg-pa", "west-chester-pa"]
         }
       ],
       "cierre": "Not sure if we service your location? Contact us to check availability."

@@ -117,7 +117,7 @@ class Cobertura(unittest.TestCase):
         for c, ids in permitidas.items():
             h = principal(self.p[c])
             self.assertEqual(set(re.findall(r"trabajos/gl-(\d+)-", h)), set(ids.split()), c)
-            self.assertIn(f"trabajos/gl-{ids[:3]}-md.webp", h)
+            self.assertRegex(h, rf'class="h-foto-i" src="/img/trabajos/gl-{ids[:3]}-')
             for alt in re.findall(r'<img[^>]+trabajos/[^>]+alt="([^"]*)"', h):
                 self.assertGreater(len(alt), 15)
         archivos = os.listdir(os.path.join(RAIZ, "docs", "img", "trabajos"))
@@ -127,6 +127,15 @@ class Cobertura(unittest.TestCase):
             with open(os.path.join(RAIZ, "docs", "img", "trabajos", a), "rb") as f:
                 b = f.read()
             self.assertFalse(b"EXIF" in b[:64] or b"XMP " in b[-4096:], a)
+
+    def test_west_chester_muestra_todos_los_servicios(self):
+        h = principal(self.p["west-chester-pa/"])
+        self.assertEqual(re.findall(r'<a class="card serv" href="([^"]+)"', h),
+                         ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"])
+        self.assertNotIn("snow", h.lower())  # nieve: solo clientes comerciales y recurrentes
+        self.assertIn("mascota-home-480.webp", h)
+        self.assertEqual(h.count('<article class="proy-z">'), 4)
+        self.assertEqual(h.count("This project was done in West Chester, PA."), 4)
 
     def test_imagen_de_la_camioneta(self):
         h = self.p[""]
