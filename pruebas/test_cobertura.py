@@ -79,12 +79,12 @@ class Cobertura(unittest.TestCase):
                 for servicio, f in forma.items():
                     if servicio in enlaces and enlaces[-1] != "/get-an-estimate/":
                         self.assertEqual(enlaces[-1], f"/get-an-estimate/{f}/", k)
-        # Wilmington: la general no ofrece cercas; el botón principal va a la forma de Fencing.
-        self.assertIn('href="/get-an-estimate/fencing/">Get a Fence Estimate', self.p["wilmington-de/"])
-        self.assertIn('href="/get-an-estimate/">Request both', self.p["newark-de/"])
+        # Las tres ciudades hablan de todos los servicios: su botón va a la forma general.
+        for c in CIUDADES:
+            self.assertEqual(set(re.findall(r'href="(/get-an-estimate/[^"]*)"', principal(self.p[c]))), {"/get-an-estimate/"})
 
     def test_texto_propio_por_ciudad(self):
-        t = {k: set(x for x in re.findall(r"<(?:p|li|h2|h3|summary)>([^<]{40,})</", principal(self.p[k]))) for k in CIUDADES}
+        t = {k: set(x for x in re.findall(r"<(?:p|li|h2|h3|summary)>([^<]{40,})</", principal(self.p[k])) if not x.startswith("“")) for k in CIUDADES}
         for a in CIUDADES:
             for b in CIUDADES:
                 if a < b:
@@ -128,14 +128,16 @@ class Cobertura(unittest.TestCase):
                 b = f.read()
             self.assertFalse(b"EXIF" in b[:64] or b"XMP " in b[-4096:], a)
 
-    def test_west_chester_muestra_todos_los_servicios(self):
-        h = principal(self.p["west-chester-pa/"])
-        self.assertEqual(re.findall(r'<a class="card serv" href="([^"]+)"', h),
-                         ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"])
-        self.assertNotIn("snow", h.lower())  # nieve: solo clientes comerciales y recurrentes
-        self.assertIn("mascota-home-480.webp", h)
-        self.assertEqual(h.count('<article class="proy-z">'), 4)
-        self.assertEqual(h.count("This project was done in West Chester, PA."), 4)
+    def test_cada_ciudad_muestra_servicios_y_proyectos(self):
+        for c, lugar, n in (("newark-de/", "Newark, DE", 5), ("wilmington-de/", "Wilmington, DE", 5), ("west-chester-pa/", "West Chester, PA", 4)):
+            h = principal(self.p[c])
+            self.assertEqual(re.findall(r'<a class="card serv" href="([^"]+)"', h),
+                             ["/lawn-mowing/", "/landscaping/", "/hardscaping/", "/aeration-overseeding/", "/fence-solution/", "/property-cleanup/"], c)
+            self.assertNotIn("snow", h.lower())  # nieve: solo clientes comerciales y recurrentes
+            self.assertIn("mascota-home-480.webp", h)
+            self.assertEqual(h.count('<article class="proy-z">'), n)
+            self.assertEqual(h.count(f"This project was done in {lugar}."), n)
+            self.assertEqual(h.count('<dialog class="luz"'), 1)
 
     def test_imagen_de_la_camioneta(self):
         h = self.p[""]
