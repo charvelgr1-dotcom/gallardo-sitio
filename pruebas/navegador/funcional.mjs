@@ -123,8 +123,8 @@ async function enAncla(p, id) {
   }
 }
 
-// --- 4b. Estimado por división (Fase 3.5.0): el lead cuenta al llegar lo exprés; a gracias se va solo al terminar ---
-for (const [ruta, conCallback] of [['/get-an-estimate/fencing/', true], ['/get-an-estimate/landscaping/', false]]) {
+// --- 4b. Estimado por división (Fase 3.5.0) y general (Fase 3.9): el lead cuenta al llegar lo exprés; a gracias se va solo al terminar ---
+for (const [ruta, conCallback] of [['/get-an-estimate/fencing/', true], ['/get-an-estimate/landscaping/', false], ['/get-an-estimate/', true]]) {
   const { p, eventos, navegaciones } = await nuevaPagina(ruta, { conCallback });
   const manda = (data) => p.evaluate((data) => window.dispatchEvent(new MessageEvent('message', {
     origin: 'https://gallardo-crewday.netlify.app', source: document.getElementById('forma').contentWindow, data: { crewday: 'solicitud', ...data } })), data);
@@ -135,6 +135,20 @@ for (const [ruta, conCallback] of [['/get-an-estimate/fencing/', true], ['/get-a
   comprobar(`${ruta}: al cambiar de paso se ve el inicio de la forma`, top >= 60 && top <= 130, String(top));
   await manda({ enviada: true }); await esperar(1500);
   comprobar(`${ruta}: al terminar va una vez a gracias, sin contar otro lead`, eventos.filter((e) => e === 'generate_lead').length === 1 && navegaciones.length === 1, JSON.stringify([eventos, navegaciones.length]));
+  await p.close();
+}
+
+// --- 4c. Forma general (Fase 3.9): le dice a CrewDay de qué página y ciudad llegó; las de división no mandan nada ---
+for (const [desde, destino, espera] of [['/service-areas/oxford-pa/', '/get-an-estimate/', { crewday: 'origen', pagina: '/service-areas/oxford-pa/', ciudad: 'Oxford, PA' }],
+  ['/about-us/', '/get-an-estimate/', { crewday: 'origen', pagina: '/about-us/', ciudad: '' }], ['', '/get-an-estimate/', null], ['/service-areas/oxford-pa/', '/get-an-estimate/fencing/', null]]) {
+  const p = await navegador.newPage(); await p.setRequestInterception(true);
+  p.on('request', (r) => r.url().startsWith(url) ? r.continue() : r.url().startsWith('https://gallardo-crewday.netlify.app/solicitud/')
+    ? r.respond({ contentType: 'text/html', body: '<script>window.M=[];addEventListener("message",function(e){M.push(e.data)});parent.postMessage({crewday:"solicitud",alto:500},"*")</script>' }) : r.abort());
+  if (desde) { await p.goto(url + desde, { waitUntil: 'load' }); await Promise.all([p.waitForNavigation({ waitUntil: 'load' }), p.evaluate((d) => { const a = document.createElement('a'); a.href = d; document.body.append(a); a.click(); }, destino)]); }
+  else await p.goto(url + destino, { waitUntil: 'load' });
+  await esperar(500);
+  const M = await p.frames().find((f) => f.url().includes('/solicitud/')).evaluate(() => window.M);
+  comprobar(`${desde || 'entrada directa'} → ${destino}: ${espera ? 'manda el origen' : 'no manda origen'}`, espera ? M.length > 0 && M.every((m) => JSON.stringify(m) === JSON.stringify(espera)) : M.length === 0, JSON.stringify(M));
   await p.close();
 }
 

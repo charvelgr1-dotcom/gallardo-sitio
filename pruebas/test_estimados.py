@@ -42,6 +42,16 @@ class Estimados(unittest.TestCase):
             self.assertNotRegex(h, r'href="/get-an-estimate/[a-z]')
         self.assertIn(f'src="{FORMA}"', leer("/get-an-estimate"))
 
+    def test_la_general_abre_la_forma_por_pasos_y_dice_de_donde_llego(self):
+        """Fase 3.9: misma experiencia que las de división; el origen solo se manda desde la general."""
+        h = leer("/get-an-estimate")
+        self.assertIn('src="https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping-general"', h)
+        self.assertIn("<h1>Request an estimate</h1>", h)
+        self.assertIn('crewday:"origen"', h)
+        self.assertIn('"oxford-pa":"Oxford, PA"', h)
+        for x in ESTIMADOS:
+            self.assertNotIn('crewday:"origen"', leer(x["ruta"]))
+
     def test_casita_en_todas_menos_la_portada(self):
         for carpeta, _, archivos in os.walk(os.path.join(RAIZ, "docs")):
             for a in archivos:

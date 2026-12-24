@@ -28,7 +28,7 @@
     "nota": "Decisión del propietario (Fase 3.3, 2026-12-19): el domicilio particular no se publica. Con publicar_direccion=false el build falla si negocio.json contiene 'direccion' o 'direccion_publica', o si la salida pública contiene una dirección postal, coordenadas o el domicilio retirado. Una dirección comercial futura (no residencial) iría en 'direccion_publica' y requiere publicar_direccion=true y verificación."
   },
   "enlaces": {
-    "formulario": "https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping",
+    "formulario": "https://gallardo-crewday.netlify.app/solicitud/?c=gallardo-landscaping-general",
     "formulario_origen": "https://gallardo-crewday.netlify.app",
     "cliente": "https://clienthub.getjobber.com/client_hubs/3968ee96-796e-4eed-ac42-f329da7f7b46/login/new?source=share_login",
     "facebook": "https://www.facebook.com/Gallardoservice/",
