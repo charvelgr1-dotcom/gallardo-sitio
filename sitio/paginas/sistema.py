@@ -33,7 +33,8 @@ window.addEventListener("message",function(ev){
 
 def _script_origen():
     """Solo la forma general (Fase 3.9): le dice a la forma de qué página del sitio llegó el cliente y de qué ciudad, si venía de
-    una página de ciudad. Sale de document.referrer del mismo sitio; sin él no manda nada. Va solo a CrewDay, no a la medición."""
+    una página de ciudad. La página sale de document.referrer del mismo sitio; la ciudad, de esa página o, si no era de ciudad,
+    de la última ciudad visitada en la pestaña (gl-origen). Sin ninguna de las dos no manda nada. Va solo a CrewDay, no a la medición."""
     ciudades = {}
     for a in sorted(glob.glob(os.path.join(RAIZ, "contenido", "ciudades", "*.json"))):
         with open(a, encoding="utf-8") as f:
@@ -42,9 +43,11 @@ def _script_origen():
             ciudades[c["slug"]] = f'{c["nombre"]}, {c["region"]}'
     return """<script>
 (function(){var C=""" + json.dumps(ciudades, separators=(",", ":")) + r""",f=document.getElementById("forma"),r=document.referrer,p="",listo=false;
-  if(r.indexOf(location.origin+"/")!==0)return;
-  p=r.slice(location.origin.length).split(/[?#]/)[0].replace(/index\.html$/,"");
-  var m=/^\/service-areas\/([a-z-]+)\/?$/.exec(p),o={crewday:"origen",pagina:p,ciudad:(m&&C[m[1]])||""};
+  if(r.indexOf(location.origin+"/")===0)p=r.slice(location.origin.length).split(/[?#]/)[0].replace(/index\.html$/,"");
+  // Si la página anterior no era de ciudad, se usa la última ciudad que visitó en esta pestaña (medición por ciudad, gl-origen).
+  var s="";try{s=(JSON.parse(sessionStorage.getItem("gl-origen")||"{}")||{}).ciudad||"";}catch(x){}
+  var m=/^\/service-areas\/([a-z-]+)\/?$/.exec(p),o={crewday:"origen",pagina:p,ciudad:(m&&C[m[1]])||String(s).slice(0,80)};
+  if(!o.pagina&&!o.ciudad)return;
   var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
   f.addEventListener("load",manda);
   window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda()}});

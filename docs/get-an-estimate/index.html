@@ -73,9 +73,11 @@ window.addEventListener("message",function(ev){
 </script>
 <script>
 (function(){var C={"bear-de":"Bear, DE","chadds-ford-pa":"Chadds Ford, PA","elsmere-de":"Elsmere, DE","greenville-de":"Greenville, DE","hockessin-de":"Hockessin, DE","kennett-square-pa":"Kennett Square, PA","landenberg-pa":"Landenberg, PA","newark-de":"Newark, DE","oxford-pa":"Oxford, PA","west-chester-pa":"West Chester, PA","west-grove-pa":"West Grove, PA","wilmington-de":"Wilmington, DE"},f=document.getElementById("forma"),r=document.referrer,p="",listo=false;
-  if(r.indexOf(location.origin+"/")!==0)return;
-  p=r.slice(location.origin.length).split(/[?#]/)[0].replace(/index\.html$/,"");
-  var m=/^\/service-areas\/([a-z-]+)\/?$/.exec(p),o={crewday:"origen",pagina:p,ciudad:(m&&C[m[1]])||""};
+  if(r.indexOf(location.origin+"/")===0)p=r.slice(location.origin.length).split(/[?#]/)[0].replace(/index\.html$/,"");
+  // Si la página anterior no era de ciudad, se usa la última ciudad que visitó en esta pestaña (medición por ciudad, gl-origen).
+  var s="";try{s=(JSON.parse(sessionStorage.getItem("gl-origen")||"{}")||{}).ciudad||"";}catch(x){}
+  var m=/^\/service-areas\/([a-z-]+)\/?$/.exec(p),o={crewday:"origen",pagina:p,ciudad:(m&&C[m[1]])||String(s).slice(0,80)};
+  if(!o.pagina&&!o.ciudad)return;
   var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
   f.addEventListener("load",manda);
   window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda()}});
