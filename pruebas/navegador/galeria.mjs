@@ -27,9 +27,10 @@ for (const w of [375, 390, 768, 1024, 1440]) {
   ok(`${w}: cabeza completa en la foto de mowing`, await p.$eval('img.arriba', (i) => getComputedStyle(i).objectPosition.endsWith(' 0%')));
   ok(`${w}: sin errores`, !p.err.length, p.err.join());
   if (w === 1440 || w === 390) { const f = await p.$$('.ow-i a'); let a = 0; for (const x of f) { await x.click(); await p.waitForFunction(() => { const d = document.querySelector('.luz'); return d.open && d.querySelector('img').naturalWidth > 0; }, { timeout: 5000 }).then(() => a++).catch(() => 0); await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.luz').open); } ok(`${w}: visor`, a === f.length, `${a}/${f.length}`);
-    for (const h of new Set(await p.$$eval('main a[href^="/"]', (x) => x.map((q) => q.getAttribute('href'))))) { const [r, k] = h.split('#'); const s = await p.evaluate(async (u) => { const q = await fetch(u); return [q.status, await q.text()]; }, r); ok(`enlace ${h}`, s[0] === 200 && (!k || s[1].includes(`id="${k}"`))); } }
+    for (const h of new Set(await p.$$eval('main a[href^="/"]', (x) => x.map((q) => q.getAttribute('href'))))) { const [r, k] = h.split('#'); const s = await p.evaluate(async (u) => { const q = await fetch(u); return [q.status, await q.text()]; }, r); ok(`enlace ${h}`, s[0] === 200 && (!k || (k.startsWith('project=') && s[1].includes('"' + k.slice(8) + '":[')) || s[1].includes(`id="${k}"`))); } }
   await p.close();
 }
+{ const p = await abrir('/our-work/#landscaping-08', 390); const r = await p.$eval('#landscaping-08', (x) => ({ v: !x.hidden, y: x.getBoundingClientRect().top, a: x.classList.contains('ow-aqui') })); ok('enlace directo a un trabajo, aunque esté al final', r.v && r.a && r.y > -900 && r.y < 844, JSON.stringify(r)); await p.close(); }
 { const p = await abrir('/our-work/#fencing', 390); const v = await vis(p); ok('enlace directo a un servicio', v.length >= 4 && v.every((x) => x === 'fencing')); await p.close(); }
 { const p = await abrir('/our-work/', 390, false); ok('sin JavaScript se ven todos', (await vis(p)).length === (await p.$$('.ow-c')).length && !(await p.$eval('.ow-f', (x) => x.offsetParent))); await p.close(); }
 await nav.close(); cerrar(); console.log(`${n - mal} de ${n} comprobaciones correctas`); process.exit(mal ? 1 : 0);

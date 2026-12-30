@@ -152,6 +152,25 @@ for (const [desde, destino, espera] of [['/service-areas/oxford-pa/', '/get-an-e
   await p.close();
 }
 
+// --- 4d. "Get a Similar Estimate": enseña el trabajo, se lo dice a CrewDay y se puede quitar (29 dic 2026) ---
+for (const w of [390, 1280]) {
+  const p = await navegador.newPage(); await p.setViewport({ width: w, height: 844 }); await p.setRequestInterception(true);
+  p.on('request', (r) => r.url().startsWith(url) ? r.continue() : r.url().startsWith('https://gallardo-crewday.netlify.app/solicitud/')
+    ? r.respond({ contentType: 'text/html', body: '<script>window.M=[];addEventListener("message",function(e){M.push(e.data)});parent.postMessage({crewday:"solicitud",alto:500},"*")</script>' }) : r.abort());
+  const M = () => p.frames().find((f) => f.url().includes('/solicitud/')).evaluate(() => window.M);
+  await p.goto(url + '/our-work/', { waitUntil: 'load' });
+  await Promise.all([p.waitForNavigation({ waitUntil: 'load' }), p.evaluate(() => document.querySelector('#fencing-01 .ow-e .btn').click())]); await esperar(500);
+  const v = await p.evaluate(() => { const d = document.querySelector('.est-p'); return d && { t: d.innerText, img: d.querySelector('img').naturalWidth > 0, r: location.pathname, ancho: document.documentElement.scrollWidth <= innerWidth }; });
+  comprobar(`${w}: el estimado enseña el trabajo que le gustó`, !!v && /Double driveway gate/.test(v.t) && v.img && v.ancho && v.r === '/get-an-estimate/fencing/', JSON.stringify(v));
+  const m = await M(), esperado = { crewday: 'origen', pagina: '/our-work/', ciudad: '', proyecto: { nombre: 'Double driveway gate', ruta: '/our-work/#fencing-01' } };
+  comprobar(`${w}: se lo dice a CrewDay`, m.length > 0 && m.every((x) => JSON.stringify(x) === JSON.stringify(esperado)), JSON.stringify(m));
+  await p.click('.est-p button'); await esperar(200); const u = (await M()).at(-1);
+  comprobar(`${w}: al quitarlo ya no se manda`, !u.proyecto && await p.evaluate(() => !document.querySelector('.est-p') && !location.hash), JSON.stringify(u));
+  await p.goto('about:blank'); await p.goto(url + '/get-an-estimate/fencing/#project=no-existe', { waitUntil: 'load' }); await esperar(300);
+  comprobar(`${w}: un trabajo que no existe no hace nada`, (await M()).length === 0 && await p.evaluate(() => !document.querySelector('.est-p')));
+  await p.close();
+}
+
 // --- 5. Navegación móvil: el menú abre y cierra con el botón ---
 {
   const p = await navegador.newPage();

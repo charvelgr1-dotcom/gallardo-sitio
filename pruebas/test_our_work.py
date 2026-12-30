@@ -21,7 +21,7 @@ class OurWork(unittest.TestCase):
         cls.h = leer("docs", "our-work", "index.html")
         cls.g = json.loads(leer("contenido", "galeria.json"))
         cls.zonas = {c["id"]: c for c in json.loads(leer("contenido", "zonas.json"))["comunidades"]}
-        cls.tarjetas = re.findall(r'<article class="ow-c" data-s="([a-z-]+)"(?: data-t)?>(.*?)</article>', cls.h, re.S)
+        cls.tarjetas = re.findall(r'<article class="ow-c" id="[a-z-]+-\d\d" data-s="([a-z-]+)"(?: data-t)?>(.*?)</article>', cls.h, re.S)
 
     def test_todos_los_trabajos_en_el_html(self):
         self.assertEqual(len(self.tarjetas), len([p for p in self.g["proyectos"] if p["aprobada"]]))
@@ -44,7 +44,7 @@ class OurWork(unittest.TestCase):
     def test_transformaciones(self):
         dobles = [p for p in self.g["proyectos"] if len(p["fotos"]) == 2]
         self.assertEqual(len(dobles), 9)
-        self.assertEqual(len(re.findall(r'<article class="ow-c" data-s="[a-z-]+" data-t>', self.h)), 9)
+        self.assertEqual(len(re.findall(r'<article class="ow-c" id="[a-z-]+-\d\d" data-s="[a-z-]+" data-t>', self.h)), 9)
         for p in dobles:
             self.assertIn(tuple(f["etiqueta"] for f in p["fotos"]), {("Before", "After"), ("In Progress", "Finished")}, p["titulo"])
 
@@ -56,7 +56,7 @@ class OurWork(unittest.TestCase):
     def test_formulario_por_servicio(self):
         destino = {s["id"]: s["estimado"] for s in self.g["servicios"]}
         for s, t in self.tarjetas:
-            self.assertEqual(re.findall(r'href="(/get-an-estimate/[^"]*)"', t), [destino[s]])
+            self.assertEqual(re.findall(r'href="(/get-an-estimate/[^"#]*)#project=[a-z0-9-]+"', t), [destino[s]])
 
     def test_ciudad_solo_si_esta_confirmada(self):
         """La ciudad de la galería coincide con la página de esa ciudad; las demás fotos van sin lugar."""

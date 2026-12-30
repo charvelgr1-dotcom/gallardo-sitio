@@ -21,6 +21,7 @@
   "secciones": [
     {
       "tipo": "hero_zona",
+      "chip": true,
       "mascota": "home",
       "migas": [
         {

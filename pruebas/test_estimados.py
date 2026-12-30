@@ -50,7 +50,15 @@ class Estimados(unittest.TestCase):
         self.assertIn('crewday:"origen"', h)
         self.assertIn('"oxford-pa":"Oxford, PA"', h)
         for x in ESTIMADOS:
-            self.assertNotIn('crewday:"origen"', leer(x["ruta"]))
+            self.assertIn("#project=", leer(x["ruta"]))  # en las de división solo se manda el trabajo que le gustó
+
+    def test_cada_trabajo_llega_a_su_estimado(self):
+        """Get a Similar Estimate: el id del enlace está en la página del estimado y en la galería (29 dic 2026)."""
+        ligas = re.findall(r'href="(/get-an-estimate/[a-z-]+/)#project=([a-z0-9-]+)">Get a Similar Estimate', leer("/our-work"))
+        self.assertGreaterEqual(len(ligas), 31)
+        for ruta, k in ligas:
+            self.assertIn(f'id="{k}"', leer("/our-work"))
+            self.assertIn(f'"{k}":["', leer(ruta.rstrip("/")))
 
     def test_casita_en_todas_menos_la_portada(self):
         for carpeta, _, archivos in os.walk(os.path.join(RAIZ, "docs")):

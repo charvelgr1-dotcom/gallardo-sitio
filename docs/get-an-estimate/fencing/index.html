@@ -73,6 +73,20 @@ window.addEventListener("message",function(ev){
   else if(termino)ir();
 });
 </script>
+<script>
+(function(){var P={"fencing-01":["Double driveway gate","/img/trabajos/gl-187-sm.webp"],"fencing-03":["White vinyl privacy fence","/img/trabajos/gl-247-sm.webp"],"fencing-02":["Shadowbox wood fence","/img/trabajos/gl-154-sm.webp"],"fencing-04":["Split rail fence with wire mesh","/img/trabajos/gl-194-sm.webp"],"fencing-05":["Garden fence on an open lawn","/img/trabajos/gl-108-sm.webp"],"fencing-06":["Privacy fence between two buildings","/img/trabajos/gl-066-sm.webp"],"fencing-07":["Wood picket fence","/img/trabajos/gl-192-sm.webp"]},f=document.getElementById("forma"),k=(/^#project=([a-z0-9-]+)$/.exec(location.hash)||[])[1],listo=false;
+  if(!k||!Object.prototype.hasOwnProperty.call(P,k))return;
+  var o={crewday:"origen",pagina:"/our-work/",ciudad:"",proyecto:{nombre:P[k][0],ruta:"/our-work/#"+k}};
+  var d=document.createElement("div"),i=document.createElement("img"),p=document.createElement("p"),b=document.createElement("b"),q=document.createElement("button");
+  d.className="est-p";i.src=P[k][1];i.alt="";i.width=72;i.height=72;p.textContent="You'd like something similar to:";b.textContent=P[k][0];p.appendChild(b);q.type="button";q.textContent="Remove";q.setAttribute("aria-label","Remove this project");
+  d.appendChild(i);d.appendChild(p);d.appendChild(q);f.parentNode.insertBefore(d,f);
+  var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
+  q.addEventListener("click",function(){o={crewday:"origen",pagina:"",ciudad:""};manda();d.remove();history.replaceState(null,"",location.pathname+location.search);});
+  f.addEventListener("load",manda);
+  window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda();}
+    if(ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow&&ev.data&&(ev.data.expres===true||ev.data.enviada===true))q.remove();});
+})();
+</script>
 </main>
 <footer class="dv-pie"><div class="wrap">
   <div class="grid">
