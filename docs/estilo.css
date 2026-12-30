@@ -338,3 +338,12 @@ section[id]{scroll-margin-top:84px}
 @media (max-width:1000px){.ow-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ow-g{grid-template-columns:1fr}.ow-f{gap:8px}.ow-f button{padding:0 15px;font-size:15px}.ow-i.dos img{aspect-ratio:3/4}}
 @media (min-width:1001px){.ow-c.sola{grid-column:2}}.ow-i img.arriba{object-position:top}.ow-t .ow-nota{font-size:14px;font-style:italic}
+/* Estimado desde un trabajo de la galería (29 dic 2026): cuál le gustó, arriba de la forma */
+.est-p{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #d9e2d6;border-radius:14px;padding:12px;margin:0 0 14px;text-align:left}
+.est-p img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex:none}
+.est-p p{margin:0;flex:1;font-size:14px;color:var(--s);line-height:1.35}
+.est-p b{display:block;color:#1d2a1d;font-size:16px}
+.est-p button{background:none;border:0;color:#1f5714;font:600 14px/1 inherit;font-family:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
+.ow-c{scroll-margin-top:100px}
+.ow-c.ow-aqui{outline:3px solid #9bd32a;outline-offset:3px}
+.zona-h .chip{background:#143009;border-color:rgba(255,255,255,.35);margin-bottom:14px}

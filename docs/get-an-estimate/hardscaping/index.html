@@ -73,6 +73,20 @@ window.addEventListener("message",function(ev){
   else if(termino)ir();
 });
 </script>
+<script>
+(function(){var P={"hardscaping-01":["Flagstone patio with a fire pit","/img/trabajos/gl-003-sm.webp"],"hardscaping-04":["Stepping stone walkway","/img/trabajos/gl-149-sm.webp"],"hardscaping-02":["Timber walls on a slope by the pool","/img/trabajos/gl-048-sm.webp"],"hardscaping-03":["Brick paver patio","/img/trabajos/gl-117-sm.webp"],"hardscaping-05":["Patio under a deck","/img/trabajos/gl-024-sm.webp"],"hardscaping-06":["Side yard paver patio","/img/trabajos/gl-243-sm.webp"],"hardscaping-07":["Round gravel base","/img/trabajos/gl-221-sm.webp"]},f=document.getElementById("forma"),k=(/^#project=([a-z0-9-]+)$/.exec(location.hash)||[])[1],listo=false;
+  if(!k||!Object.prototype.hasOwnProperty.call(P,k))return;
+  var o={crewday:"origen",pagina:"/our-work/",ciudad:"",proyecto:{nombre:P[k][0],ruta:"/our-work/#"+k}};
+  var d=document.createElement("div"),i=document.createElement("img"),p=document.createElement("p"),b=document.createElement("b"),q=document.createElement("button");
+  d.className="est-p";i.src=P[k][1];i.alt="";i.width=72;i.height=72;p.textContent="You'd like something similar to:";b.textContent=P[k][0];p.appendChild(b);q.type="button";q.textContent="Remove";q.setAttribute("aria-label","Remove this project");
+  d.appendChild(i);d.appendChild(p);d.appendChild(q);f.parentNode.insertBefore(d,f);
+  var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
+  q.addEventListener("click",function(){o={crewday:"origen",pagina:"",ciudad:""};manda();d.remove();history.replaceState(null,"",location.pathname+location.search);});
+  f.addEventListener("load",manda);
+  window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda();}
+    if(ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow&&ev.data&&(ev.data.expres===true||ev.data.enviada===true))q.remove();});
+})();
+</script>
 </main>
 <footer class="dv-pie"><div class="wrap">
   <div class="grid">

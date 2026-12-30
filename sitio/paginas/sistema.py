@@ -5,6 +5,7 @@ import os
 from html import escape as e
 
 from ..config import IMG, RAIZ
+from ..galeria import proyectos_de
 from ..negocio import *
 from ..componentes import *
 from ..componentes import MASCOTA_DIM
@@ -55,6 +56,25 @@ def _script_origen():
 </script>"""
 
 
+def _script_proyecto(ruta):
+    """Páginas de estimado por división: si el cliente viene de "Get a Similar Estimate" (#project=<id>), enseña el trabajo que le
+    gustó arriba de la forma y se lo dice a CrewDay. Puede quitarlo. Sin # la página queda igual y no se manda nada."""
+    return """<script>
+(function(){var P=""" + json.dumps(proyectos_de(ruta), separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c") + r""",f=document.getElementById("forma"),k=(/^#project=([a-z0-9-]+)$/.exec(location.hash)||[])[1],listo=false;
+  if(!k||!Object.prototype.hasOwnProperty.call(P,k))return;
+  var o={crewday:"origen",pagina:"/our-work/",ciudad:"",proyecto:{nombre:P[k][0],ruta:"/our-work/#"+k}};
+  var d=document.createElement("div"),i=document.createElement("img"),p=document.createElement("p"),b=document.createElement("b"),q=document.createElement("button");
+  d.className="est-p";i.src=P[k][1];i.alt="";i.width=72;i.height=72;p.textContent="You'd like something similar to:";b.textContent=P[k][0];p.appendChild(b);q.type="button";q.textContent="Remove";q.setAttribute("aria-label","Remove this project");
+  d.appendChild(i);d.appendChild(p);d.appendChild(q);f.parentNode.insertBefore(d,f);
+  var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
+  q.addEventListener("click",function(){o={crewday:"origen",pagina:"",ciudad:""};manda();d.remove();history.replaceState(null,"",location.pathname+location.search);});
+  f.addEventListener("load",manda);
+  window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda();}
+    if(ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow&&ev.data&&(ev.data.expres===true||ev.data.enviada===true))q.remove();});
+})();
+</script>"""
+
+
 def _estimado(h1, texto, forma, nota="", mascota=""):
     return f"""<section class="page-h{" est-h" if mascota else ""}"><div class="wrap">{"<div>" if mascota else ""}<h1>{h1}</h1>
   <p>{texto} Prefer to talk? Call <a href="tel:{TEL}" style="color:#fff;white-space:nowrap">{TEL_TXT}</a>.</p>{"</div>" if mascota else ""}{mascota}</div></section>
@@ -76,7 +96,7 @@ PAGINAS["/get-an-estimate"] = ("Get an Estimate | Gallardo Landscaping, LLC",
 for _x in ESTIMADOS:
     PAGINAS[_x["ruta"]] = (f'{_x["h1"]} | Gallardo Landscaping, LLC', _x["desc"],
         _estimado(e(_x["h1"]), "Start with your contact information and what you need. Extra details and photos are optional.",
-                  _x["formulario"], ' Need a different service? <a href="/get-an-estimate/" data-general>Use our general form</a>.', _MASCOTA), "")
+                  _x["formulario"], ' Need a different service? <a href="/get-an-estimate/" data-general>Use our general form</a>.', _MASCOTA) + "\n" + _script_proyecto(_x["ruta"]), "")
 
 _MASCOTA_GRACIAS = (f'<img src="{IMG}mascota-gracias-480.webp" srcset="{IMG}mascota-gracias-400.webp 400w, {IMG}mascota-gracias-480.webp 480w, {IMG}mascota-gracias.webp 640w" '
                     f'sizes="(max-width:640px) 230px, 300px" width="300" height="{round(300 * MASCOTA_DIM["gracias"][1] / 640)}" alt="Gallardo mascot giving a thumbs up and holding an envelope with a check mark" fetchpriority="high">')

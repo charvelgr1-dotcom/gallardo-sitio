@@ -71,6 +71,20 @@ window.addEventListener("message",function(ev){
   else if(termino)ir();
 });
 </script>
+<script>
+(function(){var P={"landscaping-01":["Front bed with fresh mulch","/img/trabajos/gl-246-sm.webp"],"landscaping-02":["New backyard sod","/img/trabajos/gl-136-sm.webp"],"property-cleanup-01":["Overgrown house cleared out","/img/trabajos/gl-068-sm.webp"],"property-cleanup-02":["Driveway bed brought back","/img/trabajos/gl-225-sm.webp"],"landscaping-03":["Raised garden beds","/img/trabajos/gl-177-sm.webp"],"landscaping-04":["Big evergreen, moved into place","/img/trabajos/gl-070-sm.webp"],"property-cleanup-03":["Front bed cleanup and mulch","/img/trabajos/gl-035-sm.webp"],"landscaping-05":["Stone ring around a tree","/img/trabajos/gl-121-sm.webp"],"property-cleanup-04":["Dumped tires and trash removed","/img/trabajos/gl-030-sm.webp"],"landscaping-06":["Large island bed with dark mulch","/img/trabajos/gl-084-sm.webp"],"landscaping-07":["Landscape timbers and red stone","/img/trabajos/gl-002-sm.webp"],"property-cleanup-05":["Shrub and root removal","/img/trabajos/gl-016-sm.webp"],"landscaping-08":["Flowers in a barrel planter","/img/trabajos/gl-054-sm.webp"]},f=document.getElementById("forma"),k=(/^#project=([a-z0-9-]+)$/.exec(location.hash)||[])[1],listo=false;
+  if(!k||!Object.prototype.hasOwnProperty.call(P,k))return;
+  var o={crewday:"origen",pagina:"/our-work/",ciudad:"",proyecto:{nombre:P[k][0],ruta:"/our-work/#"+k}};
+  var d=document.createElement("div"),i=document.createElement("img"),p=document.createElement("p"),b=document.createElement("b"),q=document.createElement("button");
+  d.className="est-p";i.src=P[k][1];i.alt="";i.width=72;i.height=72;p.textContent="You'd like something similar to:";b.textContent=P[k][0];p.appendChild(b);q.type="button";q.textContent="Remove";q.setAttribute("aria-label","Remove this project");
+  d.appendChild(i);d.appendChild(p);d.appendChild(q);f.parentNode.insertBefore(d,f);
+  var manda=function(){f.contentWindow.postMessage(o,"https://gallardo-crewday.netlify.app")};
+  q.addEventListener("click",function(){o={crewday:"origen",pagina:"",ciudad:""};manda();d.remove();history.replaceState(null,"",location.pathname+location.search);});
+  f.addEventListener("load",manda);
+  window.addEventListener("message",function(ev){if(!listo&&ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow){listo=true;manda();}
+    if(ev.origin==="https://gallardo-crewday.netlify.app"&&ev.source===f.contentWindow&&ev.data&&(ev.data.expres===true||ev.data.enviada===true))q.remove();});
+})();
+</script>
 </main>
 <footer><div class="wrap">
   <div class="grid">
