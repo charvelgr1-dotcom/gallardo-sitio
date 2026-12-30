@@ -184,8 +184,8 @@ def pagina(ruta, titulo, desc, cuerpo, *, activa="", meta=None, con_analitica=Tr
     # Partes comunes (Fase 3.4.5): sin división activa quedan exactamente como antes.
     hic_txt = f" PA Home Improvement Contractor Registration {HIC_PA}." if HIC_PA else ""
     og_html = f"""<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canon}">"""
-    img_html = f"""<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir.png">"""
+    img_html = f"""<meta property="og:site_name" content="{e(NOMBRE)}"><meta property="og:locale" content="en_US"><meta property="og:image" content="{SITIO}{IMG}compartir-2027.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(NOMBRE)}: lawn care and landscaping in Chester County, PA and New Castle County, DE">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(titulo)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITIO}{IMG}compartir-2027.png">"""
     casa = "" if ruta == "/" else "\n  " + divisiones.casita()  # en la portada no hace falta: ya se está ahí
     cabecera_html = f"""<header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="{e(NOMBRE)} home"><img src="{IMG}logo-242.webp" alt="{e(NOMBRE)} logo" width="121" height="46"></a>{casa}

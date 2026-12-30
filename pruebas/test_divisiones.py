@@ -137,7 +137,7 @@ class DivisionesApagadas(unittest.TestCase):
     def test_hardscaping_publicado_sin_material_conceptual(self):
         """Fase 3.4.6: /hardscaping/ está publicada con su tarjeta social definitiva, sin la imagen conceptual."""
         self.assertTrue(os.path.isfile(os.path.join(DOCS, "hardscaping", "index.html")))
-        self.assertTrue(os.path.isfile(os.path.join(DOCS, "img", "div", "og-hardscaping.jpg")))
+        self.assertTrue(os.path.isfile(os.path.join(DOCS, "img", "div", "og-hardscaping-2027.jpg")))
         for raiz, _, archivos in os.walk(DOCS):
             for a in archivos:
                 self.assertNotIn("concepto", a)
