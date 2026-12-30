@@ -146,7 +146,8 @@ def cuerpo(rec, ctx, bloques, renderizar):
         if galeria and s["tipo"] in ("proyectos_relacionados", "faqs") and galeria not in partes:
             partes.append(galeria)
         partes.append(h)
-    return "".join(partes)
+    from .bloques import con_visor
+    return con_visor("".join(partes))
 
 
 # --- Piezas de HTML --------------------------------------------------------------------------------------

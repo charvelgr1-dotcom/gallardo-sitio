@@ -4,7 +4,7 @@
   "slug": "hardscaping",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-21",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Hardscaping",
   "seo": {
     "title": "Paver Patios & Retaining Walls in Chester & New Castle Counties",
@@ -166,7 +166,55 @@
       "boton": {
         "texto": "Get a Patio Estimate",
         "ga": "hardscaping_patios"
-      }
+      },
+      "fotos": [
+        {
+          "id": "gl-003",
+          "pie": "Flagstone patio with a fire pit in Newark, DE",
+          "alt": "Multicolored flagstone patio with a round fire pit behind a brick house.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            768,
+            1024
+          ]
+        },
+        {
+          "id": "gl-117",
+          "pie": "Brick paver patio in Wilmington, DE",
+          "alt": "Red brick paver patio with mulch beds and a shed.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        {
+          "id": "gl-094",
+          "pie": "Under-deck patio in Wilmington, DE",
+          "alt": "Bare ground under a deck being prepared for a patio.",
+          "etiqueta": "Before",
+          "sm": [
+            720,
+            540
+          ]
+        },
+        {
+          "id": "gl-024",
+          "pie": "The same space with gray pavers",
+          "alt": "Gray paver patio under the same deck, outside a sliding door.",
+          "etiqueta": "After",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -205,6 +253,21 @@
                 "Precast block steps"
               ]
             }
+          ]
+        }
+      ],
+      "fotos": [
+        {
+          "id": "gl-149",
+          "pie": "Stepping stone walkway in West Chester, PA",
+          "alt": "Curved stepping stone walkway through gravel with a paver border.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
           ]
         }
       ]
@@ -255,7 +318,29 @@
       "boton": {
         "texto": "Get a Retaining Wall Estimate",
         "ga": "hardscaping_walls"
-      }
+      },
+      "fotos": [
+        {
+          "id": "gl-047",
+          "pie": "Building a timber wall on a slope",
+          "alt": "Crew building a timber retaining wall on a slope beside a covered pool.",
+          "etiqueta": "In Progress",
+          "sm": [
+            720,
+            540
+          ]
+        },
+        {
+          "id": "gl-048",
+          "pie": "Two finished timber walls",
+          "alt": "Two finished timber walls with level soil between them.",
+          "etiqueta": "Finished",
+          "sm": [
+            720,
+            594
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -336,6 +421,21 @@
             }
           ]
         }
+      ],
+      "fotos": [
+        {
+          "id": "gl-080",
+          "pie": "Pressure washing brick pavers in Wilmington, DE",
+          "alt": "Crew member pressure washing dirt off old brick pavers.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        }
       ]
     },
     {
@@ -374,6 +474,43 @@
             }
           ],
           "nota": "Every site is different. Soil, drainage and the material you choose shape the final approach, and driveways and retaining walls are planned for their own requirements."
+        }
+      ],
+      "fotos": [
+        {
+          "id": "gl-130",
+          "pie": "Leveling the stone base",
+          "alt": "Two crew members leveling the stone base for a patio outside a sliding door.",
+          "sm": [
+            405,
+            720
+          ],
+          "md": [
+            675,
+            1200
+          ]
+        },
+        {
+          "id": "gl-018",
+          "pie": "Laying pavers over the base",
+          "alt": "Gray pavers being laid on a stone base next to a low retaining wall.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            768,
+            1024
+          ]
+        },
+        {
+          "id": "gl-212",
+          "pie": "Setting the edge row",
+          "alt": "Crew member setting the edge row of a brick patio.",
+          "sm": [
+            720,
+            540
+          ]
         }
       ]
     },

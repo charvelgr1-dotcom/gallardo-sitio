@@ -2,6 +2,8 @@
 from ..config import IMG
 from ..negocio import *
 from ..componentes import *
+from ..bloques import _fotos_trabajo
+from ..cobertura import _LUZ
 from ..seo import *
 from ..estadisticas import bloque_portada
 from ..reputacion import html_reputacion_compacta, botones
@@ -27,6 +29,14 @@ def _tarjeta(t):
 
 serv_html = "".join(_tarjeta(t) for t in TARJETAS_SERVICIOS)
 
+# Trabajos de la portada (dic 2026): selección comercial del propietario, con visor.
+FOTOS_PORTADA = _fotos_trabajo([
+    {"id": "gl-246", "pie": "Fresh mulch in Chadds Ford, PA", "alt": "Curved front bed with black mulch beside a paver walk and a red door", "sm": [720, 540]},
+    {"id": "gl-187", "pie": "Double gate in Oxford, PA", "alt": "Finished double wood gate across a driveway", "sm": [720, 540]},
+    {"id": "gl-149", "pie": "Stone walkway in West Chester, PA", "alt": "Curved stepping stone walkway through gravel with a paver border", "sm": [720, 540]},
+    {"id": "gl-035", "pie": "Garden cleanup in Wilmington, DE", "alt": "Front garden bed with fresh dark mulch along the walkway", "sm": [720, 540]},
+])
+
 PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gallardo",
     "Get a local estimate for lawn mowing, landscaping, yard cleanups or fencing in Chester County, PA or New Castle County, DE.",
     hero("home", "Lawn Care & Landscaping in Chester County, PA and New Castle County, DE",
@@ -35,7 +45,7 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
   <p class="lead">One local, family-owned team for your lawn, landscape, fence and snow.</p></div>
   <div class="grid g3" style="margin-top:34px">{serv_html}</div></div></section>"""
     + f"""<section class="s alt"><div class="wrap split">
-  <img src="{IMG}podadora.webp" alt="Mowing a lawn" loading="lazy">
+  <img src="{IMG}trabajos/gl-057-sm.webp" srcset="{IMG}trabajos/gl-057-sm.webp 720w, {IMG}trabajos/gl-057-md.webp 1000w" sizes="(max-width:860px) calc(100vw - 40px), 560px" width="720" height="540" alt="Gallardo crew member mowing a front lawn on a riding mower" loading="lazy">
   <div><span class="eyebrow">Why Gallardo</span><h2>Our specialties</h2>
   <ul class="chk"><li><b>Reliable scheduling.</b> We show up when we say we will. Dependable crews and on-time arrivals for every project.</li>
   <li><b>Fast turnaround.</b> Quick response times and efficient work that keeps your project moving without delays.</li>
@@ -52,9 +62,9 @@ PAGINAS["/"] = ("Lawn Care & Landscaping in Chester & New Castle Counties · Gal
               extra=html_reputacion_compacta(),
               pie=(f'<p class="rep-btns">{"".join(botones())}</p>' if botones() else ""))
     + f"""<section class="s"><div class="wrap"><div class="center"><span class="eyebrow">Our work</span><h2>Recent projects</h2></div>
-  <div class="gal" style="margin-top:30px">{"".join(f'<img src="{IMG}{i}" alt="{e(a)}" loading="lazy">' for i, a in [("mulch.webp", "Fresh mulch beds along a mowed lawn"), ("limpieza-antes-despues.webp", "Front yard cleanup before and after"), ("cerca-madera.webp", "New wood privacy fence"), ("limpieza-antes-despues-2.webp", "Overgrown yard cleared, before and after")])}</div>
+  {FOTOS_PORTADA}
   <p class="center" style="margin-top:22px"><a href="/our-work/">See all our projects</a></p></div></section>"""
     + faqs([("What are your service areas?", "We serve Chester County, PA and New Castle County, DE, including Oxford, Kennett Square, Avondale, Landenberg, Wilmington, Newark, Bear and surrounding communities. Not sure if we cover your area? Reach out and we'll let you know."),
             ("How do you determine pricing for your services?", "Our pricing is based on the type of service, materials required, and the scope of the job. We provide transparent, upfront pricing before any work begins, so there are no surprises. Reach out to us to discuss specifics for your project."),
             ("How do I get in contact with you?", "Fill out our estimate request form or call us at " + TEL_TXT + ". Once we've received the details of what you're looking for, we'll reach out to discuss next steps.")])
-    + cta("Quality service starts here", "Tell us about your project and we'll provide a clear, upfront quote."), "")
+    + cta("Quality service starts here", "Tell us about your project and we'll provide a clear, upfront quote.") + _LUZ, "")

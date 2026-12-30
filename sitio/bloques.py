@@ -579,6 +579,30 @@ def _panel(x, clase="panel", nivel=3):
             f'{textos}{_lista(x.get("lista"))}{nota}</div>')
 
 
+def _foto_trabajo(f, grande=False):
+    """Foto de un trabajo real (fotos/trabajos/<id>-sm|lg.webp) con su pie. Se amplía con el visor; sin JavaScript abre el archivo."""
+    b = f"{IMG}trabajos/{f['id']}"
+    et = f'<span class="gal-et">{t(f["etiqueta"])}</span>' if f.get("etiqueta") else ""
+    srcset = (f' srcset="{b}-sm.webp {f["sm"][0]}w, {b}-md.webp {f["md"][0]}w" sizes="(max-width:860px) calc(100vw - 40px), 560px"'
+              if grande and f.get("md") else "")
+    return (f'<figure><a href="{b}-lg.webp" data-t="{e(f["pie"])}"><img src="{b}-sm.webp"{srcset} alt="{e(f["alt"])}" '
+            f'width="{f["sm"][0]}" height="{f["sm"][1]}" loading="lazy">{et}</a><figcaption>{t(f["pie"])}</figcaption></figure>')
+
+
+def _fotos_trabajo(fotos):
+    """Fila de 1 a 4 fotos de trabajos dentro de una sección de servicio."""
+    if not fotos:
+        return ""
+    return f'<div class="fts n{len(fotos)}" data-luz>' + "".join(_foto_trabajo(f, len(fotos) == 1) for f in fotos) + "</div>"
+
+
+def b_fotos_trabajo(s, ctx=None):
+    """Sección propia de fotos de trabajos (páginas sin secciones 'detalle')."""
+    en = s.get("enlace")
+    pie = f'<p class="center fts-mas"><a href="{e(en["href"])}">{t(en["texto"])}</a></p>' if en else ""
+    return f'<section {_seccion_attrs(s, "s")}><div class="wrap">{_encabezado(s, "Our work")}{_fotos_trabajo(s["fotos"])}{pie}</div></section>'
+
+
 def b_detalle(s, ctx=None):
     """Sección de un servicio dentro de una página con varios servicios (Landscaping).
     Campos: id (ancla), eyebrow, titulo (H2), subtitulo, intro (párrafos), imagen (opcional), lista,
@@ -590,6 +614,12 @@ def b_detalle(s, ctx=None):
     cabeza = f'<div class="det-cab">{eb}<h2>{e(s["titulo"])}</h2>{sub}{intro}{_lista(s.get("lista"))}</div>'
     if s.get("imagen"):
         cabeza = f'<div class="split det-split">{_img(s["imagen"])}{cabeza}</div>'
+    # "fotos" (dic 2026): una sola foto acompaña al texto; dos o más van en fila debajo.
+    if s.get("fotos"):
+        if len(s["fotos"]) == 1 and not s.get("imagen"):
+            cabeza = f'<div class="split det-split">{_fotos_trabajo(s["fotos"])}{cabeza}</div>'
+        else:
+            cabeza += _fotos_trabajo(s["fotos"])
     grupos = []
     for g in s.get("grupos", []):
         piezas = [x for x in g.get("items", []) if x and x.get("titulo")]
@@ -652,7 +682,7 @@ BLOQUES = {
     "proyectos_relacionados": b_proyectos_relacionados, "servicios_relacionados": b_servicios_relacionados,
     "zonas": b_zonas, "accesos": b_accesos,
     # Fase 3.4.3-C
-    "detalle": b_detalle, "comparativa": b_comparativa,
+    "detalle": b_detalle, "comparativa": b_comparativa, "fotos_trabajo": b_fotos_trabajo,
     # Fase 3.7: zonas de servicio
     **cobertura.BLOQUES,
     # Fase 3.8: Our Work
@@ -672,7 +702,7 @@ CAMPOS_SECCION = {
     "incluye": ["titulo", "items"], "opciones": ["titulo", "items"], "proceso": ["titulo", "pasos"],
     "antes_despues": ["titulo", "pares"], "proyectos_relacionados": ["titulo"],
     "servicios_relacionados": ["titulo", "servicios"], "zonas": [], "accesos": ["items"],
-    "detalle": ["titulo"], "comparativa": ["titulo", "columnas", "filas"],
+    "fotos_trabajo": ["titulo", "fotos"], "detalle": ["titulo"], "comparativa": ["titulo", "columnas", "filas"],
     **cobertura.CAMPOS,
     **galeria.CAMPOS,
 }
@@ -685,4 +715,9 @@ def renderizar(secciones, ctx=None):
         if s["tipo"] not in BLOQUES:
             raise ValueError(f"tipo de sección desconocido: {s['tipo']}")
         partes.append(BLOQUES[s["tipo"]](s, ctx))
-    return "".join(partes)
+    return con_visor("".join(partes))
+
+
+def con_visor(h):
+    """Agrega el visor de fotos una sola vez cuando la página tiene fotos ampliables."""
+    return h + cobertura._LUZ if "data-luz" in h and 'class="luz"' not in h else h

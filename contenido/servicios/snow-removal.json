@@ -4,7 +4,7 @@
   "slug": "snow-removal",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-21",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Snow Removal",
   "seo": {
     "title": "Snow Removal for Commercial & Recurring Customers | Gallardo",
@@ -45,6 +45,23 @@
         }
       ],
       "cierre": "We do not offer one-time snow removal to new residential customers."
+    },
+    {
+      "tipo": "fotos_trabajo",
+      "id": "snow-photo",
+      "clase": "s",
+      "titulo": "Our Crew in the Snow",
+      "fotos": [
+        {
+          "id": "gl-074",
+          "pie": "Clearing and treating a driveway",
+          "alt": "Crew member in a Gallardo jacket on a cleared driveway with a bag of ice melt.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ]
     },
     {
       "tipo": "cta",

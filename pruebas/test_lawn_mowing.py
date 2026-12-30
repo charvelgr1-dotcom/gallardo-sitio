@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sitio.privacidad import revisar_texto  # noqa: E402
 from test_contenido import copia_contenido, generar, leer_json  # noqa: E402
-from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura, sin_fotos  # Fase 3.7
 
 JSON_LM = os.path.join(RAIZ, "contenido", "servicios", "lawn-mowing.json")
 PROYECTO = "/project-showcases/weekly-mowing-keeps-landenberg-lawn-neat-and-inviting/"
@@ -74,7 +74,7 @@ class LawnMowing(unittest.TestCase):
         self.assertEqual(nodos[1]["itemListElement"][1]["name"], "Lawn Mowing")
 
     def test_secciones_en_orden(self):
-        h2 = [htmlmod.unescape(x) for x in re.findall(r"<h2>(.*?)</h2>", self.main)]
+        h2 = [htmlmod.unescape(x) for x in re.findall(r"<h2>(.*?)</h2>", sin_fotos(self.main))]
         self.assertEqual(h2, ["What's Included in Every Lawn Mowing Visit", "Choose the Right Mowing Schedule",
                               "Getting Started Is Easy", "Reliable Communication, Even When It Rains",
                               "Residential & Commercial Lawn Mowing", "See Our Lawn Mowing Work",
@@ -171,7 +171,7 @@ class LawnMowing(unittest.TestCase):
 
     # --- Enlaces ---
     def test_enlaces_internos_exactos(self):
-        enlaces = set(re.findall(r'href="([^"]+)"', self.main))
+        enlaces = set(re.findall(r'href="([^"]+)"', sin_fotos(self.main)))
         self.assertEqual(enlaces, {"/get-an-estimate/lawn-care/", "tel:+14847536742", "/property-cleanup/", "/landscaping/", "/aeration-overseeding/", PROYECTO} | (ZONAS_37 & enlaces))
 
     def test_cta_en_puntos_estrategicos(self):

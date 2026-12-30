@@ -4,7 +4,7 @@
   "slug": "aeration-overseeding",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-21",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Aeration & Overseeding",
   "seo": {
     "title": "Lawn Aeration & Overseeding in Chester & New Castle Counties",
@@ -50,6 +50,23 @@
           "titulo": "Overseeding",
           "icono": "brote",
           "texto": "New grass seed is spread over your existing lawn to fill in thin areas, without tearing it up and starting over."
+        }
+      ]
+    },
+    {
+      "tipo": "fotos_trabajo",
+      "id": "aeration-photo",
+      "clase": "s",
+      "titulo": "Aeration in Progress",
+      "fotos": [
+        {
+          "id": "gl-031",
+          "pie": "Lawn aeration in Newark, DE",
+          "alt": "Crew member on a stand-on machine crossing a green lawn beside a split rail fence.",
+          "sm": [
+            720,
+            540
+          ]
         }
       ]
     },

@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura, sin_fotos  # Fase 3.7
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
@@ -185,7 +185,8 @@ class DivisionesPrototipo(unittest.TestCase):
             with open(os.path.join(self.out, a), "rb") as x, open(os.path.join(publicado_o_docs(), a), "rb") as y:
                 # Se quita de ambos lados: sin historial de git (CI) la referencia es el propio docs/.
                 quitar = lambda b: re.sub(r"<url>\s*<loc>https://www\.gallardolandscape\.com/(?:lawn-care|aeration-overseeding|our-work|service-areas(?:/[a-z-]+)?)/</loc>.*?</url>\s*", "", b.decode(), flags=re.S)
-                self.assertEqual(quitar(x.read()), quitar(y.read()))
+                fechas = lambda x: re.sub(r"<lastmod>[^<]*</lastmod>", "", x)  # la fecha cambia con el contenido
+                self.assertEqual(fechas(quitar(x.read())), fechas(quitar(y.read())))
 
     def test_una_sola_entidad(self):
         for ruta, h in self.paginas.items():
@@ -259,7 +260,9 @@ class DivisionesPrototipo(unittest.TestCase):
         pub = leer(exigir_publicado(self), "/")
         limpio = h.replace(' id="services"', "", 1)
         limpio = re.sub(r"content_group:'[a-z-]+',", "", limpio)
-        self.assertEqual(sin_cobertura(sin_cambios_348(limpio)), sin_cobertura(sin_cambios_348(pub.replace(' id="services"', "", 1))))
+        # 30/12/2026: cambian la foto de "Our specialties" y las cuatro de Recent projects.
+        fotos = lambda x: re.sub(r"\s+", " ", re.sub(r'<div class="gal".*?</div>|<img src="/img/(?:podadora|trabajos/gl-057)[^>]*>', "", sin_fotos(x), flags=re.S))
+        self.assertEqual(fotos(sin_cobertura(sin_cambios_348(limpio))), fotos(sin_cobertura(sin_cambios_348(pub.replace(' id="services"', "", 1)))))
 
     def test_paginas_interiores_de_lawn_care(self):
         """Fase 3.4.8: corte y aeración son páginas de la división; el logo vuelve a /lawn-care/ y el menú marca la actual."""

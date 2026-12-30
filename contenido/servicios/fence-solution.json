@@ -4,7 +4,7 @@
   "slug": "fence-solution",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-21",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Fence Solutions",
   "seo": {
     "title": "Fence Installation & Repair in Chester & New Castle Counties",
@@ -177,7 +177,44 @@
         "texto": "Request a Wood Fence Estimate",
         "href": "/get-an-estimate/",
         "ga": "wood_privacy"
-      }
+      },
+      "fotos": [
+        {
+          "id": "gl-154",
+          "pie": "Shadowbox fence in Bear, DE",
+          "alt": "Long shadowbox wood fence with alternating boards under tall trees.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-026",
+          "pie": "Setting a privacy fence section",
+          "alt": "Two crew members in Gallardo shirts setting a section of tall wood fence.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-192",
+          "pie": "Wood picket fence in Newark, DE",
+          "alt": "New wood picket fence between two yards.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -252,7 +289,31 @@
         "href": "/get-an-estimate/",
         "ga": "split_rail"
       },
-      "clase": "s alt"
+      "clase": "s alt",
+      "fotos": [
+        {
+          "id": "gl-194",
+          "pie": "Split rail with wire mesh in Middletown, DE",
+          "alt": "Long split rail fence with wire mesh beside a white deck.",
+          "sm": [
+            720,
+            540
+          ]
+        },
+        {
+          "id": "gl-108",
+          "pie": "Garden fence in Chadds Ford, PA",
+          "alt": "Square split rail fence around a garden on an open lawn.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -291,6 +352,17 @@
                 "Front yard and garden applications"
               ]
             }
+          ]
+        }
+      ],
+      "fotos": [
+        {
+          "id": "gl-247",
+          "pie": "White vinyl privacy fence in Newark, DE",
+          "alt": "White vinyl privacy fence at the corner of a green lawn.",
+          "sm": [
+            485,
+            476
           ]
         }
       ]
@@ -489,6 +561,49 @@
                 "Damaged gate replacement"
               ]
             }
+          ]
+        }
+      ],
+      "fotos": [
+        {
+          "id": "gl-118",
+          "pie": "Fitting a double driveway gate in Oxford, PA",
+          "alt": "Crew member adjusting the bottom of a new wood driveway gate.",
+          "etiqueta": "In Progress",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-187",
+          "pie": "The finished gate in Oxford, PA",
+          "alt": "Finished double wood gate with wire mesh across a driveway.",
+          "etiqueta": "Finished",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-163",
+          "pie": "Privacy gate in Newark, DE",
+          "alt": "Solid wood privacy gate with black hinges in a matching fence.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            800,
+            600
           ]
         }
       ]
