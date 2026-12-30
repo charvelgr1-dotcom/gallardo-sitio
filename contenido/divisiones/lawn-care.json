@@ -64,14 +64,14 @@
   "social": {
     "titulo": "Gallardo Lawn Care | Mowing, Aeration & Overseeding",
     "descripcion": "Lawn mowing, aeration and overseeding from one local team in Chester County, PA and New Castle County, DE.",
-    "imagen": "og-lawn-care.jpg",
+    "imagen": "og-lawn-care-2027.jpg",
     "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"
   },
   "pie": "Lawn mowing, aeration and overseeding for homes and businesses in Chester County, PA and New Castle County, DE.",
   "barra_superior": false,
   "integracion": "b",
   "paginas": {
-    "/get-an-estimate/lawn-care": {"navegacion": [{"texto": "Lawn Care", "ruta": "/lawn-care"}], "anclas": [], "social": {"titulo": "Get a Lawn Care Estimate | Gallardo Lawn Care", "descripcion": "Lawn mowing, aeration and overseeding from one local team in Chester County, PA and New Castle County, DE.", "imagen": "og-lawn-care.jpg", "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"}},
+    "/get-an-estimate/lawn-care": {"navegacion": [{"texto": "Lawn Care", "ruta": "/lawn-care"}], "anclas": [], "social": {"titulo": "Get a Lawn Care Estimate | Gallardo Lawn Care", "descripcion": "Lawn mowing, aeration and overseeding from one local team in Chester County, PA and New Castle County, DE.", "imagen": "og-lawn-care-2027.jpg", "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"}},
     "/lawn-mowing": {
       "navegacion": [
         {
@@ -117,7 +117,7 @@
       "social": {
         "titulo": "Gallardo Lawn Care | Professional Lawn Mowing & Maintenance",
         "descripcion": "Weekly and bi-weekly lawn mowing, edging and trimming for homes and businesses in Chester County, PA and New Castle County, DE.",
-        "imagen": "og-lawn-care.jpg",
+        "imagen": "og-lawn-care-2027.jpg",
         "alt": "Gallardo Lawn Care: professional lawn mowing in Chester County, PA and New Castle County, DE"
       }
     },
@@ -153,7 +153,7 @@
       "social": {
         "titulo": "Gallardo Lawn Care | Aeration & Overseeding",
         "descripcion": "When to aerate and overseed in Chester County, PA and New Castle County, DE, the benefits, and how to care for new seed.",
-        "imagen": "og-lawn-care.jpg",
+        "imagen": "og-lawn-care-2027.jpg",
         "alt": "Gallardo Lawn Care in Chester County, PA and New Castle County, DE"
       }
     }
