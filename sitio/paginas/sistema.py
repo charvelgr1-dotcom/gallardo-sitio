@@ -25,7 +25,7 @@ window.addEventListener("message",function(ev){
   if(typeof ev.data.alto==="number"&&ev.data.alto>0&&ev.data.alto<5000){forma.style.minHeight="0";forma.style.height=(ev.data.alto+20)+"px";}
   if(ev.data.paso===true&&forma.getBoundingClientRect().top<90)forma.scrollIntoView();
   var termino=ev.data.enviada===true;if(termino)fin=true;
-  if((termino||ev.data.expres===true)&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",{form_name:"crewday_estimate",event_callback:ir});if(termino)setTimeout(ir,1000);}else ir();}
+  if((termino||ev.data.expres===true)&&!enviada){enviada=true;if(typeof window.gtag==="function"&&(!window.glAnalitica||window.glAnalitica.activa)){window.gtag("event","generate_lead",Object.assign({form_name:"crewday_estimate",event_callback:ir},(function(){var o=window.glOrigen?window.glOrigen():{},r={};if(o.ciudad)r.origin_city=o.ciudad;if(o.servicio)r.selected_service=o.servicio;return r;})()));if(termino)setTimeout(ir,1000);}else ir();}
   else if(termino)ir();
 });
 </script>"""
