@@ -4,7 +4,7 @@
   "slug": "lawn-mowing",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-19",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Lawn Mowing",
   "seo": {
     "title": "Lawn Mowing in Chester & New Castle Counties | Gallardo",
@@ -17,8 +17,15 @@
   },
   "politicas": {
     "_nota": "Políticas confirmadas por el propietario (Fase 3.4.3-A). Si cambian, actualízalas aquí y en las secciones que las citan; las pruebas comprueban que coincidan.",
-    "temporada": {"inicio": "April 1", "fin": "November 15"},
-    "frecuencias": ["weekly", "biweekly", "one-time"],
+    "temporada": {
+      "inicio": "April 1",
+      "fin": "November 15"
+    },
+    "frecuencias": [
+      "weekly",
+      "biweekly",
+      "one-time"
+    ],
     "contrato": "No contract required",
     "pago": "Credit card on file, charged after each completed mowing service"
   },
@@ -38,7 +45,11 @@
         "At Gallardo Landscaping, we provide reliable residential and commercial lawn mowing with clear communication, consistent scheduling, and attention to detail.",
         "Whether you need weekly maintenance, biweekly mowing, or a one-time cut, our family-owned company is here to help."
       ],
-      "indicadores": ["Family-Owned Business", "No Contracts Required", "Residential & Commercial"]
+      "indicadores": [
+        "Family-Owned Business",
+        "No Contracts Required",
+        "Residential & Commercial"
+      ]
     },
     {
       "tipo": "incluye",
@@ -64,6 +75,40 @@
       ]
     },
     {
+      "tipo": "fotos_trabajo",
+      "id": "mowing-photos",
+      "clase": "s",
+      "titulo": "What the Work Looks Like",
+      "fotos": [
+        {
+          "id": "gl-039",
+          "pie": "Mowing lines on a large lawn",
+          "alt": "Wide green lawn with mowing lines in front of a house with a crew at work.",
+          "sm": [
+            720,
+            540
+          ]
+        },
+        {
+          "id": "gl-027",
+          "pie": "Trimming around the front steps",
+          "alt": "Crew member trimming grass beside front steps and flowers.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        }
+      ],
+      "enlace": {
+        "texto": "See more lawn care projects",
+        "href": "/our-work/#lawn-care"
+      }
+    },
+    {
       "tipo": "opciones",
       "eyebrow": "Mowing schedules",
       "titulo": "Choose the Right Mowing Schedule",
@@ -77,7 +122,11 @@
             "Weekly mowing helps maintain a consistent lawn appearance and manage rapid grass growth during the growing season.",
             "Ideal for homeowners and businesses looking for regular, dependable lawn maintenance."
           ],
-          "lista": ["Consistent lawn appearance", "Regular property maintenance", "Better management of seasonal growth"]
+          "lista": [
+            "Consistent lawn appearance",
+            "Regular property maintenance",
+            "Better management of seasonal growth"
+          ]
         },
         {
           "titulo": "Biweekly Lawn Mowing",
@@ -85,7 +134,11 @@
             "For customers who prefer less frequent visits, we offer mowing every two weeks.",
             "This option may be suitable for slower-growing lawns or properties with different maintenance needs."
           ],
-          "lista": ["Service every two weeks", "Less frequent maintenance visits", "Flexible alternative to weekly mowing"]
+          "lista": [
+            "Service every two weeks",
+            "Less frequent maintenance visits",
+            "Flexible alternative to weekly mowing"
+          ]
         },
         {
           "titulo": "One-Time Lawn Mowing",
@@ -93,7 +146,11 @@
             "Need help catching up on your lawn?",
             "Our one-time mowing service is available for customers who need occasional assistance without starting a recurring schedule."
           ],
-          "lista": ["No recurring commitment", "Occasional lawn maintenance", "Help with temporary mowing needs"]
+          "lista": [
+            "No recurring commitment",
+            "Occasional lawn maintenance",
+            "Help with temporary mowing needs"
+          ]
         }
       ],
       "cierre": "No contracts required. Choose the service frequency that works for your property."
@@ -103,12 +160,27 @@
       "eyebrow": "How it works",
       "titulo": "Getting Started Is Easy",
       "pasos": [
-        {"titulo": "Request an Estimate", "texto": "Tell us about your property and the type of mowing service you need."},
-        {"titulo": "Review Your Estimate", "texto": "Review your personalized estimate and choose your preferred mowing frequency."},
-        {"titulo": "Get Scheduled", "texto": "Our team coordinates your mowing schedule and keeps you informed about your service."},
-        {"titulo": "Enjoy Your Lawn", "texto": "We take care of your mowing, trimming, edging, and cleanup. Payment is automatically processed after each completed service."}
+        {
+          "titulo": "Request an Estimate",
+          "texto": "Tell us about your property and the type of mowing service you need."
+        },
+        {
+          "titulo": "Review Your Estimate",
+          "texto": "Review your personalized estimate and choose your preferred mowing frequency."
+        },
+        {
+          "titulo": "Get Scheduled",
+          "texto": "Our team coordinates your mowing schedule and keeps you informed about your service."
+        },
+        {
+          "titulo": "Enjoy Your Lawn",
+          "texto": "We take care of your mowing, trimming, edging, and cleanup. Payment is automatically processed after each completed service."
+        }
       ],
-      "boton": {"texto": "Get an Estimate", "href": "/get-an-estimate/"}
+      "boton": {
+        "texto": "Get an Estimate",
+        "href": "/get-an-estimate/"
+      }
     },
     {
       "tipo": "texto",
@@ -135,8 +207,13 @@
       "eyebrow": "Properties of all sizes",
       "titulo": "Residential & Commercial Lawn Mowing",
       "parrafos": [
-        {"clase": "lead", "texto": "From small residential yards to large commercial properties, Gallardo Landscaping provides mowing services for properties of all sizes."},
-        {"texto": "Our team works with customers who need dependable lawn maintenance throughout the growing season."}
+        {
+          "clase": "lead",
+          "texto": "From small residential yards to large commercial properties, Gallardo Landscaping provides mowing services for properties of all sizes."
+        },
+        {
+          "texto": "Our team works with customers who need dependable lawn maintenance throughout the growing season."
+        }
       ],
       "subsecciones": [
         {
@@ -165,7 +242,9 @@
       "tipo": "resenas",
       "eyebrow": "Reviews",
       "titulo": "What Our Lawn Mowing Customers Say",
-      "ids": ["tst-cindy-m-lawn-mowing"]
+      "ids": [
+        "tst-cindy-m-lawn-mowing"
+      ]
     },
     {
       "tipo": "incluye",
@@ -222,13 +301,29 @@
           "id": "new-castle-county-de",
           "titulo": "New Castle County, Delaware",
           "texto": "We provide lawn mowing services throughout New Castle County, including {comunidades}, and surrounding communities.",
-          "comunidades": ["newark-de", "bear-de", "wilmington-de", "new-castle-de", "hockessin-de", "claymont-de", "newport-de", "middletown-de"]
+          "comunidades": [
+            "newark-de",
+            "bear-de",
+            "wilmington-de",
+            "new-castle-de",
+            "hockessin-de",
+            "claymont-de",
+            "newport-de",
+            "middletown-de"
+          ]
         },
         {
           "id": "chester-county-pa",
           "titulo": "Chester County, Pennsylvania",
           "texto": "We serve {comunidades}, and other communities within our service area.",
-          "comunidades": ["oxford-pa", "west-grove-pa", "avondale-pa", "kennett-square-pa", "landenberg-pa", "west-chester-pa"]
+          "comunidades": [
+            "oxford-pa",
+            "west-grove-pa",
+            "avondale-pa",
+            "kennett-square-pa",
+            "landenberg-pa",
+            "west-chester-pa"
+          ]
         }
       ],
       "cierre": "Not sure if we service your location? Contact us to check availability."
@@ -237,17 +332,50 @@
       "tipo": "faqs",
       "titulo": "Frequently Asked Questions About Lawn Mowing",
       "items": [
-        {"pregunta": "Do I need to sign a contract?", "respuesta": "No. We offer lawn mowing services without requiring a contract. You can choose weekly, biweekly, or one-time mowing."},
-        {"pregunta": "When does your lawn mowing season start and end?", "respuesta": "Our regular lawn mowing season runs from April 1 through November 15."},
-        {"pregunta": "Do you offer one-time lawn mowing?", "respuesta": "Yes. We offer one-time lawn mowing for customers who need occasional assistance without starting a recurring service."},
-        {"pregunta": "Is weekly or biweekly mowing better?", "respuesta": "We generally recommend weekly mowing for customers who want a consistent lawn appearance, especially during periods of rapid grass growth. Biweekly mowing may be suitable for lawns with slower growth or different maintenance needs."},
-        {"pregunta": "Do you bag grass clippings?", "respuesta": "No. Our standard lawn mowing service does not include bagging or collecting grass clippings."},
-        {"pregunta": "What happens if it rains on my scheduled day?", "respuesta": "When weather prevents us from mowing, we typically move your service to the following day and communicate any schedule changes."},
-        {"pregunta": "Can you mow an overgrown lawn?", "respuesta": "Yes. Depending on the condition of your lawn, it may take two to three mowing visits to restore a well-maintained appearance."},
-        {"pregunta": "Do you mow large properties?", "respuesta": "Yes. We provide lawn mowing services for properties of all sizes. Estimates are based on the property's individual maintenance needs."},
-        {"pregunta": "Do you offer commercial lawn mowing?", "respuesta": "Yes. We provide both residential and commercial lawn mowing services throughout our service area."},
-        {"pregunta": "How do I pay for lawn mowing?", "respuesta": "A credit card is required on file. Payment is automatically processed after each completed lawn mowing service."},
-        {"pregunta": "How much does lawn mowing cost?", "respuesta": "Lawn mowing estimates are based on your property's size, layout, accessibility, grass condition, and preferred mowing frequency. Request an estimate so we can provide pricing based on your property's specific needs."}
+        {
+          "pregunta": "Do I need to sign a contract?",
+          "respuesta": "No. We offer lawn mowing services without requiring a contract. You can choose weekly, biweekly, or one-time mowing."
+        },
+        {
+          "pregunta": "When does your lawn mowing season start and end?",
+          "respuesta": "Our regular lawn mowing season runs from April 1 through November 15."
+        },
+        {
+          "pregunta": "Do you offer one-time lawn mowing?",
+          "respuesta": "Yes. We offer one-time lawn mowing for customers who need occasional assistance without starting a recurring service."
+        },
+        {
+          "pregunta": "Is weekly or biweekly mowing better?",
+          "respuesta": "We generally recommend weekly mowing for customers who want a consistent lawn appearance, especially during periods of rapid grass growth. Biweekly mowing may be suitable for lawns with slower growth or different maintenance needs."
+        },
+        {
+          "pregunta": "Do you bag grass clippings?",
+          "respuesta": "No. Our standard lawn mowing service does not include bagging or collecting grass clippings."
+        },
+        {
+          "pregunta": "What happens if it rains on my scheduled day?",
+          "respuesta": "When weather prevents us from mowing, we typically move your service to the following day and communicate any schedule changes."
+        },
+        {
+          "pregunta": "Can you mow an overgrown lawn?",
+          "respuesta": "Yes. Depending on the condition of your lawn, it may take two to three mowing visits to restore a well-maintained appearance."
+        },
+        {
+          "pregunta": "Do you mow large properties?",
+          "respuesta": "Yes. We provide lawn mowing services for properties of all sizes. Estimates are based on the property's individual maintenance needs."
+        },
+        {
+          "pregunta": "Do you offer commercial lawn mowing?",
+          "respuesta": "Yes. We provide both residential and commercial lawn mowing services throughout our service area."
+        },
+        {
+          "pregunta": "How do I pay for lawn mowing?",
+          "respuesta": "A credit card is required on file. Payment is automatically processed after each completed lawn mowing service."
+        },
+        {
+          "pregunta": "How much does lawn mowing cost?",
+          "respuesta": "Lawn mowing estimates are based on your property's size, layout, accessibility, grass condition, and preferred mowing frequency. Request an estimate so we can provide pricing based on your property's specific needs."
+        }
       ]
     },
     {
@@ -257,9 +385,20 @@
       "titulo": "Complete Your Property Maintenance",
       "intro": "Keep your outdoor spaces looking their best throughout the year with our additional property maintenance services.",
       "servicios": [
-        {"id": "property-cleanup", "titulo": "Spring & Fall Yard Cleanup", "texto": "Prepare your property for the changing seasons with professional yard cleanup services."},
-        {"id": "landscaping", "titulo": "Landscaping Services", "texto": "Refresh your outdoor spaces with mulch installation, planting, and landscape bed maintenance."},
-        {"id": "lawn-care", "titulo": "Lawn Aeration & Overseeding"}
+        {
+          "id": "property-cleanup",
+          "titulo": "Spring & Fall Yard Cleanup",
+          "texto": "Prepare your property for the changing seasons with professional yard cleanup services."
+        },
+        {
+          "id": "landscaping",
+          "titulo": "Landscaping Services",
+          "texto": "Refresh your outdoor spaces with mulch installation, planting, and landscape bed maintenance."
+        },
+        {
+          "id": "lawn-care",
+          "titulo": "Lawn Aeration & Overseeding"
+        }
       ]
     },
     {

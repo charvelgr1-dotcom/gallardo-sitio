@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitio.privacidad import revisar_texto  # noqa: E402
 from sitio.paginas import construir  # noqa: E402
 from test_contenido import copia_contenido, escribir, generar, leer_json  # noqa: E402
-from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura, sin_fotos  # Fase 3.7
 
 JSON_PC = os.path.join(RAIZ, "contenido", "servicios", "property-cleanup.json")
 
@@ -77,7 +77,7 @@ class PropertyCleanup(unittest.TestCase):
         self.assertEqual(nodos[1]["itemListElement"][1]["name"], "Property Cleanup")
 
     def test_secciones_en_orden(self):
-        h2 = [htmlmod.unescape(x) for x in re.findall(r"<h2>(.*?)</h2>", self.main)]
+        h2 = [htmlmod.unescape(x) for x in re.findall(r"<h2>(.*?)</h2>", sin_fotos(self.main))]
         self.assertEqual(h2, ["Your Property. Your Priorities. Your Cleanup Plan.", "Spring Yard Cleanup Services",
                               "Fall Yard Cleanup & Leaf Removal", "How Many Fall Cleanup Visits Do You Need?",
                               "Choose What Happens to Your Leaves", "More Than Seasonal Yard Cleanup",
@@ -153,7 +153,7 @@ class PropertyCleanup(unittest.TestCase):
         self.assertNotIn("scroll-behavior:smooth", reglas)
 
     def test_enlaces_internos_exactos(self):
-        enlaces = set(re.findall(r'href="([^"]+)"', self.main))
+        enlaces = set(re.findall(r'href="([^"]+)"', sin_fotos(self.main)))
         self.assertEqual(enlaces, {"#spring-cleanup", "#fall-cleanup", "/get-an-estimate/landscaping/", "tel:+14847536742",
                                    "/lawn-mowing/", "/landscaping/"} | (ZONAS_37 & enlaces))
 
@@ -165,11 +165,11 @@ class PropertyCleanup(unittest.TestCase):
             self.assertNotIn("data-ga-ubicacion", f.read())  # las páginas sin botones medidos conservan su script original
 
     def test_imagenes_existentes_con_proporcion_correcta(self):
-        imgs = re.findall(r"<img [^>]+>", self.main)
+        imgs = re.findall(r"<img [^>]+>", sin_fotos(self.main))
         archivos = [re.search(r'src="/img/([^"]+)"', i).group(1) for i in imgs]
         self.assertEqual(archivos, ["mascota-property-cleanup-480.webp", "limpieza-antes-despues.webp", "limpieza-antes-despues-2.webp"])
-        self.assertIn('src="/img/limpieza-antes-despues.webp" alt="Front yard cleanup before and after" width="600" height="600" loading="lazy"', self.main)
-        self.assertIn('src="/img/limpieza-antes-despues-2.webp" alt="Overgrown yard cleared, before and after" width="930" height="563" loading="lazy"', self.main)
+        self.assertIn('src="/img/limpieza-antes-despues.webp" alt="Front yard cleanup before and after" width="600" height="600" loading="lazy"', sin_fotos(self.main))
+        self.assertIn('src="/img/limpieza-antes-despues-2.webp" alt="Overgrown yard cleared, before and after" width="930" height="563" loading="lazy"', sin_fotos(self.main))
 
     def test_faq_accesibles(self):
         faqs = re.findall(r'<details class="faq"><summary>(.*?)</summary><p>(.*?)</p></details>', self.main)

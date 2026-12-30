@@ -4,7 +4,7 @@
   "slug": "landscaping",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-21",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Landscaping",
   "seo": {
     "title": "Landscaping in Chester & New Castle Counties | Gallardo",
@@ -195,7 +195,44 @@
         "href": "/get-an-estimate/",
         "ga": "mulch"
       },
-      "clase": "s alt"
+      "clase": "s alt",
+      "fotos": [
+        {
+          "id": "gl-246",
+          "pie": "Black mulch in Chadds Ford, PA",
+          "alt": "Curved front bed with black mulch beside a paver walk and a red door.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-166",
+          "pie": "Mulched garden with a bench in Chadds Ford, PA",
+          "alt": "Black mulch bed with a wood bench and birdbath beside a paver path.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        {
+          "id": "gl-084",
+          "pie": "Large island bed",
+          "alt": "Two crew members finishing a large mulched bed with rounded shrubs.",
+          "sm": [
+            720,
+            405
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -287,7 +324,35 @@
         "texto": "Request a Decorative Stone Estimate",
         "href": "/get-an-estimate/",
         "ga": "decorative_stone"
-      }
+      },
+      "fotos": [
+        {
+          "id": "gl-037",
+          "pie": "Red stone along a walkway",
+          "alt": "Narrow bed of red stone and shrubs between a brick wall and a concrete walk.",
+          "sm": [
+            720,
+            557
+          ],
+          "md": [
+            960,
+            743
+          ]
+        },
+        {
+          "id": "gl-002",
+          "pie": "Red stone inside new timbers",
+          "alt": "New landscape timbers around a bed filled with red stone.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        }
+      ]
     },
     {
       "tipo": "comparativa",
@@ -367,7 +432,44 @@
           ]
         }
       ],
-      "clase": "s"
+      "clase": "s",
+      "fotos": [
+        {
+          "id": "gl-038",
+          "pie": "Cutting a clean bed edge in Newark, DE",
+          "alt": "Crew member cutting a clean edge between the lawn and a garden bed.",
+          "sm": [
+            720,
+            786
+          ]
+        },
+        {
+          "id": "gl-177",
+          "pie": "Raised garden beds in Chadds Ford, PA",
+          "alt": "Raised wood garden beds and mulched paths inside a wire mesh fence.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        {
+          "id": "gl-204",
+          "pie": "Curved bed in Newark, DE",
+          "alt": "Long curved mulch bed with shrubs and daffodils beside a lawn.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -413,7 +515,44 @@
         "texto": "Request a Planting Estimate",
         "href": "/get-an-estimate/",
         "ga": "planting"
-      }
+      },
+      "fotos": [
+        {
+          "id": "gl-121",
+          "pie": "Spring flowers in Newark, DE",
+          "alt": "Tulips and hyacinths around a tree inside a stacked stone border.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-054",
+          "pie": "Planting a barrel in West Chester, PA",
+          "alt": "Crew member planting pink and red flowers in a wooden barrel planter.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        {
+          "id": "gl-070",
+          "pie": "Setting a large evergreen",
+          "alt": "Tall evergreen being set into a new planting hole next to a playset.",
+          "sm": [
+            672,
+            720
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -439,7 +578,22 @@
           ]
         }
       ],
-      "clase": "s"
+      "clase": "s",
+      "fotos": [
+        {
+          "id": "gl-225",
+          "pie": "Trimmed shrubs along a driveway",
+          "alt": "Neatly trimmed round shrubs in a clean bed along a driveway.",
+          "sm": [
+            542,
+            720
+          ],
+          "md": [
+            903,
+            1200
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -471,7 +625,27 @@
           ]
         }
       ],
-      "cierre": "Each option provides a different result. We'll help you determine which approach fits your plans for the area and your budget."
+      "cierre": "Each option provides a different result. We'll help you determine which approach fits your plans for the area and your budget.",
+      "fotos": [
+        {
+          "id": "gl-016",
+          "pie": "Pulling out a root ball",
+          "alt": "Machine grapple lifting a shrub root ball out of the soil beside a house.",
+          "sm": [
+            720,
+            540
+          ]
+        },
+        {
+          "id": "gl-105",
+          "pie": "Stump grinding in Newark, DE",
+          "alt": "Stump grinder with fresh wood chips where a stump was ground down.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -509,7 +683,38 @@
         "href": "/get-an-estimate/",
         "ga": "sod"
       },
-      "clase": "s alt"
+      "clase": "s alt",
+      "fotos": [
+        {
+          "id": "gl-160",
+          "pie": "Laying sod in West Chester, PA",
+          "alt": "Crew laying strips of sod over bare soil in a fenced yard.",
+          "etiqueta": "In Progress",
+          "sm": [
+            720,
+            540
+          ]
+        },
+        {
+          "id": "gl-136",
+          "pie": "The same yard with new grass",
+          "alt": "The same fenced yard covered with new sod.",
+          "etiqueta": "Finished",
+          "sm": [
+            542,
+            720
+          ]
+        },
+        {
+          "id": "gl-087",
+          "pie": "Sod around a pool in Newark, DE",
+          "alt": "New sod around an above-ground pool.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ]
     },
     {
       "tipo": "detalle",
@@ -553,7 +758,22 @@
         "texto": "Request a Grading Estimate",
         "href": "/get-an-estimate/",
         "ga": "grading"
-      }
+      },
+      "fotos": [
+        {
+          "id": "gl-033",
+          "pie": "Drain pipe going in",
+          "alt": "Black drain pipes joined together in a trench across a lawn.",
+          "sm": [
+            624,
+            640
+          ],
+          "md": [
+            624,
+            640
+          ]
+        }
+      ]
     },
     {
       "tipo": "proceso",

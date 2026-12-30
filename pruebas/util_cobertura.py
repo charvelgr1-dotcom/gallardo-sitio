@@ -14,3 +14,11 @@ def sin_cobertura(h):
     h = h.replace('<p class="dv-volver"><a href="/service-areas/">Service Areas</a></p>', "")    # pie de divisiones
     h = re.sub(r'<p class="center ver-zonas">.*?</p>', "", h)                                    # sección de zonas
     return re.sub(r'<a href="/service-areas/[a-z-]+/">([^<]+)</a>', r"\1", h)                    # ciudades en el texto
+
+
+def sin_fotos(h):
+    """Quita las fotos de trabajos agregadas el 30/12/2026 (filas .fts, secciones propias y visor) para comparar el resto."""
+    import re
+    h = re.sub(r'<section class="s" id="[a-z]+-photos?">.*?</section>', "", h, flags=re.S)
+    h = re.sub(r'<div class="fts[^>]*>.*?</figure></div>', "", h, flags=re.S)
+    return re.sub(r'<dialog class="luz".*?</dialog>(?:<script>.*?</script>)?', "", h, flags=re.S)

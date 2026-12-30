@@ -601,7 +601,7 @@ for (const ancho of [1280, 390]) {
   nj.on('request', (q) => (q.url().startsWith(url) ? q.continue() : q.abort()));
   await nj.goto(url + '/lawn-mowing/', { waitUntil: 'load', timeout: 60000 });
   const sinJs = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length, temporada: document.body.textContent.includes('April 1 through November 15') }));
-  comprobar('Lawn Mowing sin JavaScript: 12 secciones, 11 respuestas y temporada visibles en el HTML', sinJs.h2 === 12 && sinJs.faqs === 11 && sinJs.temporada, JSON.stringify(sinJs));
+  comprobar('Lawn Mowing sin JavaScript: 13 secciones, 11 respuestas y temporada visibles en el HTML', sinJs.h2 === 13 && sinJs.faqs === 11 && sinJs.temporada, JSON.stringify(sinJs));
   await nj.close();
 }
 
@@ -666,7 +666,7 @@ for (const ancho of [1280, 390]) {
   await enAncla(nj, 'fall-cleanup');
   const sj = await nj.evaluate(() => ({ h2: document.querySelectorAll('main h2').length, faqs: [...document.querySelectorAll('details.faq p')].filter((x) => x.textContent.trim()).length,
     top: Math.round(document.getElementById('fall-cleanup').getBoundingClientRect().top) }));
-  comprobar('Property Cleanup sin JavaScript: 13 secciones, 12 respuestas y el ancla #fall-cleanup funciona', sj.h2 === 13 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
+  comprobar('Property Cleanup sin JavaScript: 14 secciones, 12 respuestas y el ancla #fall-cleanup funciona', sj.h2 === 14 && sj.faqs === 12 && sj.top < 140 && sj.top > 0, JSON.stringify(sj));
   await nj.close();
 }
 

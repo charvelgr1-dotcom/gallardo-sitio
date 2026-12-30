@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sitio.privacidad import revisar_texto  # noqa: E402
 from test_contenido import copia_contenido, escribir, generar, leer_json  # noqa: E402
-from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura, sin_fotos  # Fase 3.7
 
 JSON_FS = os.path.join(RAIZ, "contenido", "servicios", "fence-solution.json")
 ANCLAS = ["wood-privacy-fences", "split-rail-fences", "vinyl-fences", "chain-link-fences", "aluminum-pool-agricultural", "gates", "fence-repair", "mailbox-installation"]
@@ -110,14 +110,14 @@ class FenceSolutions(unittest.TestCase):
         self.assertNotIn("scroll-behavior:smooth", css)
 
     def test_fotos_autorizadas_sin_repetir_y_mascota_solo_en_hero(self):
-        archivos = re.findall(r'<img [^>]*src="/img/([^"]+)"', self.main)
+        archivos = re.findall(r'<img [^>]*src="/img/([^"]+)"', sin_fotos(self.main))
         self.assertEqual(archivos, ["mascota-fence-solutions-480.webp", "cerca-madera.webp", "cerca-split-rail.webp", "cerca-chain-link.webp"])
         for nombre, ancho, alto in (("cerca-madera", 508, 338), ("cerca-split-rail", 600, 449), ("cerca-chain-link", 600, 383)):
-            img = re.search(rf'<img src="/img/{nombre}.webp"[^>]*>', self.main).group(0)
+            img = re.search(rf'<img src="/img/{nombre}.webp"[^>]*>', sin_fotos(self.main)).group(0)
             self.assertIn(f'srcset="/img/{nombre}-300.webp 300w, /img/{nombre}.webp {ancho}w"', img)
             self.assertIn(f'width="{ancho}" height="{alto}" loading="lazy"', img)
             self.assertRegex(img, r'alt="[^"]{15,}"')
-        self.assertEqual(self.main.count("mascota-"), self.main.split("</section>")[0].count("mascota-"))
+        self.assertEqual(sin_fotos(self.main).count("mascota-"), sin_fotos(self.main).split("</section>")[0].count("mascota-"))
 
     def test_tabla_comparativa(self):
         sec = self.seccion_con("Which Fence Is Right for Your Property?")
@@ -234,7 +234,7 @@ class FenceSolutions(unittest.TestCase):
 
     # --- Enlaces, zonas y medición ---
     def test_enlaces_internos_exactos(self):
-        enlaces = set(re.findall(r'href="([^"#][^"]*)"', self.main))
+        enlaces = set(re.findall(r'href="([^"#][^"]*)"', sin_fotos(self.main)))
         self.assertEqual(enlaces, {"/get-an-estimate/fencing/", "tel:+14847536742", "/landscaping/", "/property-cleanup/", "/lawn-mowing/", "/about-us/", "/hardscaping/"} | (ZONAS_37 & enlaces))  # Hardscaping: Fase 3.4.6
 
     def test_botones_por_seccion_con_medicion(self):

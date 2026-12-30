@@ -4,7 +4,7 @@
   "slug": "lawn-care",
   "estado": "published",
   "indexable": true,
-  "fecha_modificacion": "2026-12-21",
+  "fecha_modificacion": "2026-12-30",
   "migas": "Lawn Care",
   "seo": {
     "title": "Lawn Care in Chester & New Castle Counties | Gallardo",
@@ -50,6 +50,53 @@
           "texto": "Loosen compacted soil and add new seed for a thicker lawn. Learn the best time to do it here."
         }
       ]
+    },
+    {
+      "tipo": "fotos_trabajo",
+      "id": "lawn-photos",
+      "clase": "s",
+      "titulo": "Our Crew on the Job",
+      "fotos": [
+        {
+          "id": "gl-057",
+          "pie": "Mowing a front lawn",
+          "alt": "Crew member on a riding mower cutting the front lawn of a ranch home.",
+          "sm": [
+            720,
+            540
+          ],
+          "md": [
+            1000,
+            750
+          ]
+        },
+        {
+          "id": "gl-027",
+          "pie": "Trimming around the front steps",
+          "alt": "Crew member trimming grass beside front steps and flowers.",
+          "sm": [
+            540,
+            720
+          ],
+          "md": [
+            900,
+            1200
+          ]
+        },
+        {
+          "id": "gl-031",
+          "pie": "Lawn aeration in Newark, DE",
+          "alt": "Crew member on a stand-on machine crossing a green lawn beside a split rail fence.",
+          "sm": [
+            720,
+            540
+          ]
+        }
+      ],
+      "enlace": {
+        "texto": "See more lawn care projects",
+        "href": "/our-work/#lawn-care"
+      }
     },
     {
       "tipo": "incluye",

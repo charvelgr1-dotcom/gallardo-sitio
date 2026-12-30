@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sitio.privacidad import revisar_texto  # noqa: E402
 from test_contenido import copia_contenido, escribir, generar, leer_json  # noqa: E402
-from util_cobertura import RUTAS as ZONAS_37, sin_cobertura  # Fase 3.7
+from util_cobertura import RUTAS as ZONAS_37, sin_cobertura, sin_fotos  # Fase 3.7
 
 JSON_LS = os.path.join(RAIZ, "contenido", "servicios", "landscaping.json")
 ANCLAS = ["mulch", "decorative-stone", "garden-beds", "planting", "shrub-trimming", "sod-installation", "grading-drainage"]
@@ -118,10 +118,10 @@ class Landscaping(unittest.TestCase):
         self.assertIn("mascota-landscaping-480.webp", self.main)
 
     def test_imagen_existente_con_dimensiones(self):
-        archivos = re.findall(r'<img [^>]*src="/img/([^"]+)"', self.main)
+        archivos = re.findall(r'<img [^>]*src="/img/([^"]+)"', sin_fotos(self.main))
         self.assertEqual(archivos, ["mascota-landscaping-480.webp", "mulch.webp"])
         self.assertIn('src="/img/mulch.webp" alt="Fresh mulch beds with clean edges along a mowed lawn" width="1024" height="538" loading="lazy"',
-                      self.main)
+                      sin_fotos(self.main))
 
     def test_tabla_comparativa_accesible(self):
         tabla = re.search(r"<table>.*?</table>", self.main, re.S).group(0)
@@ -237,7 +237,7 @@ class Landscaping(unittest.TestCase):
 
     # --- Enlaces y medición ---
     def test_enlaces_internos_exactos(self):
-        enlaces = set(re.findall(r'href="([^"#][^"]*)"', self.main))
+        enlaces = set(re.findall(r'href="([^"#][^"]*)"', sin_fotos(self.main)))
         self.assertEqual(enlaces, {"/get-an-estimate/landscaping/", "tel:+14847536742", "/lawn-mowing/", "/property-cleanup/", "/fence-solution/", "/hardscaping/"} | (ZONAS_37 & enlaces))  # Hardscaping: Fase 3.4.6
 
     def test_botones_por_seccion_con_medicion(self):
