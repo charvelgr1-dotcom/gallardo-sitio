@@ -2,15 +2,33 @@
 import json
 import os
 import re
+import struct
 import unittest
-
-from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIUDAD = {"003": "Newark", "117": "Wilmington", "094": "Wilmington", "149": "West Chester", "080": "Wilmington", "154": "Bear", "192": "Newark",
           "194": "Middletown", "108": "Chadds Ford", "247": "Newark", "118": "Oxford", "187": "Oxford", "163": "Newark", "246": "Chadds Ford",
           "166": "Chadds Ford", "038": "Newark", "177": "Chadds Ford", "204": "Newark", "121": "Newark", "054": "West Chester", "105": "Newark",
           "160": "West Chester", "087": "Newark", "034": "Wilmington", "031": "Newark"}
+
+
+def webp(ruta):
+    """Medidas y bloques de un WebP con la biblioteca estándar (la máquina de GitHub no tiene PIL)."""
+    with open(ruta, "rb") as f:
+        b = f.read()
+    assert b[:4] == b"RIFF" and b[8:12] == b"WEBP", ruta
+    i, tipos, medida = 12, [], None
+    while i + 8 <= len(b):
+        t, n = b[i:i + 4], struct.unpack("<I", b[i + 4:i + 8])[0]
+        d = b[i + 8:i + 8 + n]
+        tipos.append(t)
+        if t == b"VP8 ":
+            medida = [struct.unpack("<H", d[6:8])[0] & 0x3FFF, struct.unpack("<H", d[8:10])[0] & 0x3FFF]
+        elif t == b"VP8L":
+            v = struct.unpack("<I", d[1:5])[0]
+            medida = [(v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1]
+        i += 8 + n + (n & 1)
+    return medida, tipos
 
 
 class FotosServicios(unittest.TestCase):
@@ -30,10 +48,10 @@ class FotosServicios(unittest.TestCase):
     def test_archivos_medidas_y_metadatos(self):
         for f in (f for fs in self.fotos.values() for f in fs):
             for t in ("sm", "lg"):
-                im = Image.open(os.path.join(RAIZ, "fotos", "trabajos", f"{f['id']}-{t}.webp"))
-                self.assertFalse(im.info.get("exif") or im.info.get("xmp"), f["id"])
+                medida, tipos = webp(os.path.join(RAIZ, "fotos", "trabajos", f"{f['id']}-{t}.webp"))
+                self.assertFalse({b"EXIF", b"XMP "} & set(tipos), f["id"])
                 if t == "sm":
-                    self.assertEqual(list(im.size), f["sm"])
+                    self.assertEqual(medida, f["sm"])
             self.assertGreater(len(f["alt"]), 15)
 
     def test_ciudad_solo_si_esta_confirmada(self):
