@@ -120,7 +120,7 @@ class TestSalida(unittest.TestCase):
                     continue
                 self.assertNotIn(prohibido, params.lower(), params)
         # Fase 3.4.5: generate_lead lleva la división de la sesión (sin datos personales).
-        self.assertRegex(self.paginas["get-an-estimate/index.html"], r'generate_lead",\{form_name:"crewday_estimate",(division_name:.*?,entry_division:.*?,)?event_callback:ir\}')
+        self.assertRegex(self.paginas["get-an-estimate/index.html"], r'generate_lead",Object\.assign\(\{form_name:"crewday_estimate",(division_name:.*?,entry_division:.*?,)?event_callback:ir\},')
 
     def test_politica_de_privacidad_actualizada_sin_tocar_sms(self):
         t = self.paginas["privacy-policy/index.html"]
